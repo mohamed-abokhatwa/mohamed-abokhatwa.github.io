@@ -189,12 +189,9 @@
      5.  RELATED ARTICLES
      ───────────────────────────────────────────────────────────── */
   function getRelated() {
-    var page = window.location.pathname.split('/').pop() || '';
-    var current = null;
-    for (var i = 0; i < ARTICLES.length; i++) {
-      if (ARTICLES[i].url === page) { current = ARTICLES[i]; break; }
-    }
+    var current = currentArticle();
     if (!current) return [];
+    var page = current.url;
 
     var same = [];
     var other = [];
@@ -213,17 +210,19 @@
     var articles = getRelated();
     if (!articles.length) return;
 
+    var ar = isAr();
     var html = [
       '<section class="related-articles-section">',
       '  <div class="related-articles-inner">',
       '    <div class="related-articles-header">',
-      '      <span class="related-eyebrow">Continue Reading</span>',
-      '      <h2 class="related-title">Related Articles</h2>',
+      '      <span class="related-eyebrow">' + (ar ? 'تابع القراءة' : 'Continue Reading') + '</span>',
+      '      <h2 class="related-title">' + (ar ? 'مقالات ذات صلة' : 'Related Articles') + '</h2>',
       '    </div>',
       '    <div class="related-grid">'
     ];
 
     articles.forEach(function (a) {
+      a = localised(a);
       var safeTitle = a.title.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       html.push(
         '<a href="' + a.url + '" class="related-card" ' +
@@ -234,7 +233,7 @@
         '  <div class="related-card-body">',
         '    <span class="related-tag">' + a.tag + '</span>',
         '    <div class="related-card-title">' + a.title + '</div>',
-        '    <div class="related-meta">' + a.mins + ' min read &nbsp;&#8594;</div>',
+        '    <div class="related-meta">' + a.mins + (ar ? arMin(a.mins) + (a.en ? ' · بالإنجليزية' : '') + ' &nbsp;&#8592;' : ' min read &nbsp;&#8594;') + '</div>',
         '  </div>',
         '</a>'
       );
@@ -265,14 +264,15 @@
     // PDF button
     var pdfBtn = document.createElement('button');
     pdfBtn.className = 'pdf-btn';
-    pdfBtn.setAttribute('aria-label', 'Download as PDF');
-    pdfBtn.title = 'Save or print this article as PDF';
+    var ar = isAr();
+    pdfBtn.setAttribute('aria-label', ar ? 'تنزيل بصيغة PDF' : 'Download as PDF');
+    pdfBtn.title = ar ? 'احفظ المقالة أو اطبعها بصيغة PDF' : 'Save or print this article as PDF';
     pdfBtn.innerHTML =
       '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>' +
         '<polyline points="7 10 12 15 17 10"/>' +
         '<line x1="12" y1="15" x2="12" y2="3"/>' +
-      '</svg> Download PDF';
+      '</svg> ' + (ar ? 'تنزيل PDF' : 'Download PDF');
     pdfBtn.addEventListener('click', function () {
       trackEvent('pdf_download', { page_title: document.title, page_path: window.location.pathname });
       window.print();
@@ -284,11 +284,11 @@
     liBtn.target = '_blank';
     liBtn.rel = 'noopener';
     liBtn.className = 'share-btn-li';
-    liBtn.setAttribute('aria-label', 'Share on LinkedIn');
+    liBtn.setAttribute('aria-label', ar ? 'شارك على LinkedIn' : 'Share on LinkedIn');
     liBtn.innerHTML =
       '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">' +
         '<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>' +
-      '</svg> Share on LinkedIn';
+      '</svg> ' + (ar ? 'شارك على LinkedIn' : 'Share on LinkedIn');
     liBtn.addEventListener('click', function () {
       trackEvent('share', {
         method: 'linkedin',
@@ -310,8 +310,8 @@
   function initBackToTop() {
     var btn = document.createElement('button');
     btn.id = 'back-to-top';
-    btn.setAttribute('aria-label', 'Back to top');
-    btn.title = 'Back to top';
+    btn.setAttribute('aria-label', isAr() ? 'العودة إلى الأعلى' : 'Back to top');
+    btn.title = isAr() ? 'العودة إلى الأعلى' : 'Back to top';
     btn.innerHTML =
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
         '<polyline points="18 15 12 9 6 15"/>' +
@@ -608,9 +608,9 @@
       '  font-weight:600;',
       '  font-family:inherit;',
       '  cursor:pointer;',
-      '  text-align:left;',
+      '  text-align:start;',
       '}',
-      '.toc-chevron{ margin-left:auto; transition:transform 0.2s; }',
+      '.toc-chevron{ margin-inline-start:auto; transition:transform 0.2s; }',
       '#article-toc-mobile.open .toc-chevron{ transform:rotate(180deg); }',
       '.toc-mobile-list{',
       '  display:none;',
@@ -627,15 +627,15 @@
       '  gap:16px;',
       '  background:rgba(0,113,227,0.05);',
       '  border:1px solid rgba(0,113,227,0.15);',
-      '  border-left:4px solid var(--accent,var(--accent));',
-      '  border-radius:0 14px 14px 0;',
+      '  border-inline-start:4px solid var(--accent,var(--accent));',
+      '  border-start-start-radius:0; border-end-start-radius:0; border-start-end-radius:14px; border-end-end-radius:14px;',
       '  padding:20px 24px;',
       '  margin:2.5rem 0;',
       '}',
       ':root[data-theme="dark"] .inline-cta{',
       '  background:rgba(41,151,255,0.06);',
       '  border-color:rgba(41,151,255,0.18);',
-      '  border-left-color:var(--accent);',
+      '  border-inline-start-color:var(--accent);',
       '}',
       '.inline-cta-icon{ color:var(--accent,var(--accent)); flex-shrink:0; display:flex; align-items:center; }',
       '.inline-cta-icon svg{ width:22px; height:22px; }',
@@ -681,7 +681,7 @@
       '  cursor:pointer;',
       '  font-size:11px;',
       '  opacity:0;',
-      '  margin-left:8px;',
+      '  margin-inline-start:8px;',
       '  transition:opacity 0.15s, background 0.15s, color 0.15s;',
       '  vertical-align:middle;',
       '  flex-shrink:0;',
@@ -769,12 +769,12 @@
     // Collapsible TOC at top of article (all screen sizes)
     var mobileToc = document.createElement('nav');
     mobileToc.id = 'article-toc-mobile';
-    mobileToc.setAttribute('aria-label', 'Article sections');
+    mobileToc.setAttribute('aria-label', isAr() ? 'أقسام المقالة' : 'Article sections');
     mobileToc.innerHTML =
       '<button class="toc-mobile-toggle" aria-expanded="false" ' +
         'onclick="var o=this.parentElement.classList.toggle(\'open\');this.setAttribute(\'aria-expanded\',o)">' +
         '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>' +
-        ' Table of Contents' +
+        (isAr() ? ' المحتويات' : ' Table of Contents') +
         '<svg class="toc-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>' +
       '</button>' +
       '<ol class="toc-list toc-mobile-list">' + listHTML + '</ol>';
@@ -812,12 +812,12 @@
     cta.innerHTML =
       '<div class="inline-cta-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></div>' +
       '<div class="inline-cta-body">' +
-        '<div class="inline-cta-title">Need expert input on this?</div>' +
-        '<div class="inline-cta-text">I work with engineering teams on hydraulic design, surge analysis, and SWRO projects. Happy to review your design or answer specific questions.</div>' +
+        '<div class="inline-cta-title">' + (isAr() ? 'تحتاج إلى رأي متخصص في هذا؟' : 'Need expert input on this?') + '</div>' +
+        '<div class="inline-cta-text">' + (isAr() ? 'أعمل مع الفرق الهندسية في التصميم الهيدروليكي وتحليل المطرقة المائية ومشاريع التحلية بالتناضح العكسي، ويسعدني مراجعة تصميمك أو الإجابة عن أسئلتك.' : 'I work with engineering teams on hydraulic design, surge analysis, and SWRO projects. Happy to review your design or answer specific questions.') + '</div>' +
         '<a href="#" class="inline-cta-btn" ' +
           'onclick="if(typeof Calendly!==\'undefined\'){Calendly.initPopupWidget({url:\'https://calendly.com/mohamed-abokhatwa/30min\'});}else{window.open(\'https://calendly.com/mohamed-abokhatwa/30min\',\'_blank\');}' +
           'if(window.gtag)gtag(\'event\',\'consultation_click\',{source:\'inline_cta\',page_path:window.location.pathname});return false;">' +
-          'Book a Free Consultation' +
+          (isAr() ? 'احجز استشارة مجانية' : 'Book a Free Consultation') +
         '</a>' +
       '</div>';
 
@@ -880,7 +880,7 @@
 
     var rail = document.createElement('nav');
     rail.className = 'ar-rail';
-    rail.setAttribute('aria-label', 'Article sections');
+    rail.setAttribute('aria-label', isAr() ? 'أقسام المقالة' : 'Article sections');
     rail.innerHTML =
       '<div class="ar-head"><b id="ar-pct">0</b><span>%</span></div>' +
       '<div class="ar-scale"><div class="ar-fill" id="ar-fill"></div>' +
@@ -1106,6 +1106,111 @@
      CALCULATORS FOR THIS ARTICLE, NEXT IN TOPIC, INLINE SIGN-UP
      CALC_PAGES is written by scripts/gen_calc_pages.py: do not edit by hand.
      ───────────────────────────────────────────────────────────── */
+  /* AR_PAGES:START */
+  /* Arabic translations (url, title, tag), and the Arabic title of every article
+     for related cards on Arabic pages. Written by scripts/build_ar.py. */
+  var AR_PAGES = {"non-revenue-water-leakage.html": {"url": "non-revenue-water-leakage-ar.html", "title": "المياه غير محقّقة الإيراد (NRW): موازنة المياه ومؤشّر ILI والمستوى الاقتصادي للتسرّب", "tag": "المياه غير محقّقة الإيراد · موازنة المياه · ILI · المستوى الاقتصادي للتسرّب"}};
+  var AR_TITLES = {"above-ground-pipeline-design.html":"دليل هندسي: التصميم الإنشائي لخطوط المياه فوق الأرض",
+    "air-admission-networks.html":"إدخال الهواء الاستراتيجي في شبكات نقل المياه: رؤية مزدوجة",
+    "air-valves-pipeline-safety.html":"صمامات الهواء: مجرد ملحقات أم درع الحماية الأول لخط الأنابيب؟",
+    "atrium-smoke-control-tall-buildings.html":"التحكم في الدخان بالأفنية الداخلية في المباني الشاهقة: زمن الامتلاء وسحب الهواء وهواء التعويض",
+    "basement-dewatering-drainage-tall-buildings.html":"نزح المياه الجوفية وصرف الأقبية العميقة في المباني فائقة الارتفاع: التدفق والطفو والمضخات الحرجة",
+    "bms-controls-architecture-tall-buildings.html":"أنظمة إدارة المباني والتحكم في المباني فائقة الارتفاع: عدد النقاط والشبكات الميدانية والتتبع",
+    "booster-stations-series-surge.html":"محطات التقوية على التوالي: حين يصبح توقف محطة واحدة طرقاً مائياً في المحطتين",
+    "boundary-conditions-reservoir-tank.html":"الشروط الحدية في HAMMER: الفرق بين Reservoir و Tank",
+    "building-movement-mep-tall-buildings.html":"حركة المبنى وأنظمة الميكانيكا في المباني فائقة الارتفاع: التمدد الحراري وتقاصر الأعمدة وأحمال المثبتات",
+    "car-park-ventilation-tall-buildings.html":"تهوية مواقف السيارات في قواعد الأبراج: تخفيف أول أكسيد الكربون والمراوح النفاثة ووضع الحريق",
+    "carbon-steel-pipeline-cml.html":"مرجع التصميم الإنشائي: خطوط الأنابيب الفولاذية بالبطانة الأسمنتية (CML)",
+    "cavitation-prvs-fcvs.html":"دليل تقني: إدارة ظاهرة التكهف في صمامات PRV و FCV",
+    "check-valve-hammer.html":"من النمذجة إلى الشراء: دليل تحليل صمامات عدم الرجوع في HAMMER",
+    "chilled-water-diversity-megatall.html":"معامل التنوع في المياه المبرّدة للأبراج فائقة الارتفاع: الحمل الأقصى أم الحمل المتزامن، ولكل استخدام أم للبرج كله، وأي المعدات تستحقه",
+    "chilled-water-pumps-tall-buildings.html":"مضخات المياه المبردة في المباني فائقة الارتفاع: الضغط الاستاتيكي مقابل الاحتكاك وتقسيم الضغط والمبادلات المتتالية والتحكم عند الأحمال الجزئية",
+    "chiller-plant-design.html":"تصميم محطة التبريد (الشيلر): التكوينات ومشكلات التصميم ومشكلات التركيب والتنفيذ",
+    "chlorine-swro-disinfection.html":"رحلة الكلور: علم التعقيم في محطات SWRO",
+    "choosing-surge-protection.html":"اختيار الحماية من المطرقة المائية: خزان الضغط الهوائي أم الخزان أحادي الاتجاه أم صمام تخفيف الضغط أم الحدافة على خط الأنابيب نفسه",
+    "combination-air-valves.html":"معايير تصميم صمامات الهواء المركبة في خطوط النقل الطويلة",
+    "control-valve-transients-hammer.html":"إتقان تحليل المطرقة المائية لصمامات التحكم في HAMMER: FCV مقابل PRV",
+    "cooling-load-modelling-tall-buildings.html":"حساب أحمال التبريد والنمذجة للمباني فائقة الارتفاع: نسبة الواجهة والإشعاع مع الارتفاع والتزامن",
+    "cooling-towers-heat-rejection-tall-buildings.html":"أبراج التبريد وطرد الحرارة في المباني فائقة الارتفاع: الدائرة المفتوحة ودرجة البصيلة الرطبة وميزان المياه",
+    "daf-swro-pretreatment.html":"التصميم التقني لوحدات DAF في محطات تحلية المياه الكبرى",
+    "design-vs-reality.html":"التصميم مقابل الواقع: ما يعلمك إياه الميدان ولا يعلمك أي برنامج",
+    "distribution-network-looped-branched.html":"تصميم شبكة التوزيع: الحلقات مقابل الأطراف الميتة",
+    "district-cooling-ets-tall-buildings.html":"التبريد المركزي ومحطات نقل الطاقة للمباني فائقة الارتفاع: فرق الحرارة والاقتراب والعدادات",
+    "domestic-hot-water-legionella-tall-buildings.html":"المياه الساخنة ومكافحة الليجيونيلا في المباني فائقة الارتفاع: نظام الحرارة والتدوير والتخزين",
+    "domestic-water-tall-buildings.html":"إمداد المياه في المباني فائقة الارتفاع: الطلب وتقسيم الضغط وصمامات تخفيض الضغط وثمن الارتفاع",
+    "drainage-stormwater-tall-buildings.html":"الصرف الصحي ومياه الأمطار في المباني الشاهقة: المواسير الرأسية والتهوية وأختام السيفونات والصرف السيفوني",
+    "engineering-decisions.html":"القرارات الهندسية في ظل عدم اليقين: إطار عمل لمشاريع البنية التحتية",
+    "envision-sustainability.html":"نظام تقييم Envision: دمج الاستدامة في تصميم البنية التحتية",
+    "firefighting-tall-buildings.html":"مكافحة الحريق في المباني فائقة الارتفاع: المناطق الضغطية والأعمدة الرأسية وتأثير المدخنة والتحكم في الدخان",
+    "fuel-oil-systems-tall-buildings.html":"أنظمة الوقود للمولدات ومضخات الحريق في المباني فائقة الارتفاع: التخزين والمواسير الصاعدة وجودة الوقود",
+    "greywater-reuse-tall-buildings.html":"إعادة استخدام المياه الرمادية في المباني فائقة الارتفاع: مطابقة المصدر بالمصرف والمعالجة والشبكة المزدوجة",
+    "hammer-transient-simulation-workflow.html":"نمذجة المطرقة المائية في Bentley HAMMER: دليل عملي خطوة بخطوة",
+    "hammer-transient-tips.html":"نصائح لاستخدام HAMMER لفهم نتائج تحليل المطرقة المائية",
+    "hydraulic-mistakes.html":"الأخطاء الشائعة في النمذجة الهيدروليكية لشبكات نقل المياه",
+    "infrastructure-at-scale.html":"البنية التحتية على نطاق واسع: دروس من إدارة مشاريع أنابيب تجاوزت 400 كم",
+    "kitchen-exhaust-grease-risers-tall-buildings.html":"شفط المطابخ ومواسير الشحوم الصاعدة في المباني الشاهقة: سرعة النقل والتخفيض وهواء التعويض",
+    "mechanical-floors-tall-buildings.html":"الطوابق الميكانيكية في المباني فائقة الارتفاع: التباعد وارتفاعات المناطق واقتصاديات المناور والتخطيط",
+    "mega-swro-engineering.html":"هندسة الحجم: لماذا التصميم التقليدي لا يكفي لمحطات SWRO العملاقة",
+    "mep-commissioning-tall-buildings.html":"اختبار وتشغيل الأنظمة الميكانيكية في المباني فائقة الارتفاع: التسليم المرحلي والاختبار المتكامل",
+    "non-revenue-water-leakage.html":"المياه غير محقّقة الإيراد: موازنة المياه ومؤشّر ILI والمستوى الاقتصادي للتسرّب",
+    "npsh-water-infrastructure.html":"دليل تقني: إتقان حساب NPSH في منظومات المياه",
+    "nrw-monitoring-netbase-wms.html":"مراقبة المياه غير محقّقة الإيراد والتحكّم فيها باستخدام NETBASE WMS",
+    "offshore-intake-design.html":"تصميم نقاط السحب البحري البعيدة: ستة مبادئ هندسية أساسية",
+    "one-way-surge-tank-design.html":"خزانات التغذية أحادية الاتجاه عند نقطة تغيّر الميل: تقليص خزان الحماية من الطرق المائي بنحو الثلثين",
+    "onshore-intake-design.html":"تصميم نقاط السحب الساحلية: من النظرية الهيدروليكية إلى التطبيق الميداني",
+    "outdoor-air-ventilation-tall-buildings.html":"الهواء الخارجي والتهوية في المباني فائقة الارتفاع: ضغط الرياح ومواقع السحب واسترجاع الطاقة والفلترة",
+    "parallel-series-pump-operation.html":"التشغيل على التوازي والتوالي وتدريج المضخات",
+    "ph-management-swro.html":"إدارة pH: المفتاح الخفي لاستدامة محطات SWRO",
+    "pipeline-filling-draining-restart-surge.html":"ملء خطوط النقل وتفريغها وإعادة تشغيلها: صدمة صمامات الهواء والهواء المحبوس والمعدلات الآمنة",
+    "pools-wellness-mep-tall-buildings.html":"المسابح ومرافق الاستجمام في المباني فائقة الارتفاع: التبخر على الأسطح ومعدل الدوران والحمل الإنشائي",
+    "potable-pump-station-anatomy.html":"تشريح محطة ضخ مياه شرب كبيرة",
+    "pre-charge-pressure.html":"ضغط الشحن المسبق لخزان الحماية: كيف يغير رقم واحد كل شيء",
+    "pressure-management-dma.html":"إدارة الضغط ومناطق القياس المنفصلة (DMA)",
+    "prv-altitude-valve-fcv.html":"فهم صمامات PRV وصمامات المنسوب و FCV في منظومات نقل المياه",
+    "pump-inertia-flywheel-surge.html":"القصور الذاتي للمضخة والحدّافة: متى تُغني الكتلة الدوّارة عن خزان الحماية من المطرقة المائية",
+    "pump-life-cycle-cost.html":"تكلفة دورة الحياة وكفاءة الطاقة: أين تذهب الأموال فعلًا",
+    "pump-start-stop-vfd-ramp-surge.html":"بدء تشغيل المضخات وإيقافها المتحكم به ومنحدرات مغيرات السرعة: ضبط التشغيل العادي من نموذج الطرق المائي",
+    "pump-trip-data-inertia-specific-speed.html":"بيانات المضخة لتحليل توقفها: القصور الذاتي والسرعة النوعية والمنحنيات رباعية الأرباع",
+    "px-energy-recovery.html":"تقنية PX: كيف غيّرت استعادة الطاقة اقتصاديات التحلية",
+    "reading-pump-curves.html":"القراءة الصحيحة لمنحنيات المضخات من الشركة المصنّعة",
+    "refrigerant-systems-tall-buildings.html":"أنظمة التبريد المباشر والـVRF في المباني فائقة الارتفاع: الغاز الوميضي وعودة الزيت وحد التركيز",
+    "refuse-chutes-waste-tall-buildings.html":"مزالق النفايات وإدارة المخلفات في المباني فائقة الارتفاع: طاقة الارتطام والتحكم في الروائح والضوضاء",
+    "ro-overdesign-paradox.html":"مفارقة الإفراط في التصميم: هل تضر هوامش الأمان محطة RO؟",
+    "six-kilowatt-litre-water-energy-tall-buildings.html":"اللتر بستة كيلوواط: التكلفة الحقيقية للمياه حتى تصل إلى قمة برج خليجي",
+    "stack-effect-tall-buildings.html":"تأثير المدخنة في المباني فائقة الارتفاع: المستوى المتعادل وقوى الأبواب وتقسيم المناور وثمن الطاقة",
+    "steady-state-analysis.html":"التحليل الهيدروليكي للحالة المستقرة: الأساس قبل تحليل المطرقة المائية",
+    "strategic-water-storage-sizing.html":"خزانات المياه الاستراتيجية: لماذا نخزّن، وكم نخزّن",
+    "surge-analysis-risk.html":"تحليل المطرقة المائية كأداة لإدارة المخاطر الهندسية",
+    "surge-envelope-pipe-pressure-limits.html":"قراءة غلاف الضغوط العابرة مقابل الحدود الحقيقية للأنبوب: PFA وPMA والتفريغ والكلال",
+    "surge-model-field-validation.html":"التحقق من نموذج المطرقة المائية باختبار توقف مضخة ميدانياً: المسجلات وسرعة الموجة والمعايرة",
+    "surge-model-time-step-convergence.html":"هل نتائج HAMMER صحيحة؟ الخطوة الزمنية وتعديل سرعة الموجة والتقارب ومدة التشغيل",
+    "surge-relief-valve-sizing.html":"تحديد مقاس صمام تخفيف الضغط على خطوط الضخ: ما الذي يحميه صمام عند المضخة وما لا يحميه",
+    "surge-scenarios-pump-stations.html":"سيناريوهات المطرقة المائية في محطات الضخ، وأيُّها يحكم التصميم",
+    "surge-sensitivity-uncertainty.html":"الحساسية وعدم اليقين في تحليل المطرقة المائية: حصر النتيجة بدلاً من رقم واحد",
+    "surge-study-report-review-checklist.html":"تقرير دراسة المطرقة المائية: ما يجب تسليمه وما يراجعه المراجِع",
+    "surge-vessel-differential-orifice.html":"الفتحة التفاضلية: لماذا ينبغي أن يَفرغ خزان الحماية الهيدروهوائي بحرية ويمتلئ ببطء",
+    "surge-vessel-type-selection.html":"مثانة أم غشاء أم هواء فوق الماء: اختيار نوع خزان الحماية من المطرقة المائية",
+    "surge-vessel.html":"تحديد حجم خزان الحماية الهيدروهوائي في خطوط نقل المياه",
+    "sustainability-in-design.html":"من الاستراتيجية إلى المواصفات: دمج الاستدامة في التصميم الهندسي",
+    "sustainable-pump-selection.html":"اختيار المضخة المستدام: ما وراء نقطة التشغيل",
+    "swro-pretreatment-dilemma.html":"مرجع تصميمي: المعضلة الاستراتيجية في المعالجة الأولية لـ SWRO، Lamella+PSF مقابل UF والأغشية الخزفية",
+    "system-head-curve-operating-point.html":"منحنى النظام ونقطة تشغيل المضخة",
+    "thermal-energy-storage-tall-buildings.html":"التخزين الحراري للمباني فائقة الارتفاع: الثلج مقابل الماء وتقليص الذروة والتعرفة التي تدفع الثمن",
+    "top-hill-challenge.html":"إدارة تحدي النقطة الحرجة في خطوط نقل المياه",
+    "transient-analysis-scada.html":"ما وراء التصميم الثابت: دمج تحليل المطرقة المائية مع SCADA في الشبكات الذكية",
+    "transient-forces-pipe-supports.html":"القوى العابرة على دعامات الأنابيب والأكواع: من نتائج HAMMER إلى أحمال يتحملها المنشأ",
+    "transient-model-demands-network-detail.html":"الاستهلاكات والفروع والنهايات المغلقة في نموذج الطرق المائي: ما يجب أن يبقى عند تبسيط الشبكة",
+    "vertical-transportation-mep-tall-buildings.html":"المصاعد وأنظمة الميكانيكا في المباني فائقة الارتفاع: حرارة غرفة الماكينة وتأثير المكبس وتضغيط البئر",
+    "vfd-myth-hydraulic-design.html":"أسطورة VFD: لماذا لا تُصلح محركات التردد المتغير ضعف التصميم الهيدروليكي؟",
+    "vibration-noise-control-tall-buildings.html":"التحكم في الاهتزاز والضوضاء لأنظمة الميكانيكا في المباني فائقة الارتفاع: الانحراف الاستاتيكي والمسارات الجانبية",
+    "wastewater-force-main-surge.html":"الطرق المائي في خطوط ضخ الصرف الصحي: أنابيب بلاستيكية وضغوط منخفضة وصمامات هواء للصرف وآلاف الدورات",
+    "wastewater-pump-station-design.html":"تصميم محطات رفع مياه الصرف: الدفّاعات والبيارات وخطوط الطرد",
+    "water-hammer-control-valve.html":"تأثير زمن إغلاق صمام التحكم على شدة المطرقة المائية",
+    "water-treatment-building-systems.html":"معالجة المياه لأنظمة التكييف في المباني: ما يكلفه الاتساخ فعلًا والترشيح وعمر التآكل",
+    "wave-speed-surge-analysis.html":"سرعة الموجة في تحليل المطرقة المائية: الرقم الذي يحدد ذروة الضغط ولا يكاد يغيّر خزان الحماية",
+    "wet-well-vortex-design.html":"القاتل الصامت: تشكّل الدوامات والاضطراب الهيدروليكي في تصميم بئر السحب"};
+  /* AR_PAGES:END */
+
   /* CALC_PAGES:START */
   var CALC_PAGES = [{"slug": "pump-power-calculator", "title": "Pump Power Calculator", "cat": "pumps", "art": "pump-life-cycle-cost.html"},
     {"slug": "npsh-available-calculator", "title": "NPSH Available Calculator", "cat": "pumps", "art": "npsh-water-infrastructure.html"},
@@ -1160,11 +1265,22 @@
 
   function pageName() { return window.location.pathname.split('/').pop() || ''; }
   function currentArticle() {
-    var p = pageName();
+    var p = document.documentElement.getAttribute('data-translation-of') || pageName();
     for (var i = 0; i < ARTICLES.length; i++) if (ARTICLES[i].url === p) return ARTICLES[i];
     return null;
   }
   function isAr() { return (document.documentElement.getAttribute('lang') || '').indexOf('ar') === 0; }
+  /* Arabic counts 3 to 10 take the plural */
+  function arMin(n) { return (n >= 3 && n <= 10) ? ' دقائق قراءة' : ' دقيقة قراءة'; }
+  /* on an Arabic page, point an article at its Arabic translation when there is one */
+  function localised(a) {
+    if (!isAr() || typeof AR_PAGES === 'undefined') return a;
+    var t = AR_PAGES[a.url];
+    if (t) return { url: t.url, title: t.title, tag: t.tag, cat: a.cat, thumb: a.thumb, mins: a.mins };
+    /* not translated yet: Arabic title, English page, marked as such */
+    var at = AR_TITLES[a.url];
+    return { url: a.url, title: at || a.title, tag: a.tag, cat: a.cat, thumb: a.thumb, mins: a.mins, en: true };
+  }
   function refsAnchor(body) { return body.querySelector('.poe-strip') || body.querySelector('#refs') || body.querySelector('h2[id*="ref"]'); }
 
   function injectCalcLinks() {
@@ -1181,7 +1297,7 @@
     el.setAttribute('data-track-src', 'article_calc_strip');
     el.innerHTML = '<p class="calc-strip-t">' + (ar ? 'حاسبات لهذه المقالة' : 'Calculators for this article') + '</p><ul>' +
       picks.map(function (c) { return '<li><a href="' + c.slug + '.html">' + c.title + '</a></li>'; }).join('') +
-      '</ul><a class="calc-strip-all" href="calculators.html">' + (ar ? 'كل الحاسبات' : 'All engineering calculators') + ' &rarr;</a>';
+      '</ul><a class="calc-strip-all" href="calculators.html">' + (ar ? 'كل الحاسبات &larr;' : 'All engineering calculators &rarr;') + '</a>';
     var anchor = refsAnchor(body);
     if (anchor) anchor.parentNode.insertBefore(el, anchor); else body.appendChild(el);
   }
@@ -1192,12 +1308,12 @@
     if (!body || !cur || document.querySelector('.next-topic')) return;
     var same = ARTICLES.filter(function (a) { return a.cat === cur.cat; });
     if (same.length < 2) return;
-    var i = same.indexOf(cur), nxt = same[(i + 1) % same.length];
+    var i = same.indexOf(cur), nxt = localised(same[(i + 1) % same.length]);
     var ar = isAr();
     var el = document.createElement('a');
     el.className = 'next-topic';
     el.href = nxt.url;
-    el.innerHTML = '<span>' + (ar ? 'التالي في هذا الموضوع' : 'Next in this topic') + '</span><b>' + nxt.title + '</b><i>' + nxt.mins + (ar ? ' دقيقة قراءة' : ' min read') + ' &rarr;</i>';
+    el.innerHTML = '<span>' + (ar ? 'التالي في هذا الموضوع' : 'Next in this topic') + '</span><b>' + nxt.title + '</b><i>' + nxt.mins + (ar ? arMin(nxt.mins) + (nxt.en ? ' · بالإنجليزية' : '') : ' min read') + (ar ? ' &larr;' : ' &rarr;') + '</i>';
     var anchor = refsAnchor(body);
     if (anchor) anchor.parentNode.insertBefore(el, anchor); else body.appendChild(el);
   }

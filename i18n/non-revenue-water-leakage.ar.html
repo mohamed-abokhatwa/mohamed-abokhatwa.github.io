@@ -1,0 +1,337 @@
+<!--@title-->
+المياه غير محقّقة الإيراد (NRW): موازنة المياه ومؤشّر ILI والمستوى الاقتصادي للتسرّب
+<!--@description-->
+المياه غير محقّقة الإيراد (NRW) هندسةً واقتصادًا: موازنة المياه وفق IWA التي تقسم حجم مدخلات النظام إلى مياه محقّقة الإيراد وغير محقّقة الإيراد، والفاقد الحقيقي مقابل الفاقد الظاهري، ومعادلة UARL ومؤشّر تسرّب البنية التحتية (ILI)، والمستوى الاقتصادي للتسرّب، مع ثلاثة رسوم تفاعلية وأمثلة بالأرقام.
+<!--@og_description-->
+لماذا تُعدّ نسبة الفاقد المئوية مؤشّرًا ضعيفًا، وكيف تقيس موازنة المياه ومؤشّر ILI الفاقد قياسًا صحيحًا، وأين يقع المستوى الاقتصادي للتسرّب، في ثلاثة رسوم تفاعلية.
+<!--@tag-->
+المياه غير محقّقة الإيراد · موازنة المياه · ILI · المستوى الاقتصادي للتسرّب
+<!--@img_alt-->
+موازنة المياه القياسية وفق IWA: حجم مدخلات النظام ينقسم إلى استهلاك مصرّح به وفاقد مياه، وإلى مياه محقّقة الإيراد ومياه غير محقّقة الإيراد
+<!--@hero-->
+  <a href="index-ar.html" class="back">&#8594; كل المقالات</a>
+<div class="breadcrumb"><a href="index-ar.html">المقالات</a><span class="breadcrumb-sep">‹</span><a href="pipeline-design.html" class="breadcrumb-current">تصميم خطوط الأنابيب</a></div>
+  <span class="tag">المياه غير محقّقة الإيراد &middot; موازنة المياه &middot; ILI &middot; المستوى الاقتصادي للتسرّب</span>
+  <h1>المياه غير محقّقة الإيراد: موازنة المياه ومؤشّر ILI والمستوى الاقتصادي للتسرّب</h1>
+  <div class="byline">
+    <span>محمد أبوخطوة</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>مدير ميكانيكي &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>يونيو 2026</span>
+    <span style="color:var(--border-light)">|</span>
+    <span data-mins-fixed>14 دقيقة قراءة</span>
+  </div>
+  <p class="tr-note">النسخة العربية من المقالة. <a href="non-revenue-water-leakage.html" hreflang="en" lang="en">Read it in English</a></p>
+<!--@body-->
+<p class="lead">كل مرفق مياه يُنتج أكثر ممّا يبيع. والفرق بينهما، أي المياه التي تُضخّ وتُعالج ويُدفع ثمنها ثم لا تصدر بها فاتورة، هو <strong>المياه غير محقّقة الإيراد</strong>. وفي كثير من الشبكات يبلغ هذا الفرق ربع ما يدخل الأنابيب أو نصفه. وهو أيضًا أكثر الأرقام سوءَ فهمٍ في القطاع: يذكر المديرون نسبة مئوية واحدة، وتضع مجالس الإدارة أهدافها عليها، وأغلبهم يقيس الشيء الخطأ. هذه المقالة تعرض المنهج الذي يصحّح ذلك: طريقة قياسية لحساب كل قطرة، ومؤشّرًا صادقًا لمدى تسرّب الشبكة فعلًا، والحساب الاقتصادي الذي يخبرك متى تتوقّف عن مطاردة التسرّبات.</p>
+
+<h2 id="what">1 · ما هي المياه غير محقّقة الإيراد فعلًا</h2>
+<p><strong>المياه غير محقّقة الإيراد (<span class="ltr">NRW</span>)</strong> هي ببساطة الفرق بين المياه التي يُدخلها المرفق إلى شبكته، أي <em>حجم مدخلات النظام</em>، والمياه التي يصدر بها فواتير لعملائه. ومن المغري أن تُفهم على أنها «تسرّب»، لكنها أوسع من ذلك وأدقّ. فهي تتكوّن من ثلاثة أشياء مختلفة جدًا<sup class="cite">[1]</sup>:</p>
+<ul class="clean">
+  <li><strong>الفاقد الحقيقي (الفيزيائي)</strong>: مياه تخرج من المنظومة فعليًا، من تسرّب خلفي عند الوصلات والقطع، وكسور مُبلَّغ عنها، وتسرّبات غير مُبلَّغ عنها تظل جارية حتى تُكتشف. وهذا هو الجزء الذي يُعالج بالمحابس والضغط والحفر.</li>
+  <li><strong>الفاقد الظاهري (التجاري)</strong>: مياه تصل إلى المستهلك وتُستخدم، لكنها لا تُفوتر فوترة صحيحة: عدادات عملاء تسجّل أقل من الحقيقة، وأخطاء في البيانات والفوترة، واستهلاك غير مصرّح به (سرقة ووصلات غير نظامية). الماء يصل إلى الصنبور، والإيراد لا يصل.</li>
+  <li><strong>الاستهلاك المصرّح به غير المفوتر</strong>: مياه يمنحها المرفق أو يستخدمها بصورة مشروعة: غسيل الخطوط، ومكافحة الحرائق، والنوافير العامة، والاستخدام القانوني غير المقيس فعلًا.</li>
+</ul>
+<p>وأهمية هذا التمييز أن لكلٍّ من الثلاثة علاجًا مختلفًا تمامًا وكلفة مختلفة تمامًا. فلتر الفاقد <em>الحقيقي</em> لا يكلّف إلا كلفة إنتاجه وضخّه. أمّا لتر الفاقد <em>الظاهري</em> فأغلى بكثير: لقد عولج وضُخّ <em>وسُلِّم</em>، وكان يجب أن يُحصّل عنه سعر التعرفة كاملًا، فتخسر الهامش كذلك. ودمج الثلاثة في نسبة واحدة يُخفي بالضبط المعلومة التي تحتاجها لتتصرّف<sup class="cite">[2]</sup>.</p>
+
+<div class="callout warn">
+  <span class="lbl">لماذا تُعدّ «نسبة الفاقد» مؤشّرًا ضعيفًا</span>
+  تتغيّر النسبة المئوية إذا تغيّر أيٌّ من الرقمين. بِعْ مياهًا أكثر في سنة ممطرة وستنخفض <em>نسبة</em> الفاقد مع أنك تفقد الحجم نفسه تمامًا. وقد يعلن مرفقان «فاقدًا بنسبة 30%» بينما يتسرّب من أحدهما ضعف ما يتسرّب من الآخر لكل كيلومتر من الخطوط. النسبة المئوية تصلح عنوانًا، ولا تصلح للعمل الهندسي. لإدارة الفاقد تحتاج إلى <strong>أحجام</strong> مقسّمة حسب النوع، وإلى <strong>مؤشّر فيزيائي</strong> يأخذ في الحسبان حجم الشبكة وضغطها، وهما موضوع هذه المقالة.
+</div>
+
+<h2 id="balance">2 · موازنة المياه وفق IWA</h2>
+<p>المعيار الدولي لحساب فاقد المياه هو <strong>موازنة المياه وفق <span class="ltr">IWA / AWWA</span></strong><sup class="cite">[1][3]</sup>. وهي جدول محاسبي واحد يبدأ من حجم مدخلات النظام ويقسمه خطوة بعد خطوة حتى تقع كل قطرة في خانة واحدة بالضبط. اقرأه من البداية إلى النهاية وسيخرج منه عمودان: <strong>المياه محقّقة الإيراد</strong> (ما صدرت به فواتير) و<strong>المياه غير محقّقة الإيراد</strong> (كل ما عدا ذلك).</p>
+
+<div class="schematic">
+<svg viewBox="0 0 720 380" role="img" aria-label="موازنة المياه القياسية وفق IWA: حجم مدخلات النظام ينقسم إلى استهلاك مصرّح به وفاقد مياه، ثم إلى مفوتر وغير مفوتر وظاهري وحقيقي، فتتجمّع في مياه محقّقة الإيراد ومياه غير محقّقة الإيراد">
+  <style>
+    .wb-t{font-family:'Cairo',-apple-system,sans-serif;font-size:12.5px;font-weight:700;}
+    .wb-s{font-family:'Cairo',-apple-system,sans-serif;font-size:11px;}
+    .wb-title{fill:var(--text-primary);font-family:'Cairo',-apple-system,sans-serif;font-size:13.5px;font-weight:700;}
+  </style>
+  <text x="708" y="22" class="wb-title" text-anchor="start">موازنة المياه وفق IWA: كل قطرة من مدخلات النظام في خانة واحدة بالضبط</text>
+
+  <!-- العمود 1: حجم مدخلات النظام -->
+  <rect x="604" y="44" width="104" height="320" rx="6" fill="var(--accent)" opacity="0.92"/>
+  <text x="656" y="204" text-anchor="middle" class="wb-t" fill="#fff" transform="rotate(-90 656 204)">حجم مدخلات النظام</text>
+
+  <!-- العمود 2: المصرّح به / الفاقد -->
+  <rect x="474" y="44" width="120" height="150" rx="6" fill="var(--bg-4)" stroke="var(--border)"/>
+  <text x="534" y="112" text-anchor="middle" class="wb-t" fill="var(--text-primary)">الاستهلاك</text>
+  <text x="534" y="130" text-anchor="middle" class="wb-t" fill="var(--text-primary)">المصرّح به</text>
+  <rect x="474" y="200" width="120" height="164" rx="6" fill="var(--bg-4)" stroke="var(--border)"/>
+  <text x="534" y="282" text-anchor="middle" class="wb-t" fill="var(--text-primary)">فاقد المياه</text>
+
+  <!-- العمود 3: المكوّنات -->
+  <rect x="274" y="44" width="190" height="96" rx="6" fill="#1e8449" opacity="0.16" stroke="#1e8449"/>
+  <text x="454" y="78" class="wb-t" fill="var(--text-primary)" text-anchor="start">المصرّح به المفوتر</text>
+  <text x="454" y="98" class="wb-s" fill="var(--text-secondary)" text-anchor="start">استهلاك مفوتر مقيس</text>
+  <text x="454" y="114" class="wb-s" fill="var(--text-secondary)" text-anchor="start">ومفوتر غير مقيس</text>
+
+  <rect x="274" y="146" width="190" height="48" rx="6" fill="#5b6b7b" opacity="0.16" stroke="#5b6b7b"/>
+  <text x="454" y="166" class="wb-t" fill="var(--text-primary)" text-anchor="start">المصرّح به غير المفوتر</text>
+  <text x="454" y="184" class="wb-s" fill="var(--text-secondary)" text-anchor="start">غسيل، إطفاء، استخدام ذاتي</text>
+
+  <rect x="274" y="200" width="190" height="70" rx="6" fill="#b9770e" opacity="0.16" stroke="#b9770e"/>
+  <text x="454" y="222" class="wb-t" fill="var(--text-primary)" text-anchor="start">الفاقد الظاهري</text>
+  <text x="454" y="242" class="wb-s" fill="var(--text-secondary)" text-anchor="start">نقص تسجيل العدادات،</text>
+  <text x="454" y="258" class="wb-s" fill="var(--text-secondary)" text-anchor="start">أخطاء الفوترة والبيانات، سرقة</text>
+
+  <rect x="274" y="276" width="190" height="88" rx="6" fill="#c0392b" opacity="0.16" stroke="#c0392b"/>
+  <text x="454" y="298" class="wb-t" fill="var(--text-primary)" text-anchor="start">الفاقد الحقيقي</text>
+  <text x="454" y="318" class="wb-s" fill="var(--text-secondary)" text-anchor="start">تسرّب خلفي، كسور مُبلَّغ</text>
+  <text x="454" y="334" class="wb-s" fill="var(--text-secondary)" text-anchor="start">وغير مُبلَّغ عنها، فيضان</text>
+  <text x="454" y="350" class="wb-s" fill="var(--text-secondary)" text-anchor="start">الخزانات</text>
+
+  <!-- العمود 4: محقّقة الإيراد / غير محقّقة الإيراد -->
+  <rect x="144" y="44" width="120" height="96" rx="6" fill="#1e8449" opacity="0.9"/>
+  <text x="204" y="86" text-anchor="middle" class="wb-t" fill="#fff">مياه محقّقة</text>
+  <text x="204" y="104" text-anchor="middle" class="wb-t" fill="#fff">الإيراد</text>
+
+  <rect x="144" y="146" width="120" height="218" rx="6" fill="#c0392b" opacity="0.9"/>
+  <text x="204" y="246" text-anchor="middle" class="wb-t" fill="#fff">مياه غير محقّقة</text>
+  <text x="204" y="264" text-anchor="middle" class="wb-t" fill="#fff">الإيراد (NRW)</text>
+
+  <!-- الوصلات -->
+  <path d="M274 92 H264" stroke="#1e8449" stroke-width="1.6" fill="none"/>
+  <path d="M274 170 H264 M274 235 H264 M274 320 H264" stroke="#c0392b" stroke-width="1.4" fill="none" opacity="0.7"/>
+  <text x="132" y="255" class="wb-s" fill="var(--text-tertiary)" text-anchor="middle" transform="rotate(-90 132 255)">غير مفوتر + ظاهري + حقيقي</text>
+</svg>
+  <div class="cap">رسم أصلي لموازنة المياه وفق IWA/AWWA M36. المياه محقّقة الإيراد هي خانة الاستهلاك المصرّح به المفوتر وحدها؛ وكل ما عداها (الاستهلاك المصرّح به غير المفوتر والفاقد الظاهري والفاقد الحقيقي) مياه غير محقّقة الإيراد.</div>
+</div>
+
+<p>تُبنى الموازنة من الأعلى إلى الأسفل: تقيس مدخلات النظام، وتجمع ما صدرت به فواتير، وتقدّر الخانات الأصغر (الاستخدام غير المفوتر، وخطأ العدادات، والاستخدام غير المصرّح به) بحيث تتطابق المكوّنات مع المجموع. وأثمن ما تخرج به هو الفصل بين الفاقد <strong>الحقيقي</strong> والفاقد <strong>الظاهري</strong>، لأنه يخبرك هل مكان إنفاقك في الميدان (البحث عن التسرّبات) أم في المكتب (إصلاح العدادات والفوترة).</p>
+
+<h2 id="int-balance">3 · تفاعلي: ابنِ موازنة المياه الخاصة بك</h2>
+<p>اضبط حجم مدخلات النظام ومكوّنات الفاقد الثلاثة وشاهد الموازنة تتكوّن. الكتلة الخضراء هي الإيراد الذي تحصّله فعلًا، والكتل الرمادية والكهرمانية والحمراء معًا هي المياه غير محقّقة الإيراد. لاحظ أن شريحة صغيرة من الفاقد <em>الظاهري</em> قد تكلّف من الإيراد ما تكلّفه شريحة أكبر بكثير من الفاقد <em>الحقيقي</em>، لأن الفاقد الظاهري يُحسب بالتعرفة الكاملة، لا بكلفة الإنتاج وحدها.</p>
+
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">موازنة المياه بالأحجام</div>
+    <div class="fsub">حجم مدخلات النظام مقسّمًا إلى مصرّح به مفوتر (مياه محقّقة الإيراد) ومصرّح به غير مفوتر وفاقد ظاهري وفاقد حقيقي. المياه غير محقّقة الإيراد هي كل ما لا تصدر به فاتورة. قيمة الفاقد تُطبّق التعرفة الكاملة على الفاقد الظاهري (إيراد ضائع)، وكلفة الإنتاج الحدّية على الفاقد الحقيقي والاستخدام المصرّح به غير المفوتر.</div>
+  </div>
+  <div class="chart-box"><canvas id="balChart"></canvas></div>
+  <div class="controls">
+    <div class="ctrl">
+      <label>حجم مدخلات النظام <span id="vSiv">20,000 m³/d</span></label>
+      <input type="range" id="sSiv" min="5000" max="60000" value="20000" step="500">
+      <div class="hint">كل المياه الداخلة إلى الشبكة (المصادر الذاتية والمستوردة).</div>
+    </div>
+    <div class="ctrl">
+      <label>الفاقد الحقيقي <span id="vReal">18 %</span></label>
+      <input type="range" id="sReal" min="2" max="45" value="18" step="1">
+      <div class="hint">التسرّب الفيزيائي: مشكلة الميدان (الضغط، التحكم النشط في التسرّب، الإصلاحات).</div>
+    </div>
+    <div class="ctrl">
+      <label>الفاقد الظاهري <span id="vApp">7 %</span></label>
+      <input type="range" id="sApp" min="1" max="25" value="7" step="1">
+      <div class="hint">خطأ العدادات، خطأ الفوترة، السرقة: مشكلة المكتب.</div>
+    </div>
+    <div class="ctrl">
+      <label>المصرّح به غير المفوتر <span id="vUnb">3 %</span></label>
+      <input type="range" id="sUnb" min="0" max="8" value="3" step="0.5">
+      <div class="hint">الغسيل، الإطفاء، الاستخدام الذاتي للمرفق.</div>
+    </div>
+  </div>
+  <div class="readout">
+    <div class="cell"><div class="k">المياه غير محقّقة الإيراد</div><div class="v" id="rNrw">28 <small>%</small></div></div>
+    <div class="cell"><div class="k">حجم المياه غير محقّقة الإيراد</div><div class="v" id="rNrwV">5,600 <small>m³/d</small></div></div>
+    <div class="cell"><div class="k">قيمة الفاقد</div><div class="v" id="rVal">– <small>k$/yr</small></div></div>
+    <div class="cell"><div class="k">الحكم</div><div class="v" style="font-size:15px;margin-top:6px;"><span id="rBalBadge"></span></div></div>
+  </div>
+</div>
+<p class="fig-note">منظومة بحجم 20,000 m³/d بفاقد حقيقي 18% وظاهري 7% وغير مفوتر 3% تكون مياهها غير محقّقة الإيراد 28%. ثبّت الحجم وارفع الفاقد <em>الظاهري</em> بضع نقاط: ترتفع القيمة المالية أسرع بكثير من التغيير نفسه في الفاقد الحقيقي، لأن كل لتر ظاهري يُسعَّر بالتعرفة. ولهذا قد يفوت برنامجًا يركّز على التسرّب وحده نصف المال.</p>
+
+<h2 id="real-apparent">4 · الحقيقي مقابل الظاهري: مشكلتان وعلاجان</h2>
+<p>لأن كلفتيهما مختلفتان وعلاجيهما مختلفان، تحتاج عائلتا الفاقد إلى برنامجين منفصلين:</p>
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>الجانب</th><th>الفاقد الحقيقي (الفيزيائي)</th><th>الفاقد الظاهري (التجاري)</th></tr></thead>
+  <tbody>
+    <tr><td>أين تذهب المياه</td><td>إلى التربة: تسرّبات وكسور</td><td>إلى المستهلك، دون فاتورة</td></tr>
+    <tr><td>كلفة الوحدة</td><td>كلفة الإنتاج والضخ المتغيّرة</td><td>التعرفة الكاملة (إيراد ضائع)</td></tr>
+    <tr><td>ما يتحكّم فيه</td><td>الضغط، عمر الأنابيب ومادّتها، سرعة الإصلاح</td><td>عمر العدادات ومقاساتها، أنظمة البيانات، السرقة</td></tr>
+    <tr><td>كيف يُكتشف</td><td>التدفق الليلي في مناطق القياس، المسح الصوتي، اختبارات الخطوة</td><td>اختبار العدادات، تدقيق البيانات، الفحص الميداني</td></tr>
+    <tr><td>كيف يُعالج</td><td>إدارة الضغط، التحكم النشط في التسرّب، تجديد الأنابيب</td><td>استبدال العدادات، إصلاح الفوترة، إنفاذ النظام</td></tr>
+  </tbody>
+</table>
+</div>
+<p>برنامج الفاقد الحقيقي هو البرنامج الهندسي، ويستند مباشرة إلى مقالتين سابقتين: <a href="pressure-management-dma.html">إدارة الضغط ومناطق القياس المنفصلة</a> لقياس التسرّب وكبحه، و<a href="distribution-network-looped-branched.html">طوبولوجيا الشبكة</a> التي تحدّد مدى سهولة تقسيم المنظومة إلى مناطق أصلًا. وبقية هذه المقالة عن <em>قياس</em> مشكلة الفاقد الحقيقي بأمانة، ومعرفة <em>إلى أيّ حدّ</em> يستحق خفضه.</p>
+
+<h2 id="ili">5 · قياس الفاقد الحقيقي قياسًا صحيحًا: UARL ومؤشّر ILI</h2>
+<p>ما معنى «متسرّبة»؟ اللترات في اليوم لا تعني شيئًا دون سياق: شبكة طولها 2,000 km ستفقد دائمًا أكثر من شبكة طولها 50 km. وحلّ IWA هو مقارنة <strong>الفاقد السنوي الحقيقي الحالي (<span class="ltr">CARL</span>)</strong> بحدٍّ أدنى قائم على الفيزياء، هو <strong>الفاقد السنوي الحقيقي الذي لا يمكن تجنّبه (<span class="ltr">UARL</span>)</strong>: أقل تسرّب يمكن أن تبلغه شبكة جيدة الإدارة بهذا الحجم وهذا الضغط تحديدًا، بتقنيات اليوم وميزانية غير محدودة<sup class="cite">[4]</sup>.</p>
+
+<div class="eq">\[ \text{UARL (L/day)} = (18\,L_m + 0.8\,N_c + 25\,L_p)\times P \]</div>
+
+<p>حيث \(L_m\) طول الخطوط الرئيسية (km)، و\(N_c\) عدد توصيلات الخدمة، و\(L_p\) الطول الكلي للأنابيب الخاصة المدفونة (km، من حدّ الشارع إلى عدّاد المستهلك)، و\(P\) متوسط ضغط التشغيل (m). وتمثّل المعاملات الثلاثة الأماكن الثلاثة التي تهرب منها المياه حتمًا: الخطوط الرئيسية، والتوصيلات، وأنابيب المستهلك نفسه. اقسم فاقدك الحقيقي على هذا الحدّ الأدنى تحصل على <strong>مؤشّر تسرّب البنية التحتية</strong>، وهو رقم بلا وحدات<sup class="cite">[4][5]</sup>:</p>
+
+<div class="eq">\[ \text{ILI} = \frac{\text{CARL}}{\text{UARL}} \]</div>
+
+<p>قيمة ILI تساوي 1.0 هي الأفضل نظريًا؛ وقيمة 4 تعني أنك تفقد أربعة أضعاف الحدّ الأدنى الذي لا يمكن تجنّبه. ولأنه معاير بالطول والتوصيلات والضغط، يتيح لك ILI مقارنة شبكة في الرياض بشبكة في لندن، أو متابعة شبكة واحدة بأمانة عبر السنين حتى وهي تتوسّع. ويقسّمه البنك الدولي إلى فئات إدارية<sup class="cite">[5]</sup>:</p>
+
+<div class="tbl-wrap">
+<table>
+  <thead><tr><th>فئة ILI</th><th class="num">ILI (الدول المتقدمة)</th><th>ما تعنيه</th></tr></thead>
+  <tbody>
+    <tr><td><strong>A</strong></td><td class="num">1 – 2</td><td>ممتاز: قد يكون أي خفض إضافي للفاقد غير اقتصادي</td></tr>
+    <tr><td><strong>B</strong></td><td class="num">2 – 4</td><td>جيد: مجال للتحسين في مواضع محددة</td></tr>
+    <tr><td><strong>C</strong></td><td class="num">4 – 8</td><td>ضعيف: كثّف إدارة الضغط والتحكم النشط في التسرّب</td></tr>
+    <tr><td><strong>D</strong></td><td class="num">&gt; 8</td><td>غير كفء جدًا: إدارة فاقد تفتقر إلى الموارد</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="int-ili">6 · تفاعلي: UARL ومؤشّر تسرّب البنية التحتية</h2>
+<p>أدخل حجم شبكتك وضغطها لحساب الحدّ الأدنى الذي لا يمكن تجنّبه، ثم اضبط فاقدك الحقيقي الحالي لقراءة ILI. (للتبسيط تفترض هذه الحاسبة أن العدادات عند حدّ العقار، فيُؤخذ حدّ الأنابيب الخاصة \(L_p\) صفرًا؛ أضِفه حيث تقع عدادات المستهلكين داخل القطعة بمسافة كبيرة.) لاحظ كيف <em>يرتفع الحدّ الأدنى نفسه مع الضغط</em>: اخفض متوسط الضغط فينخفض حتى الحدّ الأدنى الذي لا يمكن تجنّبه، ولهذا بالضبط تكون إدارة الضغط هي الخطوة الأولى.</p>
+
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">الفاقد الحقيقي الحالي مقابل الحدّ الأدنى الذي لا يمكن تجنّبه (ILI)</div>
+    <div class="fsub"><span class="ltr">UARL = (18·Lₘ + 0.8·N_c)·P</span> لتر/يوم. العمود الأخضر هو الحدّ الأدنى الذي لا يمكن تجنّبه لشبكتك، والأحمر فاقدك الحقيقي الحالي، والنسبة بينهما هي ILI. والتسرّب القابل للاسترداد هو الفرق بينهما.</div>
+  </div>
+  <div class="chart-box"><canvas id="iliChart"></canvas></div>
+  <div class="controls">
+    <div class="ctrl">
+      <label>طول الخطوط الرئيسية Lₘ <span id="vLm">250 km</span></label>
+      <input type="range" id="sLm" min="20" max="800" value="250" step="10">
+      <div class="hint">الطول الكلي لخطوط التوزيع الرئيسية.</div>
+    </div>
+    <div class="ctrl">
+      <label>توصيلات الخدمة N_c <span id="vNc">20,000</span></label>
+      <input type="range" id="sNc" min="2000" max="80000" value="20000" step="1000">
+      <div class="hint">عدد توصيلات الخدمة على الشبكة.</div>
+    </div>
+    <div class="ctrl">
+      <label>متوسط الضغط P <span id="vP">45 m</span></label>
+      <input type="range" id="sP" min="20" max="80" value="45" step="1">
+      <div class="hint">متوسط ضغط التشغيل على مستوى الشبكة.</div>
+    </div>
+    <div class="ctrl">
+      <label>الفاقد الحقيقي الحالي <span id="vCarl">4,000 m³/d</span></label>
+      <input type="range" id="sCarl" min="200" max="15000" value="4000" step="100">
+      <div class="hint">الفاقد الفيزيائي المقيس (مثلًا من تحليل التدفق الليلي في مناطق القياس).</div>
+    </div>
+  </div>
+  <div class="readout">
+    <div class="cell"><div class="k">UARL (الحدّ الأدنى)</div><div class="v" id="rUarl">923 <small>m³/d</small></div></div>
+    <div class="cell"><div class="k">قابل للاسترداد</div><div class="v" id="rRec">3,077 <small>m³/d</small></div></div>
+    <div class="cell"><div class="k">ILI</div><div class="v" id="rIli">4.3</div></div>
+    <div class="cell"><div class="k">الفئة</div><div class="v" style="font-size:15px;margin-top:6px;"><span id="rIliBadge"></span></div></div>
+  </div>
+</div>
+<p class="fig-note">شبكة طولها 250 km فيها 20,000 توصيلة عند 45 m لها حدّ أدنى لا يمكن تجنّبه قرب 920 m³/d. وفقدان 4,000 m³/d يضع ILI عند نحو 4.3: الفئة C، «كثّف التحكم». اخفض الضغط الآن إلى 35 m: ينخفض الحدّ الأدنى، وفي الواقع ينخفض فاقدك الفعلي أيضًا (وفق <a href="pressure-management-dma.html">قانون FAVAD</a>). والخطوتان تتضاعف آثارهما.</p>
+
+<h2 id="pillars">7 · الركائز الأربع لإدارة التسرّب</h2>
+<p>يبقى الفاقد الحقيقي منخفضًا بأربع أدوات تعمل معًا، هي «الركائز الأربع» لدى IWA. أزِل أيًّا منها ويزحف التسرّب عائدًا نحو مستواه غير المُدار<sup class="cite">[2][6]</sup>:</p>
+<ul class="clean">
+  <li><strong>إدارة الضغط.</strong> الأداة الأعلى عائدًا والأقل كلفة: اخفض متوسط ضغط المنطقة إلى ما تحتاجه الخدمة فيصغر كل تسرّب دفعة واحدة، وتقلّ الكسور الجديدة. (انظر <a href="pressure-management-dma.html">إدارة الضغط ومناطق القياس المنفصلة</a>.)</li>
+  <li><strong>التحكم النشط في التسرّب (<span class="ltr">ALC</span>).</strong> لا تنتظر ظهور التسرّبات على السطح، بل ابحث عنها. مراقبة التدفق الليلي في مناطق القياس تكشف أيّ منطقة تتسرّب، وأجهزة التسجيل الصوتية والمُرابطات (correlators) واختبارات الخطوة تحدّد الموضع.</li>
+  <li><strong>سرعة الإصلاح وجودته.</strong> التسرّب الذي حُدّد موضعه يظل جاريًا حتى يُصلح؛ وتقصير زمن العلم والتحديد والإصلاح يخفض مباشرة الحجم المفقود من كل تسرّب.</li>
+  <li><strong>إدارة الأصول والتجديد.</strong> الاستبدال الموجّه للخطوط وتوصيلات الخدمة يخفض معدّل الكسور الذي تقاومه الركائز الثلاث الأخرى، وهو الحدّ الأدنى على المدى الطويل.</li>
+</ul>
+
+<div class="callout key">
+  <span class="lbl">دورة حياة التسرّب</span>
+  كل لتر من التسرّب غير المُبلَّغ عنه يُفقد على ثلاث مراحل: <strong>العلم</strong> (كم يمضي قبل أن تعرف بوجود التسرّب)، و<strong>التحديد</strong> (كم يستغرق العثور عليه)، و<strong>الإصلاح</strong> (كم يستغرق إصلاحه). مناطق القياس ومراقبة التدفق الليلي تختصر المرحلتين الأوليين، وفريق إصلاح سريع الاستجابة يختصر الثالثة. والحجم المفقود يساوي معدّل التسرّب مضروبًا في زمن الجريان الكلي، لذا فإن تقصير زمن الجريان بقوة تقليل عدد التسرّبات نفسها.
+</div>
+
+<h2 id="ell">8 · المستوى الاقتصادي للتسرّب</h2>
+<p>يمكنك في الغالب أن تجد تسرّبًا آخر وتصلحه، لكن هل ينبغي ذلك؟ بعد نقطة معيّنة تتجاوز كلفة البحث الإضافي قيمة المياه التي ستوفّرها. ونقطة التقاطع هذه هي <strong>المستوى الاقتصادي للتسرّب (<span class="ltr">ELL</span>)</strong>: مستوى التسرّب الذي تكون عنده الكلفة الكلية على المرفق في أدناها<sup class="cite">[6][7]</sup>.</p>
+<p>كلفتان تتجهان في اتجاهين متعاكسين. <strong>قيمة المياه المفقودة</strong> ترتفع مع التسرّب: تسرّب أكثر يعني إنتاجًا مهدورًا أكثر. و<strong>كلفة التحكم النشط في التسرّب</strong> ترتفع كلما <em>انخفض</em> التسرّب: للبقاء عند مستوى أدنى يجب أن تمسح الشبكة أكثر وتطارد تسرّبات أصغر. اجمعهما تحصل على منحنى على شكل حرف U، وأدنى نقطة فيه هي المستوى الاقتصادي للتسرّب. والنزول بالتسرّب تحت هذا المستوى يعني إنفاق ريالين لتوفير ريال واحد.</p>
+
+<h2 id="int-ell">9 · تفاعلي: المستوى الاقتصادي للتسرّب</h2>
+<p>المنحنى الأحمر هو قيمة المياه المفقودة المتصاعدة، والكهرماني كلفة التحكم في التسرّب اللازمة للبقاء عند كل مستوى، والكحلي مجموعهما. وتقع العلامة عند المستوى الاقتصادي للتسرّب: أدنى نقطة في المجموع. حرّك تسرّبك الحالي لترى كم يمكنك أن توفّر ببلوغ المستوى الاقتصادي، أو هل تجاوزته بإنفاق زائد.</p>
+
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">الكلفة الكلية للتسرّب مقابل مستوى التسرّب</div>
+    <div class="fsub">قيمة المياه المفقودة = كلفة الوحدة × التسرّب (متصاعدة). كلفة التحكم النشط في التسرّب ≈ الميزانية × (المستوى المرجعي ÷ التسرّب) (تتصاعد كلما انخفض التسرّب). الكلفة الكلية = مجموعهما، وأدنى قيمة لها هي المستوى الاقتصادي للتسرّب (ELL).</div>
+  </div>
+  <div class="chart-box"><canvas id="ellChart"></canvas></div>
+  <div class="controls">
+    <div class="ctrl">
+      <label>كلفة وحدة المياه <span id="vCw">0.60 $/m³</span></label>
+      <input type="range" id="sCw" min="0.2" max="2" value="0.6" step="0.05">
+      <div class="hint">الكلفة الحدّية لإنتاج وضخ متر مكعب مفقود (استخدم التعرفة للفاقد الظاهري).</div>
+    </div>
+    <div class="ctrl">
+      <label>شدّة التحكم في التسرّب <span id="vC0">400 k$/yr</span></label>
+      <input type="range" id="sC0" min="100" max="1500" value="400" step="25">
+      <div class="hint">الإنفاق السنوي على التحكم النشط للبقاء عند المستوى المرجعي 1,000 m³/d.</div>
+    </div>
+    <div class="ctrl">
+      <label>التسرّب الحالي <span id="vLcur">3,000 m³/d</span></label>
+      <input type="range" id="sLcur" min="400" max="8000" value="3000" step="100">
+      <div class="hint">موقعك الآن: قارنه بالمستوى الاقتصادي الأمثل.</div>
+    </div>
+  </div>
+  <div class="readout">
+    <div class="cell"><div class="k">المستوى الاقتصادي (ELL)</div><div class="v" id="rEll">1,350 <small>m³/d</small></div></div>
+    <div class="cell"><div class="k">الكلفة الكلية عند ELL</div><div class="v" id="rEllCost">0.59 <small>M$/yr</small></div></div>
+    <div class="cell"><div class="k">كلفتك الكلية</div><div class="v" id="rCurCost">0.79 <small>M$/yr</small></div></div>
+    <div class="cell"><div class="k">الوفر الممكن</div><div class="v" style="font-size:15px;margin-top:6px;"><span id="rEllBadge"></span></div></div>
+  </div>
+</div>
+<p class="fig-note">بكلفة مياه $0.60 للمتر المكعب وميزانية تحكم $400k سنويًا، يقع المستوى الاقتصادي قرب 1,350 m³/d. والبقاء عند 3,000 m³/d يكلّف نحو $0.2M سنويًا أكثر من اللازم، وهذا الفرق هو مبرّرك المالي لزيادة التحكم النشط في التسرّب. ارفع كلفة وحدة المياه (شحّ، طاقة، مياه محلّاة) فينتقل المستوى الأمثل إلى اليسار: كلما زادت قيمة مياهك، زاد عائد مطاردة التسرّبات.</p>
+
+<h2 id="checklist">10 · قائمة التحقق لإدارة المياه غير محقّقة الإيراد</h2>
+<ul class="clean">
+  <li><strong>قِس مدخلات النظام</strong>: لا يمكنك موازنة ما لا تقيسه؛ ركّب عدادات إجمالية على كل مصدر وكل استيراد.</li>
+  <li><strong>ابنِ موازنة المياه وفق IWA</strong>: قسّم المياه غير محقّقة الإيراد إلى حقيقي وظاهري وغير مفوتر، وأعلن <em>الأحجام</em> لا النسبة وحدها<sup class="cite">[1]</sup>.</li>
+  <li><strong>احسب ILI</strong>: عاير الفاقد الحقيقي بقسمته على UARL لتقارن نفسك بغيرك وتتابع أداءك بأمانة عبر الزمن<sup class="cite">[4]</sup>.</li>
+  <li><strong>عالج الفاقد الظاهري بالتوازي</strong>: اختبار العدادات وتصحيح مقاساتها، وتدقيق بيانات الفوترة، وإنفاذ النظام؛ فهذا أرخص إيراد ستستردّه على الإطلاق.</li>
+  <li><strong>اعمل على الركائز الأربع</strong>: إدارة الضغط أولًا، ثم التحكم النشط في التسرّب، والإصلاح السريع، والتجديد الموجّه<sup class="cite">[2]</sup>.</li>
+  <li><strong>قسّم الشبكة إلى مناطق</strong>: أنشئ <a href="pressure-management-dma.html">مناطق قياس منفصلة</a> وراقب أدنى تدفق ليلي حتى يُكتشف التسرّب خلال أيام، لا حين يظهر على السطح.</li>
+  <li><strong>حدّد المستوى الاقتصادي</strong>: اجعل هدف التسرّب عند المستوى الاقتصادي، وراجعه كلما تغيّرت كلفة المياه<sup class="cite">[6]</sup>.</li>
+  <li><strong>اجعله دائمًا</strong>: خفض المياه غير محقّقة الإيراد برنامج قائم لا مشروع ينتهي؛ ومن دونه يرتدّ التسرّب نحو مستواه غير المُدار.</li>
+</ul>
+
+<div class="callout key">
+  <span class="lbl">الخلاصة في سطر</span>
+  توقّف عن ذكر نسبة مئوية واحدة. احسب كل قطرة بموازنة المياه وفق IWA، وافصل مشكلة الميدان (الفاقد الحقيقي) عن مشكلة المكتب (الفاقد الظاهري)، وقِس مدى تسرّب شبكتك حقًا بمؤشّر ILI، واخفض التسرّب إلى المستوى الاقتصادي، ولا أبعد منه، بإدارة الضغط والتحكم النشط في التسرّب والإصلاح السريع والتجديد.
+</div>
+
+<h2 id="refs">المراجع والمعايير</h2>
+<ol class="refs">
+  <li>American Water Works Association. <em>Manual M36: Water Audits and Loss Control Programs</em> (the IWA/AWWA water balance, NRW components, validity scoring).</li>
+  <li>Farley, M. &amp; Trow, S. <em>Losses in Water Distribution Networks: A Practitioner's Guide to Assessment, Monitoring and Control.</em> IWA Publishing.</li>
+  <li>IWA Water Loss Specialist Group. <em>Best Practice Standard Water Balance and terminology</em> (Alegre et al., performance indicators).</li>
+  <li>Lambert, A.O. &amp; Hirner, W. (2000). <em>Losses from Water Supply Systems: Standard Terminology and Recommended Performance Measures</em>, the UARL formula and the Infrastructure Leakage Index.</li>
+  <li>Liemberger, R. &amp; McKenzie, R. <em>Accuracy Limitations of the ILI: Is it an Appropriate Indicator for Developing Countries?</em> (World Bank Institute ILI management bands).</li>
+  <li>Thornton, J., Sturm, R. &amp; Kunkel, G. <em>Water Loss Control.</em> McGraw-Hill: four pillars, ALC, and economic intervention.</li>
+  <li>UKWIR / Tripartite Group. <em>Best Practice Principles in the Economic Level of Leakage Calculation.</em></li>
+  <li>World Bank. <em>The Challenge of Reducing Non-Revenue Water in Developing Countries</em> (Kingdom, Liemberger &amp; Marin): PPP and programme economics.</li>
+</ol>
+
+<div class="tags">#المياه_غير_محققة_الإيراد #فاقد_المياه #موازنة_المياه #التحكم_في_التسرب #NonRevenueWater #NRW #WaterBalance #ILI #UARL #EconomicLevelOfLeakage #PressureManagement #DMA #AWWA #M36 #IWA</div>
+<!--@strings-->
+labels:['Water balance'] ⟹ labels:['موازنة المياه']
+label:'Billed authorised (Revenue Water)' ⟹ label:'مصرّح به مفوتر (محقّقة الإيراد)'
+label:'Unbilled authorised' ⟹ label:'مصرّح به غير مفوتر'
+label:'Apparent losses' ⟹ label:'فاقد ظاهري'
+label:'Real losses' ⟹ label:'فاقد حقيقي'
+text:'Volume (m³/day)' ⟹ text:'الحجم (m³/day)'
+'<span class="badge bad">high loss</span>' ⟹ '<span class="badge bad">فاقد مرتفع</span>'
+'<span class="badge warn">room to improve</span>' ⟹ '<span class="badge warn">مجال للتحسين</span>'
+'<span class="badge good">well controlled</span>' ⟹ '<span class="badge good">تحت السيطرة</span>'
+labels:['UARL: unavoidable floor','CARL: current real losses'] ⟹ labels:['UARL: الحدّ الأدنى','CARL: الفاقد الحالي']
+label:'Real losses (m³/day)' ⟹ label:'الفاقد الحقيقي (m³/day)'
+text:'Real losses (m³/day)' ⟹ text:'الفاقد الحقيقي (m³/day)'
+'<span class="badge good">band A</span>' ⟹ '<span class="badge good">الفئة A</span>'
+'<span class="badge good">band B</span>' ⟹ '<span class="badge good">الفئة B</span>'
+'<span class="badge warn">band C</span>' ⟹ '<span class="badge warn">الفئة C</span>'
+'<span class="badge bad">band D</span>' ⟹ '<span class="badge bad">الفئة D</span>'
+label:'Value of water lost' ⟹ label:'قيمة المياه المفقودة'
+label:'Cost of leakage control' ⟹ label:'كلفة التحكم في التسرّب'
+label:'Total cost' ⟹ label:'الكلفة الكلية'
+label:'Economic level (ELL)' ⟹ label:'المستوى الاقتصادي (ELL)'
+label:'Your current level' ⟹ label:'مستواك الحالي'
+text:'Leakage level (m³/day)' ⟹ text:'مستوى التسرّب (m³/day)'
+text:'Annual cost (M$/yr)' ⟹ text:'الكلفة السنوية (M$/yr)'
+M$/yr at ${fmt0(c.parsed.x)} m³/d ⟹ M$/yr عند ${fmt0(c.parsed.x)} m³/d
+'<span class="badge warn">save '+fmt2(saving)+' M$/yr</span>' ⟹ '<span class="badge warn">وفر '+fmt2(saving)+' M$/yr</span>'
+'<span class="badge bad">over-spending on ALC</span>' ⟹ '<span class="badge bad">إنفاق زائد على التحكم</span>'
+'<span class="badge good">near optimum</span>' ⟹ '<span class="badge good">قريب من الأمثل</span>'
+<!--@source-->
+93fccfff322c

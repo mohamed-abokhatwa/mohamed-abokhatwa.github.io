@@ -24,7 +24,9 @@ def read(f):
         return fh.read()
 
 # 1) real article files = pages that contain an article body
-disk = sorted(f for f in glob.glob("*.html") if 'class="article-body"' in read(f))
+# (translations, marked data-translation-of, share their English page's entry)
+disk = sorted(f for f in glob.glob("*.html")
+              if 'class="article-body"' in read(f) and 'data-translation-of=' not in read(f))
 
 # 2) registry urls
 reg = sorted(re.findall(r"url:'([^']+)'", read("article-features.js")))

@@ -4,7 +4,7 @@ import os, re, sys, glob
 from urllib.parse import unquote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 
-REF = re.compile(r'\b(?:src|href)="([^"]+)"|url\((["\']?)([^)"\']+)\2\)', re.I)
+REF = re.compile(r'(?<![-\w])(?:src|href)="([^"]+)"|url\((["\']?)([^)"\']+)\2\)', re.I)
 SKIP = ('http:', 'https:', '//', 'data:', 'mailto:', 'tel:', '#', 'javascript:')
 pages = [f for f in glob.glob('*.html') if not os.path.basename(f).startswith('._')]
 pages += glob.glob('mep-course/*.html') + glob.glob('mep-course/assets/*.css') + ['style.css']

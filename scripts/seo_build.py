@@ -33,7 +33,7 @@ def meta(s, name):
 def title_of(s):
     m = re.search(r'<title>(.*?)</title>', s, re.S)
     t = clean(m.group(1)) if m else ''
-    return re.sub(r'\s*\|\s*Mohamed Abokhatwa\s*$', '', t)
+    return re.sub(r'\s*\|\s*(Mohamed Abokhatwa|محمد أبوخطوة)\s*$', '', t)
 
 
 def articles():
@@ -55,7 +55,7 @@ def with_breadcrumb(name, s):
     links = re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', m.group(1))
     items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE}]
     for href, text in links:
-        if href in ('/', 'index.html'):
+        if href in ('/', 'index.html', 'index-ar.html'):
             continue
         items.append({"@type": "ListItem", "position": len(items) + 1, "name": clean(text), "item": BASE + href.lstrip('/')})
     items.append({"@type": "ListItem", "position": len(items) + 1, "name": title_of(s), "item": BASE + name})
@@ -99,14 +99,22 @@ def llms_txt(arts):
          '## Topic hubs', '']
     for href, label in HUBS:
         L.append('- [%s](%s%s)' % (label, BASE, href))
-    by = {}
+    by, ar = {}, []
     for name, s in arts:
+        if 'data-translation-of=' in s:
+            ar.append((title_of(s), name, meta(s, 'description')))
+            continue
         by.setdefault(cats.get(name, 'other'), []).append((title_of(s), name, meta(s, 'description')))
     for c in order + [k for k in by if k not in order]:
         if c not in by:
             continue
         L += ['', '## Articles: %s' % names.get(c, c.title()), '']
         for t, name, d in sorted(by[c]):
+            L.append('- [%s](%s%s)%s' % (t, BASE, name, (': ' + d) if d else ''))
+    if ar:
+        L += ['', '## Articles in Arabic', '',
+              'Full Arabic translations of the most-read articles, with the same interactive charts.', '']
+        for t, name, d in sorted(ar, key=lambda x: x[1]):
             L.append('- [%s](%s%s)%s' % (t, BASE, name, (': ' + d) if d else ''))
     L += ['', '## Calculators', '',
           'One page per calculator, each with a worked example taken from the live calculator.', '']

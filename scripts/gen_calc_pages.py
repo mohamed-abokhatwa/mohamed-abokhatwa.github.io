@@ -73,6 +73,17 @@ PAGES = {
  'calc-fab':  ('fire-alarm-battery-calculator', 'Fire Alarm Battery Calculator'),
 }
 
+# calculator category -> article category in article-features.js
+ART_CAT = {
+ 'Pumps & Energy': 'pumps', 'Pump Engineering': 'pumps',
+ 'Pipe Hydraulics & Flow': 'hydraulic', 'Advanced Pipe Design': 'hydraulic', 'Open Channel & Gravity Flow': 'hydraulic',
+ 'Pipe Structural & Selection': 'pipeline', 'Economic Optimization': 'pipeline',
+ 'Transient Analysis & Surge Protection': 'surge',
+ 'Water Demand & Planning': 'desalination', 'Storage & Water Quality': 'desalination',
+ 'HVAC & Cooling': 'hvac', 'Electrical': 'tallmep', 'Vertical Transport & ELV': 'tallmep',
+ 'Fire Protection': 'fire', 'Plumbing & PHE': 'plumbing',
+}
+
 # Headline-result names where the card's own caption only makes sense beside the number
 MAIN_LABEL = {
  'calc-lt': 'Five-minute handling capacity, % of population',
@@ -268,7 +279,19 @@ def main(check=False):
     assert sm.endswith('</urlset>')
     sm = sm[:-len('</urlset>')].rstrip() + '\n' + block + '</urlset>\n'
 
+    # ── 4. article-features.js: the calculator list for "Calculators for this article" ──
+    af_path = os.path.join(ROOT, 'article-features.js')
+    af = read(af_path)
+    calc_list = []
+    for cid in ids:
+        art = re.search(r'<a class="art-link" href="([^"#]+)', card_html[cid])
+        calc_list.append({'slug': PAGES[cid][0], 'title': PAGES[cid][1], 'cat': ART_CAT[defaults[cid]['cat']],
+                          'art': art.group(1) if art else ''})
+    js = '  /* CALC_PAGES:START */\n  var CALC_PAGES = ' + json.dumps(calc_list, ensure_ascii=False).replace('}, {', '},\n    {') + ';\n  /* CALC_PAGES:END */'
+    af = re.sub(r'  /\* CALC_PAGES:START \*/.*?/\* CALC_PAGES:END \*/', lambda m: js, af, count=1, flags=re.S)
+
     outputs = dict(pages)
+    outputs['article-features.js'] = af
     outputs['calculators.html'] = src
     outputs['sitemap.xml'] = sm
     stale = [f for f, c in outputs.items() if not os.path.exists(os.path.join(ROOT, f)) or read(os.path.join(ROOT, f)) != c]

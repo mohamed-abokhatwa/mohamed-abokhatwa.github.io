@@ -1056,7 +1056,28 @@
       '.poe-strip .poe-a a:hover{text-decoration:underline;}',
       '.poe-strip .poe-a span{color:var(--text-tertiary);}',
       '@media (max-width:520px){.poe-strip{align-items:flex-start;}.poe-strip img{width:44px;height:44px;}}',
-      '@media print{.poe-strip{display:none;}}'
+      '@media print{.poe-strip{display:none;}}',
+      '.calc-strip{margin:28px 0 18px;padding:16px 18px;border:1px solid var(--border);border-radius:3px;background:var(--bg-2);}',
+      '.calc-strip-t{font-weight:600;color:var(--text-primary);font-size:15px;margin:0 0 8px;}',
+      '.calc-strip ul{margin:0 0 10px;padding-inline-start:18px;columns:2;column-gap:24px;}',
+      '.calc-strip li{margin:0 0 5px;break-inside:avoid;font-size:14.5px;}',
+      '.calc-strip a{color:var(--accent);text-decoration:none;}',
+      '.calc-strip a:hover{text-decoration:underline;}',
+      '.calc-strip-all{font-size:13.5px;font-weight:600;}',
+      '.next-topic{display:block;margin:18px 0;padding:16px 18px;border:1px solid var(--border);border-inline-start:3px solid var(--accent);border-radius:3px;text-decoration:none;background:var(--sheet,var(--bg-2));}',
+      '.next-topic span{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:5px;}',
+      '.next-topic b{display:block;color:var(--text-primary);font-size:16px;line-height:1.4;}',
+      '.next-topic i{display:block;font-style:normal;color:var(--accent);font-size:13.5px;margin-top:6px;font-weight:600;}',
+      '.next-topic:hover b{text-decoration:underline;}',
+      '.inline-signup{margin:34px 0;padding:20px 20px 16px;border:1px solid var(--border);border-radius:3px;background:var(--bg-2);}',
+      '.inline-signup .is-t{font-weight:600;color:var(--text-primary);font-size:16px;margin:0 0 4px;}',
+      '.inline-signup .is-d{color:var(--text-secondary);font-size:14.5px;line-height:1.55;margin:0 0 12px;}',
+      '.inline-signup .is-f{display:flex;gap:10px;flex-wrap:wrap;margin:0;}',
+      '.inline-signup input[type=email]{flex:1 1 220px;min-width:0;padding:11px 14px;border-radius:3px;border:1px solid var(--border);background:var(--bg-3,var(--bg));color:var(--text-primary);font:inherit;font-size:15px;}',
+      '.inline-signup .is-m{font-size:12.5px;color:var(--text-tertiary);margin:10px 0 0;}',
+      '.inline-signup .is-m.is-err{color:var(--danger,#c0392b);}',
+      '@media (max-width:600px){.calc-strip ul{columns:1;}}',
+      '@media print{.calc-strip,.next-topic,.inline-signup{display:none;}}'
     ].join('\n');
     document.head.appendChild(css);
     var el = document.createElement('aside');
@@ -1081,6 +1102,146 @@
   /* ─────────────────────────────────────────────────────────────
      13.  INIT
      ───────────────────────────────────────────────────────────── */
+  /* ─────────────────────────────────────────────────────────────
+     CALCULATORS FOR THIS ARTICLE, NEXT IN TOPIC, INLINE SIGN-UP
+     CALC_PAGES is written by scripts/gen_calc_pages.py: do not edit by hand.
+     ───────────────────────────────────────────────────────────── */
+  /* CALC_PAGES:START */
+  var CALC_PAGES = [{"slug": "pump-power-calculator", "title": "Pump Power Calculator", "cat": "pumps", "art": "pump-life-cycle-cost.html"},
+    {"slug": "npsh-available-calculator", "title": "NPSH Available Calculator", "cat": "pumps", "art": "npsh-water-infrastructure.html"},
+    {"slug": "system-head-curve-calculator", "title": "System Head Curve and Operating Point Calculator", "cat": "pumps", "art": "system-head-curve-operating-point.html"},
+    {"slug": "pump-energy-cost-calculator", "title": "Pump Energy and Specific Energy Cost Calculator", "cat": "pumps", "art": "pump-life-cycle-cost.html"},
+    {"slug": "pump-affinity-laws-calculator", "title": "Pump Affinity Laws Calculator", "cat": "pumps", "art": "vfd-myth-hydraulic-design.html"},
+    {"slug": "pump-specific-speed-calculator", "title": "Pump Specific Speed Calculator", "cat": "pumps", "art": "reading-pump-curves.html"},
+    {"slug": "hazen-williams-calculator", "title": "Hazen-Williams Friction Loss Calculator", "cat": "hydraulic", "art": "hydraulic-mistakes.html"},
+    {"slug": "reynolds-number-calculator", "title": "Flow Velocity and Reynolds Number Calculator", "cat": "hydraulic", "art": "steady-state-analysis.html"},
+    {"slug": "minor-losses-k-factor-calculator", "title": "Minor Losses Calculator (K-Method)", "cat": "hydraulic", "art": "hydraulic-mistakes.html"},
+    {"slug": "pressure-head-converter", "title": "Pressure and Head Converter", "cat": "hydraulic", "art": "steady-state-analysis.html"},
+    {"slug": "darcy-weisbach-calculator", "title": "Darcy-Weisbach Friction Loss Calculator", "cat": "hydraulic", "art": "hydraulic-mistakes.html"},
+    {"slug": "thrust-block-calculator", "title": "Thrust Block Sizing Calculator", "cat": "hydraulic", "art": "above-ground-pipeline-design.html"},
+    {"slug": "colebrook-white-friction-factor-calculator", "title": "Colebrook-White Friction Factor Calculator", "cat": "hydraulic", "art": "hydraulic-mistakes.html"},
+    {"slug": "barlow-formula-pipe-pressure-calculator", "title": "Barlow's Formula Pipe Pressure Calculator", "cat": "pipeline", "art": "carbon-steel-pipeline-cml.html"},
+    {"slug": "pipe-deflection-iowa-calculator", "title": "Flexible Pipe Deflection Calculator (Modified Iowa)", "cat": "pipeline", "art": "carbon-steel-pipeline-cml.html"},
+    {"slug": "pipe-flotation-buoyancy-calculator", "title": "Pipe Flotation and Buoyancy Calculator", "cat": "pipeline", "art": "above-ground-pipeline-design.html"},
+    {"slug": "pipe-thermal-expansion-calculator", "title": "Pipeline Thermal Expansion Calculator", "cat": "pipeline", "art": "building-movement-mep-tall-buildings.html"},
+    {"slug": "water-hammer-joukowsky-calculator", "title": "Water Hammer Calculator (Joukowsky)", "cat": "surge", "art": "water-hammer-control-valve.html"},
+    {"slug": "wave-speed-calculator", "title": "Pressure Wave Speed Calculator", "cat": "surge", "art": "surge-analysis-risk.html"},
+    {"slug": "surge-vessel-sizing-calculator", "title": "Surge Vessel Sizing Calculator", "cat": "surge", "art": "surge-vessel.html"},
+    {"slug": "pipeline-critical-time-calculator", "title": "Pipeline Period and Critical Time Calculator", "cat": "surge", "art": "water-hammer-control-valve.html"},
+    {"slug": "michaud-slow-closure-surge-calculator", "title": "Slow Valve Closure Surge Calculator (Michaud)", "cat": "surge", "art": "water-hammer-control-valve.html"},
+    {"slug": "air-valve-sizing-calculator", "title": "Air Valve Sizing Calculator", "cat": "surge", "art": "combination-air-valves.html"},
+    {"slug": "pipe-pressure-class-check-calculator", "title": "Pipe Pressure Class (PN) Check Calculator", "cat": "surge", "art": "mechanical-floors-tall-buildings.html"},
+    {"slug": "manning-gravity-pipe-calculator", "title": "Manning's Equation Gravity Pipe Calculator", "cat": "hydraulic", "art": "drainage-stormwater-tall-buildings.html"},
+    {"slug": "manning-open-channel-calculator", "title": "Manning's Equation Open Channel Calculator", "cat": "hydraulic", "art": "drainage-stormwater-tall-buildings.html"},
+    {"slug": "critical-depth-froude-number-calculator", "title": "Critical Depth and Froude Number Calculator", "cat": "hydraulic", "art": "drainage-stormwater-tall-buildings.html"},
+    {"slug": "water-demand-peak-factor-calculator", "title": "Water Demand and Peak Factor Calculator", "cat": "desalination", "art": "domestic-water-tall-buildings.html"},
+    {"slug": "storage-reservoir-volume-calculator", "title": "Balancing Storage Volume Calculator", "cat": "desalination", "art": "strategic-water-storage-sizing.html"},
+    {"slug": "tank-sizing-calculator", "title": "Reservoir and Tank Sizing Calculator", "cat": "desalination", "art": "strategic-water-storage-sizing.html"},
+    {"slug": "chlorine-dose-ct-calculator", "title": "Chlorine Dose and CT Calculator", "cat": "desalination", "art": "chlorine-swro-disinfection.html"},
+    {"slug": "hydraulic-retention-time-calculator", "title": "Hydraulic Retention Time Calculator", "cat": "desalination", "art": "greywater-reuse-tall-buildings.html"},
+    {"slug": "clarifier-surface-overflow-rate-calculator", "title": "Clarifier Surface Overflow Rate and Weir Loading Calculator", "cat": "desalination", "art": "daf-swro-pretreatment.html"},
+    {"slug": "coagulant-chemical-dose-calculator", "title": "Coagulant and Chemical Dose Calculator", "cat": "desalination", "art": "daf-swro-pretreatment.html"},
+    {"slug": "weir-flume-flow-calculator", "title": "Weir and Flume Flow Calculator", "cat": "desalination", "art": "nrw-monitoring-netbase-wms.html"},
+    {"slug": "economic-pipe-diameter-calculator", "title": "Economic Pipe Diameter Calculator", "cat": "pipeline", "art": "pump-life-cycle-cost.html"},
+    {"slug": "chilled-water-flow-calculator", "title": "Chilled Water Flow Calculator", "cat": "hvac", "art": "chilled-water-pumps-tall-buildings.html"},
+    {"slug": "cooling-load-calculator", "title": "Cooling Load Calculator (Rule of Thumb)", "cat": "hvac", "art": "cooling-load-modelling-tall-buildings.html"},
+    {"slug": "fan-power-calculator", "title": "Fan Power Calculator", "cat": "hvac", "art": "outdoor-air-ventilation-tall-buildings.html"},
+    {"slug": "duct-size-calculator", "title": "Duct Size Calculator (Velocity Method)", "cat": "hvac", "art": "mechanical-floors-tall-buildings.html"},
+    {"slug": "cable-voltage-drop-calculator", "title": "Cable Voltage Drop Calculator", "cat": "tallmep", "art": "bms-controls-architecture-tall-buildings.html"},
+    {"slug": "motor-full-load-current-calculator", "title": "Motor Full-Load Current Calculator", "cat": "tallmep", "art": "vertical-transportation-mep-tall-buildings.html"},
+    {"slug": "generator-transformer-sizing-calculator", "title": "Generator and Transformer Sizing Calculator", "cat": "tallmep", "art": "fuel-oil-systems-tall-buildings.html"},
+    {"slug": "sprinkler-demand-calculator", "title": "Sprinkler Demand Calculator", "cat": "fire", "art": "firefighting-tall-buildings.html"},
+    {"slug": "fire-pump-storage-calculator", "title": "Fire Pump and Water Storage Calculator", "cat": "fire", "art": "firefighting-tall-buildings.html"},
+    {"slug": "hunter-fixture-unit-calculator", "title": "Hunter Fixture Unit Demand Calculator", "cat": "plumbing", "art": "domestic-water-tall-buildings.html"},
+    {"slug": "hot-water-storage-calculator", "title": "Hot Water Storage Calculator", "cat": "plumbing", "art": "domestic-hot-water-legionella-tall-buildings.html"},
+    {"slug": "lift-traffic-calculator", "title": "Lift Traffic Calculator (Handling Capacity and Interval)", "cat": "tallmep", "art": "vertical-transportation-mep-tall-buildings.html"},
+    {"slug": "fire-alarm-battery-calculator", "title": "Fire Alarm Battery Calculator", "cat": "tallmep", "art": "bms-controls-architecture-tall-buildings.html"}];
+  /* CALC_PAGES:END */
+
+  function pageName() { return window.location.pathname.split('/').pop() || ''; }
+  function currentArticle() {
+    var p = pageName();
+    for (var i = 0; i < ARTICLES.length; i++) if (ARTICLES[i].url === p) return ARTICLES[i];
+    return null;
+  }
+  function isAr() { return (document.documentElement.getAttribute('lang') || '').indexOf('ar') === 0; }
+  function refsAnchor(body) { return body.querySelector('.poe-strip') || body.querySelector('#refs') || body.querySelector('h2[id*="ref"]'); }
+
+  function injectCalcLinks() {
+    var body = document.querySelector('.article-body');
+    var cur = currentArticle();
+    if (!body || !cur || !CALC_PAGES.length || document.querySelector('.calc-strip')) return;
+    var direct = CALC_PAGES.filter(function (c) { return c.art === cur.url; });
+    var same = CALC_PAGES.filter(function (c) { return c.art !== cur.url && c.cat === cur.cat; });
+    var picks = direct.concat(same).slice(0, 4);
+    if (!picks.length) return;
+    var ar = isAr();
+    var el = document.createElement('aside');
+    el.className = 'calc-strip';
+    el.setAttribute('data-track-src', 'article_calc_strip');
+    el.innerHTML = '<p class="calc-strip-t">' + (ar ? 'حاسبات لهذه المقالة' : 'Calculators for this article') + '</p><ul>' +
+      picks.map(function (c) { return '<li><a href="' + c.slug + '.html">' + c.title + '</a></li>'; }).join('') +
+      '</ul><a class="calc-strip-all" href="calculators.html">' + (ar ? 'كل الحاسبات' : 'All engineering calculators') + ' &rarr;</a>';
+    var anchor = refsAnchor(body);
+    if (anchor) anchor.parentNode.insertBefore(el, anchor); else body.appendChild(el);
+  }
+
+  function injectNextInTopic() {
+    var body = document.querySelector('.article-body');
+    var cur = currentArticle();
+    if (!body || !cur || document.querySelector('.next-topic')) return;
+    var same = ARTICLES.filter(function (a) { return a.cat === cur.cat; });
+    if (same.length < 2) return;
+    var i = same.indexOf(cur), nxt = same[(i + 1) % same.length];
+    var ar = isAr();
+    var el = document.createElement('a');
+    el.className = 'next-topic';
+    el.href = nxt.url;
+    el.innerHTML = '<span>' + (ar ? 'التالي في هذا الموضوع' : 'Next in this topic') + '</span><b>' + nxt.title + '</b><i>' + nxt.mins + (ar ? ' دقيقة قراءة' : ' min read') + ' &rarr;</i>';
+    var anchor = refsAnchor(body);
+    if (anchor) anchor.parentNode.insertBefore(el, anchor); else body.appendChild(el);
+  }
+
+  function injectInlineSignup() {
+    var body = document.querySelector('.article-body');
+    if (!body || document.querySelector('.inline-signup')) return;
+    var hs = Array.prototype.filter.call(body.querySelectorAll('h2'), function (h) { return !/ref/i.test(h.id || ''); });
+    if (hs.length < 5) return;
+    var target = hs[Math.floor(hs.length * 0.6)];
+    if (!document.querySelector('iframe[name="mc_hidden"]')) {
+      var fr = document.createElement('iframe');
+      fr.name = 'mc_hidden'; fr.setAttribute('aria-hidden', 'true'); fr.style.display = 'none';
+      document.body.appendChild(fr);
+    }
+    var ar = isAr();
+    var box = document.createElement('div');
+    box.className = 'inline-signup';
+    box.innerHTML =
+      '<p class="is-t">' + (ar ? 'هل تفيدك هذه المقالة؟' : 'Finding this useful?') + '</p>' +
+      '<p class="is-d">' + (ar ? 'تصلك المقالات الجديدة عن المياه والبنية التحتية والأنظمة الكهروميكانيكية عبر البريد، مرة أو مرتين في الشهر.'
+                               : 'Get new articles on water, infrastructure and MEP engineering by email, once or twice a month.') + '</p>' +
+      '<form class="is-f" data-track-src="inline_article" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" novalidate>' +
+        '<input type="email" name="EMAIL" required aria-label="' + (ar ? 'البريد الإلكتروني' : 'Email address') + '" placeholder="' + (ar ? 'بريدك الإلكتروني' : 'Your email address') + '">' +
+        '<div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>' +
+        '<button type="submit" class="btn btn-primary">' + (ar ? 'اشترك' : 'Subscribe') + '</button>' +
+      '</form><p class="is-m">' + (ar ? 'بلا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.' : 'No spam. Unsubscribe anytime.') + '</p>';
+    target.parentNode.insertBefore(box, target);
+    var form = box.querySelector('form'), msg = box.querySelector('.is-m'), inp = form.querySelector('input[type=email]');
+    form.addEventListener('submit', function (e) {
+      if (!/^[^@\s]{2,}@[^@\s.]{2,}\.[^@\s]{2,}$/.test(inp.value.trim())) {
+        e.preventDefault();
+        msg.textContent = ar ? 'أدخل بريدًا إلكترونيًا صحيحًا.' : 'Please enter a valid email address.';
+        msg.classList.add('is-err');
+        return;
+      }
+      msg.classList.remove('is-err');
+      setTimeout(function () {
+        form.style.display = 'none';
+        msg.textContent = ar ? 'شكرًا لك. تحقّق من بريدك لتأكيد الاشتراك.' : 'Thank you. Please check your email to confirm your subscription.';
+      }, 600);
+    });
+  }
+
   function init() {
     injectCSS();
     initProgressBar();
@@ -1094,6 +1255,9 @@
     initSectionRail();
     initTables();
     injectAppStrip();
+    injectCalcLinks();
+    injectNextInTopic();
+    injectInlineSignup();
   }
 
   if (document.readyState === 'loading') {

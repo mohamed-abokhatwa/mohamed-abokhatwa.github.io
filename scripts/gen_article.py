@@ -53,7 +53,7 @@ def build_html(s):
     if charts:
         charts = charts.replace("'DM Sans'", "'IBM Plex Sans'")   # the site face; older specs still ask for DM Sans
         chart_libs = ('<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>\n'
-                      '  <script src="chart-theme.js?v=13"></script>\n'
+                      '  <script src="chart-theme.js?v=14"></script>\n'
                       '<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/'
                       'chartjs-plugin-annotation.min.js"></script>\n<script>\n' + charts + '\n</script>\n\n')
     return (

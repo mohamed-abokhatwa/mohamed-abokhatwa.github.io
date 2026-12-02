@@ -338,23 +338,7 @@
   /* ─────────────────────────────────────────────────────────────
      8.  FAB TRACKING  —  WhatsApp + Book Consultation clicks
      ───────────────────────────────────────────────────────────── */
-  function initFabTracking() {
-    // FABs are injected inline in HTML; wait briefly for DOM readiness
-    setTimeout(function () {
-      var waFab = document.querySelector('.fab-wa');
-      if (waFab) {
-        waFab.addEventListener('click', function () {
-          trackEvent('whatsapp_click', { page_path: window.location.pathname });
-        });
-      }
-      var consultFab = document.querySelector('.fab-consult');
-      if (consultFab) {
-        consultFab.addEventListener('click', function () {
-          trackEvent('consultation_click', { page_path: window.location.pathname });
-        });
-      }
-    }, 200);
-  }
+  /* FAB clicks (WhatsApp, consultation) are tracked site-wide in theme.js. */
 
   /* ─────────────────────────────────────────────────────────────
      9.  CSS
@@ -1084,11 +1068,9 @@
       '<p class="poe-d">' + (ar
         ? '٥٩ حاسبة هندسية تعمل دون إنترنت، وإجابات من مهندسين في الموقع، ورواتب حقيقية، ومساحة للطلاب. مجاني وبلا إعلانات.'
         : '59 engineering calculators that work offline, answers from engineers on site, real salary data and a campus for students. Free, no ads.') + '</p>' +
-      '<p class="poe-a"><a href="https://apps.apple.com/app/id6831519575" target="_blank" rel="noopener" ' +
-        'onclick="if(window.gtag)gtag(\'event\',\'app_click\',{source:\'article_strip\',store:\'app_store\',page_path:window.location.pathname});">' +
+      '<p class="poe-a"><a href="https://apps.apple.com/app/id6831519575" target="_blank" rel="noopener">' +
         (ar ? 'حمّله من App Store' : 'Download on the App Store') + '</a>' +
-      '<a href="https://play.google.com/store/apps/details?id=com.abokhatwa.planetofengineers" target="_blank" rel="noopener" ' +
-        'onclick="if(window.gtag)gtag(\'event\',\'app_click\',{source:\'article_strip\',store:\'google_play\',page_path:window.location.pathname});">' +
+      '<a href="https://play.google.com/store/apps/details?id=com.abokhatwa.planetofengineers" target="_blank" rel="noopener">' +
         (ar ? 'حمّله من Google Play' : 'Get it on Google Play') + '</a>' +
       '<a href="/planet-of-engineers/" target="_blank" rel="noopener">' + (ar ? 'عن التطبيق' : 'About the app') + '</a></p></div>';
     var refs = body.querySelector('#refs') || body.querySelector('h2[id*="ref"]');
@@ -1109,7 +1091,6 @@
     initCopyButtons();
     renderRelated();
     initBackToTop();
-    initFabTracking();
     initSectionRail();
     initTables();
     injectAppStrip();

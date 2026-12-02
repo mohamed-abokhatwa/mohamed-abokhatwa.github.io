@@ -1079,16 +1079,18 @@
     el.className = 'poe-strip';
     el.setAttribute('aria-label', ar ? 'تطبيق كوكب المهندسين' : 'Planet of Engineers app');
     el.innerHTML =
-      '<img src="/planet-of-engineers/icon.png" alt="" width="56" height="56" loading="lazy">' +
+      '<img src="/img/apps/planet-of-engineers.webp" alt="" width="56" height="56" loading="lazy">' +
       '<div><p class="poe-t">' + (ar ? 'كوكب المهندسين: التطبيق' : 'Planet of Engineers, the app') + '</p>' +
       '<p class="poe-d">' + (ar
         ? '٥٩ حاسبة هندسية تعمل دون إنترنت، وإجابات من مهندسين في الموقع، ورواتب حقيقية، ومساحة للطلاب. مجاني وبلا إعلانات.'
         : '59 engineering calculators that work offline, answers from engineers on site, real salary data and a campus for students. Free, no ads.') + '</p>' +
       '<p class="poe-a"><a href="https://apps.apple.com/app/id6831519575" target="_blank" rel="noopener" ' +
-        'onclick="if(window.gtag)gtag(\'event\',\'app_click\',{source:\'article_strip\',page_path:window.location.pathname});">' +
+        'onclick="if(window.gtag)gtag(\'event\',\'app_click\',{source:\'article_strip\',store:\'app_store\',page_path:window.location.pathname});">' +
         (ar ? 'حمّله من App Store' : 'Download on the App Store') + '</a>' +
-      '<a href="/planet-of-engineers/" target="_blank" rel="noopener">' + (ar ? 'عن التطبيق' : 'About the app') + '</a>' +
-      '<span>' + (ar ? 'قريبًا على Google Play' : 'Google Play coming soon') + '</span></p></div>';
+      '<a href="https://play.google.com/store/apps/details?id=com.abokhatwa.planetofengineers" target="_blank" rel="noopener" ' +
+        'onclick="if(window.gtag)gtag(\'event\',\'app_click\',{source:\'article_strip\',store:\'google_play\',page_path:window.location.pathname});">' +
+        (ar ? 'حمّله من Google Play' : 'Get it on Google Play') + '</a>' +
+      '<a href="/planet-of-engineers/" target="_blank" rel="noopener">' + (ar ? 'عن التطبيق' : 'About the app') + '</a></p></div>';
     var refs = body.querySelector('#refs') || body.querySelector('h2[id*="ref"]');
     if (refs) refs.parentNode.insertBefore(el, refs);
     else body.appendChild(el);

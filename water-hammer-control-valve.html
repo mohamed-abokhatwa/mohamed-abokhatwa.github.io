@@ -22,6 +22,9 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://abokhatwa.com/water-hammer-control-valve.html">
   <link rel="canonical" href="https://abokhatwa.com/water-hammer-control-valve.html">
+  <link rel="alternate" hreflang="en" href="https://abokhatwa.com/water-hammer-control-valve.html" data-gen="hreflang">
+  <link rel="alternate" hreflang="ar" href="https://abokhatwa.com/water-hammer-control-valve-ar.html" data-gen="hreflang">
+  <link rel="alternate" hreflang="x-default" href="https://abokhatwa.com/water-hammer-control-valve.html" data-gen="hreflang">
   <meta property="og:image" content="https://abokhatwa.com/og-water-hammer-control-valve.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -240,7 +243,7 @@
       <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
       <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
       <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
-      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+      <li><a href="water-hammer-control-valve-ar.html" class="lang-switch" hreflang="ar" lang="ar">العربية</a></li>
     </ul>
     <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
       <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
@@ -850,7 +853,8 @@ function update(){
     labels1.push(t.toFixed(1));
     data1.push({x:t.toFixed(1), y: parseFloat((dpj*Math.min(1,t<=0?1:tc/t)).toFixed(3))});
   }
-  data2.push({x:tv.toFixed(1), y: parseFloat(dp.toFixed(3))});
+  // the axis is a category axis: put the marker on the label nearest t_v
+  data2.push({x:labels1[Math.min(200, Math.round(tv/maxT*200))], y: parseFloat(dp.toFixed(3))});
   chartClosure.data.labels=labels1;
   chartClosure.data.datasets[0].data=data1;
   chartClosure.data.datasets[1].data=data2;

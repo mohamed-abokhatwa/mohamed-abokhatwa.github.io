@@ -180,12 +180,12 @@ def build_ar(en_name, en, sec):
         if en_s not in tail:
             sys.exit('build_ar: %s: string not found in the English page scripts: %r' % (ar_name, en_s))
         tail = tail.replace(en_s, ar_s)
-    c = tail.find('chart.umd')
-    if c != -1:
-        m = re.compile(r'\n<script>').search(tail, c)
-        if m:
-            tail = tail[:m.start()] + '\n' + CHART_RTL.rstrip('\n') + tail[m.start():]
-    return ar_name, with_breadcrumb(ar_name, head + tail)
+    page = head + tail
+    # Chart.js legends and tooltips read right to left, wherever the page loads Chart.js
+    m = re.search(r'<script src="[^"]*chart(?:\.umd)?(?:\.min)?\.js"></script>', page)
+    if m:
+        page = page[:m.end()] + '\n' + CHART_RTL.rstrip('\n') + page[m.end():]
+    return ar_name, with_breadcrumb(ar_name, page)
 
 
 def en_side(en, en_name, ar_name):

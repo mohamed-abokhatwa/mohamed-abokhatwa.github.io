@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-translation-of="water-hammer-control-valve.html">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="تأثير زمن إغلاق صمام التحكم على شدة المطرقة المائية | محمد أبوخطوة">
+  <meta property="og:description" content="كيف يقود زمن إغلاق صمام التحكم ضغط المطرقة المائية: معادلة جوكوفسكي، والزمن الحرج، واختيار زمن الإغلاق لتشغيل آمن للخط.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abokhatwa.com/water-hammer-control-valve-ar.html">
+  <meta property="og:locale" content="ar_SA">
+  <link rel="canonical" href="https://abokhatwa.com/water-hammer-control-valve-ar.html">
+  <link rel="alternate" hreflang="en" href="https://abokhatwa.com/water-hammer-control-valve.html" data-gen="hreflang">
+  <link rel="alternate" hreflang="ar" href="https://abokhatwa.com/water-hammer-control-valve-ar.html" data-gen="hreflang">
+  <link rel="alternate" hreflang="x-default" href="https://abokhatwa.com/water-hammer-control-valve.html" data-gen="hreflang">
+  <meta property="og:image" content="https://abokhatwa.com/og-water-hammer-control-valve.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="زمن إغلاق صمام التحكم وتحليل المطرقة المائية">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="تأثير زمن إغلاق صمام التحكم على شدة المطرقة المائية | محمد أبوخطوة">
+  <meta name="twitter:description" content="كيف يقود زمن إغلاق صمام التحكم ضغط المطرقة المائية: معادلة جوكوفسكي، والزمن الحرج، واختيار زمن الإغلاق لتشغيل آمن للخط.">
+  <meta name="twitter:image" content="https://abokhatwa.com/og-water-hammer-control-valve.jpg">
+  <title>تأثير زمن إغلاق صمام التحكم على شدة المطرقة المائية | محمد أبوخطوة</title>
+  <meta name="description" content="كيف يتحكّم زمن إغلاق صمام التحكم في ضغط المطرقة المائية: معادلة جوكوفسكي، والزمن الحرج 2L/a، وصيغة التخفيف عند الإغلاق البطيء، ونمذجة الإغلاق في Bentley HAMMER، مع حاسبات تفاعلية ومثال رقمي.">
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="article-ar.css?v=1">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>if(window.Chart){Chart.defaults.plugins.legend.rtl=true;Chart.defaults.plugins.tooltip.rtl=true;}</script>
+  <style>
+    /* ── Article layout ── */
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;border-bottom:1px solid var(--border);}
+    .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
+    .article-hero .back:hover{color:var(--text-primary);}
+    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:800px;}
+    .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
+    .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
+    .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;}
+    .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
+    .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
+    .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
+    .article-body strong{color:var(--text-primary);font-weight:500;}
+    .article-body em{color:var(--accent);font-style:italic;}
+    .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+    .refs li{font-size:14px;color:var(--text-tertiary);line-height:1.8;margin-bottom:4px;}
+
+    /* ── Interactive panel ── */
+    .interactive-panel{
+      background:var(--glass);
+      backdrop-filter:var(--blur);
+      -webkit-backdrop-filter:var(--blur);
+      border:1px solid var(--glass-border);
+      border-radius:var(--radius-sm);
+      box-shadow:var(--shadow-glass);
+      overflow:hidden;
+      margin:2rem 0;
+    }
+    .panel-header{
+      padding:13px 20px;font-size:12px;font-weight:500;
+      color:var(--text-tertiary);letter-spacing:.04em;
+      border-bottom:1px solid rgba(0,0,0,0.07);
+      display:flex;align-items:center;gap:8px;
+      background:var(--sheet-2);
+    }
+    .panel-header::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block;flex-shrink:0;}
+    .panel-body{padding:22px 24px;}
+
+    /* ── Sliders ── */
+    .slider-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-bottom:20px;}
+    .slider-row{display:flex;flex-direction:column;gap:5px;}
+    .sl-label{font-size:12px;color:var(--text-tertiary);font-weight:500;}
+    .sl-row{display:flex;align-items:center;gap:10px;}
+    .sl-row input[type=range]{flex:1;height:4px;accent-color:var(--accent);}
+    .sl-val{font-size:13px;font-weight:600;color:var(--accent);min-width:62px;text-align:end;}
+
+    /* ── Result cards ── */
+    .results-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px;}
+    .res-card{background:var(--sheet);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:12px;text-align:center;}
+    .res-label{font-size:11px;color:var(--text-tertiary);margin-bottom:4px;}
+    .res-val{font-size:18px;font-weight:600;line-height:1.2;}
+    .res-unit{font-size:11px;color:var(--text-tertiary);}
+    .res-danger{color:var(--danger);}
+    .res-warn{color:var(--warning);}
+    .res-safe{color:var(--success);}
+    .res-neutral{color:var(--accent);}
+
+    .regime-banner{border-radius:3px;padding:10px 16px;font-size:13.5px;font-weight:600;text-align:center;margin-bottom:16px;}
+    .regime-rapid{background:color-mix(in srgb, var(--danger) 6%, transparent);border:1px solid color-mix(in srgb, var(--danger) 18%, transparent);color:var(--danger);}
+    .regime-slow{background:color-mix(in srgb, var(--success) 6%, transparent);border:1px solid color-mix(in srgb, var(--success) 20%, transparent);color:var(--success);}
+
+    /* ── Diagram SVG wrapper ── */
+    .diagram-wrap{
+      background:var(--glass);
+      backdrop-filter:var(--blur);
+      -webkit-backdrop-filter:var(--blur);
+      border:1px solid var(--glass-border);
+      border-radius:var(--radius-sm);
+      box-shadow:var(--shadow-glass);
+      padding:22px;margin:2rem 0;text-align:center;
+    }
+    .diagram-caption{font-size:12.5px;color:var(--text-tertiary);margin-top:10px;font-style:italic;}
+
+    /* ── Scenario table ── */
+    .scenario-table{width:100%;border-collapse:collapse;font-size:14px;margin:1.5rem 0;}
+    .scenario-table thead tr{background:color-mix(in srgb, var(--accent) 7%, transparent);}
+    .scenario-table th{padding:11px 12px;font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:none;color:var(--text-secondary);border-bottom:1px solid var(--border);}
+    .scenario-table td{padding:10px 12px;border-bottom:1px solid rgba(0,0,0,0.05);color:var(--text-secondary);font-size:13.5px;text-align:center;}
+    .scenario-table td:first-child{text-align:start;font-weight:500;color:var(--text-primary);}
+    .scenario-table tbody tr:last-child td{border-bottom:none;}
+
+    /* ── Workflow steps ── */
+    .workflow{display:flex;flex-direction:column;gap:0;margin:1.5rem 0;}
+    .wf-step{display:flex;gap:16px;position:relative;}
+    .wf-step:not(:last-child)::after{content:'';position:absolute;left:17px;top:38px;width:2px;height:calc(100% - 10px);background:var(--border);}
+    .wf-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--on-accent);flex-shrink:0;z-index:1;background:var(--accent);}
+    .wf-content{flex:1;padding:0 0 26px;}
+    .wf-title{font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+    .wf-desc{font-size:14.5px;color:var(--text-secondary);line-height:1.7;}
+    .wf-code{
+      font-family:var(--font-mono);font-size:12px;
+      background:color-mix(in srgb, var(--accent) 6%, transparent);border:1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+      border-radius:3px;padding:8px 12px;margin-top:8px;
+      color:var(--accent);display:block;line-height:1.6;
+    }
+
+    /* ── Comparison table ── */
+    .compare-table{width:100%;border-collapse:collapse;font-size:14px;margin:1.5rem 0;}
+    .compare-table th{padding:11px 14px;font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:none;color:var(--text-secondary);border-bottom:1px solid var(--border);text-align:start;}
+    .compare-table td{padding:11px 14px;border-bottom:1px solid rgba(0,0,0,0.05);color:var(--text-secondary);font-size:14px;vertical-align:top;line-height:1.6;}
+    .compare-table td:first-child{font-weight:500;color:var(--text-primary);}
+    .compare-table tbody tr:last-child td{border-bottom:none;}
+
+    /* ── Checklist steps ── */
+    .checklist{list-style:none;padding:0;margin:1rem 0;}
+    .checklist li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,0.05);font-size:15px;color:var(--text-secondary);line-height:1.7;}
+    .checklist li:last-child{border-bottom:none;}
+    .check-icon{width:22px;height:22px;border-radius:50%;background:color-mix(in srgb, var(--accent) 8%, transparent);border:1px solid color-mix(in srgb, var(--accent) 20%, transparent);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+
+    /* ── Condition cards ── */
+    .cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.5rem 0;}
+    .cond-card{border-radius:var(--radius-sm);padding:18px 20px;}
+    .cond-danger{background:color-mix(in srgb, var(--danger) 5%, transparent);border:1px solid color-mix(in srgb, var(--danger) 18%, transparent);}
+    .cond-safe{background:color-mix(in srgb, var(--success) 5%, transparent);border:1px solid color-mix(in srgb, var(--success) 20%, transparent);}
+    .cond-card h4{font-size:14px;font-weight:600;margin-bottom:8px;}
+    .cond-danger h4{color:var(--danger);}
+    .cond-safe h4{color:var(--success);}
+    .cond-badge{font-family:var(--font-mono);font-size:13px;padding:3px 10px;border-radius:3px;display:inline-block;margin-bottom:8px;}
+    .cond-danger .cond-badge{background:color-mix(in srgb, var(--danger) 10%, transparent);color:var(--danger);}
+    .cond-safe .cond-badge{background:color-mix(in srgb, var(--success) 10%, transparent);color:var(--success);}
+    .cond-card p{font-size:14px;color:var(--text-secondary);margin:0;line-height:1.6;}
+
+    /* ── Material table ── */
+    .material-table{width:100%;border-collapse:collapse;font-size:14px;margin:1.5rem 0;}
+    .material-table thead tr{background:color-mix(in srgb, var(--accent) 7%, transparent);}
+    .material-table th{padding:10px 14px;font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:none;color:var(--text-secondary);border-bottom:1px solid var(--border);}
+    .material-table td{padding:10px 14px;border-bottom:1px solid rgba(0,0,0,0.05);color:var(--text-secondary);font-size:14px;text-align:center;}
+    .material-table td:first-child{text-align:start;font-weight:500;color:var(--text-primary);}
+    .material-table tbody tr:last-child td{border-bottom:none;}
+
+    /* ── Inline badge ── */
+    .ibadge{display:inline-block;padding:2px 9px;border-radius:3px;font-size:12px;font-weight:500;}
+    .ibadge-r{background:color-mix(in srgb, var(--danger) 10%, transparent);color:var(--danger);}
+    .ibadge-w{background:color-mix(in srgb, var(--warning) 10%, transparent);color:var(--warning);}
+    .ibadge-b{background:color-mix(in srgb, var(--accent) 10%, transparent);color:var(--accent);}
+    .ibadge-g{background:color-mix(in srgb, var(--success) 10%, transparent);color:var(--success);}
+
+    .chart-box{position:relative;height:260px;margin-top:4px;}
+
+    @media(max-width:768px){
+      .article-hero{padding:100px 20px 60px;}
+      .article-body{padding:48px 20px 80px;}
+      .slider-grid{grid-template-columns:1fr;}
+      .results-row{grid-template-columns:1fr 1fr;}
+      .cond-grid{grid-template-columns:1fr;}
+    }
+  </style>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "inLanguage": "ar",
+  "headline": "تأثير زمن إغلاق صمام التحكم على شدة المطرقة المائية",
+  "description": "كيف يتحكّم زمن إغلاق صمام التحكم في ضغط المطرقة المائية: معادلة جوكوفسكي، والزمن الحرج 2L/a، وصيغة التخفيف عند الإغلاق البطيء، ونمذجة الإغلاق في Bentley HAMMER، مع حاسبات تفاعلية ومثال رقمي.",
+  "image": "https://abokhatwa.com/water_hammer_control_valve_v2.png",
+  "datePublished": "2026-05-01",
+  "dateModified": "2026-05-25",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Abokhatwa",
+    "url": "https://abokhatwa.com/about.html"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Mohamed Abokhatwa"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://abokhatwa.com/water-hammer-control-valve-ar.html"
+  }
+}
+  </script>
+<style>
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+.breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+.breadcrumb a:hover{color:var(--text-primary);}
+.breadcrumb-sep{opacity:.4;}
+.breadcrumb-current{color:var(--text-secondary);}.breadcrumb a.breadcrumb-current{color:var(--accent);}.breadcrumb a.breadcrumb-current:hover{opacity:.75;}
+</style>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "التدفق العابر والمطرقة المائية", "item": "https://abokhatwa.com/surge-transients.html"}, {"@type": "ListItem", "position": 3, "name": "تأثير زمن إغلاق صمام التحكم على شدة المطرقة المائية", "item": "https://abokhatwa.com/water-hammer-control-valve-ar.html"}]}</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index-ar.html" class="nav-logo" style="font-family:'Cairo',sans-serif;">محمد أبوخطوة</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index-ar.html">المقالات</a></li>
+      <li><a href="calculators.html">الحاسبات</a></li>
+      <li><a href="one-tower.html">البرج الواحد</a></li>
+      <li><a href="mep-course/">الدورة</a></li>
+      <li><a href="services-ar.html">الخدمات</a></li>
+      <li><a href="about-ar.html">نبذة</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/index-ar.html#app" title="كوكب المهندسين: تطبيق مجاني للمهندسين والطلاب على آيفون وأندرويد">التطبيق</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="water-hammer-control-valve.html" class="lang-switch" hreflang="en" lang="en">English</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="article-hero">
+  <a href="index-ar.html" class="back">&#8594; كل المقالات</a>
+<div class="breadcrumb"><a href="index-ar.html">المقالات</a><span class="breadcrumb-sep">‹</span><a href="surge-transients.html" class="breadcrumb-current">التدفق العابر والمطرقة المائية</a></div>
+  <span class="tag">تحليل الجريان العابر &middot; المطرقة المائية &middot; Bentley HAMMER</span>
+  <h1>تأثير زمن إغلاق صمام التحكم على شدة المطرقة المائية</h1>
+  <div class="byline">
+    <span>محمد أبوخطوة</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>مدير ميكانيكي &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>مايو 2026</span>
+  </div>
+  <p class="tr-note">النسخة العربية من المقالة. <a href="water-hammer-control-valve.html" hreflang="en" lang="en">Read it in English</a></p>
+</div>
+
+<div class="hero-img-wrap">
+  <img fetchpriority="high" width="1376" height="768" src="water_hammer_control_valve_v2.webp" alt="زمن إغلاق صمام التحكم وتحليل المطرقة المائية">
+</div>
+
+<div class="article-body">
+<div class="callout">
+  <strong style="display:block;margin-bottom:6px;font-size:13px;color:var(--accent);font-weight:500;">نظرة عامة على المقالة</strong>
+  المطرقة المائية من أخطر ظواهر الجريان العابر في منظومات نقل المياه وضخّها. ومن بين المتغيّرات التي يمكن التحكم فيها، يُعدّ <strong>زمن إغلاق صمام التحكم</strong> أكثر متغيّرات التصميم أثرًا من الناحية العملية. تعرض هذه المقالة الإطار الرياضي الكامل الذي يحكم العلاقة بين ضغط المطرقة وزمن الإغلاق، وتقدّم مفهوم الزمن الحرج T<sub>c</sub>، وتشتق صيغة التخفيف عند الإغلاق البطيء، ثم تمتد إلى النمذجة العملية باستخدام <strong>Bentley OpenFlows HAMMER</strong>. وتتضمّن حاسبات تفاعلية لاستكشاف التصميم مباشرة.
+</div>
+
+<hr class="article-divider">
+<h2>1. مقدمة</h2>
+<p>
+تحدث المطرقة المائية، وتسمّى أيضًا الجريان العابر أو موجة الضغط، في منظومات الأنابيب المضغوطة كلما تغيّر معدّل التدفق بسرعة. فالطاقة الحركية لعمود الماء المتحرّك تتحوّل فورًا إلى طاقة ضغط، مولّدة موجة تنتشر بسرعة الموجة الصوتية. وإذا تُركت دون معالجة، فقد يتجاوز ضغط المطرقة ضغط التشغيل الساكن بعدة أضعاف، فيؤدي إلى انفجار الأنابيب أو انهيار الوصلات أو تلف المضخات أو انهيار إنشائي.
+</p>
+<p>
+ومن الناحية العملية، لا يملك المهندس الهيدروليكي إلا أدوات قليلة نسبيًا لتخفيف المطرقة المائية بعد تثبيت هندسة الخط ومادّته. أمّا صمام التحكم فيقدّم أداة تصميم استباقية: فب<strong>إطالة زمن الإغلاق</strong> يستطيع المصمّم خفض قمة ضغط المطرقة خفضًا كبيرًا دون منشآت إضافية. تتناول هذه المقالة هذه العلاقة بتفصيل رياضي وعملي كامل، وتربط المنهج التحليلي مباشرة بالمحاكاة العددية المعتمدة في القطاع باستخدام <strong>Bentley OpenFlows HAMMER</strong>.
+</p>
+
+<hr class="article-divider">
+<h2>2. فيزياء المطرقة المائية</h2>
+<p>
+حين يبدأ صمام التحكم في الإغلاق، تتناقص مساحة المقطع المتاحة للتدفق. فيتباطأ الماء الواقع أمامه مباشرة، مولّدًا ارتفاعًا في الضغط ينتشر نحو المنبع موجةَ انضغاط بسرعة الموجة <em>a</em>. والدورة الكاملة لانتقال الموجة، من الصمام إلى الخزان في المنبع ثم العودة، تحدّد الفترة الحرجة. فإذا اكتمل الإغلاق خلال هذه الفترة، تصل موجة التخفيف المنعكسة متأخرة، ويتحقّق ارتفاع الضغط اللحظي كاملًا.
+</p>
+
+<div class="diagram-wrap">
+  <svg viewBox="0 0 680 160" xmlns="http://www.w3.org/2000/svg" width="100%" style="direction:ltr" role="img" aria-label="منظومة خزان وخط أنابيب وصمام: موجة الانضغاط تنتقل نحو المنبع بسرعة a عند إغلاق الصمام">
+    <rect x="20" y="40" width="60" height="80" rx="6" fill="rgba(0,113,227,0.08)" stroke="#0071e3" stroke-width="1.5"/>
+    <text x="50" y="82" text-anchor="middle" font-family="Cairo,sans-serif" font-size="12" fill="#0071e3" font-weight="600">H₀</text>
+    <text x="50" y="99" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#6e6e73">خزان</text>
+    <rect x="80" y="74" width="420" height="14" rx="3" fill="rgba(0,113,227,0.15)" stroke="#0071e3" stroke-width="1"/>
+    <line x1="150" y1="81" x2="230" y2="81" stroke="#0071e3" stroke-width="1.5" marker-end="url(#ma1)"/>
+    <text x="190" y="70" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#0071e3" font-weight="500">V₀</text>
+    <line x1="320" y1="93" x2="240" y2="93" stroke="#c42b2b" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#ma2)"/>
+    <text x="280" y="110" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#c42b2b">سرعة الموجة a</text>
+    <line x1="80" y1="130" x2="500" y2="130" stroke="#86868b" stroke-width="1" marker-start="url(#ma3)" marker-end="url(#ma4)"/>
+    <text x="290" y="148" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#6e6e73" font-weight="500">L (طول الخط)</text>
+    <polygon points="500,56 500,106 524,81" fill="#0071e3"/>
+    <polygon points="548,56 548,106 524,81" fill="#0071e3"/>
+    <text x="524" y="122" text-anchor="middle" font-family="Cairo,sans-serif" font-size="11" fill="#0071e3" font-weight="600">صمام التحكم</text>
+    <line x1="548" y1="81" x2="640" y2="81" stroke="rgba(0,113,227,0.3)" stroke-width="3"/>
+    <rect x="556" y="42" width="96" height="28" rx="6" fill="rgba(196,43,43,0.06)" stroke="rgba(196,43,43,0.3)" stroke-width="1"/>
+    <text x="604" y="61" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#c42b2b" font-weight="600">ΔP = ρ·a·ΔV</text>
+    <defs>
+      <marker id="ma1" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 7,3 0,6" fill="#0071e3"/></marker>
+      <marker id="ma2" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 7,3 0,6" fill="#c42b2b"/></marker>
+      <marker id="ma3" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto"><polygon points="6,0 0,3 6,6" fill="#86868b"/></marker>
+      <marker id="ma4" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><polygon points="0,0 6,3 0,6" fill="#86868b"/></marker>
+    </defs>
+  </svg>
+  <div class="diagram-caption">شكل 1. منظومة خزان وخط أنابيب وصمام: عند إغلاق الصمام تنتشر موجة الانضغاط نحو المنبع بسرعة <em>a</em>.</div>
+</div>
+
+<hr class="article-divider">
+<h2>3. معادلة جوكوفسكي: الإغلاق اللحظي</h2>
+<p>في حالة الإغلاق اللحظي الكامل للصمام، يُعطى أقصى ارتفاع في الضغط بمعادلة جوكوفسكي (Joukowsky):</p>
+
+<div class="formula-box">
+  <div class="formula-main">ΔP = ρ · a · ΔV</div>
+  <div class="formula-sub">
+    <span class="ltr">ΔP</span> = ارتفاع الضغط (Pa) &nbsp;|&nbsp; <span class="ltr">ρ</span> = كثافة الماء ≈ 1,000 kg/m³<br>
+    <span class="ltr">a</span> = سرعة الموجة (m/s) &nbsp;|&nbsp; <span class="ltr">ΔV</span> = تغيّر السرعة = <span class="ltr">V₀</span> عند الإغلاق الكامل
+  </div>
+</div>
+
+<p>وتعتمد سرعة الموجة على انضغاطية الماء ومرونة جدار الأنبوب معًا (معادلة كورتفيغ):</p>
+
+<div class="formula-box">
+  <div class="formula-main">a = √[ K/ρ / (1 + (K/E) · (D/e) · c₁) ]</div>
+  <div class="formula-sub"><span class="ltr">K</span> = معامل المرونة الحجمي للماء ≈ 2.1 GPa &nbsp;|&nbsp; <span class="ltr">E</span> = معامل مرونة الأنبوب &nbsp;|&nbsp; <span class="ltr">D</span> = القطر الداخلي &nbsp;|&nbsp; <span class="ltr">e</span> = سماكة الجدار</div>
+</div>
+
+<div style="overflow-x:auto">
+<table class="material-table">
+  <thead>
+    <tr><th>مادة الأنبوب</th><th>E (GPa)</th><th>a النموذجية (m/s)</th><th>الاستخدام النموذجي</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>صلب تمامًا (نظري)</td><td>∞</td><td>1,450</td><td>حالة مرجعية</td></tr>
+    <tr><td>فولاذ كربوني</td><td>206</td><td>900–1,200</td><td>خطوط النقل</td></tr>
+    <tr><td>حديد مرن (دكتايل)</td><td>170</td><td>1,000–1,250</td><td>التوزيع، محطات المعالجة</td></tr>
+    <tr><td>GRP / FRP</td><td>20–40</td><td>400–700</td><td>خطوط الانحدار</td></tr>
+    <tr><td>HDPE (PE100)</td><td>0.8–1.0</td><td>200–400</td><td>إمداد المياه، المياه المعالجة</td></tr>
+    <tr><td>PVC-U</td><td>2.7–3.5</td><td>250–450</td><td>توزيع منخفض الضغط</td></tr>
+  </tbody>
+</table>
+</div>
+
+<hr class="article-divider">
+<h2>4. الزمن الحرج T<sub>c</sub>: عتبة التصميم</h2>
+
+<div class="formula-box">
+  <div class="formula-main">T<sub>c</sub> = 2L / a</div>
+  <div class="formula-sub"><span class="ltr">T<sub>c</sub></span> = الزمن الحرج (s) &nbsp;|&nbsp; <span class="ltr">L</span> = طول الخط (m) &nbsp;|&nbsp; <span class="ltr">a</span> = سرعة الموجة (m/s)</div>
+</div>
+
+<div class="cond-grid">
+  <div class="cond-card cond-danger">
+    <h4>الإغلاق السريع</h4>
+    <div class="cond-badge">t<sub>v</sub> ≤ T<sub>c</sub></div>
+    <p>يتحقّق ضغط جوكوفسكي كاملًا دائمًا، مهما كان الصمام أسرع من ذلك. وهذا هو <strong>أسوأ سيناريو تصميمي</strong>.</p>
+  </div>
+  <div class="cond-card cond-safe">
+    <h4>الإغلاق البطيء (المتحكَّم به)</h4>
+    <div class="cond-badge">t<sub>v</sub> &gt; T<sub>c</sub></div>
+    <p>تنخفض قمة الضغط دون قيمة جوكوفسكي. وكلما طال الإغلاق نسبةً إلى T<sub>c</sub> قلّت المطرقة. وهذا هو <strong>شرط التصميم المستهدف</strong>.</p>
+  </div>
+</div>
+
+<div class="callout">
+  <strong style="display:block;margin-bottom:6px;font-size:13px;color:var(--accent);font-weight:500;">خطأ شائع</strong>
+  كون الإغلاق «سريعًا» أو «بطيئًا» يعتمد كليًا على النسبة <span class="ltr">t<sub>v</sub> / T<sub>c</sub></span>، لا على عدد الثواني المطلق. فإغلاق مدته 10 ثوانٍ على خط فولاذي طوله 200 m (<span class="ltr">T<sub>c</sub> = 0.4 s</span>) بطيء جدًا. والإغلاق نفسه بعشر ثوانٍ على خط طوله 10 km (<span class="ltr">T<sub>c</sub> = 20 s</span>) إغلاق سريع يُنتج ضغط جوكوفسكي كاملًا.
+</div>
+
+<hr class="article-divider">
+<h2>5. صيغة التخفيف عند الإغلاق البطيء</h2>
+
+<div class="formula-box">
+  <div class="formula-main">ΔP<sub>slow</sub> ≈ ΔP<sub>J</sub> × (T<sub>c</sub> / t<sub>v</sub>)</div>
+  <div class="formula-sub">صالحة عندما <span class="ltr">t<sub>v</sub> &gt; T<sub>c</sub></span> (Streeter &amp; Wylie, 1993)</div>
+</div>
+
+<div class="formula-box">
+  <div class="formula-main">ΔP = ρ · a · V₀ · min(1, T<sub>c</sub> / t<sub>v</sub>)</div>
+  <div class="formula-sub">صيغة موحّدة صالحة لنظامي الإغلاق السريع والبطيء</div>
+</div>
+
+<ol>
+  <li>احسب سرعة الموجة لمادة الأنبوب وأبعاده: <strong class="ltr">a = √[ K/ρ / (1 + (K/E)(D/e)) ]</strong></li>
+  <li>احسب الفترة الحرجة للخط: <strong class="ltr">T<sub>c</sub> = 2L / a</strong></li>
+  <li>احسب الحدّ الأعلى لارتفاع الضغط وفق جوكوفسكي: <strong class="ltr">ΔP<sub>J</sub> = ρ · a · V₀</strong></li>
+  <li>قارن زمن الإغلاق بـ T<sub>c</sub>: <strong class="ltr">ΔP = ΔP<sub>J</sub> · min(1, T<sub>c</sub> / t<sub>v</sub>)</strong></li>
+  <li>تحقّق من أقصى ضغط في المنظومة مقابل الضغط الاسمي للأنبوب: <strong class="ltr">P<sub>max</sub> = P<sub>static</sub> + ΔP ≤ 1.5 × PN</strong></li>
+</ol>
+
+<hr class="article-divider">
+<h2>6. حاسبة تفاعلية لضغط المطرقة المائية</h2>
+<p>اضبط معاملات الخط أدناه لتحسب فورًا الزمن الحرج وضغط جوكوفسكي وأثر أزمنة الإغلاق المختلفة.</p>
+
+<!-- Calculator Panel -->
+<div class="interactive-panel">
+  <div class="panel-header">حاسبة ضغط المطرقة المائية: حرّك المنزلقات، وكل النتائج تتحدّث مباشرة</div>
+  <div class="panel-body">
+    <div class="slider-grid">
+      <div class="slider-row">
+        <div class="sl-label">طول الخط L (m)</div>
+        <div class="sl-row"><input type="range" id="sl-L" min="200" max="10000" step="100" value="2000"><span class="sl-val" id="out-L">2,000 m</span></div>
+      </div>
+      <div class="slider-row">
+        <div class="sl-label">سرعة الموجة a (m/s)</div>
+        <div class="sl-row"><input type="range" id="sl-a" min="200" max="1400" step="50" value="1000"><span class="sl-val" id="out-a">1,000 m/s</span></div>
+      </div>
+      <div class="slider-row">
+        <div class="sl-label">سرعة التدفق V₀ (m/s)</div>
+        <div class="sl-row"><input type="range" id="sl-v" min="0.2" max="3.0" step="0.1" value="1.5"><span class="sl-val" id="out-v">1.5 m/s</span></div>
+      </div>
+      <div class="slider-row">
+        <div class="sl-label">الضغط الساكن P₀ (bar)</div>
+        <div class="sl-row"><input type="range" id="sl-p0" min="1" max="20" step="0.5" value="8"><span class="sl-val" id="out-p0">8.0 bar</span></div>
+      </div>
+      <div class="slider-row">
+        <div class="sl-label">زمن إغلاق الصمام t<sub>v</sub> (s)</div>
+        <div class="sl-row"><input type="range" id="sl-tv" min="0.5" max="120" step="0.5" value="4"><span class="sl-val" id="out-tv">4.0 s</span></div>
+      </div>
+      <div class="slider-row">
+        <div class="sl-label">الضغط الاسمي للأنبوب PN (bar)</div>
+        <div class="sl-row"><input type="range" id="sl-pn" min="6" max="40" step="1" value="16"><span class="sl-val" id="out-pn">PN 16</span></div>
+      </div>
+    </div>
+    <div id="regime-banner" class="regime-banner regime-rapid">إغلاق سريع: يتحقّق ضغط جوكوفسكي كاملًا</div>
+    <div class="results-row">
+      <div class="res-card"><div class="res-label">الزمن الحرج T<sub>c</sub></div><div class="res-val res-neutral" id="res-tc">4.0</div><div class="res-unit">ثانية</div></div>
+      <div class="res-card"><div class="res-label">جوكوفسكي ΔP<sub>J</sub></div><div class="res-val res-danger" id="res-dpj">15.0</div><div class="res-unit">bar</div></div>
+      <div class="res-card"><div class="res-label">ΔP الفعلي</div><div class="res-val res-danger" id="res-dp">15.0</div><div class="res-unit">bar</div></div>
+      <div class="res-card"><div class="res-label">P<sub>max</sub> للمنظومة</div><div class="res-val res-danger" id="res-pmax">23.0</div><div class="res-unit">bar</div></div>
+    </div>
+    <div id="pn-check" class="danger-box" style="margin-bottom:0;font-size:14px;"><strong id="pn-check-title">فحص PN: </strong><span id="pn-check-body"></span></div>
+    <div class="chart-box" style="margin-top:18px;"><canvas id="chartClosure"></canvas></div>
+    <p style="font-size:12px;color:var(--text-tertiary);text-align:center;margin-top:6px;margin-bottom:0;">ΔP مقابل زمن الإغلاق للمنظومة الحالية. الخط المتقطّع = T<sub>c</sub>. النقطة الحمراء = t<sub>v</sub> الحالي.</p>
+  </div>
+</div>
+
+<!-- Wave Panel -->
+<div class="interactive-panel">
+  <div class="panel-header">موجة الضغط عبر الزمن: تاريخ ضغط مثالي عند موقع الصمام</div>
+  <div class="panel-body">
+    <div class="chart-box"><canvas id="chartWave"></canvas></div>
+    <p style="font-size:12px;color:var(--text-tertiary);text-align:center;margin-top:6px;margin-bottom:0;">منحنى ضغط مثالي مع الزمن عند الصمام. الأزرق = الضغط الساكن. الأحمر = غلاف المطرقة. يستخدم معاملات الحاسبة الحالية.</p>
+  </div>
+</div>
+
+<!-- Material Comparison Panel -->
+<div class="interactive-panel">
+  <div class="panel-header">مقارنة مواد الأنابيب: ΔP جوكوفسكي لنفس الظروف الهيدروليكية</div>
+  <div class="panel-body">
+    <div class="chart-box"><canvas id="chartMaterial"></canvas></div>
+    <p style="font-size:12px;color:var(--text-tertiary);text-align:center;margin-top:6px;margin-bottom:0;">ضغط جوكوفسكي (bar) لخمس مواد أنابيب عند نفس V₀ وL من المنزلقات أعلاه.</p>
+  </div>
+</div>
+
+<hr class="article-divider">
+<h2>7. مثال رقمي: مقارنة عدة سيناريوهات</h2>
+<p>
+المثال التالي يمثّل خط نقل مياه فولاذيًا. المعاملات الأساسية: طول الخط <span class="ltr">L = 2,000 m</span>، والقطر DN 900 mm، وسرعة الموجة <span class="ltr">a = 1,000 m/s</span> (فولاذ)، وسرعة التدفق <span class="ltr">V₀ = 1.5 m/s</span>، والضغط الساكن <span class="ltr">P₀ = 8.0 bar</span>، والضغط الاسمي للأنبوب PN 16.
+</p>
+
+<div class="sim-box">
+  <div class="sim-header"><span class="sim-dot"></span>أقصى ضغط وفق جوكوفسكي</div>
+  <div style="padding:16px 20px">
+    <div class="formula-box" style="margin:0">
+      <div class="formula-main">T<sub>c</sub> = 2 × 2,000 / 1,000 = <strong>4.0 s</strong> &nbsp;&nbsp;|&nbsp;&nbsp; ΔP<sub>J</sub> = 1,000 × 1,000 × 1.5 = 1,500,000 Pa = <strong>15.0 bar</strong></div>
+    </div>
+  </div>
+</div>
+
+<div style="overflow-x:auto">
+<table class="scenario-table">
+  <thead>
+    <tr>
+      <th style="text-align:start">زمن الإغلاق</th>
+      <th>t<sub>v</sub>/T<sub>c</sub></th>
+      <th>النظام</th>
+      <th>المعامل</th>
+      <th>ΔP (bar)</th>
+      <th>P<sub>max</sub> (bar)</th>
+      <th>PN المطلوب</th>
+      <th>الحالة</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1.0 s</td><td>0.25</td><td><span class="ibadge ibadge-r">سريع</span></td><td>1.00</td><td style="color:var(--danger);font-weight:600">15.0</td><td style="color:var(--danger);font-weight:600">23.0</td><td>PN 25</td><td><span class="ibadge ibadge-r">غير مقبول</span></td></tr>
+    <tr><td>2.0 s</td><td>0.50</td><td><span class="ibadge ibadge-r">سريع</span></td><td>1.00</td><td style="color:var(--danger);font-weight:600">15.0</td><td style="color:var(--danger);font-weight:600">23.0</td><td>PN 25</td><td><span class="ibadge ibadge-r">غير مقبول</span></td></tr>
+    <tr><td>4.0 s = T<sub>c</sub></td><td>1.00</td><td><span class="ibadge ibadge-r">حدّي</span></td><td>1.00</td><td style="color:var(--danger);font-weight:600">15.0</td><td style="color:var(--danger);font-weight:600">23.0</td><td>PN 25</td><td><span class="ibadge ibadge-r">غير مقبول</span></td></tr>
+    <tr><td>8.0 s</td><td>2.00</td><td><span class="ibadge ibadge-w">بطيء</span></td><td>0.50</td><td style="color:var(--warning);font-weight:600">7.5</td><td style="color:var(--warning);font-weight:600">15.5</td><td>PN 16</td><td><span class="ibadge ibadge-w">على الحدّ</span></td></tr>
+    <tr><td>20.0 s</td><td>5.00</td><td><span class="ibadge ibadge-b">بطيء</span></td><td>0.20</td><td style="color:var(--accent);font-weight:600">3.0</td><td style="color:var(--accent);font-weight:600">11.0</td><td>PN 12.5</td><td><span class="ibadge ibadge-b">مقبول</span></td></tr>
+    <tr><td>40.0 s</td><td>10.0</td><td><span class="ibadge ibadge-g">بطيء</span></td><td>0.10</td><td style="color:var(--success);font-weight:600">1.5</td><td style="color:var(--success);font-weight:600">9.5</td><td>PN 10</td><td><span class="ibadge ibadge-g">جيد</span></td></tr>
+    <tr><td>80.0 s</td><td>20.0</td><td><span class="ibadge ibadge-g">بطيء</span></td><td>0.05</td><td style="color:var(--success);font-weight:600">0.75</td><td style="color:var(--success);font-weight:600">8.75</td><td>PN 10</td><td><span class="ibadge ibadge-g">ممتاز</span></td></tr>
+    <tr><td>120.0 s</td><td>30.0</td><td><span class="ibadge ibadge-g">بطيء</span></td><td>0.033</td><td style="color:var(--success);font-weight:600">0.50</td><td style="color:var(--success);font-weight:600">8.50</td><td>PN 10</td><td><span class="ibadge ibadge-g">ممتاز</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+  <strong style="display:block;margin-bottom:6px;font-size:13px;color:var(--accent);font-weight:500;">الفكرة الأساسية</strong>
+  إطالة الإغلاق من 4 s (T<sub>c</sub>) إلى 40 s، أي عشرة أضعاف، تخفض ضغط المطرقة من 15.0 bar إلى 1.5 bar، وهو <strong>خفض بنسبة 90%</strong>. وهذا يتيح تشغيل المنظومة ضمن PN 10 بدل PN 25، فيُستغنى عن أجهزة الحماية من المطرقة وتتحقّق وفورات كبيرة في كلفة المواد.
+</div>
+
+<hr class="article-divider">
+<h2>8. Bentley OpenFlows HAMMER: نمذجة إغلاق الصمام</h2>
+<p>
+تقدّم الصيغ التحليلية تقديرات أولية قيّمة جدًا للتصميم، لكن التحقّق النهائي من تصميم منشآت المياه الكبيرة يتطلّب محاكاة عددية كاملة باستخدام <strong>طريقة الخطوط المميِّزة (MOC)</strong>. وBentley OpenFlows HAMMER هو البرنامج المعتمد في القطاع لتحليل الجريان العابر، ويُشار إليه في مواصفات المشاريع الكبرى، ومنها مواصفات شركة المياه الوطنية (NWC) في المملكة العربية السعودية.
+</p>
+
+<div class="callout">
+  <strong style="display:block;margin-bottom:6px;font-size:13px;color:var(--accent);font-weight:500;">ما هو Bentley HAMMER؟</strong>
+  OpenFlows HAMMER محرّك مخصّص لتحليل الجريان العابر مبني على طريقة الخطوط المميِّزة: تقنية عددية تقسّم الخط إلى مقاطع حسابية وتحلّ معادلتي الاستمرارية والزخم كاملتين عند كل خطوة زمنية. ويتكامل بسلاسة مع نماذج الحالة المستقرة في WaterCAD وWaterGEMS، فيتيح للمهندسين الانتقال مباشرة من ظروف التشغيل العادية إلى تحليل الجريان العابر دون إعادة بناء نموذج الشبكة.
+</div>
+
+<h3>8.1 طريقة الخطوط المميِّزة (MOC)</h3>
+<p>يحلّ HAMMER المعادلتين التفاضليتين الجزئيتين الحاكمتين للجريان غير المستقر في الأنابيب معًا:</p>
+
+<div class="formula-box">
+  <div class="formula-main">∂H/∂t + (a²/g) · (∂V/∂x) = 0 &nbsp;&nbsp;&nbsp; [Continuity]</div>
+</div>
+<div class="formula-box">
+  <div class="formula-main">∂V/∂t + g · (∂H/∂x) + f·V·|V| / (2D) = 0 &nbsp;&nbsp;&nbsp; [Momentum]</div>
+  <div class="formula-sub"><span class="ltr">H</span> = الضاغط البيزومتري (m) &nbsp;|&nbsp; <span class="ltr">V</span> = السرعة (m/s) &nbsp;|&nbsp; <span class="ltr">f</span> = معامل احتكاك دارسي-وايسباخ &nbsp;|&nbsp; <span class="ltr">D</span> = القطر (m)</div>
+</div>
+
+<p>تُحوَّل هاتان المعادلتان إلى معادلات مميِّزة على الخطين C<sup>+</sup> وC<sup>−</sup>، فيمكن تتبّع انتشار موجات الضغط في المنظومة عند كل خطوة زمنية <span class="ltr">Δt = Δx/a</span>. وهذا أدقّ جوهريًا من الصيغ التحليلية المبسّطة في المنظومات المعقّدة ذات التفرّعات والصمامات المتعدّدة والمضخات وأجهزة الحماية من المطرقة.</p>
+
+<h3>8.2 إعداد إغلاق الصمام في HAMMER</h3>
+
+<div class="workflow">
+  <div class="wf-step">
+    <div class="wf-icon">1</div>
+    <div class="wf-content">
+      <div class="wf-title">استورد نموذج الحالة المستقرة أو ابنِه</div>
+      <div class="wf-desc">ابدأ من نموذج WaterGEMS أو WaterCAD أو ابنِ النموذج مباشرة في HAMMER. عرّف مواد الأنابيب وأقطارها وسماكات جدرانها. وتُحسب سرعة الموجة <em>a</em> تلقائيًا من معادلة كورتفيغ باستخدام معامل مرونة الأنبوب ونسبة D/e.</div>
+      <span class="wf-code">Pipe Properties → Material (Steel/DI/HDPE) → Wall Thickness → HAMMER auto-computes wave speed</span>
+    </div>
+  </div>
+  <div class="wf-step">
+    <div class="wf-icon">2</div>
+    <div class="wf-content">
+      <div class="wf-title">عرّف سيناريو الجريان العابر</div>
+      <div class="wf-desc">أنشئ سيناريو محاكاة عابرة. اجعل مدة المحاكاة 3 إلى 5 أضعاف T<sub>c</sub> على الأقل لالتقاط كل الانعكاسات، واضبط الخطوة الزمنية <span class="ltr">Δt = Δx/a</span> (يفرضها HAMMER تلقائيًا عبر شرط كورانت).</div>
+      <span class="wf-code">Analysis → Transient Simulation → Duration: ≥ 3×T<sub>c</sub> | Time Step: auto (Courant)</span>
+    </div>
+  </div>
+  <div class="wf-step">
+    <div class="wf-icon">3</div>
+    <div class="wf-content">
+      <div class="wf-title">اضبط عنصر صمام التحكم</div>
+      <div class="wf-desc">يُمثَّل صمام التحكم بمنحنى خصائص معامل تدفق (Cv) محدّد وحالة تشغيل ابتدائية. والمُدخل الحاسم هو منحنى الإغلاق: إمّا زمن إغلاق خطي بسيط، أو منحنى إغلاق نسبي مقابل الزمن متعدّد النقاط لسلوك المشغّل غير الخطي.</div>
+      <span class="wf-code">Valve Properties → Initial Status: Open → Transient: Closure → Closure Time: [t<sub>v</sub> s] → Characteristic Curve: Linear / Custom</span>
+    </div>
+  </div>
+  <div class="wf-step">
+    <div class="wf-icon">4</div>
+    <div class="wf-content">
+      <div class="wf-title">عرّف منحنى خصائص الصمام</div>
+      <div class="wf-desc">هذه أهم خطوة وأكثرها خطأً في الإعداد. يحتاج HAMMER إلى <strong>منحنى التدفق النسبي مقابل الوضع النسبي</strong> للصمام. فصمام الفراشة وصمام البوابة والصمام الكروي (globe) لها منحنيات خصائص مختلفة جدًا، واستخدام منحنى وضع خطي لصمام فراشة قد يقلّل تقدير قمة المطرقة تقليلًا كبيرًا، لأن معظم تقييد التدفق يحدث في آخر 20 إلى 30% من مشوار الساق.</div>
+      <span class="wf-code">Valve → Transient Closure Curve → Import or define: [Position (0→1)] vs [Relative Flow (0→1)]</span>
+    </div>
+  </div>
+  <div class="wf-step">
+    <div class="wf-icon">5</div>
+    <div class="wf-content">
+      <div class="wf-title">شغّل محاكاة الجريان العابر</div>
+      <div class="wf-desc">شغّل المحاكاة وراجعها في Transient Results Viewer. المخرجات الأساسية: <strong>غلاف الضغط (الأعلى والأدنى)</strong> على طول الخط، وتاريخ الضغط مع الزمن عند الصمام وعند العُقد الحرجة (النقاط المرتفعة ومواضع تغيّر فئة الضغط)، وتوزيعات السرعة.</div>
+      <span class="wf-code">Analysis → Compute → Results Viewer → Pressure Envelope | Node Time History | Animation</span>
+    </div>
+  </div>
+  <div class="wf-step">
+    <div class="wf-icon">6</div>
+    <div class="wf-content">
+      <div class="wf-title">تحقّق بمقارنة النتائج التحليلية وكرّر</div>
+      <div class="wf-desc">في خط بسيط متوالٍ، تحقّق من أن قمة ΔP التي يحسبها HAMMER للإغلاق السريع تطابق قيمة جوكوفسكي التحليلية في حدود 5 إلى 10%. وإذا اختلفت النتائج كثيرًا فافحص: مُدخل سرعة الموجة، والالتزام بشرط كورانت، والشروط الحدّية للخزانات، ودقة منحنى خصائص الصمام.</div>
+    </div>
+  </div>
+</div>
+
+<h3>8.3 معاملات HAMMER الأساسية</h3>
+<div style="overflow-x:auto">
+<table class="compare-table">
+  <thead>
+    <tr><th>المعامل</th><th>أثره على النتيجة</th><th>ملاحظات</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>سرعة الموجة (a)</td><td>تتناسب معها ΔP<sub>J</sub> وT<sub>c</sub> مباشرة</td><td>تُحسب تلقائيًا من المادة والأبعاد. تحقّق منها بمعادلة كورتفيغ للمواد غير القياسية.</td></tr>
+    <tr><td>زمن الإغلاق (t<sub>v</sub>)</td><td>معامل التحكم الرئيسي</td><td>يُدخل بوصفه زمن المشوار الكلي. وللمشغّلات ثنائية السرعة استخدم منحنى الإغلاق المخصّص بدلًا منه.</td></tr>
+    <tr><td>منحنى خصائص الصمام</td><td>يحدّد كيف يتغيّر Cv مع وضع الساق عبر الزمن</td><td>خيارات مدمجة: Gate وGlobe وButterfly وBall وCheck، مع استيراد مخصّص عبر CSV. هذا المنحنى، لا t<sub>v</sub> وحده، هو ما يحدّد شكل خفض التدفق الفعلي.</td></tr>
+    <tr><td>الخطوة الزمنية (Δt)</td><td>الدقة العددية لانتشار الموجة</td><td>يجب أن تحقّق شرط كورانت: <span class="ltr">Δt = Δx/a</span>. يفرضها HAMMER تلقائيًا: لا تتجاوزها.</td></tr>
+    <tr><td>نموذج الاحتكاك</td><td>يخمد موجات الضغط مع الزمن</td><td>الخيارات: مستقر، أو شبه مستقر، أو غير مستقر (Vardy-Brown). وفي التصميم الأولي يكفي الاحتكاك المستقر.</td></tr>
+    <tr><td>حدود الضغط الأعلى والأدنى</td><td>مخرج التحقّق من التصميم</td><td>ضغط أدنى تحت ضغط البخار (نحو −10 m) يدلّ على انفصال العمود المائي: فعّل نموذج تجويف البخار المنفصل DVCM في HAMMER.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>8.4 متى تختلف النتائج التحليلية عن نتائج HAMMER؟</h3>
+<div style="overflow-x:auto">
+<table class="compare-table">
+  <thead>
+    <tr><th>الحالة</th><th>الصيغة التحليلية</th><th>HAMMER (MOC)</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>خط بسيط متوالٍ، إغلاق سريع</td><td>دقيقة (في حدود 5%)</td><td>دقيق: استخدمه للتحقّق</td></tr>
+    <tr><td>خط بسيط متوالٍ، إغلاق بطيء</td><td>تقريبية (صالحة حتى نحو 5 × T<sub>c</sub>)</td><td>دقيق لأي زمن إغلاق</td></tr>
+    <tr><td>خصائص صمام غير خطية</td><td>غير صالحة: تفترض خفضًا خطيًا للتدفق</td><td>ينمذج أي منحنى Cv بدقة</td></tr>
+    <tr><td>خط فيه نقاط مرتفعة</td><td>لا تتنبأ بانفصال العمود المائي</td><td>ينمذج انفصال العمود المائي بنموذج DVCM</td></tr>
+    <tr><td>شبكات متعدّدة الفروع</td><td>غير صالحة</td><td>يتعامل مع كل أشكال الشبكات</td></tr>
+    <tr><td>أحداث عابرة متعدّدة</td><td>لا يمكن تراكبها</td><td>يحاكي كل الأحداث معًا</td></tr>
+    <tr><td>أجهزة الحماية من المطرقة</td><td>لا تنمذج تفاعل الأجهزة</td><td>نمذجة كاملة لكل أنواع الأجهزة</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="callout">
+  <strong style="display:block;margin-bottom:6px;font-size:13px;color:var(--accent);font-weight:500;">الممارسة الهندسية الموصى بها</strong>
+  استخدم الصيغ التحليلية في <strong>التصميم الأولي وتحديد مواصفات الصمام</strong>: سريعة وشفّافة وواضحة في معاملاتها الحاكمة. وانتقل إلى محاكاة HAMMER بطريقة الخطوط المميِّزة في <strong>التحقّق النهائي من التصميم</strong>، خصوصًا لأي خط أطول من 1 km، أو فيه نقاط مرتفعة، أو تُقيَّم فيه أجهزة حماية من المطرقة.
+</div>
+
+<h3>8.5 قراءة غلاف الضغط في HAMMER</h3>
+
+<ul class="checklist">
+  <li><span class="check-icon">✓</span><div><strong>أقصى ضغط (الغلاف الأحمر)</strong> يجب ألّا يتجاوز 1.5 × الضغط الاسمي PN للأنبوب في أي نقطة على الخط. حدّد موضع قمة الضغط، وهو عادةً أمام الصمام مباشرة، لكن الانعكاسات قد تضخّم الضغط عند نقاط مرتفعة وسطية.</div></li>
+  <li><span class="check-icon">✓</span><div><strong>أدنى ضغط (الغلاف الأزرق)</strong> يجب أن يبقى فوق −10 m (ضغط البخار عند 20°C) في كل النقاط. وانخفاض الضغط دون ذلك عند نقطة مرتفعة يدلّ على انفصال العمود المائي، وقد يكون أشدّ تدميرًا من موجة الضغط الموجبة حين يلتحم العمودان.</div></li>
+  <li><span class="check-icon">✓</span><div><strong>مواضع تغيّر فئة الضغط</strong> على طول الخط (مثل مقاطع PN 16 إلى PN 10) يجب تحديدها على المقطع الطولي. وتأكّد أن غلاف أقصى ضغط لا يتجاوز الضغط الاسمي لكل مقطع على حدة.</div></li>
+  <li><span class="check-icon">✓</span><div><strong>رسوم التاريخ الزمني</strong> عند عقدة الصمام وعند العُقد الوسطية الحرجة تؤكّد مدة حدث المطرقة، وهل تتخامد تذبذبات الضغط بالاحتكاك تخامدًا كافيًا قبل الحدث العابر التالي.</div></li>
+</ul>
+
+<hr class="article-divider">
+<h2>9. توصيات التصميم العملية</h2>
+
+<div style="overflow-x:auto">
+<table class="compare-table">
+  <thead>
+    <tr><th>المعامل</th><th>التوصية</th><th>الأساس</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>أدنى زمن إغلاق</td><td>استهدف <span class="ltr">t<sub>v</sub> ≥ 5 × T<sub>c</sub></span> نقطةَ بداية</td><td>عند 5 × T<sub>c</sub> تكون ΔP = 20% من جوكوفسكي: يمكن استيعابها ضمن هامش PN القياسي</td></tr>
+    <tr><td>زمن الإغلاق من الضغط الاسمي</td><td><span class="ltr">t<sub>v</sub> = ΔP<sub>J</sub> · T<sub>c</sub> / (PN<sub>allowable</sub> − P₀)</span></td><td>يحلّ مباشرة لأدنى زمن إغلاق دون مبالغة في التصميم</td></tr>
+    <tr><td>المشغّلات ثنائية السرعة</td><td>بداية سريعة (0→80% من المشوار) ثم نهاية بطيئة (آخر 20% خلال ≥ 5 × T<sub>c</sub>)</td><td>معظم تقييد التدفق يحدث قرب الإغلاق الكامل: آخر 20% من المشوار وحده حرج هيدروليكيًا</td></tr>
+    <tr><td>منحنى خصائص الصمام</td><td>استخدم دائمًا منحنى Cv من المصنّع في HAMMER، لا منحنى خطيًا مفترضًا</td><td>صمامات الفراشة غير خطية جدًا: نحو 70% من التدفق يمرّ خلال آخر 30% من المشوار</td></tr>
+    <tr><td>سيناريو انقطاع الكهرباء</td><td>قيّم زمن الإغلاق بالنابض الراجع منفصلًا عن زمن الإغلاق بالمحرّك</td><td>مشغّلات النابض الآمنة تغلق عادةً أسرع بثلاثة إلى خمسة أضعاف من التشغيل بالمحرّك</td></tr>
+    <tr><td>متى تلزم محاكاة MOC</td><td>اشترط HAMMER عندما <span class="ltr">L &gt; 1,000 m</span> أو في أي منظومة فيها نقاط مرتفعة أو فروع أو أجهزة حماية</td><td>تفقد الصيغ التحليلية دقتها؛ وطريقة الخطوط المميِّزة وحدها تحلّ الانعكاسات وانفصال العمود المائي وتفاعل الأجهزة</td></tr>
+    <tr><td>حدّ أقصى الضغط</td><td><span class="ltr">P<sub>max</sub> ≤ 1.5 × PN</span> (سماح الجريان العابر وفق EN 805 / AWWA M11)</td><td>يُسمح بضغط المطرقة المؤقّت حتى 1.5 × PN للأحداث غير المتكرّرة</td></tr>
+    <tr><td>حدّ أدنى الضغط</td><td><span class="ltr">P<sub>min</sub> &gt; −10 m</span> عند كل النقاط المرتفعة على الخط</td><td>انفصال العمود المائي تحت ضغط البخار يُنتج موجات ارتطام عند الالتحام تفوق الموجة الموجبة شدةً</td></tr>
+  </tbody>
+</table>
+</div>
+
+<hr class="article-divider">
+<h2>10. الخلاصة والاستنتاجات</h2>
+
+<ul>
+  <li><strong>معادلة جوكوفسكي</strong> (<span class="ltr">ΔP = ρ·a·ΔV</span>) تحدّد الحدّ الأعلى المطلق لضغط المطرقة لأي إغلاق يساوي الفترة الحرجة أو أسرع منها.</li>
+  <li><strong>الزمن الحرج <span class="ltr">T<sub>c</sub> = 2L/a</span></strong> هو عتبة التصميم الحاسمة. ويجب مقارنة زمن الإغلاق بـ T<sub>c</sub>، لا تقييمه بالثواني المطلقة وحدها.</li>
+  <li>في الإغلاق البطيء (<span class="ltr">t<sub>v</sub> &gt; T<sub>c</sub></span>) يكون ضغط المطرقة <strong>متناسبًا عكسيًا</strong> مع زمن الإغلاق: مضاعفة زمن الإغلاق تنصّف ضغط المطرقة.</li>
+  <li>لمادة الأنبوب أثر كبير: فالأنابيب الفولاذية تولّد ضغوط مطرقة أعلى بثلاثة إلى أربعة أضعاف من HDPE في الظروف الهيدروليكية نفسها، ما يجعل تحديد زمن الإغلاق حرجًا بشكل خاص في خطوط النقل المعدنية.</li>
+  <li><strong>Bentley OpenFlows HAMMER</strong> (القائم على طريقة الخطوط المميِّزة) هو الأداة المناسبة للتحقّق النهائي من التصميم. فهو يلتقط خصائص الصمام غير الخطية، وتفرّعات الخط، وتفاعل أجهزة الحماية، وانفصال العمود المائي.</li>
+  <li>سير العمل الموصى به: الصيغ التحليلية للتصميم الأولي، ثم التحقّق التفاعلي، ثم محاكاة HAMMER للتحقّق النهائي وتقديم التصميم للجهات التنظيمية.</li>
+</ul>
+
+<div class="callout">
+  <strong style="display:block;margin-bottom:6px;font-size:13px;color:var(--accent);font-weight:500;">خلاصة عملية لمهندس التصميم</strong>
+  احسب دائمًا <span class="ltr">T<sub>c</sub> = 2L/a</span> و<span class="ltr">ΔP<sub>J</sub> = ρ·a·V₀</span> قبل تحديد مواصفات أي مشغّل صمام. وانطلق عكسيًا من الضغط المسموح في المنظومة لتحديد أدنى زمن إغلاق مطلوب. استخدم الحاسبة التفاعلية أعلاه لاستكشاف المعاملات بسرعة، ثم تحقّق بـ Bentley HAMMER قبل اعتماد مواصفات المشغّل واختيار فئة ضغط الأنبوب.
+</div>
+
+<hr class="article-divider">
+<div class="refs">
+  <h2>المراجع</h2>
+  <ol>
+    <li>Joukowsky, N. (1898). Über den hydraulischen Stoss in Wasserleitungsröhren. <em>Mémoires de l'Académie Impériale des Sciences de St.-Pétersbourg</em>, 9(5). [ASME Translation, 1904]</li>
+    <li>Streeter, V. L., &amp; Wylie, E. B. (1993). <em>Fluid Mechanics</em> (9th ed.). McGraw-Hill.</li>
+    <li>Chaudhry, M. H. (2014). <em>Applied Hydraulic Transients</em> (3rd ed.). Springer. ISBN 978-1-4614-8538-4.</li>
+    <li>American Water Works Association (2004). <em>AWWA Manual M11, Steel Pipe: A Guide for Design and Installation</em> (4th ed.). AWWA, Denver.</li>
+    <li>European Committee for Standardisation (2000). <em>EN 805:2000, Water Supply: Requirements for Systems Outside Buildings</em>. BSI, London.</li>
+    <li>Thorley, A. R. D. (2004). <em>Fluid Transients in Pipeline Systems</em> (2nd ed.). Professional Engineering Publishing, London.</li>
+    <li>Fisher Controls International / Emerson Process Management (2005). <em>Control Valve Handbook</em> (4th ed.). Emerson.</li>
+    <li>Bentley Systems, Incorporated (2023). <em>OpenFlows HAMMER User Guide: Transient Analysis Reference</em>. Bentley Documentation Portal.</li>
+    <li>Plastic Pipe Institute (2012). <em>Handbook of PE Pipe</em> (2nd ed.). PPI, Irving TX.</li>
+    <li>National Water Company: Saudi Arabia / NWC (2020 ed.). <em>Technical Specifications for Water Transmission Networks</em>. NWC, Riyadh.</li>
+  </ol>
+</div>
+
+<div class="tags">#المطرقة_المائية #صمامات_التحكم #الجريان_العابر #WaterHammer #HydraulicTransients #ControlValves #BentleyHAMMER #JoukowskyEquation #MethodOfCharacteristics #SurgeAnalysis</div>
+</div><!-- /article-body -->
+
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:'Cairo',var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:0; margin-bottom:14px; color:var(--text-primary);">رؤى هندسية</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">مقالات متخصصة في هندسة المياه والبنية التحتية والأنظمة الكهروميكانيكية، تصلك على بريدك.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="البريد الإلكتروني" placeholder="بريدك الإلكتروني" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">اشترك</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">بلا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 محمد أبوخطوة</span> <i class="sep">&middot;</i> <span>الرياض، المملكة العربية السعودية</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="index-ar.html">كل المقالات</a></p>
+  </div>
+</footer>
+
+<script>
+// ── Palette aligned with website ─────────────────────────────────────────────
+const C = {};
+  function __syncC(){ var cs=getComputedStyle(document.documentElement), v=function(n){return cs.getPropertyValue(n).trim();};
+    C.accent=v('--accent'); C.danger=v('--danger'); C.warn=v('--warning');
+    C.success=v('--success'); C.text=v('--text-secondary'); C.grid=v('--border'); }
+  __syncC();
+  new MutationObserver(function(){ __syncC();
+    /* colours are written into markup, so redraw after a theme flip */
+    ['calcSize','drawSpacing','updateProfile','updateSurge','update','drawValve']
+      .forEach(function(fn){ try{ if(typeof window[fn]==='function') window[fn](); }catch(e){} });
+  }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+// ── State ─────────────────────────────────────────────────────────────────────
+const st = { L:2000, a:1000, v:1.5, p0:8, tv:4, pn:16 };
+
+// ── Sliders ───────────────────────────────────────────────────────────────────
+const sliders = [
+  ['sl-L','out-L','L', v=>`${Number(v).toLocaleString()} m`],
+  ['sl-a','out-a','a', v=>`${Number(v).toLocaleString()} m/s`],
+  ['sl-v','out-v','v', v=>`${parseFloat(v).toFixed(1)} m/s`],
+  ['sl-p0','out-p0','p0', v=>`${parseFloat(v).toFixed(1)} bar`],
+  ['sl-tv','out-tv','tv', v=>`${parseFloat(v).toFixed(1)} s`],
+  ['sl-pn','out-pn','pn', v=>`PN ${v}`],
+];
+sliders.forEach(([sid,oid,key,fmt])=>{
+  const el=document.getElementById(sid);
+  el.addEventListener('input',()=>{ st[key]=parseFloat(el.value); document.getElementById(oid).textContent=fmt(el.value); update(); });
+});
+
+// ── Charts ────────────────────────────────────────────────────────────────────
+const baseOpts = (yt) => ({
+  responsive:true, maintainAspectRatio:false,
+  plugins:{ legend:{ display:false } },
+  scales:{
+    x:{ grid:{color:C.grid}, ticks:{font:{size:11},maxTicksLimit:10} },
+    y:{ grid:{color:C.grid}, ticks:{font:{size:11}}, title:{display:true, text:yt, font:{size:12}} }
+  }
+});
+
+const chartClosure = new Chart(document.getElementById('chartClosure').getContext('2d'),{
+  type:'line',
+  data:{labels:[],datasets:[
+    {label:'ΔP (bar)',data:[],borderColor:C.accent,backgroundColor:'rgba(0,113,227,0.08)',borderWidth:2.5,pointRadius:0,fill:true,tension:0.1},
+    {label:'t_v الحالي',data:[],borderColor:C.danger,backgroundColor:C.danger,borderWidth:0,pointRadius:8,showLine:false}
+  ]},
+  options:{...baseOpts('ضغط المطرقة ΔP (bar)'), maintainAspectRatio:false, responsive:true,
+    plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>`ΔP = ${ctx.raw.y.toFixed(2)} bar`}}}}
+});
+
+const chartWave = new Chart(document.getElementById('chartWave').getContext('2d'),{
+  type:'line',
+  data:{labels:[],datasets:[
+    {label:'الضغط الساكن',data:[],borderColor:C.accent,borderWidth:1.5,borderDash:[4,3],pointRadius:0,fill:false},
+    {label:'الضغط عند الصمام',data:[],borderColor:C.danger,backgroundColor:'rgba(196,43,43,0.10)',borderWidth:2.5,pointRadius:0,fill:true,tension:0.3}
+  ]},
+  options:{...baseOpts('الضغط (bar)'), maintainAspectRatio:false, responsive:true,
+    plugins:{legend:{display:true, labels:{font:{size:12},boxWidth:14}}}}
+});
+
+const chartMaterial = new Chart(document.getElementById('chartMaterial').getContext('2d'),{
+  type:'bar',
+  data:{
+    labels:['فولاذ','حديد مرن','GRP / FRP','PVC-U','HDPE PE100'],
+    datasets:[
+      {label:'ΔP جوكوفسكي (bar)',data:[],backgroundColor:['rgba(196,43,43,0.65)','rgba(138,87,0,0.65)','rgba(245,158,11,0.65)','rgba(0,113,227,0.65)','rgba(26,122,56,0.65)'],borderRadius:6},
+      {label:'P_max مع P₀ (bar)',data:[],backgroundColor:['rgba(196,43,43,0.15)','rgba(138,87,0,0.15)','rgba(245,158,11,0.15)','rgba(0,113,227,0.15)','rgba(26,122,56,0.15)'],borderColor:['#c42b2b','#8a5700','#b45309','#0071e3','#1a7a38'],borderWidth:1.5,borderRadius:6}
+    ]
+  },
+  options:{...baseOpts('الضغط (bar)'), maintainAspectRatio:false, responsive:true,
+    plugins:{legend:{display:true, labels:{font:{size:12},boxWidth:14}}}}
+});
+
+// ── Main update ───────────────────────────────────────────────────────────────
+function fmt1(n){ return parseFloat(n.toFixed(2)).toLocaleString('en-US'); }
+
+function update(){
+  const {L,a,v,p0,tv,pn} = st;
+  const tc = 2*L/a;
+  const dpj = (1000*a*v)/100000;
+  const ratio = Math.min(1, tc/tv);
+  const dp = dpj*ratio;
+  const pmax = p0+dp;
+  const rapid = tv<=tc;
+
+  document.getElementById('res-tc').textContent = fmt1(tc);
+  document.getElementById('res-dpj').textContent = fmt1(dpj);
+  document.getElementById('res-dp').textContent = fmt1(dp);
+  document.getElementById('res-pmax').textContent = fmt1(pmax);
+
+  const col = dp>=dpj*0.9?C.danger : dp>=dpj*0.5?C.warn : dp>=dpj*0.2?C.accent : C.success;
+  document.getElementById('res-dp').style.color = col;
+  document.getElementById('res-pmax').style.color = col;
+
+  // Regime banner
+  const rb = document.getElementById('regime-banner');
+  if(rapid){
+    rb.className='regime-banner regime-rapid';
+    rb.textContent=`إغلاق سريع (\u2066t_v = ${fmt1(tv)} s ≤ T_c = ${fmt1(tc)} s\u2069): يتحقّق ضغط جوكوفسكي كاملًا، \u2066ΔP = ${fmt1(dpj)} bar\u2069`;
+  } else {
+    rb.className='regime-banner regime-slow';
+    rb.textContent=`إغلاق بطيء (\u2066t_v = ${fmt1(tv)} s > T_c = ${fmt1(tc)} s\u2069): معامل التخفيف \u2066${(tc/tv).toFixed(3)}\u2069، \u2066ΔP = ${fmt1(dp)} bar\u2069`;
+  }
+
+  // PN check
+  const pnEl=document.getElementById('pn-check'), pnT=document.getElementById('pn-check-title'), pnB=document.getElementById('pn-check-body');
+  const pnLimit=pn*1.5;
+  if(pmax>pnLimit){
+    pnEl.className='danger-box'; pnT.textContent='تجاوز الضغط الاسمي: ';
+    pnB.textContent=`\u2066P_max = ${fmt1(pmax)} bar\u2069 أعلى من \u20661.5 × PN${pn} = ${fmt1(pnLimit)} bar\u2069. أطِل زمن الإغلاق أو ارفع فئة ضغط الأنبوب.`;
+  } else {
+    pnEl.className='callout'; pnT.textContent='الضغط الاسمي كافٍ: ';
+    pnB.textContent=`\u2066P_max = ${fmt1(pmax)} bar\u2069 ضمن \u20661.5 × PN${pn} = ${fmt1(pnLimit)} bar\u2069. الهامش \u2066${fmt1(pnLimit-pmax)} bar\u2069.`;
+  }
+
+  // Chart 1: ΔP vs closure time
+  const maxT = Math.max(tc*15, tv*2, 60);
+  const labels1=[], data1=[], data2=[];
+  for(let i=0;i<=200;i++){
+    const t=(i/200)*maxT;
+    labels1.push(t.toFixed(1));
+    data1.push({x:t.toFixed(1), y: parseFloat((dpj*Math.min(1,t<=0?1:tc/t)).toFixed(3))});
+  }
+  // the axis is a category axis: put the marker on the label nearest t_v
+  data2.push({x:labels1[Math.min(200, Math.round(tv/maxT*200))], y: parseFloat(dp.toFixed(3))});
+  chartClosure.data.labels=labels1;
+  chartClosure.data.datasets[0].data=data1;
+  chartClosure.data.datasets[1].data=data2;
+  chartClosure.options.plugins.title={display:true,text:`T_c = ${fmt1(tc)} s | ΔP_J = ${fmt1(dpj)} bar | الحالي: t_v = ${fmt1(tv)} s → ΔP = ${fmt1(dp)} bar`,font:{size:12},color:C.text,padding:{bottom:8}};
+  chartClosure.update('none');
+
+  // Chart 2: Pressure-time wave
+  const dur=Math.max(tc*6,tv*3,30);
+  const wL=[],wS=[],wP=[];
+  for(let i=0;i<=300;i++){
+    const t=(i/300)*dur;
+    wL.push(t.toFixed(1)); wS.push(p0);
+    let p=p0;
+    if(rapid){
+      if(t<tc*0.05) p=p0;
+      else if(t<tc) p=p0+dp;
+      else { const ph=((t-tc)%(2*tc))/(2*tc); const dec=Math.exp(-(t-tc)/(tc*4)); p=p0+dp*dec*Math.cos(ph*2*Math.PI)*0.5+dp*dec*0.5; }
+    } else {
+      if(t<tv) p=p0+dp*(t/tv);
+      else { const dec=Math.exp(-(t-tv)/(tc*3)); const ph=((t-tv)%(2*tc))/(2*tc); p=p0+dp*dec*(0.5+0.5*Math.cos(ph*2*Math.PI)); }
+    }
+    wP.push(parseFloat(p.toFixed(3)));
+  }
+  chartWave.data.labels=wL;
+  chartWave.data.datasets[0].data=wS;
+  chartWave.data.datasets[1].data=wP;
+  chartWave.options.scales.y.min=Math.min(p0*0.5, p0-dp*0.5, 0);
+  chartWave.options.scales.y.max=Math.max((p0+dpj)*1.15, pmax*1.15);
+  chartWave.update('none');
+
+  // Chart 3: Material comparison
+  const matA=[1050,1100,550,350,310];
+  chartMaterial.data.datasets[0].data=matA.map(m=>parseFloat(((1000*m*v)/100000).toFixed(2)));
+  chartMaterial.data.datasets[1].data=matA.map(m=>parseFloat((p0+(1000*m*v)/100000).toFixed(2)));
+  chartMaterial.update('none');
+}
+
+update();
+</script>
+
+
+
+
+
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">احجز استشارة</span>
+</div>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+
+  // Strong validation
+  var parts = email.split('@');
+  var valid = parts.length === 2
+    && parts[0].length >= 2
+    && parts[1].includes('.')
+    && parts[1].split('.')[0].length >= 2
+    && parts[1].split('.').pop().length >= 2;
+
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'أدخل بريدًا إلكترونيًا صحيحًا (مثل name@domain.com)';
+    return false;
+  }
+
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'جارٍ الاشتراك...';
+
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = 'شكرًا لك. تحقّق من بريدك لتأكيد الاشتراك.';
+  }, 900);
+  return true;
+}
+</script>
+<!-- End Newsletter Section -->
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">واتساب</span>
+</a>
+
+<!-- End WhatsApp Button -->
+<style>
+/* === Unified FAB Buttons === */
+.fab-glass, .fab-consult {
+  position:fixed; bottom:2rem; z-index:9999;
+  display:flex; align-items:center; gap:.6rem;
+  background:var(--sheet-2);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--text-primary); padding:.85rem 1.6rem;
+  border-radius:3px; font-weight:600;
+  font-size:.9rem; cursor:pointer;
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 8px 32px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.4);
+  text-decoration:none;
+  
+  transition:transform .2s, box-shadow .2s;
+}
+.fab-glass:hover, .fab-consult:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 40px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.fab-wa { left:2rem; }
+.fab-consult { right:2rem; }
+@media(max-width:600px){
+  .fab-glass-text, .fab-text { display:none; }
+  .fab-glass, .fab-consult {
+    width:52px; height:52px;
+    padding:0; border-radius:50%;
+    justify-content:center;
+  }
+}
+</style>
+<style>
+#mc-email:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
+</style>
+<script src="article-features.js?v=21"></script>
+<script src="theme.js?v=14"></script>
+</body>
+</html>

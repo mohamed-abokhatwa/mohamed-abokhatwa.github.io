@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-translation-of="surge-vessel.html">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="تحديد حجم خزان الحماية الهيدروهوائي في خطوط نقل المياه | محمد أبوخطوة">
+  <meta property="og:description" content="تصميم مفصّل لوعاء حماية هيدروهوائي لخط DN800 بطول 12 km: ضغط الغاز المطلق، وتقدير أولي، وتكرار عابر مع انفصال العمود المائي، وإعداد HAMMER. النتيجة: وعاء 20 m³ فيه 3.5 m³ من الهواء.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://abokhatwa.com/surge-vessel-ar.html">
+  <meta property="og:locale" content="ar_SA">
+  <link rel="canonical" href="https://abokhatwa.com/surge-vessel-ar.html">
+  <link rel="alternate" hreflang="en" href="https://abokhatwa.com/surge-vessel.html" data-gen="hreflang">
+  <link rel="alternate" hreflang="ar" href="https://abokhatwa.com/surge-vessel-ar.html" data-gen="hreflang">
+  <link rel="alternate" hreflang="x-default" href="https://abokhatwa.com/surge-vessel.html" data-gen="hreflang">
+  <meta property="og:image" content="https://abokhatwa.com/og-surge-vessel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="تحديد حجم وعاء الحماية الهيدروهوائي لحماية خطوط الأنابيب">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="تحديد حجم خزان الحماية الهيدروهوائي في خطوط نقل المياه | محمد أبوخطوة">
+  <meta name="twitter:description" content="تصميم مفصّل لوعاء حماية هيدروهوائي لخط DN800 بطول 12 km: ضغط الغاز المطلق، وتقدير أولي، وتكرار عابر مع انفصال العمود المائي، وإعداد HAMMER. النتيجة: وعاء 20 m³ فيه 3.5 m³ من الهواء.">
+  <meta name="twitter:image" content="https://abokhatwa.com/og-surge-vessel.jpg">
+  <title>تحديد حجم خزان الحماية الهيدروهوائي في خطوط نقل المياه | محمد أبوخطوة</title>
+  <meta name="description" content="تحديد حجم وعاء حماية من نوع الهواء فوق الماء لخط بطول 12 km وقطر DN800: ضغط الغاز المطلق، وتقدير أولي بنموذج العمود الصلب، والتحقّق بنموذج الجريان العابر، وإعداد النموذج في Bentley HAMMER.">
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="article-ar.css?v=2">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>if(window.Chart){Chart.defaults.plugins.legend.rtl=true;Chart.defaults.plugins.tooltip.rtl=true;}</script>
+  <script src="chart-theme.js?v=14"></script>
+  <style>
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;border-bottom:1px solid var(--border);}
+    .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
+    .article-hero .back:hover{color:var(--text-primary);}
+    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:800px;}
+    .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
+    .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
+    .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;}
+    .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
+    .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
+    .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
+    .article-body strong{color:var(--text-primary);font-weight:500;}
+    .article-body em{color:var(--accent);font-style:italic;}
+    .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+    .refs li{font-size:14px;color:var(--text-tertiary);line-height:1.8;margin-bottom:4px;}
+    .article-body .callout .lbl{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:8px;}
+    .article-body .callout.green{border-left-color:var(--success);}
+    .article-body .callout.correction-note{border-left-color:var(--warning);}
+    .article-body .callout ol{margin-bottom:.8rem;}
+    .article-body .callout li{font-size:15px;line-height:1.72;margin-bottom:2px;}
+    .sv-ctl{font-size:14px;line-height:1.7;color:var(--text-secondary);margin:0 0 12px;}
+    .sv-ctl select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--border-light);border-radius:3px;background:var(--sheet);color:var(--text-primary);max-width:100%;}
+    .sv-read{display:block;margin-top:6px;font-family:var(--font-mono);font-size:12.5px;line-height:1.8;color:var(--text-tertiary);}
+    .sv-read .badge{font-size:10.5px;padding:1px 7px;}
+  </style>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "inLanguage": "ar",
+  "headline": "تحديد حجم خزان الحماية الهيدروهوائي في خطوط نقل المياه",
+  "description": "تحديد حجم وعاء حماية من نوع الهواء فوق الماء لخط بطول 12 km وقطر DN800: ضغط الغاز المطلق، وتقدير أولي بنموذج العمود الصلب، والتحقّق بنموذج الجريان العابر، وإعداد النموذج في Bentley HAMMER.",
+  "image": "https://d8j0ntlcm91z4.cloudfront.net/user_3DrcxvLSmsv5g8tPL57WIum7RP6/hf_20260517_194531_a798e431-c75a-4a41-b7b3-146f9a1a846d.png",
+  "datePublished": "2026-05-01",
+  "dateModified": "2026-11-20",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Abokhatwa",
+    "url": "https://abokhatwa.com/about.html"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Mohamed Abokhatwa"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://abokhatwa.com/surge-vessel-ar.html"
+  }
+}
+  </script>
+<style>
+.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+.breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+.breadcrumb a:hover{color:var(--text-primary);}
+.breadcrumb-sep{opacity:.4;}
+.breadcrumb-current{color:var(--text-secondary);}.breadcrumb a.breadcrumb-current{color:var(--accent);}.breadcrumb a.breadcrumb-current:hover{opacity:.75;}
+</style>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "التدفق العابر والمطرقة المائية", "item": "https://abokhatwa.com/surge-transients.html"}, {"@type": "ListItem", "position": 3, "name": "تحديد حجم خزان الحماية الهيدروهوائي في خطوط نقل المياه", "item": "https://abokhatwa.com/surge-vessel-ar.html"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index-ar.html" class="nav-logo" style="font-family:'Cairo',sans-serif;">محمد أبوخطوة</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index-ar.html">المقالات</a></li>
+      <li><a href="calculators.html">الحاسبات</a></li>
+      <li><a href="one-tower.html">البرج الواحد</a></li>
+      <li><a href="mep-course/">الدورة</a></li>
+      <li><a href="services-ar.html">الخدمات</a></li>
+      <li><a href="about-ar.html">نبذة</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/index-ar.html#app" title="كوكب المهندسين: تطبيق مجاني للمهندسين والطلاب على آيفون وأندرويد">التطبيق</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="surge-vessel.html" class="lang-switch" hreflang="en" lang="en">English</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="article-hero">
+  <a href="index-ar.html" class="back">&#8594; كل المقالات</a>
+<div class="breadcrumb"><a href="index-ar.html">المقالات</a><span class="breadcrumb-sep">‹</span><a href="surge-transients.html" class="breadcrumb-current">التدفق العابر والمطرقة المائية</a></div>
+  <span class="tag">تحليل المطرقة المائية &middot; التصميم الهيدروليكي</span>
+  <h1>تحديد حجم خزان الحماية الهيدروهوائي في خطوط نقل المياه</h1>
+  <div class="byline">
+    <span>محمد أبوخطوة</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>مدير ميكانيكي &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>مايو 2026</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>حُدّثت في سبتمبر 2026</span>
+  </div>
+  <p class="tr-note">النسخة العربية من المقالة. أسماء الحقول في HAMMER كما تظهر في واجهة البرنامج الإنجليزية. <a href="surge-vessel.html" hreflang="en" lang="en">Read it in English</a></p>
+</div>
+
+<div class="hero-img-wrap">
+  <img fetchpriority="high" width="1600" height="904" src="surge-vessel.webp" alt="تحديد حجم وعاء الحماية الهيدروهوائي لحماية خطوط الأنابيب">
+</div>
+
+<div class="article-body">
+<h2>مقدمة</h2>
+<p>وعاء الحماية الهيدروهوائي (surge vessel) من أكثر الأجهزة فاعلية في حماية خطوط نقل المياه من المطرقة المائية. فهو يعمل خزانَ ضغط موضعيًا عند محطة الضخ: حين تتوقف المضخات يدفع الماء إلى الخط ليحافظ على الضغط، وحين يرتدّ عمود الماء يستقبل ذلك الماء مجددًا مقابل وسادة من الغاز المضغوط.</p>
+<div class="callout correction-note"><strong>حُدّثت في سبتمبر 2026.</strong> ذكرت نسخة سابقة من هذه المقالة أن ضغط الغاز المستقر 1.84 bar abs؛ والصحيح أن ضاغطًا قدره 85.0 m مضافًا إليه الضغط الجوي يساوي 9.35 bar abs. وعند إعادة الفحص بالضغط الصحيح وبنموذج عابر يشمل انفصال العمود المائي، تبيّن أن الوعاء الذي سبق تحديده (8.0 m&sup3; فيه 4.0 m&sup3; من الغاز) يفرغ أثناء توقف المضخة، فأُعيد حساب الحجم والجداول والأشكال والمواصفات. وجداول النتائج الآن مأخوذة من ذلك النموذج، مع خطوات إعادة إنتاجها في Bentley HAMMER.</div>
+<p>الخطأ يقع غالبًا في تحديد الحجم، وبهدوء. فقانون الغاز يجب أن يُحسب بالضغط المطلق، والوعاء يجب أن يُفحص بنموذج عابر قادر على إظهار انفصال العمود المائي، والأنبوب الواصل بين الوعاء والخط جزء من التصميم وليس قطعة تركيب. وفيما يلي سير العمل كاملًا على خط حديد مرن DN800 بطول 12 km، من حالة الأساس دون حماية إلى الإعداد في Bentley HAMMER. والإجابة على هذا الخط <strong>وعاء 20 m&sup3; يحمل 3.5 m&sup3; من الهواء</strong> خلف وصلة تفاضلية DN400، يحافظ على الخط كله عند <strong>+4.3 m</strong> أو أعلى، ويحدّ الضغط الأقصى عند <strong>119.2 m</strong> مقابل حدّ مسموح قدره 136 m.</p>
+
+<hr class="article-divider">
+<h2>1. كيف يعمل وعاء الحماية</h2>
+<p>وعاء الحماية وعاء ضغط مغلق، مملوء جزئيًا بالماء وجزئيًا بغاز مضغوط، ومتصل بالخط عند مجمّع الطرد في محطة الضخ. وفي وعاء الهواء فوق الماء الذي نحدّد حجمه هنا، يكون الغاز هواءً مضغوطًا ملامسًا للماء مباشرة، يُعوَّض بضاغط هواء ويُحفظ عند منسوب ماء محدّد بنظام تحكم في المنسوب [1]. وعند توقف المضخات:</p>
+<ul>
+  <li><strong>المرحلة 1. هبوط الضغط:</strong> تتوقف المضخات عن الضخ وتُغلق صمامات عدم الرجوع، لكن عمود الماء في الخط يواصل الحركة. فينخفض الضغط عند المجمّع، ويتمدّد الغاز، ويدفع الوعاء الماء إلى الخط، فيحافظ على الضغط بينما يتباطأ العمود.</li>
+  <li><strong>المرحلة 2. الارتداد:</strong> يتوقف العمود ثم يتدفق عائدًا نحو المحطة. فيعيد الماء العائد ملء الوعاء ويضغط الغاز، وتصل قمة الضغط حين يتوقف التدفق العكسي على وسادة الغاز.</li>
+</ul>
+<div class="callout">الوعاء <em>يحوّل</em> الجريان العابر ولا يزيله. فحدث المطرقة الحاد يصبح تذبذبًا بطيئًا لعمود الماء كله مقابل نابض غازي، ويجب أن يجري النموذج مدة كافية ليرى هذا التذبذب يعود إلى الوعاء (القسم 6).</div>
+
+<hr class="article-divider">
+<h2>2. المعادلات الحاكمة</h2>
+<p>علاقتان تحملان التصميم. الأولى قانون الغاز البوليتروبي، ويجب كتابته بالضغط <strong>المطلق</strong>، أي ضاغط مقيس من الفراغ لا من الضغط الجوي:</p>
+<div class="formula-box">
+  <div class="formula-main">H<sub>abs</sub> &middot; V<sup>n</sup> = H&#8320;<sub>,abs</sub> &middot; V&#8320;<sup>n</sup> = constant</div>
+  <div class="formula-sub"><span class="ltr">H<sub>abs</sub></span> = الضاغط النسبي عند الوعاء + 10.33 m &nbsp;|&nbsp; <span class="ltr">V</span> = حجم الغاز (m&sup3;) &nbsp;|&nbsp; <span class="ltr">n = 1.2</span>، بين السلوك متساوي الحرارة (1.0) والأديباتي (1.4) للغاز</div>
+</div>
+<div class="formula-box">
+  <div class="formula-main">Water delivered = V<sub>max</sub> &minus; V&#8320; = V&#8320; &middot; [ (H&#8320;<sub>,abs</sub> / H<sub>min,abs</sub>)<sup>1/n</sup> &minus; 1 ]</div>
+  <div class="formula-sub">لحجم معيّن من الماء يجب أن يدفعه الوعاء، تعطي هذه العلاقة حجم الغاز اللازم في الحالة المستقرة قبل أن ينخفض الضغط عند الوعاء إلى <span class="ltr">H<sub>min</sub></span>.</div>
+</div>
+<p>والعلاقة الثانية تصف عمود الماء الذي يغذّيه الوعاء. عامِل الخط عمودًا صلبًا (ماء غير قابل للانضغاط في أنبوب صلب)، فيخضع التدفق Q الخارج من وعاء عند المضخة للعلاقة:</p>
+<div class="formula-box">
+  <div class="formula-main">(L / gA) &middot; dQ/dt = H<sub>v</sub> &minus; H<sub>res</sub> &minus; R&middot;Q|Q| &nbsp;&nbsp;|&nbsp;&nbsp; dV/dt = Q</div>
+  <div class="formula-sub"><span class="ltr">L = 12,000 m</span> &nbsp;|&nbsp; <span class="ltr">A = 0.503 m&sup2;</span> &nbsp;|&nbsp; <span class="ltr">H<sub>v</sub></span> = الضاغط النسبي عند الوعاء من قانون الغاز &nbsp;|&nbsp; <span class="ltr">H<sub>res</sub> = 44.8 m</span> عند خزان الاستلام &nbsp;|&nbsp; <span class="ltr">R = 40.2 / 0.70&sup2; = 82.0 s&sup2;/m&#8309;</span> (احتكاك مستقر)</div>
+</div>
+<p>تشكّل العلاقتان معًا نموذج تذبذب كتلي: يتتبّع العمود وهو يتباطأ ويتوقف وينعكس مقابل النابض الغازي، ويعطي تقديرًا أوليًا سريعًا لحجم الغاز. لكنه لا يرى موجات الضغط على طول الخط، ولا الضغط بعيدًا عن الوعاء، ولا انفصال العمود عند ضغط البخار (وهي الأمور التي تحسم هل يعمل الوعاء)، فالتقدير نقطة بداية لا أكثر [2][3].</p>
+
+<hr class="article-divider">
+<h2>3. وصف المنظومة</h2>
+<div class="sim-box">
+  <div class="sim-header"><span class="sim-dot"></span>المنظومة المرجعية: مُدخلات التصميم</div>
+  <table>
+    <tr><th>المعامل</th><th>القيمة</th><th>ملاحظات</th></tr>
+    <tr><td>طول الخط</td><td>12,000 m</td><td>خط واحد، مقطع مستوٍ عند منسوب المرجع</td></tr>
+    <tr><td>قطر الأنبوب</td><td>DN 800 mm</td><td>حديد مرن، الفئة K9 [4]</td></tr>
+    <tr><td>تدفق التصميم</td><td>2,520 m&sup3;/h (0.70 m&sup3;/s)</td><td>كل مضخات التشغيل عاملة</td></tr>
+    <tr><td>سرعة التصميم</td><td>1.39 m/s</td><td>Q / A</td></tr>
+    <tr><td>سرعة الموجة</td><td>1,050 m/s</td><td>قيمة تصميمية معتمدة للمثال (القسم 9)</td></tr>
+    <tr><td>خط الضغط الهيدروليكي عند طرد المضخة</td><td>85.0 m</td><td>حالة مستقرة؛ 44.8 m عند خزان الاستلام</td></tr>
+    <tr><td>فئة ضغط الأنبوب</td><td>PN 16 (16 bar، نحو 163 m)</td><td>المسموح 136 m، معيار المشروع</td></tr>
+    <tr><td>أدنى ضغط مسموح</td><td>+3.0 m نسبي</td><td>في أي موضع على الخط؛ حدّ البخار &minus;9.8 m</td></tr>
+    <tr><td>أُسّ قانون الغاز (n)</td><td>1.2</td><td>قيمة تصميمية لهواء ملامس للماء (تقدير هندسي)؛ وفُحصت 1.0 و1.4 في القسم 8</td></tr>
+    <tr><td>زمن عودة الموجة 2L/a</td><td>22.9 s</td><td>24,000 / 1,050</td></tr>
+    <tr><td>ضاغط جوكوفسكي a&middot;v/g</td><td>149.1 m</td><td>إيقاف التدفق الكامل لحظيًا</td></tr>
+    <tr><td>حالة التحميل</td><td>توقف المضخة</td><td>كل المضخات معًا (انقطاع الكهرباء)</td></tr>
+  </table>
+</div>
+<p>لأن المقطع مستوٍ عند منسوب المرجع، فإن الضاغط وضاغط الضغط رقم واحد في هذا المثال كله؛ أمّا في مقطع حقيقي فاطرح منسوب الأنبوب من الضاغط قبل مقارنته بأيّ من الحدّين. والحدّان معياران لهذا المثال لا قاعدتان. فكثير من الملّاك يقبلون حدًّا أدنى تحت الضغط الجوي، عادةً نحو &minus;3&nbsp;m، حيث تناسبه الأنابيب والوصلات وصمامات الهواء؛ ويبيّن القسم 8 أثر ذلك على هذا الوعاء. وقبل اعتماد أي حدّ أدنى، تحقّق منه مقابل مواصفات المشروع، ومعايير المالك أو المرفق، وتصنيفات المصنّعين للأنابيب والوصلات والحشوات والصمامات وصمامات الهواء، واذكره مع مصدره في أساس التصميم. وفي المشروع تأتي هذه الحدود من معيار الأنبوب، ومتطلبات المالك، ومصطلحات ضغط التصميم في EN 805 الذي يعدّ المطرقة جزءًا من أقصى ضغط تصميمي [5]؛ ويناقش AWWA M11 الجمع نفسه بين ضغط التشغيل وضغط المطرقة في الخطوط الكبيرة [6].</p>
+<div class="callout"><strong>كيف أُنتجت الأرقام.</strong> كل نتيجة عابرة أدناه مأخوذة من نموذج بطريقة الخطوط المميِّزة [2] مع نموذج تجويف بخاري، ومُتحقَّق منها بنموذج تجويف غازي [7] وبرنامج ثانٍ مستقل: 120 مقطعًا، ومدة تشغيل 150 s، و<span class="ltr">n = 1.2</span>، وفواقد منفصلة للخروج والدخول على وصلة الوعاء، وإيقاف لحظي للمضخة خلف صمامات عدم رجوع مثالية. وحالة التحميل هذه متحفّظة لهبوط الضغط ولطلب الوعاء من الغاز، لكنها لا تشمل ارتطام صمام عدم الرجوع، والقصور الذاتي الحقيقي للمضخة يخفّف الهبوط الأول (انظر <a href="pump-inertia-flywheel-surge.html">القصور الذاتي للمضخة والحدّافة</a>). وهذه ليست مخرجات Bentley HAMMER: إنها مثال قابل لإعادة الإنتاج، والمشروع يحتاج إلى تحليله الخاص في HAMMER أو برنامج مكافئ على المقطع الحقيقي (القسم 9).</div>
+
+<hr class="article-divider">
+<h2>4. محاكاة الأساس: بلا حماية</h2>
+<p>قبل تحديد حجم أي جهاز حماية، شغّل <strong>الحالة غير المحمية</strong>: فهي تُظهر شدة الجريان العابر وموضع المشكلة على المقطع.</p>
+<div class="sim-box">
+  <div class="sim-header"><span class="sim-dot"></span>النموذج العابر: توقف المضخة دون حماية</div>
+  <table>
+    <tr><th>الموقع</th><th>الحالة المستقرة (m)</th><th>أقصى عابر (m)</th><th>أدنى عابر (m)</th><th>الحالة</th></tr>
+    <tr class="row-danger"><td>0 m: طرد المضخة</td><td>85.0</td><td>165&ndash;190</td><td>&minus;9.8 (بخار)</td><td><span class="badge badge-danger">مرفوض</span></td></tr>
+    <tr class="row-danger"><td>6,000 m: منتصف الخط</td><td>64.9</td><td>150&ndash;160</td><td>&minus;9.8 (بخار)</td><td><span class="badge badge-danger">مرفوض</span></td></tr>
+  </table>
+</div>
+<div class="danger-box">دون حماية ينخفض الضغط عند المضخة إلى ضغط البخار بمجرد توقف المضخات، ويستقر غلاف الضغط الأدنى عند ضغط البخار على كامل الـ 12 km تقريبًا: <strong>ينفصل العمود المائي</strong>. وحين تنهار التجاويف البخارية يبلغ الضغط عند المضخة <strong>165 إلى 190 m</strong>، فوق الحدّ المسموح 136 m، وعند تصنيف PN 16 (نحو 163 m) أو فوقه في نموذجي التجويف كليهما، ويتجاوز الضغط الأقصى 136 m على 11 km من الخط على الأقل.</div>
+<h3>لماذا يُعطى الضغط الأقصى مدىً</h3>
+<p>حين ينفصل العمود، تعتمد قمة الضغط عند التحامه على طريقة تمثيل التجويف: جيب بخار عند عقدة حسابية، أو محتوى غازي صغير موزّع [7]. وفي التشغيلات التي أُجريت لهذه المقالة ولسلسلة الحماية من المطرقة، يضع تمثيل التجويف الغازي قمم الانهيار بين 18 % أقل و10 % أعلى من تمثيل التجويف البخاري، ولذلك يعطي الجدول المدى بينهما. لا تصمّم خطًا ليتحمّل قمة انهيار، ولا تقرأ قمة انهيار واحدة من أي برنامج رقمًا دقيقًا. احمِ هبوط الضغط حتى لا ينفصل الخط أبدًا؛ فتعود النتائج ثابتة، وكل نتيجة محمية أدناه مذكورة بدقة 0.1 m.</p>
+<div class="chart-wrap"><canvas id="baselineChart"></canvas><p class="chart-note">شكل 1. توقف المضخة دون حماية: أغلفة ضاغط الضغط على طول الخط (نموذج بطريقة الخطوط المميِّزة؛ مقطع مستوٍ عند المرجع، فيتطابق الضاغط وضاغط الضغط). الشريط المظلّل يغطي الضغط الأقصى بين نموذجي التجويف البخاري والغازي؛ والأدنى عند ضغط البخار في كل مكان تقريبًا. وتقرّب التلميحات القيم المحكومة بالانهيار إلى أقرب 5 m.</p></div>
+
+<hr class="article-divider">
+<h2>5. تحديد حجم الوعاء: خطوة بخطوة</h2>
+
+<h3><span class="step-num">1</span>ضغط الغاز المستقر</h3>
+<p>الغاز في وعاء الهواء فوق الماء يكون عند ضغط الخط عند الوعاء. ومع وجود الوعاء على مجمّع طرد المضخات، وأخذ الأنبوب وسطح الماء في الوعاء عند منسوب المرجع بحيث يكون خط الضغط 85.0 m هو أيضًا ضاغط الضغط:</p>
+<div class="formula-box">
+  <div class="formula-main">P&#8320; = (85.0 + 10.33) / 10.20 = <strong>9.35 bar abs</strong></div>
+  <div class="formula-sub">ضاغط مطلق 95.33 m &nbsp;|&nbsp; 8.33 bar نسبي &nbsp;|&nbsp; 10.20 m ماء لكل bar</div>
+</div>
+<p>في هذا النوع من الأوعية لا يكون ضغط الغاز إعدادًا: فالضاغط يزوّد الهواء، ونظام التحكم يحفظ منسوب الماء، والضغط يتبع الخط. والمصمّم يختار <strong>حجم الغاز</strong>، الذي يُحفظ أثناء التشغيل بنقطة ضبط المنسوب. أمّا الشحن المسبق فيخصّ الأوعية ذات الكيس (bladder) والغشاء (diaphragm)، حيث يُحبس الغاز قبل أن يرى الوعاء ضغط الخط. انظر <a href="pre-charge-pressure.html">ضغط الشحن المسبق لوعاء الحماية</a> و<a href="surge-vessel-type-selection.html">وعاء بكيس أو بغشاء أو هواء فوق الماء</a>.</p>
+
+<h3><span class="step-num">2</span>حدود الضغط المسموحة</h3>
+<p><strong>H<sub>max</sub> = 136 m</strong> (الحدّ المسموح في المشروع على خط PN 16) &nbsp;|&nbsp; <strong>H<sub>min</sub> = +3.0 m نسبي</strong>. وكلاهما ضاغط ضغط، وكلاهما يُطبَّق في كل موضع على الخط لا عند الوعاء وحده: فكما يُظهر التكرار، يقع الحدّ الأدنى عادةً على بعد كيلومترات منه.</p>
+
+<h3><span class="step-num">3</span>التقدير الأول: العمود الصلب</h3>
+<p>كامِل زوج معادلات العمود الصلب من القسم 2، مع الاحتكاك، وابحث عن أصغر حجم غاز مستقر يُبقي الوعاء فوق +3.0 m. يعطي التكامل حجم الماء الذي يجب أن يدفعه الوعاء، 13.42 m&sup3;، ثم تحدّد نسبة التمدّد بالضغط المطلق حجم الغاز:</p>
+<div class="formula-box">
+  <div class="formula-main">(95.33 / 13.33)<sup>1/1.2</sup> = 5.152 &nbsp;&nbsp;&rarr;&nbsp;&nbsp; V&#8320; = 13.42 / (5.152 &minus; 1) = <strong>3.23 m&sup3;</strong>, expanding to 16.65 m&sup3;</div>
+  <div class="formula-sub">نسبة التمدّد <span class="ltr">V<sub>max</sub> / V&#8320; = 5.152</span> &nbsp;|&nbsp; الغلاف <span class="ltr">16.65 / 0.8 = <strong>20.8 m&sup3;</strong></span> مع احتياطي ماء 20 % عند أقصى تمدّد</div>
+</div>
+<p>جدول بيانات يُنجز هذا في دقائق ويخبرك هل تبحث عن 2 m&sup3; أم 20 m&sup3;؛ والأدلة المبسّطة المنشورة لأوعية الهواء على خطوط الضخ تؤدي الغرض نفسه [8]. لكن أيًّا منهما لا يخبرك أين يقع الحدّ الأدنى على الخط، ولا هل ينفصل العمود.</p>
+
+<h3><span class="step-num">4</span>التكرار العابر</h3>
+<p>الآن النموذج العابر. أولًا، بوصلة DN400 شبه خالية من الفواقد (K 0.5) ودون قيد على الغلاف، امسح حجم الغاز لترى ما يطلبه الخط نفسه:</p>
+<div class="sim-box">
+  <div class="sim-header"><span class="sim-dot"></span>النموذج العابر: مسح حجم الغاز، وصلة DN400 حرّة</div>
+  <table>
+    <tr><th>الغاز في الحالة المستقرة (m&sup3;)</th><th>الغلاف لاحتياطي 20 % (m&sup3;)</th><th>أدنى ضغط على الخط (m)</th><th>موضع الأدنى (km)</th><th>أقصى ضغط على الخط (m)</th><th>النتيجة</th></tr>
+    <tr class="row-danger"><td>1.5</td><td>14.4</td><td>&minus;6.8</td><td>6.0</td><td>143.7</td><td><span class="badge badge-danger">مرفوض</span></td></tr>
+    <tr class="row-danger"><td>2.0</td><td>15.8</td><td>&minus;3.2</td><td>5.4</td><td>131.8</td><td><span class="badge badge-danger">مرفوض</span></td></tr>
+    <tr class="row-danger"><td>2.5</td><td>17.2</td><td>&minus;0.1</td><td>5.0</td><td>131.2</td><td><span class="badge badge-danger">مرفوض</span></td></tr>
+    <tr class="row-warn"><td>3.08</td><td>19.1</td><td>+3.0</td><td>4.6</td><td>130.9</td><td><span class="badge badge-warning">على الحدّ</span></td></tr>
+    <tr class="row-success"><td>3.5</td><td>20.4</td><td>+4.5</td><td>1.4</td><td>127.5</td><td><span class="badge badge-success">مقبول</span></td></tr>
+    <tr class="row-success"><td>4.0</td><td>21.9</td><td>+5.8</td><td>0.7</td><td>121.4</td><td><span class="badge badge-success">مقبول</span></td></tr>
+  </table>
+</div>
+<p>يحتاج الخط إلى <strong>3.08 m&sup3; من الغاز</strong> عند خط الضغط المستقر، تتمدّد إلى 15.30 m&sup3;: أي غلاف 19.1 m&sup3; مع احتياطي ماء 20 %. ومع غاز قليل يقع الحدّ الأدنى على بعد 5 إلى 6 km، في منتصف الخط؛ ولا يعود نحو المحطة إلا مع غاز وافر. اقرأ الحدّ الأدنى من المقطع كله، ولا تقرأه أبدًا من عقدة الوعاء وحدها.</p>
+<p>ثم يُثبَّت الغلاف عند رقم مدوّر 20 m&sup3;، وتُجعل الوصلة تفاضلية (خروج K 2، دخول K 10 على DN400، للأسباب المذكورة في القسم 7)، ويُكرَّر حجم الغاز مجددًا:</p>
+<div class="sim-box">
+  <div class="sim-header"><span class="sim-dot"></span>النموذج العابر: غلاف 20 m&sup3;، وصلة DN400 تفاضلية</div>
+  <table>
+    <tr><th>التشغيل</th><th>الغاز (m&sup3;)</th><th>أدنى ضغط على الخط (m)</th><th>أقصى ضغط على الخط (m)</th><th>أكبر حجم غاز (m&sup3;)</th><th>النتيجة</th></tr>
+    <tr class="row-danger"><td>التشغيل 1</td><td>2.0</td><td>&minus;3.8</td><td>126.4</td><td>12.53</td><td><span class="badge badge-danger">مرفوض</span></td></tr>
+    <tr class="row-danger"><td>التشغيل 2</td><td>2.5</td><td>&minus;0.7</td><td>124.3</td><td>13.65</td><td><span class="badge badge-danger">مرفوض</span></td></tr>
+    <tr class="row-danger"><td>التشغيل 3</td><td>3.0</td><td>+1.9</td><td>123.5</td><td>14.91</td><td><span class="badge badge-danger">مرفوض</span></td></tr>
+    <tr class="row-success"><td>التشغيل 4 (المختار)</td><td>3.5</td><td>+4.3</td><td>119.2</td><td>16.17</td><td><span class="badge badge-success">مقبول &#10003;</span></td></tr>
+    <tr><td>التشغيل 4، وصلة حرّة</td><td>3.5</td><td>+4.5</td><td>127.5</td><td>16.36</td><td><span class="badge badge-info">مقبول</span></td></tr>
+  </table>
+</div>
+<p>اخترت <strong>التشغيل 4: 3.5 m&sup3; من الغاز في غلاف 20 m&sup3;</strong>. فهو يتجاوز +3.0 m بفارق 1.3 m (والتشغيل 3 يقصر عنه بـ 1.1 m)، ويبقى نحو 17 m تحت الحدّ المسموح. ونقطة الضبط ليس لها مجال واسع في أيّ الاتجاهين. فتحت نحو 3.22 m&sup3; من الغاز ينخفض الخط دون +3.0 m. وزيادة الغاز تحسّن الضغوط لكنها تستهلك احتياطي الماء، حتى يملأ الغاز عند نحو 5.2 m&sup3; كامل الـ 20 m&sup3; عند أقصى تمدّد. والالتزام باحتياطي 20 % في القسم 7.4 يحدّ الغاز عند نحو 3.43 m&sup3; (واحتياطي 15 % عند نحو 3.85 m&sup3;)، فتقع 3.5 m&sup3; أصلًا بعد خط الـ 20 % بقليل، ويجب تحديد نطاق التحكم في المنسوب بأعشار المتر المكعب.</p>
+<div class="callout"><strong>التقدير والنموذج متفقان هنا، جزئيًا بالمصادفة.</strong> حجما الغاز متقاربان في حدود 5 % (3.23 m&sup3; من العمود الصلب، و3.08 m&sup3; من النموذج بالوصلة الحرّة)، لكن العمود الصلب يسحب ماءً أكثر بنحو 10 % (13.42 مقابل 12.22 m&sup3;). وهو أيضًا يحفظ +3.0 m عند الوعاء، بينما يبلغ النموذج +3.0 m على بعد 4.6 km مع +3.6 m عند الوعاء. وعلى خط فيه نقاط مرتفعة، أو حين ينفصل أي جزء منه، لا يقول العمود الصلب شيئًا: النموذج العابر هو الحَكَم.</div>
+
+<hr class="article-divider">
+<h2>6. النتائج النهائية: وعاء 20 m&sup3; فيه 3.5 m&sup3; من الغاز</h2>
+<div class="sim-box">
+  <div class="sim-header"><span class="sim-dot"></span>النموذج العابر: توقف المضخة مع الحماية (غلاف 20 m&sup3;، غاز 3.5 m&sup3;)</div>
+  <table>
+    <tr><th>الموقع</th><th>الحالة المستقرة (m)</th><th>أقصى عابر (m)</th><th>أدنى عابر (m)</th><th>الحالة</th></tr>
+    <tr class="row-success"><td>0 m: طرد المضخة</td><td>85.0</td><td>119.2</td><td>+4.9</td><td><span class="badge badge-success">سليم &#10003;</span></td></tr>
+    <tr class="row-success"><td>4,300 m: أدنى ضغط على الخط</td><td>70.6</td><td>98.9</td><td>+4.3</td><td><span class="badge badge-success">سليم &#10003;</span></td></tr>
+    <tr class="row-success"><td>6,000 m: منتصف الخط</td><td>64.9</td><td>87.1</td><td>+4.9</td><td><span class="badge badge-success">سليم &#10003;</span></td></tr>
+  </table>
+</div>
+<p>أثناء التوقف يتراوح حجم الغاز من <strong>2.71 m&sup3;</strong> عند القمة إلى <strong>16.17 m&sup3;</strong> عند أقصى تمدّد، تاركًا <strong>3.83 m&sup3; من الماء (19 % من الغلاف)</strong> في الوعاء في أدنى حالاته. ولا يحدث انفصال للعمود المائي في أي موضع على الخط، فهذه النتائج ثابتة بدقة 0.1 m.</p>
+<div class="formula-box">
+  <div class="formula-main">95.33 &times; (3.5 / 16.17)<sup>1.2</sup> &minus; 10.33 = +4.9 m &nbsp;&nbsp;|&nbsp;&nbsp; 95.33 &times; (3.5 / 2.71)<sup>1.2</sup> &minus; 10.33 = 119.3 m</div>
+  <div class="formula-sub">فحص قانون الغاز مقابل النموذج: أدنى +4.9 m وأقصى 119.2 m عند الوعاء. وإذا فشل نموذج في فحص كهذا، فاشكّ في بيانات الوعاء قبل الوثوق بالغلاف.</div>
+</div>
+<div class="chart-wrap">
+  <div class="sv-ctl"><label for="cmpSel">المدى الرأسي </label><select id="cmpSel"><option value="full">كامل: من &minus;20 إلى 200 m</option><option value="min">تفصيل الحدّ الأدنى: من &minus;12 إلى 20 m</option></select></div>
+  <canvas id="comparisonChart"></canvas>
+  <p class="chart-note">شكل 2: أغلفة ضاغط الضغط على طول الخط، دون حماية (نموذج التجويف البخاري) ومع وعاء 20 m&sup3; فيه 3.5 m&sup3; من الغاز ووصلة DN400 تفاضلية (نموذج بطريقة الخطوط المميِّزة). بدّل إلى تفصيل الحدّ الأدنى لقراءة الحدّ الأدنى المحمي مقابل +3.0 m.</p>
+</div>
+<p>يُظهر الشكل 3 لماذا تهمّ مدة التشغيل. فمع وجود الوعاء يبقى الضغط عند المضخة تحت قيمته المستقرة طوال أول 90 s، وتصل القمة 119.2 m بعد نحو 100 s من التوقف، في الارتداد؛ وتشغيل يتوقف عند 60 s لن يراها أبدًا. بدّل إلى أحجام الغاز الأصغر لترى هبوط الضغط يتعمّق والقمة تأتي أبكر وأعلى؛ وتعرض القراءة أدنى ضغط على الخط وموضعه.</p>
+<div class="chart-wrap">
+  <div class="sv-ctl"><label for="timeSel">المنحنى المحمي </label><select id="timeSel"><option value="3.5">التشغيل 4: غاز 3.5 m&sup3; (التصميم المختار)</option><option value="3.0">التشغيل 3: غاز 3.0 m&sup3;</option><option value="2.5">التشغيل 2: غاز 2.5 m&sup3;</option><option value="2.0">التشغيل 1: غاز 2.0 m&sup3;</option></select> <span id="timeRead" class="sv-read">أدنى ضغط على الخط +4.3 m عند 4.3 km &middot; عند المضخة +4.9 m &middot; الأقصى 119.2 m &middot; أكبر حجم غاز 16.17 m&sup3; &middot; <span class="badge badge-success">مقبول</span></span></div>
+  <canvas id="timeChart"></canvas>
+  <p class="chart-note">شكل 3: ضاغط الضغط عند طرد المضخة بعد التوقف، دون حماية ومع الوعاء (نموذج بطريقة الخطوط المميِّزة، تشغيل 150 s)؛ وحجم الغاز على المحور الأيمن للتصميم المختار. المنحنى غير المحمي من نموذج التجويف البخاري: قممه قمم انهيار وإرشادية فقط، 165 إلى 190 m عند المضخة بين نموذجي التجويف.</p>
+</div>
+
+<hr class="article-divider">
+<h2>7. معاملات تصميم حرجة كثيرًا ما تُغفَل</h2>
+
+<h3>7.1 ضغط الغاز والوحدات المطلقة</h3>
+<p>قانون الغاز لا يعمل إلا بالضغط المطلق. خذ حجم الماء الذي يطلبه الخط من الوعاء في حالة الوصلة الحرّة (<span class="ltr">15.30 &minus; 3.08 = 12.22 m&sup3;</span>) واحسب عكسيًا حجم الغاز المستقر بالمعادلة الثانية من القسم 2، مرة بالطريقة الصحيحة ومرة بالضاغط النسبي:</p>
+<div class="sim-box">
+  <div class="sim-header"><span class="sim-dot"></span>فحص بصيغة مغلقة: الغاز اللازم لدفع 12.22 m&sup3; من الماء</div>
+  <table>
+    <tr><th>الضاغط المستخدم</th><th>نسبة التمدّد (H&#8320; / H<sub>min</sub>)<sup>1/n</sup></th><th>الغاز في الحالة المستقرة (m&sup3;)</th></tr>
+    <tr class="row-success"><td>مطلق: 95.33 / 13.33 m</td><td>5.152</td><td>2.94</td></tr>
+    <tr class="row-danger"><td>نسبي: 85.0 / 3.0 m</td><td>16.23</td><td>0.80: أصغر من اللازم 3.7 مرة</td></tr>
+  </table>
+</div>
+<p>بالضاغط النسبي تخرج نسبة التمدّد أكبر من ثلاثة أضعاف قيمتها، فيبدو كل متر مكعب من الغاز قادرًا على دفع ماء أكثر بكثير مما يستطيع، ويخرج الوعاء أصغر من اللازم 3.7 مرة. والصيغة المغلقة المطلقة تعطي 2.94 m&sup3; مقابل 3.08 m&sup3; من النموذج لأن النموذج يبلغ +3.0 m على الخط بعيدًا عن الوعاء؛ أمّا عند الوعاء فأدنى قيمة نحو +3.6 m.</p>
+<div class="warning-box">استخدم ضاغط الضغط عند الوعاء (خط الضغط الهيدروليكي ناقص منسوب سطح الماء في الوعاء) مضافًا إليه 10.33 m للضاغط المطلق، وتحقّق من وحدة كل حقل ضغط تُدخله أو تقرؤه: نسبي أم مطلق، بالأمتار أم بالبار. فالوعاء المحسوب بالضاغط النسبي يبدو معقولًا تمامًا على الورق.</div>
+
+<h3>7.2 قطر الأنبوب الواصل</h3>
+<p>يجب أن تمرّر الوصلة تدفق خروج الوعاء في اللحظة التي يحتاجه فيها هبوط الضغط. مع إبقاء القطع نفسها (K 2 للخروج، K 10 للدخول) والغاز نفسه 3.5 m&sup3;، يتغيّر القطر وحده:</p>
+<div class="sim-box">
+  <div class="sim-header"><span class="sim-dot"></span>النموذج العابر: قطر الوصلة، غلاف 20 m&sup3;، غاز 3.5 m&sup3;</div>
+  <table>
+    <tr><th>الوصلة</th><th>أدنى ضغط على الخط (m)</th><th>أقصى ضغط على الخط (m)</th><th>أكبر حجم غاز (m&sup3;)</th><th>النتيجة</th></tr>
+    <tr class="row-success"><td>DN400</td><td>+4.3</td><td>119.2</td><td>16.17</td><td><span class="badge badge-success">مقبول</span></td></tr>
+    <tr class="row-danger"><td>DN300</td><td>+2.5</td><td>104.6</td><td>15.69</td><td><span class="badge badge-danger">مرفوض (الحدّ الأدنى)</span></td></tr>
+    <tr class="row-danger"><td>DN250</td><td>&minus;0.3</td><td>89.7</td><td>14.99</td><td><span class="badge badge-danger">مرفوض (الحدّ الأدنى)</span></td></tr>
+  </table>
+</div>
+<p>عند تدفق معيّن يتناسب فاقد الضاغط عبر القطع نفسها مع <span class="ltr">(400/D)<sup>4</sup></span>: 3.2 مرة عند DN300، و6.6 مرة عند DN250. فيخرج ماء أقل، ويتعمّق هبوط الضغط، ويفشل الحدّ الأدنى، بينما <em>يتحسّن</em> الحدّ الأقصى لأن الفاقد نفسه يكبح الارتداد. وهذا هو الفخ: إذا حُكم على التصميم بالحدّ الأقصى وحده، بدا DN250 التصميم الأفضل. والقواعد التقريبية التي تجعل الوصلة نسبة ثابتة من الخط (DN250 على هذا الخط DN800) لا تصمد أمام الفحص. حدّد قطر الوصلة من النموذج العابر، وبالحدّ الأدنى أولًا.</p>
+
+<h3>7.3 الفتحة التفاضلية</h3>
+<p>تستطيع الوصلة أداء المهمّتين إذا اختلف فاقدها باختلاف الاتجاه: خروج حرّ ليدعم الوعاء هبوط الضغط، ودخول مخنوق ليُكبح الارتداد. وفي هذا الوعاء، تخفض وصلة DN400 بـ K &asymp; 2 للخروج وK &asymp; 10 للدخول الحدّ الأقصى من <strong>127.5 m</strong> بالوصلة الحرّة إلى <strong>119.2 m</strong>، بينما لا يكاد الحدّ الأدنى يتحرّك (من +4.5 m إلى +4.3 m). والتقييد نفسه في الاتجاهين يخفض الحدّ الأقصى أكثر، إلى 103.1 m مع K 25، لكنه يخنق الخروج أيضًا ويهبط بالخط إلى &minus;4.5 m. وعمليًا يكون الخنق لوح فتحة (orifice plate) يتجاوزه تدفق الخروج؛ ووفق صيغة إيدلتشيك لفتحة رقيقة حادّة الحافة [9]، فإن لوحًا يضيف K 8 إلى قطع K 2 على DN400 يكون قطر فتحته نحو 254 mm. انظر <a href="surge-vessel-differential-orifice.html">الفتحة التفاضلية: تفريغ حرّ وإعادة ملء بطيئة</a>.</p>
+
+<h3>7.4 أدنى احتياطي ماء</h3>
+<p>عند أقصى تمدّد يجب أن يبقى في الوعاء ماء، وإلّا دخل الهواء إلى الخط، والهواء في خط نقل مضغوط مشكلة قائمة بذاتها مهما كانت أحجام صمامات الهواء على الخط [10]. وفي ممارستي أحدّد الحجم بحيث يبقى نحو 20 % من الغلاف ماءً عند أقصى تمدّد؛ وهذا تقدير هندسي لا اشتراط في كود. ويترك هذا التصميم 3.83 m&sup3;، أي 19 % من الغلاف، عند <span class="ltr">n = 1.2</span>. وأقبل ذلك لأن حالة التحميل إيقاف لحظي للمضخة، وهو في تقديري يسحب من الوعاء أكثر من تباطؤ المضخة الحقيقي. لكنه ليس هامشًا مريحًا: فعند <span class="ltr">n = 1.0</span> تترك نقطة الضبط نفسها 2.25 m&sup3; فقط (11 %)، كما يُظهر القسم 8.</p>
+<p>والاحتياطي يحدّ أيضًا نقطة ضبط الغاز. ففي الغلاف نفسه 20 m&sup3;، يترك 4.5 m&sup3; من الغاز 1.52 m&sup3; فقط من الماء عند أقصى تمدّد، ومع 6.0 m&sup3; يفرغ الوعاء أثناء التوقف وينخفض الخط إلى ضغط البخار. اضبط إنذار المنسوب المنخفض والإيقاف بحيث لا يُترك الوعاء في الخدمة بماء أقل مما يسحبه توقف التصميم؛ وانظر <a href="air-admission-networks.html">دخول الهواء في شبكات النقل</a> لما يفعله الهواء حين يدخل الخط.</p>
+
+<h3>7.5 موقع الوعاء</h3>
+<p>يعمل الوعاء على التدفق الخارج من المضخات، فمكانه على مجمّع الطرد، بعد صمامات عدم الرجوع للمضخات، وأقرب ما يسمح به التخطيط إلى المضخات: وفي ممارستي داخل المحطة أو بجوارها مباشرة. وعلى هذا الخط المستوي لا يتغيّر ضاغط الضغط المستقر، ومعه ضغط الغاز، إلا قليلًا على مسافة قصيرة (84.8 m على بعد 50 m من بداية الخط، و83.3 m على بعد 500 m)، لكن أي طول من الخط بين المضخات والوعاء يغيّر الإجابة. انمذج الوعاء حيث سيُوصَل فعلًا، وعند منسوبه الحقيقي.</p>
+
+<hr class="article-divider">
+<h2>8. تحليل الحساسية</h2>
+<p>إلى أي حدّ يتغيّر الوعاء حين تتغيّر المُدخلات؟ كل حالة تكرّر تحديد الحجم بالوصلة الحرّة في الخطوة 4 (الغاز اللازم لـ +3.0 m في أي موضع على الخط، والغلاف مع احتياطي ماء 20 %)، مع تغيير مُدخل واحد في كل مرة. والحالة الأساسية 3.08 m&sup3; من الغاز في غلاف 19.1 m&sup3;.</p>
+<div class="sim-box">
+  <div class="sim-header"><span class="sim-dot"></span>النموذج العابر: الوعاء المطلوب، تغيير واحد في كل مرة</div>
+  <table>
+    <tr><th>التغيير عن الحالة الأساسية</th><th>الغاز (m&sup3;)</th><th>الغلاف (m&sup3;)</th><th>التغيّر في الغلاف</th><th>الحساسية</th></tr>
+    <tr><td>الحالة الأساسية</td><td>3.08</td><td>19.1</td><td>–</td><td>–</td></tr>
+    <tr><td>معيار الحدّ الأدنى +5.0 m (أشدّ)</td><td>3.68</td><td>21.0</td><td>+10 %</td><td><span class="badge badge-warning">متوسطة</span></td></tr>
+    <tr><td>معيار الحدّ الأدنى +1.0 m (أخفّ)</td><td>2.70</td><td>17.8</td><td>&minus;7 %</td><td><span class="badge badge-warning">متوسطة</span></td></tr>
+    <tr><td>معيار الحدّ الأدنى &minus;3.0 m (تحت الضغط الجوي، ممارسة شائعة)</td><td>2.03</td><td>15.9</td><td>&minus;17 %</td><td><span class="badge badge-danger">عالية</span></td></tr>
+    <tr><td>مضاعفة الخط إلى 24 km (التدفق وضاغطا الطرفين كما هما)</td><td>6.16</td><td>38.2</td><td>+100 %</td><td><span class="badge badge-danger">عالية</span></td></tr>
+    <tr><td>سرعة موجة 700 m/s</td><td>3.19</td><td>19.1</td><td>0 %</td><td><span class="badge badge-info">منخفضة</span></td></tr>
+    <tr><td>سرعة موجة 450 m/s (أنابيب من نوع GRP)</td><td>1.99</td><td>12.7</td><td>&minus;34 %</td><td><span class="badge badge-danger">عالية</span></td></tr>
+    <tr><td>سرعة موجة 300 m/s (أنابيب من نوع PE)</td><td>لا شيء</td><td>لا شيء</td><td>لا حاجة لوعاء لهذا المعيار</td><td><span class="badge badge-danger">عالية</span></td></tr>
+    <tr><td>أُسّ قانون الغاز n = 1.0</td><td>2.22</td><td>18.1</td><td>&minus;5 %</td><td><span class="badge badge-warning">متوسطة</span></td></tr>
+    <tr><td>أُسّ قانون الغاز n = 1.4</td><td>4.06</td><td>20.5</td><td>+7 %</td><td><span class="badge badge-warning">متوسطة</span></td></tr>
+    <tr><td>وصلة DN250، بمعامل الفاقد نفسه (K 0.5)</td><td>3.33</td><td>19.5</td><td>+2 %</td><td><span class="badge badge-info">منخفضة</span></td></tr>
+    <tr><td>وصلة DN400 تفاضلية، 1:5</td><td>3.22</td><td>19.3</td><td>+1 %</td><td><span class="badge badge-info">منخفضة</span></td></tr>
+  </table>
+</div>
+<ul>
+  <li><strong>الطول هو المسيطر.</strong> عمود بضعف الطول، عند التدفق نفسه وضاغطي الطرفين نفسيهما، يضاعف الغلاف؛ ومعيار الحدّ الأدنى يغيّره بين &minus;7 % و+10 % بين +1.0 m و+5.0 m، وبـ &minus;17 % عند &minus;3.0 m، وهو معيار شائع تحت الضغط الجوي. ومع &minus;3.0 m يجري الخط تحت الضغط الجوي في مواضع، فيجب أن تناسب ذلك الأنابيب ووصلاتها وأي صمامات هواء عليها؛ فتحقّق منه مقابل مواصفات المشروع ومعايير المالك وتصنيفات التفريغ لدى المصنّعين قبل استخدامه. ومكان هذا الاختيار أساس التصميم لا حساب الحجم (انظر <a href="surge-model-time-step-convergence.html">أيّ حدّ أدنى للتصميم</a>).</li>
+  <li><strong>سرعة الموجة لا تهمّ إلا حين تغيّر هبوط الضغط.</strong> عند 700 m/s لا يكاد الوعاء يتغيّر (3.19 m&sup3; من الغاز، والغلاف نفسه 19.1 m&sup3;): فهو يعمل ضد التذبذب الكتلي لا ضد موجة المطرقة. وعند 450 m/s يصغر الوعاء بالثلث؛ وعند 300 m/s يبقى الخط غير المحمي عند +5.0 m أو أعلى ولا حاجة إلى وعاء لمعيار الحدّ الأدنى، وإن كان ارتفاع الضغط لا يزال يحتاج إلى فحص. انظر <a href="wave-speed-surge-analysis.html">سرعة الموجة: الرقم الذي يحدّد المطرقة</a>.</li>
+  <li><strong>أُسّ قانون الغاز هو أرقّ نقطة في هذا التصميم.</strong> يتغيّر الغلاف المطلوب بين &minus;5 % و+7 % فقط بين <span class="ltr">n = 1.0</span> و1.4، لكن عند فحص الطرفين يعطي وعاء 20 m&sup3; فيه 3.5 m&sup3; من الغاز حدًّا أدنى على الخط قدره <strong>+0.3 m فقط عند <span class="ltr">n = 1.4</span></strong>، تحت معيار +3.0 m؛ وعند <span class="ltr">n = 1.0</span> يتمدّد غازه إلى 17.75 m&sup3; ويترك <strong>2.25 m&sup3; من الماء (11 %)</strong>. فالتصميم إذن يعتمد على <span class="ltr">n = 1.2</span> أُسًّا تصميميًا، وهذا تقدير هندسي لا خاصية من خواص الهواء. وإذا أراد المالك تغطية الطرفين، فيجب رفع نقطة الضبط إلى نحو 4.2 m&sup3; من الغاز لتحقيق +3.0 m عند <span class="ltr">n = 1.4</span>؛ وعند <span class="ltr">n = 1.0</span> يتمدّد هذا الغاز إلى نحو 19.3 m&sup3;، فيحتاج احتياطي 20 % إلى غلاف نحو 24 m&sup3;.</li>
+</ul>
+
+<hr class="article-divider">
+<h2>9. الإعداد في Bentley HAMMER</h2>
+<p>الأشكال أعلاه من نموذج عابر مستقل لا من HAMMER؛ وهذه طريقة إعادة إنتاج التصميم في Bentley HAMMER [11]. أسماء الحقول تختلف قليلًا بين إصدارات HAMMER، أمّا غرض كل خطوة فلا يختلف. ولسير العمل الأشمل انظر <a href="hammer-transient-simulation-workflow-ar.html">حساب محاكاة الجريان العابر في HAMMER</a> و<a href="hammer-transient-tips.html">نصائح للحصول على نتائج عابرة ذات معنى</a>.</p>
+<ol>
+  <li><strong>ابنِ الحالة المستقرة وافحصها.</strong> Pump وPipe وReservoir على المقطع الحقيقي. ولإعادة إنتاج هذا المثال أدخل القيمة المعتمدة 1,050 m/s في حقل سرعة الموجة لكل Pipe. أمّا في المشروع فاستخدم Wave Speed Calculator (مادة الأنبوب، وسماكة الجدار، ومعامل يونغ، ونسبة بواسون، وحالة التثبيت)؛ ولأنبوب DN800 K9 يعطي نحو 1,080 إلى 1,117 m/s حسب التثبيت. وتأكّد من 85.0 m عند الطرد و44.8 m عند خزان الاستلام قبل أي تشغيل عابر.</li>
+  <li><strong>عرّف توقف المضخة.</strong> أوقف كل المضخات عند الزمن صفر، مع صمام عدم الرجوع على كل مضخة. الأرقام هنا لإيقاف لحظي؛ فكرّر بالقصور الذاتي الحقيقي للمضخة والمحرّك وبإغلاق صمام عدم الرجوع.</li>
+  <li><strong>اضبط خيارات التشغيل العابر.</strong> مدة تشغيل 150 s على الأقل على هذا الخط (القمة عند الوعاء تصل بعد نحو 100 s من التوقف)، وأطول على خط أطول؛ والخطوة الزمنية المحسوبة؛ وسماحية صغيرة لتعديل سرعة الموجة؛ وتفعيل ضغط البخار وانفصال العمود المائي؛ وطريقة احتكاك واحدة في كل النموذج.</li>
+  <li><strong>شغّل الحالة غير المحمية</strong> واقرأ الأغلفة. وإذا بلغ الخط ضغط البخار، فاقرأ حدّه الأقصى مدىً (القسم 4).</li>
+  <li><strong>أضف Hydropneumatic Tank</strong> عند عقدة الطرد، بعد صمامات عدم الرجوع للمضخات، وعند منسوبه الحقيقي. اترك خيار الكيس (<span class="ltr">&ldquo;has bladder&rdquo;</span>) معطّلًا لوعاء الهواء فوق الماء؛ فضغط الغاز المسبق يخصّ ذلك الخيار.</li>
+  <li><strong>أدخل بيانات الوعاء.</strong> حجم الخزان 20 m&sup3;، وحجم الغاز الابتدائي 3.5 m&sup3; عند خط الضغط المستقر، وأُسّ قانون الغاز 1.2، ثم كرّر التشغيل عند 1.0 و1.4 (القسم 8). وعند التكرار من البداية، ابدأ حجم الغاز الابتدائي من تقدير العمود الصلب.</li>
+  <li><strong>صِف الوصلة.</strong> قطر فتحة الدخول 400 mm (القطر الذي تشير إليه المعاملات)، ومعامل الفاقد الثانوي 2 للخروج، ونسبة الفواقد 5 بحيث يحمل الدخول K 10. شغّل النسبة 1 والنسبة 5 مرة لكلٍّ منهما: يجب أن تخفض النسبة الحدّ الأقصى وتترك الحدّ الأدنى كما هو؛ وإذا تحرّك الحدّ الأدنى، فهي تعمل بالاتجاه المعاكس.</li>
+  <li><strong>اقرأ الأغلفة.</strong> في Transient Results Viewer ارسم المقطع (المسار) مع غلافي الضاغط الأقصى والأدنى ومنسوب الأنبوب. الحدود تُطبَّق على ضاغط الضغط، فافحص الضاغط ناقص المنسوب مقابل 136 m و+3.0 m، وابحث عن البخار حيثما انخفض الضاغط الأدنى إلى نحو 9.8 m تحت الأنبوب؛ ولا يمكن قراءة أغلفة الضاغط مباشرة مقابل الحدود إلا على خط مستوٍ عند المرجع، كهذا المثال. وحدّد موضع الحدّ الأدنى: هنا على بعد 4.3 km، لا عند الوعاء.</li>
+  <li><strong>اقرأ التواريخ الزمنية</strong> عند الخزان: الضاغط وحجم الغاز والتدفق. وكرّر فحص قانون الغاز في القسم 6 على القمة وعلى القاع.</li>
+  <li><strong>كرّر وافحص.</strong> كرّر حجم الغاز، ونسبة الفواقد إن كان الحدّ الأقصى هو المشكلة، حتى يتحقّق الحدّان بهامش؛ وشغّل حجم غاز على جانبي نقطة الضبط، لأن التحكم في المنسوب لن يحفظها بالضبط؛ وتأكّد أن أكبر حجم غاز يبقى تحت حجم الخزان مع بقاء احتياطي الماء: 16.17 من 20 m&sup3; هنا. وإذا أظهرت تجربة بخارًا في أي موضع، فعالج هبوط الضغط بدل الجدال حول القمة.</li>
+</ol>
+
+<hr class="article-divider">
+<h2>10. المواصفات النهائية للوعاء</h2>
+<div class="sim-box">
+  <div class="sim-header"><span class="sim-dot"></span>وعاء الحماية: مواصفات التصميم النهائية</div>
+  <table>
+    <tr><th>المعامل</th><th>القيمة</th></tr>
+    <tr><td>نوع الوعاء</td><td>هواء فوق الماء (هواء مضغوط ملامس للماء)</td></tr>
+    <tr><td>الحجم الكلي للوعاء</td><td><strong>20 m&sup3;</strong></td></tr>
+    <tr><td>حجم الغاز الابتدائي (V&#8320;)</td><td><strong>3.5 m&sup3;</strong> (17.5 % من الغلاف) عند خط الضغط المستقر؛ نطاق تحكم ضيّق في المنسوب: تحت نحو 3.22 m&sup3; ينخفض أدنى ضغط على الخط دون +3.0 m، وزيادة الغاز تستهلك احتياطي الماء</td></tr>
+    <tr><td>ضغط الغاز في الحالة المستقرة</td><td>9.35 bar abs (8.33 bar نسبي): يتبع الخط؛ ليس إعدادًا</td></tr>
+    <tr><td>أُسّ قانون الغاز (التصميمي)</td><td><span class="ltr">n = 1.2</span>، تقدير هندسي؛ وعند <span class="ltr">n = 1.4</span> ينخفض أدنى ضغط على الخط إلى +0.3 m (القسم 8)</td></tr>
+    <tr><td>حجم الغاز في توقف التصميم</td><td>من 2.71 m&sup3; إلى 16.17 m&sup3;</td></tr>
+    <tr><td>الماء المتبقي عند أقصى تمدّد</td><td>3.83 m&sup3; (19 % من الغلاف) عند <span class="ltr">n = 1.2</span>؛ و2.25 m&sup3; (11 %) عند <span class="ltr">n = 1.0</span></td></tr>
+    <tr><td>أقصى ضغط عابر عند الوعاء</td><td>119.2 m (11.7 bar نسبي)</td></tr>
+    <tr><td>غلاف الخط، توقف التصميم</td><td>أدنى +4.3 m عند 4.3 km؛ وأقصى 119.2 m عند الوعاء</td></tr>
+    <tr><td>تزويد الغاز</td><td>هواء مضغوط، مع ضاغط وتحكم آلي في المنسوب؛ والنيتروجين فقط إذا اشترطه المالك (تقدير هندسي)</td></tr>
+    <tr><td>الوصلة</td><td>DN400 تفاضلية: خروج K &asymp; 2، دخول K &asymp; 10 (لوح فتحة يتجاوزه الخروج، قطر الفتحة &asymp; 254 mm وفق صيغة إيدلتشيك)</td></tr>
+    <tr><td>أجهزة قياس المنسوب</td><td>إنذار وإيقاف للمنسوب المنخفض مضبوطان بحيث لا يُمسّ احتياطي ماء التصميم أثناء التشغيل</td></tr>
+    <tr><td>ضغط تصميم الوعاء</td><td>يُحدَّد وفق كود أوعية الضغط المعتمد فوق أقصى ضغط عابر عند الوعاء [12]</td></tr>
+    <tr><td>الموقع</td><td>مجمّع طرد محطة الضخ، بعد صمامات عدم الرجوع للمضخات، وقريبًا من المضخات</td></tr>
+  </table>
+</div>
+
+<hr class="article-divider">
+<h2>11. الخلاصة وقائمة التحقق للتصميم</h2>
+<p>على هذا الخط DN800 بطول 12 km ينفصل العمود في الخط غير المحمي على طوله كله تقريبًا، بقمم انهيار من 165 إلى 190 m. والتصميم الذي يحقّق الحدّين عند الأُسّ التصميمي <span class="ltr">n = 1.2</span> هو <strong>وعاء 20 m&sup3; فيه 3.5 m&sup3; من الهواء</strong> خلف وصلة DN400 تفاضلية، يحفظ الخط بين <strong>+4.3 m</strong> و<strong>119.2 m</strong>. وهامشاه على أُسّ قانون الغاز وعلى احتياطي الماء رقيقان، وينبغي أن يعرف المالك ذلك قبل طلب الوعاء. وفي مشروعك:</p>
+<ul>
+  <li>شغّل توقف المضخة غير المحمي أولًا، مع تفعيل انفصال العمود المائي، واقرأ حدّه الأقصى مدىً إذا انفصل الخط.</li>
+  <li>احسب قانون الغاز بالضغط المطلق عند الوعاء (9.35 bar abs هنا)، وفي وعاء الهواء فوق الماء اختر حجم الغاز: فالضغط يتبع الخط.</li>
+  <li>ابدأ بتقدير العمود الصلب، واحسم بنموذج عابر على المقطع كله، مقارنًا الضاغط ناقص منسوب الأنبوب بالحدود.</li>
+  <li>حدّد قطر الوصلة بالحدّ الأدنى أولًا؛ واخنق الدخول، ولا تخنق الخروج أبدًا.</li>
+  <li>افحص التصميم عند <span class="ltr">n = 1.0</span> و1.4 إلى جانب 1.2، وعند أحجام غاز على جانبي نقطة الضبط.</li>
+  <li>شغّل مدة كافية لرؤية الارتداد، وتأكّد أن الوعاء لا يفرغ أبدًا ويحتفظ باحتياطي الماء.</li>
+</ul>
+
+<div class="callout green">
+  <span class="lbl">سلسلة تصميم الحماية من المطرقة المائية</span>
+  <ol>
+    <li><a href="wave-speed-surge-analysis.html">سرعة الموجة: الرقم الذي يحدّد المطرقة</a></li>
+    <li><a href="surge-vessel-differential-orifice.html">الفتحة التفاضلية: تفريغ حرّ وإعادة ملء بطيئة</a></li>
+    <li><a href="surge-vessel-type-selection.html">وعاء بكيس أو بغشاء أو هواء فوق الماء</a></li>
+    <li><a href="one-way-surge-tank-design.html">خزانات الحماية أحادية الاتجاه عند نقطة الانكسار</a></li>
+    <li><a href="surge-relief-valve-sizing.html">صمامات تنفيس المطرقة: ما الذي يحميه صمام عند المضخة</a></li>
+    <li><a href="pump-inertia-flywheel-surge.html">القصور الذاتي للمضخة والحدّافة</a></li>
+    <li><a href="choosing-surge-protection.html">اختيار الحماية من المطرقة على خط واحد</a></li>
+  </ol>
+  الشحن المسبق للكيس، وإعداد الغاز في وعاء الهواء فوق الماء، في مقالة <a href="pre-charge-pressure.html">ضغط الشحن المسبق لوعاء الحماية</a>. (مقالات السلسلة بالإنجليزية.)
+</div>
+
+<hr class="article-divider">
+<div class="refs">
+  <h2>المراجع</h2>
+  <ol>
+    <li>Thorley, A.R.D. (2004). <em>Fluid Transients in Pipeline Systems</em>, 2nd ed. Professional Engineering Publishing: surge protection devices and air vessels on pumping systems.</li>
+    <li>Wylie, E.B. and Streeter, V.L. (1993). <em>Fluid Transients in Systems</em>. Prentice Hall: method of characteristics, air chambers, rigid-column analysis and column separation.</li>
+    <li>Chaudhry, M.H. (2014). <em>Applied Hydraulic Transients</em>, 3rd ed. Springer: air chambers, mass oscillation and transient analysis of pumping mains.</li>
+    <li>ISO 2531. <em>Ductile iron pipes, fittings, accessories and their joints for water applications</em>: pipe classes, including K9.</li>
+    <li>EN 805. <em>Water supply, Requirements for systems and components outside buildings</em>: design pressure terms, including the allowance for surge.</li>
+    <li>AWWA M11. <em>Steel Pipe, A Guide for Design and Installation</em>: working and surge pressure in the design of large transmission mains.</li>
+    <li>Bergant, A., Simpson, A.R. and Tijsseling, A.S. (2006). &ldquo;Water hammer with column separation: a historical review.&rdquo; <em>Journal of Fluids and Structures</em>, 22(2): vapour and gas cavity models, and why collapse peaks depend on the model.</li>
+    <li>Stephenson, D. (2002). &ldquo;Simple guide for design of air vessels for water hammer protection of pumping lines.&rdquo; <em>Journal of Hydraulic Engineering</em> (ASCE), 128(8): simplified first sizing of air vessels.</li>
+    <li>Idelchik, I.E. (1996). <em>Handbook of Hydraulic Resistance</em>, 3rd ed. Begell House: loss coefficient of a thin sharp-edged orifice.</li>
+    <li>AWWA M51. <em>Air Valves: Air-Release, Air/Vacuum, and Combination</em>, air valve types, sizing and location on pipelines.</li>
+    <li>Bentley Systems. <em>OpenFlows HAMMER</em> product documentation and help: the Hydropneumatic Tank element, transient run options and the Transient Results Viewer.</li>
+    <li>EN 13445 <em>Unfired pressure vessels</em>; ASME <em>Boiler and Pressure Vessel Code</em>, Section VIII, Division 1; Pressure Equipment Directive 2014/68/EU: design pressure of the vessel itself.</li>
+  </ol>
+</div>
+
+<div class="tags">#المطرقة_المائية #وعاء_الحماية #الخزان_الهيدروهوائي #SurgeAnalysis #WaterHammer #HydropneumaticVessel #SurgeVessel #AirVessel #PumpTrip #ColumnSeparation #BentleyHAMMER #PipelineDesign #WaterTransmission</div>
+</div>
+
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:'Cairo',var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:0; margin-bottom:14px; color:var(--text-primary);">رؤى هندسية</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">مقالات متخصصة في هندسة المياه والبنية التحتية والأنظمة الكهروميكانيكية، تصلك على بريدك.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="البريد الإلكتروني" placeholder="بريدك الإلكتروني" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">اشترك</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">بلا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 محمد أبوخطوة</span> <i class="sep">&middot;</i> <span>الرياض، المملكة العربية السعودية</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="index-ar.html">كل المقالات</a></p>
+  </div>
+</footer>
+
+<script>
+const g='rgba(128,128,128,0.2)', t='#86868b', lc='#6e6e73';
+/* method-of-characteristics model results (specs/surge_data: moc.py, vessel_articles.json, datasets.json);
+   flat profile at datum, so head = pressure head. Protected series keep their peak samples. */
+const D={"dx":0.1,"u_max":[189.9,189.7,189.5,189.3,189.2,189.0,166.2,166.1,165.9,165.8,165.6,165.5,165.3,165.2,165.0,164.9,164.7,164.6,164.4,164.2,164.0,163.9,163.7,163.6,163.4,163.3,163.1,163.0,162.9,162.8,162.6,162.5,162.4,162.2,162.1,162.0,161.9,161.7,161.6,161.5,161.3,161.2,161.1,160.9,160.8,160.7,160.5,160.4,160.2,160.1,160.0,159.8,159.7,159.6,159.4,159.3,159.1,159.0,158.8,158.7,158.6,158.4,158.2,158.1,158.0,157.8,157.7,157.5,157.4,157.2,157.1,156.9,156.7,156.6,156.4,156.3,156.1,156.0,155.8,155.6,155.5,155.3,155.2,155.0,154.8,154.7,154.5,154.3,154.2,154.0,153.8,153.6,153.5,153.3,153.1,152.9,152.8,152.6,152.4,152.2,152.0,151.8,151.7,151.5,151.3,151.1,150.9,150.7,150.5,150.3,150.1,148.1,147.6,147.1,146.7,146.2,145.8,145.3,144.9,144.4,44.8],"u_max_g":[164.6,163.7,163.3,162.6,161.9,161.3,160.9,161.7,161.0,160.5,159.9,160.7,159.9,159.6,160.5,158.3,159.1,158.8,159.2,160.0,158.0,158.7,158.5,158.9,159.7,157.7,158.4,158.0,158.5,158.5,157.4,158.2,157.3,158.0,157.2,156.1,157.0,156.2,154.2,154.0,154.5,154.7,154.2,153.8,153.5,153.3,153.0,152.8,153.2,153.1,152.8,152.6,152.5,152.5,152.1,151.8,151.5,151.3,151.1,151.3,151.0,150.7,150.4,150.2,150.0,149.8,149.6,149.4,149.2,149.0,148.8,148.6,148.5,148.3,148.3,148.4,148.9,148.6,148.3,147.6,146.9,147.0,146.9,146.8,146.4,146.7,146.9,147.0,147.3,147.8,147.4,147.0,146.4,146.1,145.5,145.1,144.7,144.1,143.5,143.0,142.4,141.9,141.4,140.7,140.0,139.3,138.8,138.2,137.4,136.0,136.1,130.1,130.3,121.5,122.3,122.8,122.2,121.5,122.3,118.2,44.8],"u_min":[-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,44.8],"f_max":[119.15,118.84,118.52,118.19,117.86,117.51,117.17,116.81,116.45,116.08,115.7,115.31,114.92,114.52,114.11,113.7,113.28,112.85,112.41,111.96,111.51,111.05,110.58,110.1,109.62,109.13,108.63,108.12,107.6,107.08,106.55,106.01,105.46,104.91,104.35,103.78,103.2,102.61,102.02,101.41,100.8,100.19,99.56,98.93,98.29,97.64,96.98,96.32,95.65,94.97,94.29,93.59,92.89,92.19,91.48,90.76,90.03,89.3,88.56,87.81,87.06,86.3,85.54,84.77,84.25,83.8,83.34,82.86,82.38,81.88,81.37,80.85,80.31,79.77,79.21,78.64,78.05,77.46,76.86,76.24,75.61,74.97,74.32,73.65,72.98,72.29,71.6,70.89,70.18,69.45,68.71,67.97,67.22,66.46,65.7,64.93,64.16,63.38,62.66,61.94,61.21,60.47,59.71,58.94,58.17,57.38,56.59,55.78,54.97,54.15,53.32,52.49,51.65,50.8,49.95,49.1,48.24,47.39,46.52,45.66,44.8],"f_min":[4.85,4.84,4.82,4.8,4.79,4.78,4.77,4.76,4.75,4.74,4.73,4.73,4.72,4.72,4.72,4.72,4.73,4.73,4.74,4.74,4.75,4.76,4.78,4.79,4.81,4.79,4.74,4.7,4.66,4.62,4.58,4.54,4.51,4.48,4.45,4.43,4.41,4.39,4.37,4.36,4.35,4.34,4.33,4.33,4.33,4.34,4.34,4.36,4.37,4.39,4.41,4.44,4.47,4.51,4.54,4.59,4.64,4.69,4.75,4.81,4.88,4.95,5.03,5.12,5.21,5.3,5.41,5.52,5.63,5.76,5.89,6.03,6.17,6.33,6.49,6.66,6.85,7.04,7.24,7.45,7.68,7.91,8.16,8.42,8.69,8.98,9.28,9.6,9.94,10.29,10.66,11.05,11.46,11.89,12.35,12.83,13.33,13.87,14.43,15.03,15.66,16.32,17.03,17.77,18.57,19.41,20.31,21.27,22.29,23.38,24.55,25.81,27.16,28.62,30.2,31.91,33.78,35.82,38.06,40.53,44.8],"ut":[0.1,0.8,1.5,2.3,3.0,3.8,4.6,5.3,6.1,6.8,7.5,8.3,9.0,9.8,10.6,11.3,12.1,12.8,13.5,14.3,15.0,15.8,16.6,17.3,18.1,18.8,19.5,20.3,21.0,21.8,22.6,23.3,24.1,24.8,25.5,26.3,27.0,27.8,28.6,29.3,30.1,30.8,31.5,32.3,33.0,33.8,34.6,35.3,36.1,36.8,37.5,38.3,39.0,39.8,40.6,41.3,42.1,42.8,43.5,44.3,45.0,45.8,46.6,47.2,47.3,48.0,48.1,48.7,48.8,49.4,49.5,50.2,50.3,51.0,51.0,51.7,51.8,52.5,52.6,53.2,53.3,54.0,54.1,54.7,54.8,55.4,55.5,56.2,56.3,57.0,57.0,57.7,57.8,58.5,58.6,59.2,59.3,60.0,60.1,60.7,60.8,61.4,61.5,62.2,62.3,63.0,63.0,63.7,63.8,64.5,64.6,65.2,65.3,66.0,66.1,66.7,66.8,67.4,67.5,68.2,68.3,69.0,69.6,69.7,69.8,70.5,70.6,71.2,71.3,71.5,72.1,72.8,73.5,74.3,75.0,75.8,76.6,77.3,78.1,78.8,79.5,80.3,81.0,81.8,82.6,83.3,84.1,84.8,85.5,86.3,87.0,87.8,88.6,89.3,90.1,90.8,91.5,92.3,93.0,93.6,93.8,94.1,94.6,95.2,95.3,96.0,96.1,96.7,96.8,97.4,97.5,98.2,98.3,99.0,99.0,99.7,99.8,100.5,100.6,101.2,101.3,102.0,102.1,102.7,102.8,103.4,103.5,104.2,104.3,105.0,105.0,105.7,105.8,106.5,106.6,107.2,107.3,108.0,108.3,108.7,108.8,109.3,109.5,109.6,110.4,110.5,111.1,111.6,111.9,112.4,112.9,113.1,113.6,113.9,114.2,114.7,114.8,115.4,115.5,116.2,116.3,116.4,117.0,117.4,117.8,118.5,118.6,119.2,119.3,120.0,120.1,120.6,120.8,121.4,121.5,122.2,122.3,123.0,123.0,123.7,123.8,124.5,124.6,125.2,125.3,125.9,126.1,126.7,126.8,127.4,127.5,128.2,128.3,129.0,129.0,129.7,129.8,130.5,130.6,131.2,131.3,132.0,132.3,132.6,132.9,133.3,133.6,133.9,134.4,135.0,135.1,135.6,135.9,136.4,136.7,137.1,137.3,138.0,138.1,138.7,139.1,139.4,139.7,140.0,140.3,141.0,141.0,141.7,141.8,142.5,142.6,143.2,143.3,144.0,144.1,144.7,144.8,145.4,145.5,146.2,146.3,147.0,147.0,147.7,147.8,148.5,148.6,149.2,149.4,150.0],"uh":[-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,98.4,97.8,102.3,101.6,108.4,108.6,110.1,110.3,111.7,111.9,113.3,113.5,114.8,115.0,116.3,116.5,117.8,118.0,119.2,119.4,120.5,120.6,121.8,121.9,123.2,123.3,124.5,124.5,125.7,125.8,127.0,127.0,128.2,128.3,129.4,129.4,130.3,130.6,131.5,131.7,132.6,132.8,133.7,133.9,134.8,135.0,135.8,136.1,137.1,137.1,138.4,138.5,139.5,139.7,140.8,141.0,142.1,142.3,188.7,189.9,0.4,1.0,-2.9,-2.3,-6.3,-5.7,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,129.9,30.7,130.7,67.5,68.4,68.7,69.6,69.8,70.7,70.8,71.8,72.0,72.9,72.9,73.8,73.8,74.8,74.8,75.7,75.7,76.7,76.7,77.7,77.7,78.4,78.6,79.4,79.6,80.4,80.6,81.4,81.6,82.4,82.7,83.5,83.7,84.5,84.8,85.6,85.8,86.4,86.5,130.4,87.0,130.4,87.9,130.7,88.5,89.2,89.3,90.0,90.2,90.9,91.0,91.9,91.8,92.8,92.7,94.2,94.0,95.4,95.4,-9.8,-9.8,24.1,23.6,22.4,22.5,21.3,21.4,20.2,20.3,19.5,19.3,18.6,18.4,17.7,17.5,16.8,16.6,15.9,15.7,15.0,14.8,14.1,13.9,13.2,13.0,12.3,12.3,11.3,11.3,10.4,10.4,9.4,9.4,8.4,8.5,7.5,7.5,6.4,6.6,5.7,5.9,5.1,5.2,-9.8,4.5,-9.8,3.8,3.0,3.1,2.3,2.1,1.5,1.3,0.6,0.5,-0.5,-0.6,-1.5,-2.4,73.3,32.6,74.3,64.2,65.3,65.3,66.3,66.3,67.4,67.3,68.4,68.3,69.2,69.3,69.9,70.1,70.7,70.9,71.6,71.8,72.4,72.6,73.3,73.5,74.1,74.3,75.0,75.1,75.6],"t":[0.1,0.67,1.24,1.81,2.38,2.95,3.52,4.09,4.67,5.24,5.81,6.38,6.95,7.52,8.1,8.67,9.24,9.81,10.48,11.05,11.62,12.19,12.76,13.33,13.9,14.48,15.05,15.62,16.19,16.76,17.33,17.91,18.48,19.05,19.62,20.29,20.86,21.43,22.0,22.57,22.86,23.14,23.71,24.29,24.86,25.43,26.0,26.57,27.14,27.71,28.29,28.86,29.43,30.09,30.67,31.24,31.81,32.38,32.95,33.52,33.81,34.09,34.67,35.24,35.81,36.38,36.95,37.52,38.09,38.67,39.24,39.81,40.48,41.05,41.62,42.19,42.76,43.33,43.91,44.48,45.05,45.62,45.71,45.91,46.19,46.76,47.33,47.91,48.48,49.05,49.62,50.29,50.86,51.43,52.0,52.57,53.14,53.71,54.29,54.86,55.43,56.0,56.57,57.14,57.71,58.29,58.86,59.43,60.09,60.67,61.24,61.81,62.38,62.95,63.52,64.09,64.67,65.24,65.81,66.38,66.95,67.52,68.09,68.67,69.24,69.81,70.48,71.05,71.62,72.19,72.76,73.33,73.91,74.48,75.05,75.62,76.19,76.76,77.33,77.91,78.48,79.05,79.62,80.29,80.86,81.43,82.0,82.57,83.14,83.71,84.19,84.29,84.86,85.43,86.0,86.57,87.14,87.71,88.29,88.86,89.43,90.09,90.67,91.24,91.81,92.38,92.95,93.52,94.09,94.67,95.24,95.81,96.29,96.38,96.95,97.52,98.09,98.38,98.67,99.24,99.81,100.48,101.05,101.24,101.62,102.19,102.76,103.33,103.91,104.48,105.05,105.62,106.19,106.76,107.33,107.91,108.48,109.05,109.62,110.29,110.86,111.43,112.0,112.57,113.14,113.71,114.29,114.86,115.43,116.0,116.57,117.14,117.71,118.29,118.86,119.43,120.09,120.67,121.24,121.81,122.38,122.95,123.52,124.09,124.67,125.24,125.81,126.38,126.95,127.52,128.09,128.67,129.24,129.81,130.48,131.05,131.62,132.19,132.76,133.33,133.91,134.48,135.05,135.62,136.19,136.76,137.33,137.91,138.48,139.05,139.62,140.29,140.86,141.43,142.0,142.57,143.14,143.71,144.29,144.86,145.43,146.0,146.57,147.14,147.71,148.29,148.86,149.43,150.0],"vg":[3.53,3.91,4.26,4.59,4.91,5.22,5.51,5.8,6.08,6.36,6.63,6.9,7.16,7.42,7.68,7.94,8.19,8.44,8.73,8.98,9.23,9.47,9.72,9.96,10.21,10.45,10.69,10.94,11.18,11.42,11.66,11.9,12.15,12.39,12.63,12.92,13.16,13.4,13.65,13.89,14.01,14.13,14.33,14.51,14.66,14.79,14.91,15.02,15.11,15.19,15.27,15.34,15.4,15.47,15.52,15.57,15.61,15.65,15.69,15.72,15.74,15.76,15.79,15.81,15.84,15.86,15.89,15.91,15.93,15.95,15.97,15.99,16.01,16.03,16.05,16.06,16.08,16.1,16.11,16.13,16.15,16.17,16.17,16.17,16.17,16.14,16.09,16.02,15.94,15.85,15.74,15.6,15.48,15.35,15.21,15.07,14.93,14.78,14.63,14.48,14.33,14.17,14.02,13.86,13.7,13.54,13.38,13.22,13.03,12.87,12.71,12.55,12.4,12.24,12.08,11.93,11.77,11.62,11.46,11.31,11.16,11.01,10.86,10.72,10.55,10.37,10.13,9.92,9.71,9.48,9.26,9.03,8.8,8.57,8.34,8.11,7.88,7.66,7.43,7.21,6.99,6.78,6.57,6.33,6.12,5.93,5.74,5.55,5.37,5.2,5.06,5.03,4.87,4.72,4.57,4.43,4.3,4.18,4.06,3.96,3.86,3.75,3.67,3.59,3.52,3.44,3.35,3.27,3.19,3.11,3.04,2.98,2.93,2.92,2.87,2.83,2.8,2.78,2.77,2.75,2.73,2.72,2.71,2.71,2.71,2.72,2.73,2.74,2.76,2.79,2.81,2.84,2.88,2.92,2.97,3.02,3.07,3.13,3.19,3.28,3.35,3.43,3.52,3.61,3.7,3.8,3.91,4.0,4.1,4.19,4.29,4.39,4.5,4.61,4.73,4.86,5.01,5.15,5.29,5.44,5.59,5.74,5.89,6.04,6.2,6.35,6.5,6.65,6.8,6.94,7.08,7.22,7.36,7.49,7.64,7.77,7.89,8.01,8.13,8.24,8.35,8.46,8.56,8.65,8.75,8.84,8.93,9.0,9.07,9.13,9.19,9.26,9.32,9.38,9.43,9.49,9.55,9.61,9.67,9.72,9.78,9.83,9.88,9.92,9.96,10.0,10.03,10.06,10.08],"runs":{"3.5":{"min":4.33,"at":4.3,"pmin":4.85,"max":119.15,"vg":16.17,"h":[80.96,70.62,62.72,56.42,51.27,46.94,43.24,40.04,37.23,34.74,32.51,30.5,28.68,27.02,25.49,24.09,22.79,21.58,20.28,19.24,18.26,17.34,16.48,15.66,14.89,14.16,13.46,12.8,12.17,11.57,11.0,10.45,9.92,9.42,8.94,8.4,7.95,7.52,7.11,6.72,6.52,6.59,6.54,6.46,6.36,6.27,6.17,6.08,5.99,5.91,5.84,5.77,5.7,5.64,5.58,5.53,5.48,5.44,5.4,5.36,5.34,5.33,5.29,5.26,5.23,5.21,5.18,5.16,5.13,5.11,5.09,5.06,5.04,5.02,5.0,4.98,4.96,4.94,4.92,4.9,4.88,4.86,4.85,4.86,4.88,5.05,5.31,5.61,5.93,6.26,6.58,6.96,7.28,7.58,7.89,8.18,8.48,8.76,9.05,9.33,9.61,9.89,10.16,10.44,10.71,10.99,11.27,11.55,11.88,12.17,12.46,12.75,13.05,13.35,13.65,13.96,14.28,14.6,14.93,15.26,15.6,15.94,16.29,16.93,18.12,19.24,20.47,21.48,22.47,23.45,24.43,25.42,26.42,27.45,28.51,29.61,30.76,31.95,33.19,34.49,35.85,37.28,38.79,40.63,42.3,44.04,45.87,47.78,49.77,51.85,53.63,54.0,56.22,58.51,60.86,63.25,65.68,68.13,70.58,73.02,75.42,78.15,80.41,82.57,85.01,87.8,90.76,93.81,96.89,99.92,102.86,105.65,107.83,108.25,110.62,112.73,114.56,115.36,116.08,117.3,118.2,118.87,119.13,119.15,119.1,118.79,118.22,117.4,116.35,115.07,113.6,111.93,110.08,108.06,105.89,103.58,101.14,98.59,95.94,92.75,89.96,87.13,84.27,81.42,78.58,75.77,73.01,70.6,68.41,66.3,64.23,62.14,60.04,57.93,55.81,53.71,51.29,49.26,47.3,45.41,43.6,41.87,40.23,38.68,37.23,35.85,34.57,33.36,32.23,31.17,30.18,29.25,28.38,27.57,26.68,25.97,25.31,24.68,24.1,23.54,23.03,22.54,22.08,21.65,21.24,20.86,20.53,20.26,20.01,19.77,19.54,19.28,19.05,18.83,18.6,18.39,18.17,17.97,17.77,17.58,17.4,17.23,17.08,16.94,16.81,16.7,16.6,16.52,16.45]},"3.0":{"min":1.93,"at":4.6,"pmin":3.58,"max":123.53,"vg":14.91,"h":[80.79,69.05,60.38,53.66,48.26,43.8,40.03,36.8,33.99,31.51,29.31,27.34,25.56,23.94,22.47,21.11,19.86,18.7,17.45,16.45,15.53,14.65,13.83,13.06,12.33,11.64,10.99,10.36,9.77,9.21,8.67,8.16,7.67,7.2,6.75,6.25,5.83,5.44,5.06,4.69,4.51,4.61,4.61,4.57,4.5,4.43,4.36,4.29,4.22,4.16,4.11,4.06,4.01,3.96,3.93,3.89,3.87,3.84,3.82,3.79,3.78,3.78,3.76,3.74,3.73,3.72,3.71,3.7,3.69,3.68,3.67,3.66,3.65,3.65,3.64,3.63,3.63,3.62,3.61,3.6,3.59,3.58,3.58,3.6,3.68,3.97,4.34,4.74,5.14,5.54,5.93,6.37,6.73,7.08,7.42,7.75,8.08,8.4,8.72,9.03,9.34,9.65,9.97,10.28,10.59,10.91,11.23,11.55,11.94,12.27,12.62,12.97,13.32,13.69,14.06,14.44,14.83,15.23,15.64,16.06,16.49,16.93,17.39,18.15,19.61,20.96,22.46,23.71,24.95,26.19,27.47,28.78,30.14,31.56,33.06,34.64,36.31,38.08,39.96,41.96,44.08,46.33,48.72,51.68,54.36,57.18,60.12,63.18,66.33,69.56,72.28,72.82,76.1,79.35,82.53,85.61,88.55,91.3,93.85,96.16,98.23,100.32,101.83,103.09,104.53,106.63,109.02,111.48,113.89,116.15,118.17,119.9,121.11,121.32,122.39,123.11,123.48,123.53,123.5,123.17,122.52,121.35,120.03,119.52,118.41,116.52,114.37,111.98,109.35,106.5,103.47,100.26,96.91,93.44,89.89,86.28,82.66,79.06,75.51,71.46,68.12,64.9,61.83,58.91,56.16,53.58,51.16,49.14,47.32,45.61,43.95,42.33,40.73,39.17,37.65,36.17,34.52,33.17,31.88,30.66,29.51,28.42,27.41,26.45,25.56,24.72,23.94,23.2,22.52,21.88,21.28,20.71,20.19,19.7,19.16,18.73,18.33,17.95,17.6,17.27,16.97,16.69,16.43,16.19,15.98,15.79,15.63,15.52,15.44,15.36,15.29,15.21,15.15,15.08,15.01,14.94,14.88,14.83,14.78,14.74,14.71,14.69,14.68,14.68,14.71,14.74,14.8,14.87,14.97]},"2.5":{"min":-0.74,"at":5.0,"pmin":2.1,"max":124.29,"vg":13.65,"h":[80.56,66.96,57.4,50.22,44.58,40.01,36.2,32.98,30.19,27.77,25.62,23.71,22.0,20.45,19.04,17.75,16.56,15.47,14.29,13.36,12.49,11.68,10.91,10.19,9.52,8.88,8.27,7.7,7.15,6.64,6.14,5.67,5.22,4.79,4.38,3.93,3.55,3.19,2.84,2.51,2.35,2.49,2.55,2.55,2.51,2.46,2.41,2.37,2.32,2.28,2.25,2.22,2.19,2.17,2.15,2.14,2.12,2.12,2.11,2.11,2.1,2.1,2.1,2.11,2.11,2.11,2.12,2.13,2.13,2.14,2.15,2.15,2.16,2.17,2.18,2.18,2.19,2.19,2.2,2.2,2.21,2.21,2.21,2.27,2.43,2.88,3.4,3.91,4.41,4.89,5.35,5.85,6.26,6.65,7.04,7.41,7.77,8.13,8.48,8.84,9.19,9.54,9.9,10.26,10.63,11.01,11.39,11.78,12.25,12.66,13.09,13.53,13.98,14.45,14.93,15.43,15.95,16.49,17.04,17.62,18.21,18.83,19.47,20.45,22.31,24.05,26.02,27.7,29.42,31.22,33.1,35.11,37.25,39.56,42.05,44.73,47.64,50.77,54.15,57.77,61.62,65.7,69.98,75.14,79.66,84.17,88.6,92.86,96.86,100.52,103.29,103.8,106.66,109.09,111.09,112.68,113.9,114.78,115.35,115.67,115.75,115.6,115.29,114.83,114.78,115.97,117.67,119.46,121.13,122.53,123.55,124.14,124.29,124.28,123.94,123.12,121.83,121.02,120.09,117.91,115.3,111.76,108.32,107.1,104.55,100.49,96.18,91.69,87.08,82.42,77.78,73.23,68.84,64.64,60.67,56.97,53.53,50.37,47.47,44.4,42.02,39.85,37.88,36.08,34.43,32.93,31.56,30.48,29.49,28.55,27.62,26.7,25.78,24.87,23.98,23.12,22.16,21.37,20.62,19.92,19.25,18.63,18.04,17.49,16.98,16.5,16.05,15.63,15.23,14.87,14.52,14.2,13.91,13.64,13.35,13.13,12.94,12.77,12.62,12.49,12.39,12.31,12.25,12.2,12.18,12.18,12.22,12.36,12.49,12.61,12.72,12.83,12.92,13.01,13.11,13.2,13.31,13.42,13.54,13.68,13.83,14.0,14.19,14.39,14.62,14.86,15.12,15.4,15.7]},"2.0":{"min":-3.8,"at":5.4,"pmin":0.02,"max":126.43,"vg":12.53,"h":[80.22,64.07,53.44,45.79,39.96,35.33,31.54,28.37,25.67,23.34,21.29,19.48,17.87,16.42,15.1,13.91,12.81,11.8,10.73,9.87,9.08,8.34,7.65,7.0,6.39,5.82,5.27,4.76,4.27,3.81,3.37,2.95,2.55,2.17,1.81,1.41,1.08,0.76,0.45,0.16,0.02,0.21,0.35,0.38,0.37,0.35,0.32,0.29,0.27,0.25,0.24,0.23,0.22,0.22,0.22,0.23,0.24,0.26,0.27,0.29,0.3,0.31,0.34,0.36,0.38,0.41,0.43,0.45,0.47,0.5,0.52,0.54,0.57,0.59,0.61,0.62,0.64,0.66,0.68,0.69,0.71,0.72,0.72,0.86,1.14,1.82,2.51,3.17,3.78,4.34,4.87,5.44,5.9,6.34,6.76,7.18,7.58,7.99,8.39,8.79,9.2,9.62,10.05,10.49,10.94,11.41,11.89,12.4,13.02,13.57,14.15,14.76,15.4,16.07,16.78,17.52,18.3,19.12,19.99,20.9,21.85,22.85,23.91,25.35,27.95,30.5,33.54,36.31,39.3,42.56,46.16,50.14,54.54,59.39,64.69,70.43,76.54,82.9,89.35,95.69,101.69,107.16,111.96,116.59,119.73,122.14,123.92,125.15,125.92,126.32,126.43,126.43,126.28,125.93,125.41,124.75,123.96,123.06,122.05,120.95,119.75,118.24,116.85,115.38,114.56,115.46,116.88,118.17,119.0,119.16,118.55,117.12,115.3,114.87,111.81,108.01,103.52,101.05,98.45,92.9,87.02,79.97,73.96,71.99,68.13,62.62,57.52,52.87,48.68,44.95,41.63,38.69,36.08,33.77,31.71,29.88,28.23,26.75,25.41,24.01,22.93,21.94,21.04,20.21,19.46,18.76,18.12,17.66,17.22,16.78,16.31,15.83,15.34,14.85,14.36,13.89,13.36,12.94,12.53,12.15,11.79,11.45,11.13,10.84,10.57,10.32,10.1,9.91,9.74,9.6,9.49,9.4,9.33,9.29,9.27,9.29,9.33,9.4,9.51,9.64,9.79,9.97,10.17,10.4,10.64,10.91,11.33,11.83,12.18,12.46,12.72,13.01,13.27,13.54,13.83,14.13,14.46,14.81,15.18,15.57,15.98,16.42,16.89,17.39,17.93,18.53,19.18,19.9,20.69]}}};
+const f1=v=>{const sg=v<0?-1:1;return (sg*Math.round(Math.abs(v)*10+1e-6)/10).toFixed(1);};
+const lab=c=>{const y=c.parsed.y,ds=c.dataset;
+  if(ds.yAxisID==='y1') return ds.label+': '+y.toFixed(2)+' m³';
+  if(ds.cp&&y>85) return ds.label+': نحو '+Math.round(y/5)*5+' m (تحكمه قمة الانهيار، ويعتمد على النموذج)';
+  return ds.label+': '+f1(y)+' m';};
+const opts=(xt,yt,xmax)=>({responsive:true,animation:false,aspectRatio:(window.innerWidth&&window.innerWidth<600)?1.1:2,interaction:{mode:'nearest',axis:'x',intersect:false},
+  plugins:{legend:{position:'bottom',labels:{color:lc,font:{size:11},boxWidth:12,padding:16,filter:(it,d)=>!d.datasets[it.datasetIndex].hidden}},
+    tooltip:{callbacks:{title:c=>c.length?c[0].parsed.x.toFixed(1)+(xmax===12?' km':' s'):'',label:lab}}},
+  scales:{x:{type:'linear',min:0,max:xmax,ticks:{color:t,font:{size:11}},grid:{color:g},title:{display:true,text:xt,color:t,font:{size:11}}},
+    y:{min:-20,max:200,ticks:{color:t,font:{size:11}},grid:{color:g},title:{display:true,text:yt,color:t,font:{size:11}}}}});
+const env=a=>a.map((y,i)=>({x:+(i*D.dx).toFixed(1),y}));
+const ser=(ts,ys)=>ys.map((y,i)=>({x:ts[i],y}));
+const flat=(y,x1)=>[{x:0,y},{x:x1,y}];
+const hgl=D.u_max.map((_,i)=>({x:+(i*D.dx).toFixed(1),y:+(85-40.2*i*D.dx/12).toFixed(2)}));
+const ln=(label,data,color,extra)=>Object.assign({label,data,borderColor:color,backgroundColor:color,borderWidth:2,pointRadius:0,fill:false,tension:0},extra||{});
+const lim=x1=>[ln('المسموح 136 m',flat(136,x1),'#7f8c8d',{borderWidth:1.5,borderDash:[10,4]}),ln('الحدّ الأدنى +3.0 m',flat(3,x1),'#7f8c8d',{borderWidth:1.5,borderDash:[2,3]})];
+const c1=new Chart(document.getElementById('baselineChart'),{type:'line',data:{datasets:[
+  ln('الحالة المستقرة',hgl,'#5eaadd',{borderWidth:1.5,borderDash:[6,3]}),
+  ln('الأقصى: نموذج التجويف البخاري',env(D.u_max),'#c42b2b',{cp:true}),
+  ln('الأقصى: نموذج التجويف الغازي',env(D.u_max_g),'#c42b2b',{borderWidth:1,borderDash:[3,3],fill:'-1',backgroundColor:'rgba(196,43,43,0.12)',cp:true}),
+  ln('الأدنى العابر',env(D.u_min),'#8a5700'),
+  ...lim(12)
+]},options:opts('المسافة على الخط (km)','ضاغط الضغط (m)',12)});
+const c2=new Chart(document.getElementById('comparisonChart'),{type:'line',data:{datasets:[
+  ln('الحالة المستقرة',hgl,'#5eaadd',{borderWidth:1.5,borderDash:[6,3]}),
+  ln('الأقصى: دون حماية',env(D.u_max),'#c42b2b',{borderWidth:1.5,borderDash:[5,3],cp:true}),
+  ln('الأدنى: دون حماية',env(D.u_min),'#8a5700',{borderWidth:1.5,borderDash:[5,3]}),
+  ln('الأقصى: وعاء 20 m³',env(D.f_max),'#0071e3'),
+  ln('الأدنى: وعاء 20 m³',env(D.f_min),'#6b4f9e'),
+  ...lim(12)
+]},options:opts('المسافة على الخط (km)','ضاغط الضغط (m)',12)});
+const cs=document.getElementById('cmpSel');
+function upd2(){const z=cs.value==='min';c2.options.scales.y.min=z?-12:-20;c2.options.scales.y.max=z?20:200;c2.update('none');}
+cs.addEventListener('input',upd2);cs.addEventListener('change',upd2);upd2();
+const o3=opts('الزمن بعد توقف المضخة (s)','ضاغط الضغط عند طرد المضخة (m)',150);
+o3.scales.y1={position:'right',min:0,max:20,grid:{drawOnChartArea:false},ticks:{color:t,font:{size:11}},title:{display:true,text:'حجم الغاز (m³)، الأعلى = الغلاف',color:t,font:{size:11}}};
+const c3=new Chart(document.getElementById('timeChart'),{type:'line',data:{datasets:[
+  ln('دون حماية (نموذج التجويف البخاري)',ser(D.ut,D.uh),'#c42b2b',{borderWidth:1.2,cp:true}),
+  ln('مع الوعاء، غاز 3.5 m³',ser(D.t,D.runs['3.5'].h),'#0071e3'),
+  ln('حجم الغاز، تصميم 3.5 m³',ser(D.t,D.vg),'#8a5700',{borderWidth:1.5,borderDash:[2,2],yAxisID:'y1'}),
+  ...lim(150)
+]},options:o3});
+const sel=document.getElementById('timeSel'), rd=document.getElementById('timeRead');
+const sg=v=>(v>=0?'+':'&minus;')+f1(Math.abs(v));
+function upd(){
+  const k=D.runs[sel.value]?sel.value:'3.5', r=D.runs[k], vis=k==='3.5';
+  c3.data.datasets[1].data=ser(D.t,r.h);
+  c3.data.datasets[1].label='مع الوعاء، غاز '+k+' m³';
+  c3.data.datasets[2].hidden=!vis;
+  if(c3.setDatasetVisibility) c3.setDatasetVisibility(2,vis);
+  c3.options.scales.y1.display=vis;
+  rd.innerHTML='أدنى ضغط على الخط '+sg(r.min)+' m عند '+r.at.toFixed(1)+' km &middot; عند المضخة '+sg(r.pmin)+' m &middot; الأقصى '+f1(r.max)+' m &middot; أكبر حجم غاز '+r.vg.toFixed(2)+' m&sup3; &middot; '+(r.min>=3?'<span class="badge badge-success">مقبول</span>':'<span class="badge badge-danger">مرفوض</span>');
+  c3.update('none');
+}
+sel.addEventListener('input',upd);sel.addEventListener('change',upd);upd();
+/* keep axis text on the theme after a light/dark flip (scale options are rebuilt on every update) */
+const reTheme=()=>{const v=getComputedStyle(document.documentElement).getPropertyValue('--text-tertiary').trim();if(!v)return;
+  [c1,c2,c3].forEach(c=>{Object.values(c.options.scales).forEach(sc=>{if(sc&&sc.ticks)sc.ticks.color=v;if(sc&&sc.title)sc.title.color=v;});c.update('none');});};
+if(window.MutationObserver) new MutationObserver(reTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+window.addEventListener('load',function(){try{c1.resize();c2.resize();c3.resize();}catch(e){}});
+</script>
+
+
+
+
+
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">احجز استشارة</span>
+</div>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+
+  // Strong validation
+  var parts = email.split('@');
+  var valid = parts.length === 2
+    && parts[0].length >= 2
+    && parts[1].includes('.')
+    && parts[1].split('.')[0].length >= 2
+    && parts[1].split('.').pop().length >= 2;
+
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'أدخل بريدًا إلكترونيًا صحيحًا (مثل name@domain.com)';
+    return false;
+  }
+
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'جارٍ الاشتراك...';
+
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = 'شكرًا لك. تحقّق من بريدك لتأكيد الاشتراك.';
+  }, 900);
+  return true;
+}
+</script>
+<!-- End Newsletter Section -->
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">واتساب</span>
+</a>
+
+<!-- End WhatsApp Button -->
+<style>
+/* === Unified FAB Buttons === */
+.fab-glass, .fab-consult {
+  position:fixed; bottom:2rem; z-index:9999;
+  display:flex; align-items:center; gap:.6rem;
+  background:var(--sheet-2);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--text-primary); padding:.85rem 1.6rem;
+  border-radius:3px; font-weight:600;
+  font-size:.9rem; cursor:pointer;
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 8px 32px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.4);
+  text-decoration:none;
+  
+  transition:transform .2s, box-shadow .2s;
+}
+.fab-glass:hover, .fab-consult:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 40px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.fab-wa { left:2rem; }
+.fab-consult { right:2rem; }
+@media(max-width:600px){
+  .fab-glass-text, .fab-text { display:none; }
+  .fab-glass, .fab-consult {
+    width:52px; height:52px;
+    padding:0; border-radius:50%;
+    justify-content:center;
+  }
+}
+</style>
+<style>
+#mc-email:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
+</style>
+<script src="article-features.js?v=21"></script>
+<script src="theme.js?v=14"></script>
+</body>
+</html>

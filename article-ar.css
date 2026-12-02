@@ -23,10 +23,13 @@ html[lang="ar"] .related-eyebrow, html[lang="ar"] .next-topic span, html[lang="a
 /* lists, callouts, equations, readouts, references: flip the side rules */
 .article-body ul, .article-body ol { padding-left: 0; padding-right: 24px; }
 .article-body .eq { border-left: 1px solid var(--border); border-right: 3px solid var(--accent); direction: ltr; }
-.callout { border-left: 1px solid var(--border); border-right: 3px solid var(--accent); }
-.callout.warn { border-right-color: var(--danger); border-left-color: var(--border); }
-.callout.key { border-right-color: var(--warning); border-left-color: var(--border); }
-.callout.green { border-right-color: var(--success); border-left-color: var(--border); }
+html[lang="ar"] .callout, html[lang="ar"] .article-body .callout { border-left: 1px solid var(--border); border-right: 3px solid var(--accent); }
+html[lang="ar"] .callout.warn, html[lang="ar"] .article-body .callout.warn { border-right-color: var(--danger); border-left-color: var(--border); }
+html[lang="ar"] .callout.key, html[lang="ar"] .article-body .callout.key,
+html[lang="ar"] .article-body .callout.correction-note { border-right-color: var(--warning); border-left-color: var(--border); }
+html[lang="ar"] .callout.green, html[lang="ar"] .article-body .callout.green { border-right-color: var(--success); border-left-color: var(--border); }
+html[lang="ar"] .warning-box, html[lang="ar"] .danger-box { border-left: 1px solid var(--border); border-right: 3px solid var(--warning); }
+html[lang="ar"] .danger-box { border-right-color: var(--danger); }
 .readout .cell { border-right: none; border-left: 1px solid var(--border); }
 .readout .cell:last-child { border-left: none; }
 .readout .v, .ctrl label span, td.num, .article-body .num { direction: ltr; unicode-bidi: isolate; }
@@ -59,3 +62,8 @@ mjx-container[display="false"], .ltr { direction: ltr; unicode-bidi: isolate; }
 .sl-row input[type=range] { direction: ltr; }
 .wf-step:not(:last-child)::after { left: auto; right: 17px; }
 .diagram-caption { font-style: normal; }
+
+/* surge-vessel readouts: Arabic words with latin numbers */
+html[lang="ar"] .sv-read,
+html[lang="ar"] .chart-note { font-family: 'Cairo', var(--font-mono); letter-spacing: 0; }
+html[lang="ar"] .callout, html[lang="ar"] .warning-box, html[lang="ar"] .danger-box { border-radius: var(--radius) 0 0 var(--radius); }

@@ -161,7 +161,7 @@ def build_ar(en_name, en, sec):
     s = s.replace('"@id": "%s"' % url, '"@id": "%s"' % ar_url, 1)
     s = s.replace('"@type": "TechArticle",', '"@type": "TechArticle",\n  "inLanguage": "ar",', 1)
     s = re.sub(r'\n?\s*<script type="application/ld\+json" data-gen="breadcrumb">.*?</script>', '', s, flags=re.S)
-    s = re.sub(r'(<link rel="stylesheet" href="style\.css\?v=\d+">)', r'\1\n  <link rel="stylesheet" href="article-ar.css?v=1">', s, count=1)
+    s = re.sub(r'(<link rel="stylesheet" href="style\.css\?v=\d+">)', r'\1\n  <link rel="stylesheet" href="article-ar.css?v=2">', s, count=1)
     # nav
     i = s.index('<a href="/" class="nav-logo">')
     k = s.index('</ul>', i) + len('</ul>')

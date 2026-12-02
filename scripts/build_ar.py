@@ -17,6 +17,7 @@ Translation file sections (each starts with a marker on its own line):
   <!--@strings-->   one "English ⟹ Arabic" pair per line, for chart labels and
                     other strings inside the page's scripts (each must match)
   <!--@source-->    fingerprint of the English article body it was made from
+                    (write "pending" in a new file; the first build fills it in)
 
     python3 scripts/build_ar.py           # write
     python3 scripts/build_ar.py --check   # fail if a page is stale; warn if an
@@ -249,6 +250,11 @@ def main(check=False):
         en_name = slug + '.html'
         en = read(en_name)
         sec = parse(f)
+        if sec['source'].strip() == 'pending' and not check:
+            # a new translation: record which English body it was made from
+            txt = open(f, encoding='utf-8').read()
+            open(f, 'w', encoding='utf-8').write(re.sub(r'(<!--@source-->\n)pending', r'\g<1>' + fingerprint(en), txt))
+            sec['source'] = fingerprint(en)
         if sec['source'].strip() != fingerprint(en):
             warn.append(en_name)
         ar_name, ar = build_ar(en_name, en, sec)
@@ -274,6 +280,8 @@ def main(check=False):
     for n, c in out.items():
         open(os.path.join(ROOT, n), 'w', encoding='utf-8').write(c)
     print('build_ar: wrote %d files (%d Arabic articles)' % (len(out), len(files)))
+    import seo_build   # llms.txt lists the Arabic articles too
+    seo_build.main()
 
 
 if __name__ == '__main__':

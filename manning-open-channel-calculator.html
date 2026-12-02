@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manning&#x27;s Equation Open Channel Calculator | Mohamed Abokhatwa</title>
+  <meta name="description" content="Rectangular &amp; trapezoidal channel: irrigation, drainage, stormwater. Free online calculator with SI and US units, a worked example and the method behind it.">
+  <meta property="og:title" content="Manning&#x27;s Equation Open Channel Calculator">
+  <meta property="og:description" content="Rectangular &amp; trapezoidal channel: irrigation, drainage, stormwater. Free online calculator with SI and US units, a worked example and the method behind it.">
+  <meta property="og:url" content="https://abokhatwa.com/manning-open-channel-calculator.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-cover.jpg?v=3">
+  <meta property="og:image:alt" content="Manning&#x27;s Equation Open Channel Calculator">
+  <link rel="canonical" href="https://abokhatwa.com/manning-open-channel-calculator.html">
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <style>
+    /* ═══ Hero ═══ */
+    .calc-hero {
+      background: transparent;
+      padding: 150px 24px 70px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .calc-hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 70%);
+      top: -260px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .calc-hero-tag svg { width: 13px; height: 13px; }
+    .calc-hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+      color: var(--accent);
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 6px 18px; border-radius:3px;
+      margin-bottom: 24px;
+    }
+    .calc-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700; color: var(--text-primary);
+      letter-spacing: -1.5px; line-height: 1.05;
+      margin-bottom: 16px;
+    }
+    .calc-hero p {
+      font-size: 1.1rem; color: var(--text-secondary);
+      max-width: 560px; margin: 0 auto 36px;
+      line-height: 1.6;
+    }
+    .calc-hero-stats {
+      display: flex; justify-content: center; gap: 40px;
+      flex-wrap: wrap;
+    }
+    .calc-hero-stat {
+      color: var(--text-tertiary);
+      font-size: 13px; font-weight: 500;
+    }
+    .calc-hero-stat strong { color: var(--text-primary); font-size: 1.5rem; font-weight: 700; display: block; }
+
+    /* ═══ Page wrapper ═══ */
+    .calc-page { background: var(--bg-2); padding-bottom: 80px; }
+
+    /* ═══ Category header ═══ */
+    .calc-category {
+      max-width: 1180px; margin: 0 auto;
+      padding: 52px 24px 16px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .calc-category-icon {
+      width: 36px; height: 36px; border-radius:3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .calc-category h3 {
+      font-size: 13px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--text-secondary); margin: 0;
+    }
+    .calc-category-line {
+      flex: 1; height: 1px;
+      background: rgba(0,0,0,0.1);
+    }
+
+    /* ═══ Grid ═══ */
+    .calc-grid {
+      max-width: 1180px; margin: 0 auto 0;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+      gap: 20px;
+    }
+
+    /* ═══ Card ═══ */
+    .calc-card {
+      background: var(--sheet);
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius:3px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.05), 0 4px 24px rgba(0,0,0,0.04);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .calc-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+
+    .card-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 6px; }
+    .card-icon {
+      width: 42px; height: 42px; border-radius:3px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; flex-shrink: 0;
+    }
+    .card-icon svg { width: 55%; height: 55%; }
+    .card-icon.blue  { background: linear-gradient(135deg,var(--air-w),var(--air-w)); color:var(--accent); }
+    .card-icon.indigo{ background: linear-gradient(135deg,var(--air-w),var(--air-w)); color:var(--s4); }
+    .card-icon.green { background: linear-gradient(135deg,var(--success-w),var(--success-w)); color:var(--success); }
+    .card-icon.orange{ background: linear-gradient(135deg,var(--warning-w),var(--warning-w)); color:var(--warning); }
+    .card-icon.purple{ background: linear-gradient(135deg,var(--water-w),var(--water-w)); color:var(--s4); }
+    .card-icon.teal  { background: linear-gradient(135deg,var(--success-w),var(--success-w)); color:var(--water); }
+
+    .card-header-text h2 { font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0 0 3px; }
+    .card-header-text p  { font-size: 12px; color: var(--text-tertiary); margin: 0; }
+
+    /* ═══ Inputs ═══ */
+    .input-grid {
+      display: grid; gap: 12px;
+      margin: 20px 0 16px;
+    }
+    .g2 { grid-template-columns: 1fr 1fr; }
+    .g3 { grid-template-columns: 1fr 1fr 1fr; }
+    .g1 { grid-template-columns: 1fr; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .field label {
+      font-size: 10.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--text-tertiary);
+    }
+    .field-wrap {
+      display: flex; align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius:3px;
+      background: var(--bg-2);
+      transition: border-color 0.18s, background 0.18s;
+      overflow: hidden; min-width: 0;
+    }
+    .field-wrap:focus-within { border-color: var(--accent); background: var(--sheet); }
+    .field-wrap input, .field-wrap select {
+      flex: 1; min-width: 0; border: none; outline: none;
+      background: transparent;
+      padding: 9px 12px; font-size: 14px;
+      font-family: inherit; color: var(--text-primary);
+    }
+    .field-wrap select { cursor: pointer; width: 0; }
+    .unit {
+      padding: 0 12px 0 0;
+      font-size: 11.5px; font-weight: 600;
+      color: var(--text-tertiary); white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* ═══ Result box ═══ */
+    .result-box {
+      border-radius:3px; padding: 18px 20px;
+      background: linear-gradient(135deg,var(--bg-2),var(--air-w));
+      border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
+    }
+    .result-label {
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--accent); margin-bottom: 10px;
+    }
+    .result-row { display: flex; gap: 28px; flex-wrap: wrap; align-items: baseline; }
+    .result-primary {
+      font-size: 2.2rem; font-weight: 900;
+      color: var(--text-primary); line-height: 1;
+    }
+    .result-primary .result-unit {
+      font-size: 1rem; font-weight: 500; color: var(--text-secondary); margin-left: 5px;
+    }
+    .result-secondaries { display: flex; flex-direction: column; gap: 3px; }
+    .result-secondaries span { font-size: 13px; color: var(--text-secondary); }
+    .result-note { margin-top: 10px; font-size: 12px; color: var(--text-tertiary); line-height: 1.5; }
+
+    /* Status pill */
+    .pill {
+      display: inline-block; padding: 3px 12px;
+      border-radius:3px; font-size: 11.5px; font-weight: 700;
+      margin-top: 8px;
+    }
+    .pill-ok     { background: var(--success-w); color: var(--success); }
+    .pill-warn   { background: var(--warning-w); color: var(--warning); }
+    .pill-warning{ background: var(--warning-w); color: var(--warning); }
+    .pill-danger { background: var(--danger-w); color: var(--danger); }
+    .pill-info   { background: var(--air-w); color: var(--air); }
+
+    /* ── Per-calc action row (Copy / Print) ── */
+    .calc-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .calc-act {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 500; padding: 7px 13px;
+      border-radius:3px; border: 1px solid var(--border, rgba(0,0,0,0.1));
+      background: transparent; color: var(--text-secondary, var(--text-secondary));
+      cursor: pointer; font-family: inherit;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .calc-act:hover { background: var(--bg-4, var(--bg-4)); color: var(--text-primary, var(--text-primary)); }
+    .calc-act svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .calc-act.done { color: var(--success); border-color: var(--success); }
+    [data-theme="dark"] .calc-act { border-color: rgba(255,255,255,0.14);}
+    [data-theme="dark"] .calc-act:hover { background: var(--sheet-2);}
+
+    /* ── Reference / standards line ── */
+    .calc-ref { margin-top: 14px; font-size: 11.5px; color: var(--text-tertiary, var(--text-tertiary)); line-height: 1.6; }
+    .calc-ref strong { color: var(--text-secondary, var(--text-secondary)); font-weight: 600; }
+    .calc-ref a { color: var(--accent); text-decoration: none; }
+    .calc-ref a:hover { text-decoration: underline; }
+
+    /* ── Print / Save-PDF ── */
+    .calc-print-head { display: none; }
+    @media print {
+      nav, .calc-hero, footer, .fab-glass, .fab-consult, #theme-toggle,
+      .nav-hamburger, .calc-actions, .formula-toggle, .diagram-toggle { display: none !important; }
+      body.print-single .calc-category { display: none !important; }
+      body.print-single .calc-card:not(.print-target) { display: none !important; }
+      body.print-single .calc-grid { display: block !important; }
+      .calc-card { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; margin: 0 0 16px; }
+      .print-target .formula-box, .print-target .diagram-box { display: block !important; }
+      .calc-print-head { display: block !important; margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #ddd; font-size: 12px; color: #555; }
+      .calc-print-head strong { font-size: 15px; color: #111; display: block; margin-bottom: 2px; }
+    }
+
+    /* Formula toggle */
+    .formula-toggle {
+      margin-top: 14px; cursor: pointer;
+      font-size: 12px; color: var(--accent); font-weight: 600;
+      display: flex; align-items: center; gap: 4px;
+      user-select: none; border: none; background: none;
+      padding: 0; font-family: inherit;
+    }
+    .formula-toggle svg { transition: transform 0.2s; }
+    .formula-toggle.open svg { transform: rotate(90deg); }
+    .formula-box {
+      display: none; margin-top: 10px;
+      background: var(--bg-2); border-radius:3px;
+      padding: 12px 14px; font-size: 12px;
+      color: var(--text-secondary); line-height: 1.9;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+    .formula-box.open { display: block; }
+    .diagram-toggle {
+      margin-top: 10px; cursor: pointer;
+      font-size: 12px; color: var(--text-secondary); font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+      user-select: none; border: none; background: none;
+      padding: 0; font-family: inherit;
+    }
+    .diagram-toggle svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .diagram-toggle:hover { color: var(--accent); }
+    .diagram-box {
+      display: none; margin-top: 12px;
+      background: var(--air-w);
+      border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+      border-radius:3px; padding: 16px;
+      overflow: hidden;
+    }
+    .diagram-box.open { display: block; }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Minor Losses Table */
+    .fitting-table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+    .fitting-table th {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.6px; color:var(--text-secondary);
+      padding: 4px 8px; text-align:start;
+      border-bottom: 1px solid var(--border);
+    }
+    .fitting-table td { padding: 5px 8px; font-size: 13px; color: var(--text-primary); }
+    .fitting-table td:last-child { width: 60px; }
+    .fitting-table input[type=number] {
+      width: 55px; padding: 4px 6px;
+      border: 1.5px solid var(--border); border-radius:3px;
+      font-size: 13px; font-family: inherit;
+      text-align: center; outline: none;
+      background: var(--bg-2);
+    }
+    .fitting-table input[type=number]:focus { border-color: var(--accent); background: var(--bg-3); }
+    .fitting-table .k-val { color: var(--text-tertiary); font-size: 12px; }
+
+    @media (max-width: 640px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .g2, .g3 { grid-template-columns: 1fr 1fr; }
+      .calc-hero h1 { font-size: 2rem; }
+    }
+    @media (max-width: 400px) {
+      .g2, .g3 { grid-template-columns: 1fr; }
+    }
+
+    /* ═══ DARK MODE OVERRIDES ═══ */
+    [data-theme="dark"] .calc-page { background: var(--bg-2);}
+
+    /* Cards */
+    [data-theme="dark"] .calc-card {
+      background: var(--bg-4);
+      border-color: rgba(255,255,255,0.08);
+      box-shadow: 0 1px 8px rgba(0,0,0,0.3), 0 4px 24px rgba(0,0,0,0.2);}
+    [data-theme="dark"] .card-header-text h2 { color: var(--text-primary);}
+    [data-theme="dark"] .card-header-text p  { color: var(--text-tertiary);}
+
+    /* Category headers */
+    [data-theme="dark"] .calc-category h3 { color: var(--text-tertiary);}
+    [data-theme="dark"] .calc-category-line { background: var(--sheet-2);}
+
+    /* Card icons */
+    [data-theme="dark"] .card-icon.blue   { background: linear-gradient(135deg,color-mix(in srgb, var(--accent) 25%, transparent),color-mix(in srgb, var(--accent) 15%, transparent)); color:var(--accent);}
+    [data-theme="dark"] .card-icon.indigo { background: linear-gradient(135deg,color-mix(in srgb, var(--s4) 25%, transparent),color-mix(in srgb, var(--s4) 15%, transparent)); color:var(--s4);}
+    [data-theme="dark"] .card-icon.green  { background: linear-gradient(135deg,color-mix(in srgb, var(--success) 25%, transparent),color-mix(in srgb, var(--success) 15%, transparent)); color:var(--success);}
+    [data-theme="dark"] .card-icon.orange { background: linear-gradient(135deg,color-mix(in srgb, var(--warning) 25%, transparent),color-mix(in srgb, var(--warning) 15%, transparent)); color:var(--warning);}
+    [data-theme="dark"] .card-icon.purple { background: linear-gradient(135deg,color-mix(in srgb, var(--s4) 25%, transparent),color-mix(in srgb, var(--s4) 15%, transparent)); color:var(--s4);}
+    [data-theme="dark"] .card-icon.teal   { background: linear-gradient(135deg,color-mix(in srgb, var(--air) 25%, transparent),color-mix(in srgb, var(--air) 15%, transparent)); color:var(--water);}
+
+    /* Input fields */
+    [data-theme="dark"] .field label { color: var(--text-tertiary);}
+    [data-theme="dark"] .field-wrap {
+      border-color: rgba(255,255,255,0.1);
+      background: var(--bg-2);}
+    [data-theme="dark"] .field-wrap:focus-within {
+      border-color: var(--accent);
+      background: var(--bg-4);}
+    [data-theme="dark"] .field-wrap input,
+    [data-theme="dark"] .field-wrap select { color: var(--text-primary);}
+    [data-theme="dark"] .unit { color: var(--text-tertiary);}
+
+    /* Result box */
+    [data-theme="dark"] .result-box {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent), color-mix(in srgb, var(--accent) 8%, transparent));
+      border-color: color-mix(in srgb, var(--accent) 20%, transparent);}
+    [data-theme="dark"] .result-label { color: var(--accent);}
+    [data-theme="dark"] .result-primary { color: var(--text-primary);}
+    [data-theme="dark"] .result-primary .result-unit { color: var(--text-tertiary);}
+    [data-theme="dark"] .result-secondaries span { color: var(--text-tertiary);}
+    [data-theme="dark"] .result-note { color: var(--text-tertiary);}
+
+    /* Status pills */
+    [data-theme="dark"] .pill-ok     { background: color-mix(in srgb, var(--success) 18%, transparent);  color: var(--success);}
+    [data-theme="dark"] .pill-warn   { background: color-mix(in srgb, var(--warning) 18%, transparent); color: var(--warning);}
+    [data-theme="dark"] .pill-danger { background: color-mix(in srgb, var(--danger) 18%, transparent);  color: var(--danger);}
+    [data-theme="dark"] .pill-info   { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent);}
+
+    /* Formula + diagram */
+    [data-theme="dark"] .formula-toggle { color: var(--accent);}
+    [data-theme="dark"] .diagram-toggle { color: var(--text-tertiary);}
+    [data-theme="dark"] .diagram-toggle:hover { color: var(--accent);}
+    [data-theme="dark"] .formula-box {
+      background: var(--bg-2);
+      color: var(--s4);
+      border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);}
+    [data-theme="dark"] .diagram-box {
+      background: color-mix(in srgb, var(--accent) 6%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 15%, transparent);}
+    /* ── Diagram legibility in dark mode (lift neutral grays) ── */
+    [data-theme="dark"] .diagram-box text[fill="var(--text-secondary)"],
+    [data-theme="dark"] .diagram-box text[fill="var(--text-tertiary)"],
+    [data-theme="dark"] .diagram-box text[fill="var(--text-tertiary)"],
+    [data-theme="dark"] .diagram-box text[fill="var(--text-secondary)"] { fill: var(--border) !important;}
+    [data-theme="dark"] .diagram-box text[fill="var(--text-tertiary)"] { fill: var(--text-tertiary) !important;}
+    [data-theme="dark"] .diagram-box line[stroke="var(--text-tertiary)"],
+    [data-theme="dark"] .diagram-box line[stroke="var(--text-secondary)"],
+    [data-theme="dark"] .diagram-box line[stroke="var(--border)"] { stroke: var(--text-tertiary) !important;}
+    [data-theme="dark"] .diagram-box polygon[fill="var(--text-tertiary)"],
+    [data-theme="dark"] .diagram-box polygon[fill="var(--text-secondary)"] { fill: var(--text-tertiary) !important;}
+    /* Dark titles / dark-blue labels that vanish on dark bg */
+    [data-theme="dark"] .diagram-box text[fill="var(--text-primary)"],
+    [data-theme="dark"] .diagram-box text[fill="var(--bg-2)"] { fill: var(--bg-2) !important;}
+    [data-theme="dark"] .diagram-box text[fill="var(--air)"] { fill: var(--accent) !important;}
+    [data-theme="dark"] .diagram-box text[fill="var(--warning)"] { fill: var(--warning) !important;}
+    [data-theme="dark"] .diagram-box line[stroke="var(--warning)"],
+    [data-theme="dark"] .diagram-box rect[stroke="var(--warning)"] { stroke: var(--warning) !important;}
+    [data-theme="dark"] .diagram-box line[stroke="var(--border)"] { stroke: rgba(255,255,255,0.12) !important;}
+    /* Reusable label classes for new diagrams (theme-adaptive) */
+    .diagram-box .dgl  { fill: var(--text-secondary); }
+    .diagram-box .dgl2 { fill: var(--text-tertiary); }
+    .diagram-box .dg-dim { stroke: var(--text-tertiary); }
+    [data-theme="dark"] .diagram-box .dgl  { fill: var(--border);}
+    [data-theme="dark"] .diagram-box .dgl2 { fill: var(--text-tertiary);}
+    [data-theme="dark"] .diagram-box .dg-dim { stroke: var(--text-tertiary);}
+
+    /* Minor losses table */
+    [data-theme="dark"] .fitting-table th {
+      color:var(--text-secondary);
+      border-bottom-color: rgba(255,255,255,0.08);}
+    [data-theme="dark"] .fitting-table td { color: var(--text-secondary);}
+    [data-theme="dark"] .fitting-table .k-val { color: var(--text-tertiary);}
+    [data-theme="dark"] .fitting-table input[type=number] {
+      border-color: rgba(255,255,255,0.1);
+      background: var(--bg-4);
+      color: var(--text-primary);}
+    [data-theme="dark"] .fitting-table input[type=number]:focus {
+      border-color: var(--accent);
+      background: var(--border-light);}
+
+    .art-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(0,0,0,0.07);font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;}
+    .art-link:hover{text-decoration:underline;}
+    .art-link span{color:var(--text-secondary);font-weight:400;}
+    .calc-own{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none;}
+    .calc-own:hover{text-decoration:underline;}
+    .calc-card:target{box-shadow:0 0 0 2px var(--accent), 0 4px 24px rgba(0,0,0,0.1);}
+  </style>
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Manning's Equation Open Channel Calculator",
+   "url": "https://abokhatwa.com/manning-open-channel-calculator.html",
+   "description": "Rectangular & trapezoidal channel: irrigation, drainage, stormwater. Free online calculator with SI and US units, a worked example and the method behind it.",
+   "applicationCategory": "UtilitiesApplication",
+   "operatingSystem": "All",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@type": "Person",
+    "name": "Mohamed Abokhatwa",
+    "url": "https://abokhatwa.com/about.html"
+   },
+   "isPartOf": {
+    "@type": "WebPage",
+    "name": "Engineering Calculators",
+    "url": "https://abokhatwa.com/calculators.html"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://abokhatwa.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Calculators",
+     "item": "https://abokhatwa.com/calculators.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Manning's Equation Open Channel Calculator",
+     "item": "https://abokhatwa.com/manning-open-channel-calculator.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <style>
+    .calc-hero.calc-hero-single { padding: 118px 24px 34px; }
+    .calc-hero-single h1 { font-size: clamp(28px, 4.4vw, 44px); text-wrap: balance; max-width: 900px; margin-left: auto; margin-right: auto; }
+    .calc-hero-single p { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .calc-crumbs { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--text-tertiary); margin-bottom: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .calc-crumbs a { color: var(--accent); text-decoration: none; }
+    .calc-units { display: inline-flex; margin-top: 18px; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; background: var(--bg-3, var(--bg-2)); }
+    .calc-units button { border: 0; background: transparent; padding: 5px 16px; font-size: 14px; font-weight: 800; cursor: pointer; color: var(--text-tertiary); font-family: inherit; }
+    .calc-units button.active { background: var(--accent); color: var(--on-accent); }
+    .calc-grid.calc-grid-single { grid-template-columns: minmax(0, 1fr); max-width: 860px; margin-top: 34px; }
+    .calc-explain { max-width: 860px; margin: 44px auto 0; padding: 0 24px; color: var(--text-secondary); line-height: 1.7; font-size: 16px; }
+    .calc-explain h2 { font-size: 22px; color: var(--text-primary); margin: 34px 0 10px; letter-spacing: -.01em; }
+    .calc-explain h3 { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-tertiary); margin: 0 0 8px; font-weight: 500; }
+    .calc-explain a { color: var(--accent); }
+    .ce-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
+    .ce-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 3px; background: var(--sheet, var(--bg-2)); }
+    .ce-list li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 14px; border-top: 1px solid var(--border); font-size: 14.5px; }
+    .ce-list li:first-child { border-top: 0; }
+    .ce-list span { color: var(--text-secondary); min-width: 0; }
+    .ce-list b { color: var(--text-primary); font-weight: 600; text-align: end; font-variant-numeric: tabular-nums; }
+    .ce-list li.ce-main b { color: var(--accent); }
+    .ce-list li.ce-pill b { font-weight: 500; font-size: 13.5px; color: var(--text-secondary); }
+    .ce-links { columns: 2; column-gap: 28px; padding-left: 18px; margin: 0; }
+    .ce-links li { margin: 0 0 6px; break-inside: avoid; }
+    .ce-all { margin-top: 26px; font-weight: 600; }
+    .ce-disc { margin-top: 30px; font-size: 12.5px; color: var(--text-tertiary); border-top: 1px solid var(--border); padding-top: 16px; }
+    @media (max-width: 700px) { .ce-grid { grid-template-columns: 1fr; } .ce-links { columns: 1; } }
+  </style>
+</head>
+<body class="calc-single">
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html" class="active">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="calc-hero calc-hero-single">
+  <nav class="calc-crumbs" aria-label="Breadcrumb"><a href="calculators.html">Calculators</a><span>/</span>Open Channel &amp; Gravity Flow</nav>
+  <h1>Manning&#x27;s Equation Open Channel Calculator</h1>
+  <p>Rectangular &amp; trapezoidal channel: irrigation, drainage, stormwater. Free, no sign-up, in SI or US units.</p>
+  <div class="unit-toggle calc-units" role="group" aria-label="Unit system">
+    <button type="button" id="ut-si" onclick="setUnits('si')">SI</button>
+    <button type="button" id="ut-us" onclick="setUnits('us')">US</button>
+  </div>
+</div>
+
+<div class="calc-page">
+<div class="calc-grid calc-grid-single">
+  <div class="calc-card" id="calc-moc">
+    <div class="card-header">
+      <div class="card-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></div>
+      <div class="card-header-text">
+        <h2>Manning's: Open Channel</h2>
+        <p>Rectangular &amp; trapezoidal channel: irrigation, drainage, stormwater</p>
+      </div>
+    </div>
+    <div class="input-grid g2">
+      <div class="field" style="grid-column:1/-1">
+        <label>Channel Shape</label>
+        <div class="field-wrap">
+          <select id="moc-shape" onchange="calcMOC()">
+            <option value="rect" selected>Rectangular (vertical walls)</option>
+            <option value="trap">Trapezoidal (sloping sides)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="grid-column:1/-1">
+        <label>Manning's n</label>
+        <div class="field-wrap">
+          <select id="moc-n" onchange="calcMOC()">
+            <option value="0.013">0.013: Concrete lined</option>
+            <option value="0.016" selected>0.016: Earth (good condition)</option>
+            <option value="0.025">0.025: Earth (vegetated)</option>
+            <option value="0.030">0.030: Rock / rough bed</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Bottom Width b</label>
+        <div class="field-wrap">
+          <input type="number" id="moc-b" value="2.0" step="0.1" min="0.1" oninput="calcMOC()">
+          <span class="unit">m</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Flow Depth y</label>
+        <div class="field-wrap">
+          <input type="number" id="moc-y" value="1.0" step="0.1" min="0.05" oninput="calcMOC()">
+          <span class="unit">m</span>
+        </div>
+      </div>
+      <div class="field" id="moc-z-row" style="display:none">
+        <label>Side Slope z (H:V)</label>
+        <div class="field-wrap">
+          <input type="number" id="moc-z" value="1.5" step="0.25" min="0" oninput="calcMOC()">
+          <span class="unit">m/m</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Channel Slope S</label>
+        <div class="field-wrap">
+          <input type="number" id="moc-S" value="1.0" step="0.1" min="0.01" oninput="calcMOC()">
+          <span class="unit">‰ (m/km)</span>
+        </div>
+      </div>
+    </div>
+    <div class="result-box">
+      <div class="result-label">Flow Results</div>
+      <div class="result-row">
+        <div>
+          <div class="result-primary" id="moc-r-Q">–<span class="result-unit">m³/s</span></div>
+          <div style="font-size:12px;color:var(--text-tertiary);margin-top:3px;" id="moc-r-Qm3">–</div>
+        </div>
+        <div class="result-secondaries">
+          <span id="moc-r-V">V: – m/s</span>
+          <span id="moc-r-Fr">Froude Fr: –</span>
+          <span id="moc-r-AR">A: – m²  · R: – m</span>
+        </div>
+      </div>
+      <div id="moc-pill" class="pill pill-info">–</div>
+    </div>
+    <button class="formula-toggle" onclick="toggleFormula('moc-f',this)">
+      <svg width="12" height="12" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" stroke="#0071e3" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      Show Formula
+    </button>
+    <div class="formula-box" id="moc-f">
+      Q = (1/n) × A × R^(2/3) × S^(1/2)<br>
+      Rectangular: A = b·y &nbsp;|&nbsp; P = b + 2y<br>
+      Trapezoidal: A = (b + z·y)·y &nbsp;|&nbsp; P = b + 2y√(1+z²)<br>
+      ─────────────────────────────<br>
+      Froude Fr = V / √(g·A/T) &nbsp;|&nbsp; Fr &lt; 1 subcritical · Fr &gt; 1 supercritical
+    </div>
+    <button class="diagram-toggle" onclick="toggleDiagram('moc-diag',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4-4 14 14-4 4z"/><path d="M7 7l2 2M10 6l2 2M13 9l2 2"/></svg> Show Diagram</button>
+    <div class="diagram-box" id="moc-diag">
+      <svg viewBox="0 0 560 170" xmlns="http://www.w3.org/2000/svg" style="font-family:-apple-system,system-ui,sans-serif;">
+        <text x="130" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#1d1d1f">Rectangular</text>
+        <rect x="55" y="30" width="150" height="100" fill="#e0f2fe" stroke="#0071e3" stroke-width="1.5"/>
+        <path d="M58,75 Q95,68 125,75 Q155,82 202,75" stroke="#0071e3" stroke-width="1.5" fill="none"/>
+        <text x="130" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="#1e40af">Q →</text>
+        <line x1="215" y1="75" x2="215" y2="130" stroke="#ff9500" stroke-width="1.5"/>
+        <polygon points="210,81 220,81 215,75" fill="#ff9500"/>
+        <polygon points="210,124 220,124 215,130" fill="#ff9500"/>
+        <text x="228" y="107" font-size="11" font-weight="700" fill="#ff9500">y</text>
+        <line x1="55" y1="148" x2="205" y2="148" stroke="#9ca3af" stroke-width="1.2"/>
+        <polygon points="60,143 55,148 60,153" fill="#9ca3af"/>
+        <polygon points="200,143 205,148 200,153" fill="#9ca3af"/>
+        <text x="130" y="164" text-anchor="middle" font-size="10" fill="#636366">b</text>
+        <line x1="280" y1="15" x2="280" y2="165" stroke="#e5e5ea" stroke-width="1"/>
+        <text x="420" y="18" text-anchor="middle" font-size="11" font-weight="600" fill="#1d1d1f">Trapezoidal</text>
+        <path d="M305,130 L345,40 L500,40 L540,130 Z" fill="#e0f2fe" stroke="#0071e3" stroke-width="1.5"/>
+        <path d="M305,130 Q360,122 422,126 Q484,130 540,130" stroke="#0071e3" stroke-width="1" fill="none" stroke-dasharray="4,2"/>
+        <line x1="548" y1="40" x2="548" y2="130" stroke="#ff9500" stroke-width="1.5"/>
+        <polygon points="543,46 553,46 548,40" fill="#ff9500"/>
+        <polygon points="543,124 553,124 548,130" fill="#ff9500"/>
+        <text x="557" y="89" font-size="11" font-weight="700" fill="#ff9500">y</text>
+        <line x1="345" y1="33" x2="500" y2="33" stroke="#9ca3af" stroke-width="1.2"/>
+        <polygon points="350,28 345,33 350,38" fill="#9ca3af"/>
+        <polygon points="495,28 500,33 495,38" fill="#9ca3af"/>
+        <text x="422" y="28" text-anchor="middle" font-size="10" fill="#636366">b</text>
+        <text x="316" y="97" font-size="9" fill="#636366" transform="rotate(-55 316 97)">z:1</text>
+      </svg>
+    </div>  <a class="art-link" href="drainage-stormwater-tall-buildings.html">Read the article <span>&middot; Drainage & stormwater</span> &#8594;</a>
+</div>
+</div>
+<section class="calc-explain">
+  <h2>What it calculates</h2>
+  <p>Rectangular &amp; trapezoidal channel: irrigation, drainage, stormwater. Method: Uniform open-channel flow · Manning&#x27;s roughness n. Change any input and the results update at once; the buttons on the card copy, print, share or reset the calculation, and a shared link keeps your inputs.</p>
+  <h2>Worked example</h2>
+  <p>These are the calculator&rsquo;s default inputs and the results it returns for them, in SI units.</p>
+  <div class="ce-grid"><div><h3>Inputs</h3><ul class="ce-list"><li><span>Channel Shape</span><b>Rectangular (vertical walls)</b></li><li><span>Manning&#x27;s n</span><b>0.016: Earth (good condition)</b></li><li><span>Bottom Width b</span><b>2.0 m</b></li><li><span>Flow Depth y</span><b>1.0 m</b></li><li><span>Side Slope z (H:V)</span><b>1.5 m/m</b></li><li><span>Channel Slope S</span><b>1.0 ‰ (m/km)</b></li></ul></div><div><h3>Results</h3><ul class="ce-list"><li class="ce-main"><span>Flow Results</span><b>2.49 m³/s</b></li><li><span></span><b>V = 1.245 m/s</b></li><li><span></span><b>Froude Fr = 0.398 (sub-critical)</b></li><li><span></span><b>A = 2 m²  ·  R = 0.5 m</b></li><li class="ce-pill"><span>Check</span><b>Acceptable velocity: V = 1.25 m/s</b></li></ul></div></div>
+  <h2>The engineering behind it</h2>
+  <p>The article <a href="drainage-stormwater-tall-buildings.html">Drainage &amp; stormwater</a> explains the method, the assumptions and where the simple formula stops being enough.</p>
+  <h2>Related calculators</h2>
+  <ul class="ce-links"><li><a href="manning-gravity-pipe-calculator.html">Manning&#x27;s Equation Gravity Pipe Calculator</a></li><li><a href="critical-depth-froude-number-calculator.html">Critical Depth and Froude Number Calculator</a></li></ul>
+  <p class="ce-all"><a href="calculators.html">All 49 engineering calculators on one page &rarr;</a></p>
+  <p class="ce-disc"><strong>Engineering disclaimer:</strong> indicative results from standard formulas. Verify them against project-specific conditions, the applicable codes and the manufacturers&rsquo; data, and have a qualified engineer review them before use in design.</p>
+</section>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:-0.035em; margin-bottom:14px; color:var(--text-primary);">Engineering Insights</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">Get expert articles on water, infrastructure and MEP engineering, delivered to your inbox.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="Email address" placeholder="Your email address" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">Subscribe</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">No spam. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="about.html">About</a></p>
+  </div>
+</footer>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+
+  // Strong validation
+  var parts = email.split('@');
+  var valid = parts.length === 2
+    && parts[0].length >= 2
+    && parts[1].includes('.')
+    && parts[1].split('.')[0].length >= 2
+    && parts[1].split('.').pop().length >= 2;
+
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
+    return false;
+  }
+
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'Subscribing...';
+
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = 'Thank you! Please check your email to confirm your subscription.';
+  }, 900);
+  return true;
+}
+</script>
+<!-- End Newsletter Section -->
+
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<style>
+.fab-glass, .fab-consult {
+  position:fixed; bottom:2rem; z-index:9999;
+  display:flex; align-items:center; gap:.6rem;
+  background:var(--sheet-2);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:3px; padding:.75rem 1.2rem;
+  cursor:pointer; text-decoration:none;
+  color:var(--text-primary); font-size:.85rem; font-weight:600;
+  box-shadow:0 4px 24px rgba(0,0,0,0.12);
+  transition:transform .2s, box-shadow .2s;
+  
+}
+.fab-glass:hover,.fab-consult:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(0,0,0,0.18);}
+.fab-wa{left:2rem;} .fab-consult{right:2rem;}
+.fab-glass-text,.fab-text{font-size:.8rem;}
+@media(max-width:640px){
+  .fab-glass-text,.fab-text{display:none;}
+  .fab-glass,.fab-consult{padding:.9rem;border-radius:50%;}
+}
+</style>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+
+<!-- ═══════════════════════════════════════
+     JAVASCRIPT — ALL CALCULATORS
+════════════════════════════════════════ -->
+<script>
+const RHO = 1000, G = 9.81;
+
+/* ================= UNIT SYSTEM ENGINE (SI <-> US customary) ================= */
+const UNITS = {
+  'm':     {us:'ft',    f:3.280840},
+  'mm':    {us:'in',    f:0.0393701},
+  'm²':    {us:'ft²',   f:10.763910},
+  'm³':    {us:'gal',   f:264.172},
+  'm³/h':  {us:'GPM',   f:4.402868},
+  'L/s':   {us:'GPM',   f:15.850323},
+  'm³/s':  {us:'MGD',   f:22.824465},
+  'm³/day':{us:'MGD',   f:0.000264172},
+  'm³/d':  {us:'MGD',   f:0.000264172},
+  'm/s':   {us:'ft/s',  f:3.280840},
+  'bar':   {us:'psi',   f:14.503774},
+  'bar_g': {si:'bar(g)', us:'psig',  f:14.503774},
+  'kPa':   {us:'psi',   f:0.145037738},
+  'MPa':   {us:'psi',   f:145.037738},
+  'GPa':   {us:'ksi',   f:145.037738},
+  'kN/m³': {us:'pcf',   f:6.365880},
+  'kN/m²': {us:'psi',   f:0.145037738},
+  'kN/m':  {us:'lbf/ft',f:68.52177},
+  'kN':    {us:'kip',   f:0.2248089},
+  'kW':    {us:'HP',    f:1.341022},
+  'Pa':    {us:'in wg', f:0.00401463},
+  'W/m²':  {us:'BTU/h·ft²', f:0.316998}
+  /* Temperature (°C) intentionally NOT converted (mix of absolute + ΔT). */
+};
+/* explicit per-field overrides (data-conv) for units whose US form is context-specific */
+const CONV = {
+  'air_m3h': {si:'m³/h', us:'CFM', f:0.588578},   /* AIR flow, not water */
+  'air_ls':  {si:'L/s',  us:'CFM', f:2.118880},
+  'kwe':     {si:'kW',   us:'kW',  f:1}           /* electrical / thermal kW: never HP */
+};
+function UDEF(k){ if(!k) return null; if(CONV[k]) return CONV[k]; if(UNITS[k]) return {si:UNITS[k].si||k, us:UNITS[k].us, f:UNITS[k].f}; return null; }
+var SYS = (function(){ try { return localStorage.getItem('calc-units')||'si'; } catch(e){ return 'si'; } })();
+var MANAGED = [], LABELS = [];
+function roundDisp(v){ if(!isFinite(v)) return v; var a=Math.abs(v); var p = a>=100?1 : a>=10?2 : a>=1?3 : 4; return parseFloat(v.toFixed(p)); }
+function uLabel(k){ var d=UDEF(k); if(!d) return k; return SYS==='us' ? d.us : d.si; }
+/* read an input, always return SI number (0 when blank) */
+function SIV(id){
+  var el=document.getElementById(id); if(!el) return 0;
+  var v=parseFloat(el.value); if(isNaN(v)) return 0;
+  var d=UDEF(el.dataset.udim);
+  if(d && SYS==='us') return v/d.f;
+  return v;
+}
+/* format an SI value + unit for the current system (used by secondary results) */
+function VU(val, k, dec){
+  if(dec===undefined) dec=2;
+  var d=UDEF(k);
+  if(d && SYS==='us') return fmt(val*d.f, dec)+' '+d.us;
+  return fmt(val, dec)+' '+(d?d.si:k);
+}
+function inUC(el){ var c=el.closest&&el.closest('.calc-card'); return !!(c && c.querySelector('input[id^="uc-"]')); }
+function discoverUnits(){
+  MANAGED=[]; LABELS=[];
+  document.querySelectorAll('.calc-page input[type=number]').forEach(function(el){
+    if(!el.id || el.id.indexOf('uc-')===0) return;      /* skip the unit-converter tool */
+    var sp=el.parentElement && el.parentElement.querySelector('.unit');
+    var key=el.dataset.conv || (sp?sp.textContent.trim():null);
+    if(key && UDEF(key)){
+      el.dataset.udim=key;
+      el.dataset.si=String(parseFloat(el.value));
+      el.addEventListener('input', function(){ var v=SIV(el.id); el.dataset.si=String(v); });
+      MANAGED.push(el);
+    }
+  });
+  document.querySelectorAll('.calc-page .unit, .calc-page .result-unit').forEach(function(sp){
+    if(inUC(sp)) return;
+    var key=sp.dataset.conv || sp.textContent.trim();
+    sp.dataset.usi = UDEF(key) ? key : sp.textContent.trim();
+    LABELS.push(sp);
+  });
+}
+function applyUnits(toSys){
+  MANAGED.forEach(function(el){
+    var d=UDEF(el.dataset.udim), si=parseFloat(el.dataset.si);
+    if(isNaN(si)||!d) return;
+    el.value = roundDisp(toSys==='us' ? si*d.f : si);
+  });
+  LABELS.forEach(function(sp){ var d=UDEF(sp.dataset.usi); if(d) sp.textContent=(toSys==='us')?d.us:d.si; });
+  SYS=toSys; try{ localStorage.setItem('calc-units',SYS); }catch(e){}
+}
+function updateToggleUI(){
+  var si=document.getElementById('ut-si'), us=document.getElementById('ut-us');
+  if(si) si.classList.toggle('active', SYS==='si');
+  if(us) us.classList.toggle('active', SYS==='us');
+}
+function setUnits(sys){ if(sys===SYS){ updateToggleUI(); return; } applyUnits(sys); runAllCalcs(); updateToggleUI(); }
+function toggleUnits(){ setUnits(SYS==='si'?'us':'si'); }
+function unitsInit(){ discoverUnits(); if(SYS==='us') applyUnits('us'); else LABELS.forEach(function(sp){ var d=UDEF(sp.dataset.usi); if(d) sp.textContent=d.si; }); updateToggleUI(); }
+function runAllCalcs(){
+  calcWH(); calcWS(); calcSV(); calcHW(); calcRE(); calcML();
+  calcPP(); calcNP(); calcBL(); calcMGP(); calcMOC(); calcDW();
+  calcTH(); calcAFF(); calcNS(); calcTNK(); calcCL(); calcEPD();
+  calcSYS(); calcPE(); calcUC(); calcCW(); calcDF(); calcFL(); calcTE();
+  calcPC(); calcMI(); calcAV(); calcPN(); calcHRT(); calcCLA(); calcCO();
+  calcWF(); calcCR(); calcDM(); calcBS();
+  calcCWF(); calcCLR(); calcFAN(); calcDUCT(); calcVD(); calcFLC(); calcGEN();
+  calcSPR(); calcFP(); calcHU(); calcHWS(); calcLT(); calcFAB();
+}
+/* =========================================================================== */
+
+/* ================= MEP CALCULATORS ================= */
+function calcCWF(){
+  var TR=SIV('cwf-tr'), dt=SIV('cwf-dt'); var kw=TR*3.517;
+  var Lps= dt>0? kw/(4.187*dt):0; var m3h=Lps*3.6;
+  setPrimary('cwf-r-flow', Lps, 'L/s');
+  setText('cwf-r-m3h','= '+VU(m3h,'m³/h',1));
+  setText('cwf-r-load','Cooling load: '+VU(kw,'kwe',1));
+  setText('cwf-r-rule','Rule: '+fmt(kw>0?Lps/kw:0,3)+' L/s per kW');
+  if(dt<4) setPill('cwf-pill','pill-warn','Low ΔT: high flow & pumping energy');
+  else if(dt>7) setPill('cwf-pill','pill-info','Wide ΔT: low flow, watch coil selection');
+  else setPill('cwf-pill','pill-ok','✓ Typical design ΔT');
+}
+function calcCLR(){
+  var area=SIV('clr-area'), wm2=SIV('clr-wm2'); var kw=area*wm2/1000, tr=kw/3.517;
+  setPrimary('clr-r-tr', tr, 'TR');
+  setText('clr-r-kw','= '+VU(kw,'kwe',1));
+  setText('clr-r-area','Floor area: '+VU(area,'m²',0));
+  setText('clr-r-spec','Intensity: '+VU(wm2,'W/m²',0));
+  if(wm2<80) setPill('clr-pill','pill-info','Light load (≈ residential/light office)');
+  else if(wm2<=160) setPill('clr-pill','pill-ok','✓ Typical office / commercial');
+  else setPill('clr-pill','pill-warn','Heavy load (data / kitchen / retail)');
+}
+function calcFAN(){
+  var Q=SIV('fan-Q'), dp=SIV('fan-dp'), eff=SIV('fan-eff')/100;
+  var kw= eff>0? (Q/3600)*dp/eff/1000:0; var motor=kw/0.9;
+  setPrimary('fan-r-kw', kw, 'kW');
+  setText('fan-r-air','Airflow: '+VU(Q,'air_m3h',0));
+  setText('fan-r-dp','Static pressure: '+VU(dp,'Pa',0));
+  setText('fan-r-motor','Suggested motor: '+VU(motor,'kW',1));
+  if(eff*100<55) setPill('fan-pill','pill-warn','Low fan efficiency: review selection');
+  else setPill('fan-pill','pill-ok','✓ Efficiency '+fmt(eff*100,0)+'%');
+}
+function calcDUCT(){
+  var Q=SIV('duct-Q'), V=SIV('duct-V'); var Qs=Q/3600; var A= V>0?Qs/V:0;
+  var D=Math.sqrt(4*A/Math.PI)*1000;
+  setPrimary('duct-r-d', D, 'mm');
+  setText('duct-r-area','Cross-section: '+VU(A,'m²',3));
+  setText('duct-r-air','Airflow: '+VU(Q,'air_m3h',0));
+  setText('duct-r-v','Velocity: '+VU(V,'m/s',1));
+  if(V<4) setPill('duct-pill','pill-info','Low velocity: quiet, larger duct');
+  else if(V<=8) setPill('duct-pill','pill-ok','✓ Typical velocity range');
+  else setPill('duct-pill','pill-warn','High velocity: noise & pressure loss');
+}
+function calcVD(){
+  var I=SIV('vd-I'), L=SIV('vd-L'), A=SIV('vd-A'), Vn=SIV('vd-V');
+  var rho=0.0225; var R= A>0? rho/A:0; var Vd=Math.sqrt(3)*I*R*L; var pct= Vn>0? Vd/Vn*100:0;
+  setPrimary('vd-r-pct', pct, '%');
+  setText('vd-r-v','Voltage drop: '+VU(Vd,'V',2));
+  setText('vd-r-r','Cable R: '+fmt(R*1000,3)+' Ω/km');
+  setText('vd-r-len','Run length: '+VU(L,'m',0));
+  if(pct<=3) setPill('vd-pill','pill-ok','✓ Within 3% (feeder/branch)');
+  else if(pct<=5) setPill('vd-pill','pill-warn','3–5%: acceptable only to final circuits');
+  else setPill('vd-pill','pill-danger','✗ Exceeds 5%: increase size');
+}
+function calcFLC(){
+  var P=SIV('flc-P'), Vn=SIV('flc-V'), pf=SIV('flc-pf'), eff=SIV('flc-eff')/100;
+  var den=Math.sqrt(3)*Vn*pf*eff; var I= den>0? P*1000/den:0;
+  setPrimary('flc-r-i', I, 'A');
+  setText('flc-r-kva','Apparent power: '+fmt((pf*eff)>0?P/(pf*eff):0,1)+' kVA');
+  setText('flc-r-p','Motor rating: '+VU(P,'kW',1));
+  setText('flc-r-cb','Breaker ≥ '+fmt(I*1.25,0)+' A');
+  setPill('flc-pill','pill-info','3-phase · line current at full load');
+}
+function calcGEN(){
+  var load=SIV('gen-load'), pf=SIV('gen-pf'), dem=SIV('gen-dem')/100, spare=SIV('gen-spare')/100;
+  var demkW=load*dem; var kva= pf>0? demkW/pf:0; var kvaS=kva*(1+spare);
+  var sizes=[10,15,20,30,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500];
+  var pick=sizes.find(function(x){return x>=kvaS}); pick=pick?pick+' kVA':'> 2500 kVA';
+  setPrimary('gen-r-kva', kvaS, 'kVA');
+  setText('gen-r-dem','Demand load: '+VU(demkW,'kwe',0));
+  setText('gen-r-base','Base: '+fmt(kva,0)+' kVA');
+  setText('gen-r-pick','Next standard set: '+pick);
+  setPill('gen-pill','pill-info','Sized on demand × (1 + spare)');
+}
+function calcSPR(){
+  var area=SIV('spr-area'), dens=SIV('spr-dens'), hose=SIV('spr-hose');
+  var Lmin=area*dens; var Lps=Lmin/60; var total=Lps+hose;
+  setPrimary('spr-r-total', total, 'L/s');
+  setText('spr-r-spr','Sprinkler flow: '+VU(Lps,'L/s',1));
+  setText('spr-r-lmin','= '+fmt(Lmin,0)+' L/min');
+  setText('spr-r-hose','Hose allowance: '+VU(hose,'L/s',1));
+  setPill('spr-pill','pill-info','Flow = density × area + hose');
+}
+function calcFP(){
+  var Q=SIV('fp-Q'), H=SIV('fp-H'), dur=SIV('fp-dur');
+  var stor=Q*dur*0.06; var q150=Q*1.5; var churn=H*1.4; var kw=(9.81*(Q/1000)*H)/0.7;
+  setPrimary('fp-r-stor', stor, 'm³');
+  setText('fp-r-q150','150% flow: '+VU(q150,'L/s',1));
+  setText('fp-r-churn','Churn head (140%): '+VU(churn,'m',0));
+  setText('fp-r-kw','Pump power: '+VU(kw,'kW',1));
+  setPill('fp-pill','pill-info','NFPA-20 pump envelope + storage');
+}
+/* Hunter's curve — probable demand (US GPM) vs water-supply fixture units (WSFU).
+   Two curves: flush tanks (gravity) and flush valves (flushometer). */
+function huInterp(fu, t){
+  if(fu<=0) return 0;
+  if(fu<=t[0][0]) return t[0][1]*fu/t[0][0];
+  for(var i=0;i<t.length-1;i++){ if(fu<=t[i+1][0]){ var r=(fu-t[i][0])/(t[i+1][0]-t[i][0]); return t[i][1]+r*(t[i+1][1]-t[i][1]); } }
+  var n=t.length, m=(t[n-1][1]-t[n-2][1])/(t[n-1][0]-t[n-2][0]);
+  return t[n-1][1]+m*(fu-t[n-1][0]);
+}
+function calcHU(){
+  var lu=SIV('hu-lu');
+  var sys=(document.getElementById('hu-sys')||{}).value||'ft';
+  var FT=[[1,3],[5,6.5],[10,8],[20,14],[30,18],[40,21],[50,24],[60,26],[80,31],[100,35],[150,44],[200,51],[300,65],[400,76],[500,86],[750,108],[1000,127],[1500,159],[2000,186],[3000,232],[5000,300]];
+  var FV=[[5,15],[10,27],[20,35],[30,41],[40,46],[50,51],[60,55],[80,62],[100,68],[150,81],[200,92],[300,109],[400,124],[500,137],[750,165],[1000,189],[1500,226],[2000,256],[3000,308],[5000,380]];
+  var gpm=huInterp(lu, sys==='fv'?FV:FT);
+  var Lps=gpm/15.850323, m3h=Lps*3.6;
+  setPrimary('hu-r-q', Lps, 'L/s');
+  setText('hu-r-m3h','= '+VU(m3h,'m³/h',1));
+  setText('hu-r-lu','Fixture units: '+fmt(lu,0)+' WSFU · '+(sys==='fv'?'flush valves':'flush tanks'));
+  setText('hu-r-note','Hunter curve ('+(sys==='fv'?'flushometer':'gravity tank')+'): verify vs code table');
+  setPill('hu-pill','pill-info','Probable simultaneous demand (Hunter method)');
+}
+function calcHWS(){
+  var occ=SIV('hws-occ'), per=SIV('hws-per'), frac=SIV('hws-frac')/100, dt=SIV('hws-dt');
+  var dailyL=occ*per; var storL=dailyL*frac; var storM3=storL/1000;
+  var kw= storM3*1000*4.187*dt/3600/2;
+  setPrimary('hws-r-vol', storM3, 'm³');
+  setText('hws-r-daily','Daily demand: '+fmt(dailyL,0)+' L');
+  setText('hws-r-kw','Heater (2 h recovery): '+VU(kw,'kwe',1));
+  setText('hws-r-note','Store ≈ '+fmt(frac*100,0)+'% of daily demand');
+  setPill('hws-pill','pill-info','Storage + recovery heater');
+}
+function calcLT(){
+  var pop=SIV('lt-pop'), n=SIV('lt-n'), rtt=SIV('lt-rtt'), cap=SIV('lt-cap');
+  var fill=cap*0.8; var hc= (rtt>0&&pop>0)? (300*fill*n)/(rtt*pop)*100:0; var itv= n>0? rtt/n:0;
+  setPrimary('lt-r-hc', hc, '%');
+  setText('lt-r-int','Interval: '+fmt(itv,1)+' s');
+  setText('lt-r-cars','Cars: '+fmt(n,0)+' × '+fmt(cap,0)+' persons');
+  setText('lt-r-fill','At 80% car fill');
+  if(hc>=12) setPill('lt-pill','pill-ok','✓ Meets office target (≥12%)');
+  else if(hc>=10) setPill('lt-pill','pill-warn','Marginal (10–12%)');
+  else setPill('lt-pill','pill-danger','✗ Below target: add/ speed up lifts');
+}
+function calcFAB(){
+  var isup=SIV('fab-isup'), hst=SIV('fab-hst'), ial=SIV('fab-ial'), amin=SIV('fab-amin');
+  var stAh=isup*hst, alAh=ial*amin/60; var ah=(stAh+alAh)*1.25;
+  var sizes=[7,12,18,26,38,65,100,150,200]; var pick=sizes.find(function(x){return x>=ah}); pick=pick?pick+' Ah':'> 200 Ah';
+  setPrimary('fab-r-ah', ah, 'Ah');
+  setText('fab-r-st','Standby: '+fmt(stAh,1)+' Ah');
+  setText('fab-r-al','Alarm: '+fmt(alAh,2)+' Ah');
+  setText('fab-r-pick','Next standard: '+pick);
+  setPill('fab-pill','pill-info','(standby + alarm) × 1.25');
+}
+/* =================================================== */
+
+/* ── Helpers ── */
+function fmt(n, d=2) {
+  if (!isFinite(n) || isNaN(n)) return '–';
+  return parseFloat(n.toFixed(d)).toLocaleString('en-US', {maximumFractionDigits: d});
+}
+function setPrimary(id, val, unit='') {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var d = UDEF(unit);
+  var shown = (d && SYS==='us') ? val*d.f : val;
+  var ulab = d ? uLabel(unit) : unit;
+  el.innerHTML = (isFinite(shown) && !isNaN(shown) ? fmt(shown) : '–') +
+    (ulab ? '<span class="result-unit">' + ulab + '</span>' : '');
+}
+function setPill(id, cls, text) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.className = 'pill ' + cls;
+  el.textContent = text;
+}
+function setText(id, text) {
+  var el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+function setBtnLabel(btn, label) {
+  // update ONLY the last meaningful text node — never the leading whitespace node
+  var nodes = btn.childNodes;
+  for (var i = nodes.length - 1; i >= 0; i--) {
+    if (nodes[i].nodeType === 3 && nodes[i].textContent.trim()) { nodes[i].textContent = label; return; }
+  }
+  for (var j = nodes.length - 1; j >= 0; j--) {
+    if (nodes[j].nodeType === 3) { nodes[j].textContent = label; return; }
+  }
+  btn.appendChild(document.createTextNode(label));
+}
+function toggleFormula(id, btn) {
+  var box = document.getElementById(id);
+  box.classList.toggle('open');
+  btn.classList.toggle('open');
+  setBtnLabel(btn, box.classList.contains('open') ? ' Hide Formula' : ' Show Formula');
+}
+function toggleDiagram(id, btn) {
+  var box = document.getElementById(id);
+  box.classList.toggle('open');
+  setBtnLabel(btn, box.classList.contains('open') ? ' Hide Diagram' : ' Show Diagram');
+}
+
+/* ══════════════════════════════
+   CALC 1 — Water Hammer
+══════════════════════════════ */
+function calcWH() {
+  var Q  = SIV('wh-Q')  || 0;
+  var D  = SIV('wh-D')  || 0;
+  var a  = SIV('wh-a')  || 0;
+  var L  = SIV('wh-L')  || 0;
+  var P0 = SIV('wh-p0') || 0;
+
+  // Calculate ΔV from Q and D
+  var D_m = D / 1000;
+  var A   = Math.PI * D_m * D_m / 4;
+  var V   = A > 0 ? (Q / 3600) / A : 0;
+  document.getElementById('wh-v-display').textContent = VU(V,'m/s',3);
+
+  var dP_bar = RHO * a * V / 1e5;
+  var dP_m   = RHO * a * V / (RHO * G);
+  var Ptotal = P0 + dP_bar;
+  var Tc     = (a > 0 && L > 0) ? 2 * L / a : 0;
+
+  setPrimary('wh-r-bar', dP_bar, 'bar');
+  setText('wh-r-total', 'Total max. pressure: ' + VU(Ptotal,'bar'));
+  setText('wh-r-m',     VU(dP_m,'m',0) + ' surge head');
+  setText('wh-r-tc',    'Critical closure time Tc: ' + fmt(Tc, 1) + ' s');
+
+  if (dP_bar > 10)
+    setPill('wh-pill','pill-danger','' + VU(dP_bar,'bar') + ' surge: protection required');
+  else if (dP_bar > 5)
+    setPill('wh-pill','pill-warn','' + VU(dP_bar,'bar') + ' surge: review protection');
+  else
+    setPill('wh-pill','pill-ok','✓ ' + VU(dP_bar,'bar') + ': moderate surge');
+}
+
+/* ══════════════════════════════
+   CALC 2 — Wave Speed
+══════════════════════════════ */
+function calcWS() {
+  var D_mm = SIV('ws-D') || 0;
+  var t_mm = SIV('ws-t') || 0;
+  var E    = SIV('ws-mat');
+  var D = D_mm / 1000, t = t_mm / 1000;
+  var K = 2.1e9;
+  if (D <= 0 || t <= 0 || E <= 0) { setPrimary('ws-r-a','–','m/s'); return; }
+  var a = Math.sqrt(K / RHO) / Math.sqrt(1 + (K * D) / (E * t));
+
+  setPrimary('ws-r-a', a, 'm/s');
+  var cls = a > 1200 ? 'Rigid pipe (high wave speed)' : a > 800 ? 'Semi-rigid pipe' : 'Flexible pipe (low wave speed)';
+  setText('ws-r-class', cls);
+  setText('ws-r-note', 'Use ' + VU(a,'m/s',0) + ' in Water Hammer calculator ↑');
+
+  var pillTxt = 'a = ' + VU(a,'m/s',0) + ' – ' + (a > 1200 ? 'rigid' : a > 800 ? 'semi-rigid' : 'flexible');
+  setPill('ws-pill','pill-info', pillTxt);
+}
+
+/* ══════════════════════════════
+   CALC 3 — Surge Vessel
+══════════════════════════════ */
+function calcSV() {
+  var Q    = SIV('sv-Q')    || 0;
+  var D    = SIV('sv-D')    || 0;
+  var L    = SIV('sv-L')    || 0;
+  var a    = SIV('sv-a')    || 0;
+  var Pmin = SIV('sv-pmin') || 0;
+  var Pmax = SIV('sv-pmax') || 0;
+  var SF   = 0.9; // standard industry practice
+
+  // Intermediate calculations
+  var D_m  = D / 1000;
+  var A    = Math.PI * D_m * D_m / 4;
+  var V    = A > 0 ? (Q / 3600) / A : 0;
+  var Tc   = (a > 0 && L > 0) ? 2 * L / a : 0;
+  var Vw   = (Q / 3600) * Tc / 2; // surge volume ≈ avg flow × half wave period
+
+  // Display intermediate values
+  document.getElementById('sv-calc-v').textContent  = VU(V,'m/s',2);
+  document.getElementById('sv-calc-tc').textContent = fmt(Tc, 1) + ' s';
+  document.getElementById('sv-calc-vw').textContent = VU(Vw,'m³',2);
+
+  var Patm   = 1.013;
+  var Pmin_a = Pmin + Patm;
+  var Pmax_a = Pmax + Patm;
+  var P0_a   = SF * Pmin_a;
+  var P0_g   = P0_a - Patm;
+
+  if (Pmax_a <= P0_a || Vw <= 0) {
+    setPrimary('sv-r-vol','–','m³'); return;
+  }
+
+  var V_vessel  = Pmax_a * Vw / (Pmax_a - P0_a);
+  var V_gas     = V_vessel - Vw;
+  var fillRatio = Vw / V_vessel * 100;
+
+  setPrimary('sv-r-vol', V_vessel, 'm³');
+  setText('sv-r-p0',    'Pre-charge P₀: ' + VU(P0_g,'bar_g'));
+  setText('sv-r-gas',   'Gas volume (idle): ' + VU(V_gas,'m³'));
+  setText('sv-r-ratio', 'Max water fill: ' + fmt(fillRatio) + '%');
+
+  setPill('sv-pill', 'pill-warn', 'Preliminary estimate only (' + VU(V_vessel,'m³') + ', pre-charge ' + VU(P0_g,'bar_g') + '): size air vessels with a full transient (water-hammer) model; this first-pass figure may understate the required volume.');
+}
+
+/* ══════════════════════════════
+   CALC 4 — Hazen-Williams
+══════════════════════════════ */
+function calcHW() {
+  var Q_m3h = SIV('hw-Q') || 0;
+  var D_mm  = SIV('hw-D') || 0;
+  var L     = SIV('hw-L') || 0;
+  var C     = SIV('hw-C') || 140;
+
+  var Q = Q_m3h / 3600; // m³/s
+  var D = D_mm  / 1000; // m
+  var A = Math.PI * D * D / 4;
+  var V = A > 0 ? Q / A : 0;
+
+  var hf = 0;
+  if (Q > 0 && D > 0 && C > 0 && L > 0) {
+    hf = 10.67 * L * Math.pow(Q, 1.852) / (Math.pow(C, 1.852) * Math.pow(D, 4.87));
+  }
+  var dP_bar = hf * RHO * G / 1e5;
+  var slope  = L > 0 ? hf / L * 1000 : 0; // m/km
+  var nu = 1e-6;
+  var Re = V * D / nu;
+  var regime = Re < 2000 ? 'Laminar' : Re < 4000 ? 'Transitional' : 'Turbulent';
+
+  setPrimary('hw-r-hf', hf, 'm');
+  setText('hw-r-dp',    'Pressure loss: ' + VU(dP_bar,'bar',3));
+  setText('hw-r-v',     'Velocity: ' + VU(V,'m/s'));
+  setText('hw-r-slope', 'Friction slope: ' + fmt(slope,1) + ' m/km');
+  setText('hw-r-re',    'Reynolds: ' + (Re >= 1000 ? fmt(Re/1000,1)+'k' : fmt(Re,0)) + ' · ' + regime);
+
+  if (V > 3.5)       setPill('hw-pill','pill-danger','Velocity ' + VU(V,'m/s') + ': too high, erosion risk');
+  else if (V > 3.0)  setPill('hw-pill','pill-warn',  'Velocity ' + VU(V,'m/s') + ': verify pipe class');
+  else if (V < 0.3)  setPill('hw-pill','pill-warn',  'Velocity ' + VU(V,'m/s') + ': sedimentation risk');
+  else               setPill('hw-pill','pill-ok',    '✓ Velocity ' + VU(V,'m/s') + ': within design range');
+}
+
+/* ══════════════════════════════
+   CALC 5 — Velocity & Reynolds
+══════════════════════════════ */
+function calcRE() {
+  var Q_m3h = SIV('re-Q') || 0;
+  var D_mm  = SIV('re-D') || 0;
+  var T     = SIV('re-T') || 20;
+
+  var Q = Q_m3h / 3600;
+  var D = D_mm  / 1000;
+  var A = Math.PI * D * D / 4;
+  var V = A > 0 ? Q / A : 0;
+  // ν(T) — Vogel/simplified
+  var nu = 1.792e-6 / (1 + 0.0337 * T + 0.000221 * T * T);
+  var Re = V * D / nu;
+  var regime = Re < 2000 ? 'Laminar' : Re < 4000 ? 'Transitional' : 'Turbulent';
+
+  setPrimary('re-r-v', V, 'm/s');
+  setText('re-r-re',     'Re: ' + (Re >= 1000 ? fmt(Re/1000,1)+'k' : fmt(Re,0)));
+  setText('re-r-regime', 'Flow regime: ' + regime);
+  setText('re-r-nu',     'ν at ' + T + '°C: ' + fmt(nu*1e6, 3) + ' × 10⁻⁶ m²/s');
+
+  if (Re < 2000)       setPill('re-pill','pill-warn',  'Laminar flow: H-W not valid, use Darcy-Weisbach');
+  else if (Re < 4000)  setPill('re-pill','pill-warn',  'Transitional: unstable flow pattern');
+  else if (V > 3.5)    setPill('re-pill','pill-danger', 'Turbulent but velocity too high');
+  else                 setPill('re-pill','pill-ok',    '✓ Turbulent: Hazen-Williams applies');
+}
+
+/* ══════════════════════════════
+   CALC 6 — Minor Losses
+══════════════════════════════ */
+function calcML() {
+  var V = SIV('ml-V') || 0;
+  var vh = V * V / (2 * G);
+  document.getElementById('ml-vh').textContent = fmt(vh, 4);
+
+  var K_total = 0;
+  document.querySelectorAll('.ml-qty').forEach(function(inp) {
+    K_total += (parseFloat(inp.dataset.k) || 0) * (parseInt(inp.value) || 0);
+  });
+
+  var h_minor = K_total * vh;
+  var dP_bar  = h_minor * RHO * G / 1e5;
+  // Equiv. length at D=100mm, f=0.02: L_eq = K * D / f
+  var L_eq    = K_total * 0.1 / 0.02;
+
+  setPrimary('ml-r-h', h_minor, 'm');
+  setText('ml-r-k',   'ΣK = ' + fmt(K_total, 2));
+  setText('ml-r-dp',  'Pressure loss: ' + VU(dP_bar,'bar',4));
+  setText('ml-r-leq', 'Equiv. pipe length: ' + VU(L_eq,'m',1) + ' (D=100mm, f=0.02)');
+}
+
+/* ══════════════════════════════
+   CALC 7 — Pump Power
+══════════════════════════════ */
+function calcPP() {
+  var Q  = SIV('pp-Q')  || 0;
+  var H  = SIV('pp-H')  || 0;
+  var ep = (SIV('pp-ep') || 78) / 100;
+  var em = (SIV('pp-em') || 93) / 100;
+
+  var P_hyd   = RHO * G * (Q / 3600) * H / 1000; // kW
+  var P_shaft = ep > 0 ? P_hyd / ep : 0;
+  var P_motor = em > 0 ? P_shaft / em : 0;
+
+  var sizes = [0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315,400,500,630,800,1000];
+  var std = sizes.find(function(s){ return s >= P_motor * 1.1; }) || '>' + sizes[sizes.length-1];
+
+  setPrimary('pp-r-motor', P_motor, 'kW');
+  setText('pp-r-hyd',   'Hydraulic power: ' + VU(P_hyd,'kW'));
+  setText('pp-r-shaft', 'Shaft power: '     + VU(P_shaft,'kW'));
+  setText('pp-r-std',   'Standard motor: '  + (typeof std === 'number' ? VU(std, 'kW', std < 10 ? 1 : 0) : std + ' kW'));
+  setText('pp-r-daily', 'Energy @ 24h: '    + fmt(P_motor * 24) + ' kWh/day');
+
+  var eff_overall = P_hyd / (P_motor || 1) * 100;
+  if (eff_overall < 55)     setPill('pp-pill','pill-danger','Overall efficiency ' + fmt(eff_overall) + '%: review selection');
+  else if (eff_overall < 65) setPill('pp-pill','pill-warn', 'Overall efficiency ' + fmt(eff_overall) + '%');
+  else                       setPill('pp-pill','pill-ok',   '✓ Overall efficiency ' + fmt(eff_overall) + '%');
+}
+
+/* ══════════════════════════════
+   CALC 8 — NPSH Available
+══════════════════════════════ */
+function calcNP() {
+  var T   = SIV('np-T')   || 20;
+  var alt = SIV('np-alt') || 0;
+  var Zs  = SIV('np-Zs')  || 0;
+  var Q   = SIV('np-Q')   || 0;
+  var D   = SIV('np-D')   || 0;
+  var L   = SIV('np-L')   || 0;
+  var C   = SIV('np-C')   || 140;
+
+  // Calculate suction pipe friction loss (Hazen-Williams)
+  var Q_m3s = Q / 3600;
+  var D_m   = D / 1000;
+  var hfs = (Q_m3s > 0 && D_m > 0 && L > 0)
+    ? 10.67 * L * Math.pow(Q_m3s, 1.852) / (Math.pow(C, 1.852) * Math.pow(D_m, 4.87))
+    : 0;
+
+  // Suction pipe velocity
+  var A = Math.PI * D_m * D_m / 4;
+  var V = A > 0 ? Q_m3s / A : 0;
+
+  // Atmospheric pressure corrected for altitude
+  var P_atm = 101325 * Math.pow(1 - 2.2557e-5 * alt, 5.25588);
+  // Vapor pressure (Antoine, Pa)
+  var P_vap = 610.78 * Math.exp(17.2694 * T / (T + 238.3));
+
+  var NPSHa   = (P_atm - P_vap) / (RHO * G) + Zs - hfs;
+  var P_atm_m = P_atm / (RHO * G);
+  var P_vap_m = P_vap / (RHO * G);
+
+  setPrimary('np-r-npsha', NPSHa, 'm');
+  setText('np-r-patm', 'P_atm: ' + VU(P_atm_m,'m') + ' (' + VU(P_atm/1e5,'bar',3) + ')');
+  setText('np-r-pv',   'P_vapor: ' + VU(P_vap_m,'m') + ' at ' + T + '°C');
+  setText('np-r-rec',  'Suction h_fs: ' + VU(hfs,'m',3) + ' · V: ' + VU(V,'m/s',2) + ' · Margin ≥ ' + VU(0.5,'m',1) + ' above NPSHr');
+
+  if (NPSHa < 0)      setPill('np-pill','pill-danger','NPSHa negative: cavitation certain');
+  else if (NPSHa < 2) setPill('np-pill','pill-danger','NPSHa = ' + VU(NPSHa,'m') + ': cavitation risk, review design');
+  else if (NPSHa < 4) setPill('np-pill','pill-warn',  'NPSHa = ' + VU(NPSHa,'m') + ': verify pump NPSHr');
+  else                setPill('np-pill','pill-ok',    '✓ NPSHa = ' + VU(NPSHa,'m') + ': adequate margin');
+}
+
+/* ══════════════════════════════
+   CALC 9 — Barlow's
+══════════════════════════════ */
+(function(){ var m = document.getElementById('bl-mat'); if (!m) return;
+  m.addEventListener('change', function() {
+    document.getElementById('bl-custom-field').style.display = this.value === 'custom' ? '' : 'none';
+    calcBL();
+  });
+})();
+
+function calcBL() {
+  var matSel = document.getElementById('bl-mat').value;
+  var SMYS   = matSel === 'custom' ? (SIV('bl-smys-custom') || 0) : +matSel;
+  var OD     = SIV('bl-OD') || 0;
+  var t      = SIV('bl-t')  || 0;
+  var DF     = SIV('bl-df') || 0.60;
+  var SF     = SIV('bl-SF') || 1.5;
+
+  if (SMYS <= 0 || OD <= 0 || t <= 0) { setPrimary('bl-r-bar','–','bar'); return; }
+
+  // Barlow's: P = 2 * SMYS * t / OD  [MPa]
+  var P_gross_MPa = 2 * SMYS * t / OD;
+  var P_allow_MPa = P_gross_MPa * DF / SF;
+  var P_allow_bar = P_allow_MPa * 10;
+  var P_gross_bar = P_gross_MPa * 10;
+
+  // Nearest PN class
+  var PNs = [2.5,4,6,10,16,20,25,32,40,50,63,80,100,125,160,200,250,320,400];
+  var PN = PNs.filter(function(p){ return p <= P_allow_bar; });
+  var PN_nearest = PN.length ? PN[PN.length-1] : '< PN2.5';
+
+  setPrimary('bl-r-bar', P_allow_bar, 'bar');
+  setText('bl-r-mpa',   'Allowable: ' + VU(P_allow_MPa,'MPa'));
+  setText('bl-r-gross', 'Gross yield pressure: ' + VU(P_gross_bar,'bar'));
+  setText('bl-r-pn',    'Nearest PN class: PN' + PN_nearest);
+
+  if (P_allow_bar < 5)       setPill('bl-pill','pill-warn',  'Low pressure rating: check wall thickness');
+  else if (P_allow_bar > 50) setPill('bl-pill','pill-ok',    '✓ High-pressure class: PN' + PN_nearest);
+  else                       setPill('bl-pill','pill-ok',    '✓ Pressure rating PN' + PN_nearest + ' (' + VU(P_allow_bar,'bar') + ')');
+}
+
+/* ══════════════════════════════
+   CALC 10 — Manning's Gravity Pipe
+══════════════════════════════ */
+function calcMGP() {
+  var n = parseFloat(SIV('mgp-n'));
+  var D = parseFloat(SIV('mgp-D')) / 1000;
+  var S = parseFloat(SIV('mgp-S')) / 1000;
+  if (!n || !D || !S || D <= 0 || S <= 0 || n <= 0) return;
+  var A = Math.PI * D * D / 4;
+  var R = D / 4;
+  var Q = (1 / n) * A * Math.pow(R, 2 / 3) * Math.pow(S, 0.5);
+  var V = Q / A;
+  setPrimary('mgp-r-Q', Q * 1000, 'L/s');
+  setText('mgp-r-Qm3', VU(Q * 3600,'m³/h',1));
+  setText('mgp-r-V', 'V = ' + VU(V,'m/s',3));
+  setText('mgp-r-R', 'Hydraulic radius R = ' + VU(R * 1000,'mm',1));
+  if (V < 0.6) setPill('mgp-pill', 'pill-danger', 'V = ' + VU(V,'m/s',2) + ': below self-cleansing (min 0.6 m/s)');
+  else if (V > 3.0) setPill('mgp-pill', 'pill-warning', 'V = ' + VU(V,'m/s',2) + ': risk of erosion (>3 m/s)');
+  else setPill('mgp-pill', 'pill-ok', '✓ Self-cleansing velocity met: V = ' + VU(V,'m/s',2));
+}
+
+/* ══════════════════════════════
+   CALC 11 — Manning's Open Channel
+══════════════════════════════ */
+function calcMOC() {
+  var shape = document.getElementById('moc-shape').value;
+  var n = parseFloat(SIV('moc-n'));
+  var b = parseFloat(SIV('moc-b'));
+  var y = parseFloat(SIV('moc-y'));
+  var S = parseFloat(SIV('moc-S')) / 1000;
+  var z = parseFloat(SIV('moc-z')) || 0;
+  if (!n || !b || !y || !S || n <= 0 || b <= 0 || y <= 0 || S <= 0) return;
+  var A, P, R, Q, V;
+  if (shape === 'rect') {
+    A = b * y; P = b + 2 * y;
+  } else if (shape === 'trap') {
+    A = (b + z * y) * y; P = b + 2 * y * Math.sqrt(1 + z * z);
+  } else { // circular — b = diameter, y = flow depth
+    var Dc = b;
+    if (y > Dc) return;
+    var theta = 2 * Math.acos(1 - 2 * y / Dc);
+    A = (Dc * Dc / 8) * (theta - Math.sin(theta));
+    P = Dc * theta / 2;
+  }
+  R = A / P;
+  Q = (1 / n) * A * Math.pow(R, 2 / 3) * Math.pow(S, 0.5);
+  V = Q / A;
+  var Tw = (shape === 'rect') ? b : (shape === 'trap') ? (b + 2 * z * y) : 2 * Math.sqrt(Math.max(0, y * (b - y)));
+  var Fr = Tw > 0 ? V / Math.sqrt(9.81 * (A / Tw)) : 0;
+  setPrimary('moc-r-Q', Q, 'm³/s');
+  setText('moc-r-Qm3', VU(Q * 1000,'L/s',1) + '  |  ' + VU(Q * 3600,'m³/h',1));
+  setText('moc-r-V', 'V = ' + VU(V,'m/s',3));
+  setText('moc-r-Fr', 'Froude Fr = ' + fmt(Fr, 3) + (Fr < 1 ? ' (sub-critical)' : ' (super-critical)'));
+  setText('moc-r-AR', 'A = ' + VU(A,'m²',4) + '  ·  R = ' + VU(R,'m',4));
+  if (V < 0.3) setPill('moc-pill', 'pill-warning', 'V = ' + VU(V,'m/s',2) + ': sedimentation risk');
+  else if (V > 5.0) setPill('moc-pill', 'pill-danger', 'V = ' + VU(V,'m/s',2) + ': erosion risk (>5 m/s)');
+  else setPill('moc-pill', 'pill-ok', '✓ Acceptable velocity: V = ' + VU(V,'m/s',2));
+}
+
+function mocShapeChange() {
+  var shape = document.getElementById('moc-shape').value;
+  document.getElementById('moc-z-row').style.display = (shape === 'trap') ? '' : 'none';
+  calcMOC();
+}
+
+/* ══════════════════════════════
+   CALC 12 — Darcy-Weisbach
+══════════════════════════════ */
+function calcDW() {
+  var D   = parseFloat(SIV('dw-D')) / 1000;    // mm → m
+  var L   = parseFloat(SIV('dw-L'));            // m
+  var Qls = parseFloat(SIV('dw-Q')) / 1000;    // L/s → m³/s
+  var T   = parseFloat(SIV('dw-T'));            // °C
+  var e   = parseFloat(SIV('dw-eps')) / 1000;  // mm → m
+  if (!D || !L || !Qls || D <= 0 || L <= 0 || Qls <= 0) return;
+  var A   = Math.PI * D * D / 4;
+  var V   = Qls / A;
+  // Kinematic viscosity from temperature (m²/s)
+  var nu  = 1.792e-6 / (1 + 0.0337 * T + 0.000221 * T * T);
+  var Re  = V * D / nu;
+  var f;
+  if (Re < 2300) {
+    f = 64 / Re;
+  } else {
+    // Swamee-Jain explicit approximation
+    var ed = e / D;
+    f = 0.25 / Math.pow(Math.log10(ed / 3.7 + 5.74 / Math.pow(Re, 0.9)), 2);
+  }
+  var hf   = f * (L / D) * (V * V) / (2 * 9.81);
+  var dPbar = hf * 1000 * 9.81 / 1e5;
+  setPrimary('dw-r-hf', hf, 'm');
+  setText('dw-r-dP', 'Pressure drop: ' + VU(dPbar,'bar',4) + '  (' + VU(hf * 9.81,'kPa',1) + ')');
+  setText('dw-r-f', 'Friction factor f: ' + fmt(f, 6));
+  setText('dw-r-Re', 'Re: ' + Math.round(Re).toLocaleString() + '  ·  V: ' + VU(V,'m/s',3));
+  var regime = Re < 2300 ? 'Laminar flow (f = 64/Re)' : Re < 4000 ? 'Transitional flow' : 'Turbulent flow (Swamee-Jain)';
+  setText('dw-r-regime', regime);
+  setPill('dw-pill', Re < 4000 ? 'pill-warning' : 'pill-ok', regime + '  |  Re = ' + Math.round(Re).toLocaleString());
+}
+
+/* ══════════════════════════════
+   CALC 13 — Thrust Block
+══════════════════════════════ */
+function calcTH() {
+  var fit  = document.getElementById('th-fit').value;
+  var D    = parseFloat(SIV('th-D')) / 1000;   // mm → m
+  var P    = parseFloat(SIV('th-P')) * 1e5;    // bar → Pa
+  var sig  = parseFloat(SIV('th-sig')) * 1000; // kN/m² → N/m²
+  var ang  = parseFloat(SIV('th-ang')) || 45;
+  if (!D || !P || !sig || D <= 0 || P <= 0 || sig <= 0) return;
+  // Show/hide custom angle row
+  document.getElementById('th-ang-row').style.display = (fit === 'custom') ? '' : 'none';
+  var A  = Math.PI * D * D / 4;
+  var F;
+  if (fit === 'tee' || fit === 'cap') {
+    F = P * A;
+  } else {
+    var theta = (fit === 'custom') ? ang : parseFloat(fit);
+    F = P * A * 2 * Math.sin((theta * Math.PI / 180) / 2);
+  }
+  var Ab   = F / sig;
+  var side = Math.sqrt(Ab);
+  setPrimary('th-r-F', F / 1000, 'kN');
+  setText('th-r-area', 'Block bearing area: ' + VU(Ab,'m²',3));
+  setText('th-r-side', 'Square block side: ' + VU(side,'m',2) + '  (' + fmt(side * 100, 0) + ' cm × ' + fmt(side * 100, 0) + ' cm)');
+  if (Ab > 4) setText('th-r-note', 'Large area required: consider restrained joint system');
+  else setText('th-r-note', 'Standard block dimensions acceptable');
+  if (Ab > 4) setPill('th-pill', 'pill-warning', 'Block area ' + VU(Ab,'m²',2) + ': consider restrained joints');
+  else setPill('th-pill', 'pill-ok', '✓ F = ' + VU(F / 1000,'kN',2) + '  |  Block ' + fmt(side * 100, 0) + '×' + fmt(side * 100, 0) + ' cm');
+}
+
+/* ══════════════════════════════
+   CALC 14 — Pump Affinity Laws
+══════════════════════════════ */
+function calcAFF() {
+  var N1 = parseFloat(SIV('aff-N1'));
+  var Q1 = parseFloat(SIV('aff-Q1'));
+  var H1 = parseFloat(SIV('aff-H1'));
+  var P1 = parseFloat(SIV('aff-P1'));
+  var N2 = parseFloat(SIV('aff-N2'));
+  if (!N1 || !Q1 || !H1 || !P1 || !N2 || N1 <= 0 || N2 <= 0) return;
+  var ratio = N2 / N1;
+  var Q2 = Q1 * ratio;
+  var H2 = H1 * ratio * ratio;
+  var P2 = P1 * ratio * ratio * ratio;
+  setPrimary('aff-r-Q2', Q2, 'm³/h');
+  setText('aff-r-H2', 'H₂ = ' + VU(H2,'m',2));
+  setText('aff-r-P2', 'P₂ = ' + VU(P2,'kW',2));
+  setText('aff-r-ratio', 'Speed ratio N₂/N₁ = ' + fmt(ratio, 3));
+  var saving = (1 - P2 / P1) * 100;
+  if (N2 < N1)
+    setPill('aff-pill', 'pill-ok', '✓ Speed ↓' + fmt((1 - ratio) * 100, 1) + '% → Power saving ' + fmt(saving, 1) + '%');
+  else if (N2 > N1)
+    setPill('aff-pill', 'pill-warning', 'Speed ↑: verify motor for P₂ = ' + VU(P2,'kW',2));
+  else
+    setPill('aff-pill', 'pill-ok', '✓ Same speed, no change');
+}
+
+/* ══════════════════════════════
+   CALC 15 — Specific Speed Nq
+══════════════════════════════ */
+function calcNS() {
+  var N = parseFloat(SIV('ns-N'));
+  var Q = parseFloat(SIV('ns-Q'));
+  var H = parseFloat(SIV('ns-H'));
+  if (!N || !Q || !H || N <= 0 || Q <= 0 || H <= 0) return;
+  var Nq = N * Math.sqrt(Q / 3600) / Math.pow(H, 0.75);          // metric, Q in m³/s
+  var Ns = N * Math.sqrt(Q * 4.40287) / Math.pow(H * 3.280840, 0.75); // US units: Q in gpm, H in ft
+  setPrimary('ns-r-Nq', Nq, '');
+  setText('ns-r-ns', 'Nₛ (US units, gpm·ft) = ' + fmt(Ns, 0));
+  var type, cls;
+  if (Nq < 15) { type = 'Radial-flow centrifugal: high head, low Q'; cls = 'pill-ok'; }
+  else if (Nq < 45) { type = 'Mixed-flow centrifugal'; cls = 'pill-ok'; }
+  else if (Nq < 100) { type = 'Mixed-flow / axial pump'; cls = 'pill-warning'; }
+  else { type = 'Axial/propeller pump: low head, very high Q'; cls = 'pill-warning'; }
+  setText('ns-r-type', type);
+  setText('ns-r-eff', 'Typical efficiency range: ' + (Nq < 15 ? '70–80%' : Nq < 45 ? '80–87%' : Nq < 100 ? '85–90%' : '85–92%'));
+  setPill('ns-pill', cls, 'Nq = ' + fmt(Nq, 1) + ' – ' + type);
+}
+
+/* ══════════════════════════════
+   CALC 16 — Reservoir / Tank Sizing
+══════════════════════════════ */
+function calcTNK() {
+  var Qd    = parseFloat(SIV('tnk-Qd'));    // m³/day total demand
+  var opPct = parseFloat(SIV('tnk-op'));    // % operational storage
+  var Qmax  = parseFloat(SIV('tnk-Qmax'));  // m³/h peak demand
+  var emH   = parseFloat(SIV('tnk-emerg')); // hours emergency
+  var Vfire = parseFloat(SIV('tnk-fire'));  // m³ fire reserve
+  if (!Qd || Qd <= 0) return;
+  var Vop   = Qd * (opPct / 100);
+  var Vem   = (Qmax || 0) * emH;
+  var Vf    = Vfire || 0;
+  var Vtot  = Vop + Vem + Vf;
+  var side  = Math.pow(Vtot, 1 / 3);
+  setPrimary('tnk-r-V', Vtot, 'm³');
+  setText('tnk-r-op', 'Operational: ' + VU(Vop,'m³',0) + '  (' + opPct + '% of daily demand)');
+  setText('tnk-r-emerg', 'Emergency: ' + VU(Vem,'m³',0) + '  (' + emH + ' h × ' + VU(Qmax || 0,'m³/h',0) + ' peak)');
+  setText('tnk-r-fire', 'Fire reserve: ' + VU(Vf,'m³',0));
+  setText('tnk-r-dim', 'Cubic tank ≈ ' + VU(side,'m',1) + ' × ' + VU(side,'m',1) + ' × ' + VU(side,'m',1));
+  if (Vtot > 10000) setPill('tnk-pill', 'pill-warning', '' + VU(Vtot,'m³',0) + ': large tank, consider multiple compartments');
+  else setPill('tnk-pill', 'pill-ok', '✓ Total tank volume = ' + VU(Vtot,'m³',0));
+}
+
+/* ══════════════════════════════
+   CALC 17 — Chlorine Dosing & CT
+══════════════════════════════ */
+function calcCL() {
+  var Q      = parseFloat(SIV('cl-Q'));       // m³/h
+  var dose   = parseFloat(SIV('cl-dose'));    // mg/L applied
+  var demand = parseFloat(SIV('cl-demand'));  // mg/L chlorine demand
+  var T      = parseFloat(SIV('cl-T'));       // min contact time
+  var eff    = parseFloat(SIV('cl-eff')) / 100; // T10/T as fraction
+  var CTreq  = parseFloat(SIV('cl-CT'));     // mg·min/L required
+  if (!Q || !dose || !T || Q <= 0 || T <= 0) return;
+  var residual = Math.max(0, dose - (demand || 0));                     // mg/L residual
+  var rateKgH  = Q * dose / 1000;                                       // kg/h
+  var T10      = T * eff;                                                // effective contact time
+  var CT_ach   = residual * T10;                                        // mg/L·min achieved
+  setPrimary('cl-r-rate', rateKgH, 'kg/h');
+  setText('cl-r-res', 'Residual C = ' + fmt(residual, 2) + ' mg/L  (dose − demand = ' + fmt(dose, 1) + ' − ' + fmt(demand || 0, 1) + ')');
+  setText('cl-r-CT', 'CT achieved = ' + fmt(CT_ach, 1) + ' mg·min/L  (T₁₀ = ' + fmt(T10, 1) + ' min)');
+  setText('cl-r-CTreq', 'CT required = ' + fmt(CTreq, 0) + ' mg·min/L');
+  if (CT_ach < CTreq) setPill('cl-pill', 'pill-danger', 'CT deficit: achieved ' + fmt(CT_ach, 1) + ' < required ' + fmt(CTreq, 0) + ' mg·min/L');
+  else setPill('cl-pill', 'pill-ok', '✓ CT satisfied: ' + fmt(CT_ach, 1) + ' ≥ ' + fmt(CTreq, 0) + ' mg·min/L');
+}
+
+/* ══════════════════════════════
+   CALC 18 — Economic Pipe Diameter
+══════════════════════════════ */
+function calcEPD() {
+  var Q   = parseFloat(SIV('epd-Q')) / 3600;   // m³/h → m³/s
+  var f   = parseFloat(SIV('epd-f'));
+  var Ce  = parseFloat(SIV('epd-Ce'));          // $/kWh
+  var eta = parseFloat(SIV('epd-eta')) / 100;   // fraction
+  var Hop = parseFloat(SIV('epd-Hop'));         // h/yr
+  var ir  = parseFloat(SIV('epd-i')) / 100;     // fraction
+  var Nyr = parseFloat(SIV('epd-N'));           // years
+  var k   = parseFloat(SIV('epd-k'));           // $/m/mm
+
+  if (!Q || !f || !Ce || !eta || !Hop || !ir || !Nyr || !k) return;
+  if (Q <= 0 || f <= 0 || eta <= 0) return;
+
+  // Capital Recovery Factor
+  var CRF = ir * Math.pow(1 + ir, Nyr) / (Math.pow(1 + ir, Nyr) - 1);
+
+  // k is $/m/mm → convert to $/m/m: k_m = k × 1000
+  var k_m = k * 1000;
+
+  // D_econ from d(TC)/dD = 0:
+  // TC/m = CRF × k_m × D  +  8ρfQ³ × Ce × Hop / (π²η × D⁵ × 1000)
+  // → D^6 = 40ρfQ³CeHop / (π²η × CRF × k_m × 1000)
+  var rho = 1000;
+  var num = 40 * rho * f * Math.pow(Q, 3) * Ce * Hop;
+  var den = Math.PI * Math.PI * eta * CRF * k_m * 1000;
+  var D_m = Math.pow(num / den, 1 / 6);   // metres
+  var D_mm = D_m * 1000;
+
+  // Velocity at economic diameter
+  var A = Math.PI * D_m * D_m / 4;
+  var V = Q / A;
+
+  // Annual costs per metre at D_econ
+  var cap_pm  = CRF * k_m * D_m;
+  var eng_pm  = 8 * rho * f * Math.pow(Q, 3) * Ce * Hop / (Math.PI * Math.PI * eta * Math.pow(D_m, 5) * 1000);
+
+  // Nearest standard DN (ISO: 50 80 100 125 150 200 250 300 350 400 450 500 600 700 800 900 1000 1200)
+  var dns = [50,80,100,125,150,200,250,300,350,400,450,500,600,700,800,900,1000,1200];
+  var dn = dns.reduce(function(prev, cur) {
+    return Math.abs(cur - D_mm) < Math.abs(prev - D_mm) ? cur : prev;
+  });
+
+  setPrimary('epd-r-D', D_mm, 'mm');
+  setText('epd-r-DN', 'Nearest standard DN: DN ' + dn + '  (' + (dn >= D_mm ? '+' : '') + VU(dn - D_mm,'mm',0) + ')');
+  setText('epd-r-V', 'Velocity at D_econ: ' + VU(V,'m/s',2));
+  setText('epd-r-cap', 'Annual capital cost: ' + fmt(cap_pm, 2) + ' $/m');
+  setText('epd-r-eng', 'Annual energy cost: ' + fmt(eng_pm, 2) + ' $/m');
+  setText('epd-r-CRF', 'CRF = ' + fmt(CRF * 100, 3) + '%  |  Total annual cost = ' + fmt(cap_pm + eng_pm, 2) + ' $/m');
+
+  if (V < 0.5) setPill('epd-pill', 'pill-warning', 'V = ' + VU(V,'m/s',2) + ' at D_econ: sedimentation risk, consider minimum velocity constraints');
+  else if (V > 3.0) setPill('epd-pill', 'pill-danger', 'V = ' + VU(V,'m/s',2) + ' at D_econ: exceeds erosion limit, check inputs');
+  else setPill('epd-pill', 'pill-ok', '✓ D_econ = ' + VU(D_mm,'mm',0) + '  ·  DN ' + dn + '  ·  V = ' + VU(V,'m/s',2));
+}
+
+/* ══════════════════════════════
+   NEW — System Head Curve & Operating Point
+══════════════════════════════ */
+function calcSYS() {
+  var Hs = SIV('sys-Hs') || 0;
+  var H0 = SIV('sys-H0') || 0;
+  var Qr = SIV('sys-Qr') || 0;
+  var Hr = SIV('sys-Hr') || 0;
+  var hf = SIV('sys-hf') || 0;
+  var Qd = SIV('sys-Qd') || 0;
+  var a = (Qr > 0) ? (H0 - Hr) / (Qr * Qr) : 0;
+  var R = (Qd > 0) ? hf / (Qd * Qd) : 0;
+  if (!(H0 > Hs) || (a + R) <= 0 || a <= 0) {
+    setPrimary('sys-r-Q', NaN, 'm³/h');
+    setText('sys-r-H', 'Operating head H*: – m');
+    setText('sys-r-pct', 'Flow vs rated: – %');
+    setText('sys-r-a', 'Head split: –');
+    setText('sys-r-R', 'Curve check: –');
+    setPill('sys-pill', 'pill-danger', 'Need H₀ > H_stat and H_r < H₀: check head inputs');
+    return;
+  }
+  var Q = Math.sqrt((H0 - Hs) / (a + R));
+  var Hfric = R * Q * Q;          // friction head at the operating flow
+  var H  = Hs + Hfric;            // system head at Q*
+  var Hp = H0 - a * Q * Q;        // pump head at Q* (must equal H — validation)
+  var pct = Qr > 0 ? Q / Qr * 100 : 0;
+  setPrimary('sys-r-Q', Q, 'm³/h');
+  setText('sys-r-H', 'Operating head H*: ' + VU(H,'m',1));
+  setText('sys-r-pct', 'Flow vs rated: ' + fmt(pct, 0) + ' %');
+  setText('sys-r-a', '= ' + VU(Hs,'m',0) + ' static + ' + VU(Hfric,'m',0) + ' friction at Q*');
+  setText('sys-r-R', 'Pump & system curves meet at ' + VU(Hp,'m',1) + ' ✓');
+  var farMsg = (Qd > 0 && Math.abs(Q - Qd) / Qd > 0.2) ? ' · duty sits ' + (Q > Qd ? 'above' : 'below') + ' your design flow: the pump is ' + (Q > Qd ? 'oversized' : 'undersized') + ' for this system' : '';
+  if (pct < 70)       setPill('sys-pill', 'pill-warn', 'Q* = ' + fmt(pct,0) + '% of rated: left of BEP, low-flow recirculation & heating risk' + farMsg);
+  else if (pct > 120) setPill('sys-pill', 'pill-warn', 'Q* = ' + fmt(pct,0) + '% of rated: right of BEP, check NPSH margin & motor load' + farMsg);
+  else                setPill('sys-pill', 'pill-ok',   '✓ Duty: ' + VU(Q,'m³/h',0) + ' @ ' + VU(H,'m',1) + ' – ' + fmt(pct,0) + '% of rated (near BEP)' + farMsg);
+}
+
+/* ══════════════════════════════
+   NEW — Pump Energy & Specific Energy Cost
+══════════════════════════════ */
+function calcPE() {
+  var Q  = SIV('pe-Q') || 0;
+  var H  = SIV('pe-H') || 0;
+  var ep = (SIV('pe-ep') || 78) / 100;
+  var em = (SIV('pe-em') || 93) / 100;
+  var hr = SIV('pe-hr') || 0;
+  var dy = SIV('pe-day') || 0;
+  var tar= SIV('pe-tar') || 0;
+  var P_hyd = RHO * G * (Q / 3600) * H / 1000;       // kW
+  var P_in  = (ep > 0 && em > 0) ? P_hyd / (ep * em) : 0; // kW
+  var annKWh = P_in * hr * dy;
+  var cost   = annKWh * tar;
+  var spec   = Q > 0 ? P_in / Q : 0;                 // kWh/m³
+  var cpm    = spec * tar;                            // SAR/m³
+  setPrimary('pe-r-cost', cost, 'SAR/yr');
+  setText('pe-r-pin',  'Input power: ' + VU(P_in,'kW',1));
+  setText('pe-r-mwh',  'Annual energy: ' + fmt(annKWh / 1000, 1) + ' MWh/yr');
+  setText('pe-r-spec', 'Specific energy: ' + fmt(spec, 3) + ' kWh/m³');
+  setText('pe-r-cpm',  'Cost per m³: ' + fmt(cpm, 3) + ' SAR/m³');
+  if (spec <= 0)        setPill('pe-pill', 'pill-info', '–');
+  else if (spec < 0.5)  setPill('pe-pill', 'pill-ok',   '✓ ' + fmt(spec,3) + ' kWh/m³: efficient for the lift');
+  else if (spec < 1.0)  setPill('pe-pill', 'pill-info', '• ' + fmt(spec,3) + ' kWh/m³: typical for medium/high lift');
+  else                  setPill('pe-pill', 'pill-warn', '' + fmt(spec,3) + ' kWh/m³: high; verify efficiency, head & pipe sizing');
+}
+
+/* ══════════════════════════════
+   NEW — Pressure / Head Unit Converter
+══════════════════════════════ */
+function calcUC() {
+  var val = SIV('uc-val') || 0;
+  var u   = document.getElementById('uc-unit').value;
+  var toM = { m:1, bar:10.197162, kpa:0.1019716, psi:0.703070, ft:0.3048 };
+  var m   = val * toM[u];                 // metres of water head
+  var bar = m * 0.0980665;
+  var kpa = m * 9.80665;
+  var psi = m * 1.422334;
+  var ft  = m * 3.280840;
+  setPrimary('uc-r-bar', bar, 'bar');
+  setText('uc-r-m',   'Head: ' + fmt(m, 3) + ' m water');
+  setText('uc-r-kpa', fmt(kpa, 2) + ' kPa');
+  setText('uc-r-psi', fmt(psi, 3) + ' psi');
+  setText('uc-r-ft',  fmt(ft, 2) + ' ft water');
+  setPill('uc-pill', 'pill-info', '• ' + fmt(val,2) + ' ' + (u==='m'?'m':u==='kpa'?'kPa':u) + ' = ' + fmt(bar,3) + ' bar = ' + fmt(m,2) + ' m head');
+}
+
+/* ══════════════════════════════
+   NEW — Colebrook-White Friction Factor
+══════════════════════════════ */
+function calcCW() {
+  var Re  = SIV('cw-Re') || 0;
+  var D   = SIV('cw-D') || 0;        // mm
+  var eps = SIV('cw-epsv') || 0;     // mm
+  var relK = D > 0 ? eps / D : 0;                               // ε/D
+  setText('cw-r-rel', 'Relative roughness ε/D: ' + fmt(relK, 6));
+  if (Re <= 0) { setPrimary('cw-r-f', NaN, ''); setText('cw-r-sj','Swamee-Jain f: –'); setText('cw-r-reg','Regime: –'); setText('cw-r-it','Converged in – iterations'); setPill('cw-pill','pill-info','–'); return; }
+  if (Re < 2300) {
+    var fl = 64 / Re;
+    document.getElementById('cw-r-f').innerHTML = fmt(fl, 4) + '<span class="result-unit"></span>';
+    setText('cw-r-sj', 'Swamee-Jain f: n/a (laminar)');
+    setText('cw-r-reg', 'Regime: laminar');
+    setText('cw-r-it', 'Direct: f = 64/Re');
+    setPill('cw-pill', 'pill-warn', 'Laminar (Re ' + fmt(Re,0) + '): Colebrook does not apply; f = 64/Re used');
+    return;
+  }
+  // Iterate Colebrook for 1/sqrt(f)
+  var x = 0.02, it = 0;          // initial guess for f
+  for (it = 1; it <= 60; it++) {
+    var rhs = -2 * Math.log10(relK / 3.7 + 2.51 / (Re * Math.sqrt(x)));
+    var fnew = 1 / (rhs * rhs);
+    if (Math.abs(fnew - x) < 1e-9) { x = fnew; break; }
+    x = fnew;
+  }
+  var sj = 0.25 / Math.pow(Math.log10(relK / 3.7 + 5.74 / Math.pow(Re, 0.9)), 2);
+  document.getElementById('cw-r-f').innerHTML = fmt(x, 4) + '<span class="result-unit"></span>';
+  setText('cw-r-sj', 'Swamee-Jain f: ' + fmt(sj, 4));
+  setText('cw-r-reg', Re < 4000 ? 'Regime: transitional' : 'Regime: turbulent');
+  setText('cw-r-it', 'Converged in ' + it + ' iterations');
+  if (Re < 4000) setPill('cw-pill', 'pill-warn', 'Transitional zone (2300 < Re < 4000): f is uncertain, avoid designing here');
+  else setPill('cw-pill', 'pill-ok', '✓ f = ' + fmt(x,4) + '  ·  turbulent  ·  ε/D = ' + fmt(relK,5));
+}
+
+/* ══════════════════════════════
+   NEW — Flexible Pipe Deflection (Modified Iowa)
+══════════════════════════════ */
+function calcDF() {
+  var H  = SIV('df-H') || 0;
+  var g  = SIV('df-g') || 0;
+  var ll = SIV('df-ll') || 0;
+  var PS = SIV('df-ps') || 0;
+  var Eu = (SIV('df-Eu') || 0) * 1000; // MPa→kPa
+  var DL = SIV('df-dl') || 1;
+  var Kx = SIV('df-kx') || 0.1;
+  var al = SIV('df-al') || 5;
+  var Wc = g * H;                       // kPa
+  var tot = Wc + ll;
+  var denom = 0.149 * PS + 0.061 * Eu;
+  var pct = denom > 0 ? DL * Kx * tot / denom * 100 : 0;
+  document.getElementById('df-r-pct').innerHTML = fmt(pct, 2) + '<span class="result-unit">%</span>';
+  setText('df-r-wc', 'Soil prism pressure: ' + VU(Wc,'kPa',1));
+  setText('df-r-tot', 'Total vertical load: ' + VU(tot,'kPa',1));
+  setText('df-r-margin', 'Margin to allowable: ' + fmt(al - pct, 2) + ' %');
+  if (pct > al)        setPill('df-pill', 'pill-danger', 'Δy/D = ' + fmt(pct,2) + '% exceeds ' + fmt(al,1) + '% allowable: stiffen pipe, improve E′ (compaction) or bedding');
+  else if (pct > 0.8*al) setPill('df-pill', 'pill-warn', 'Δy/D = ' + fmt(pct,2) + '%: within limit but little margin; verify field compaction (E′)');
+  else                 setPill('df-pill', 'pill-ok', '✓ Δy/D = ' + fmt(pct,2) + '% < ' + fmt(al,1) + '% allowable: adequate ring stiffness');
+}
+
+/* ══════════════════════════════
+   NEW — Pipe Flotation / Buoyancy
+══════════════════════════════ */
+function calcFL() {
+  var Do = (SIV('fl-Do') || 0) / 1000; // m
+  var Wp = SIV('fl-Wp') || 0;          // kN/m
+  var H  = SIV('fl-H') || 0;           // m
+  var gs = SIV('fl-gs') || 0;          // kN/m³
+  var gw = 9.81;
+  var Fb = gw * Math.PI / 4 * Do * Do;     // kN/m uplift
+  var Ws = Math.max(0, gs - gw) * Do * H;  // submerged prism, kN/m
+  var resist = Wp + Ws;
+  var fos = Fb > 0 ? resist / Fb : 0;
+  document.getElementById('fl-r-fos').innerHTML = fmt(fos, 2) + '<span class="result-unit"></span>';
+  setText('fl-r-up', 'Buoyant uplift: ' + VU(Fb,'kN/m',2));
+  setText('fl-r-wp', 'Pipe weight: ' + VU(Wp,'kN/m',2));
+  setText('fl-r-ws', 'Submerged soil prism: ' + VU(Ws,'kN/m',2));
+  if (fos < 1.0)      setPill('fl-pill', 'pill-danger', 'FoS = ' + fmt(fos,2) + ' < 1.0: pipe FLOATS; add cover, concrete ballast or anchors');
+  else if (fos < 1.2) setPill('fl-pill', 'pill-warn', 'FoS = ' + fmt(fos,2) + ': below 1.2 target; increase cover or add ballast');
+  else                setPill('fl-pill', 'pill-ok', '✓ FoS = ' + fmt(fos,2) + ' ≥ 1.2: safe against flotation');
+}
+
+/* ══════════════════════════════
+   NEW — Pipeline Thermal Expansion
+══════════════════════════════ */
+function teSetE() {
+  var sel = document.getElementById('te-mat');
+  var e = sel.options[sel.selectedIndex].getAttribute('data-e');
+  if (e) document.getElementById('te-E').value = e;
+}
+function calcTE() {
+  var L  = SIV('te-L') || 0;
+  var dt = SIV('te-dt') || 0;
+  var a  = parseFloat(SIV('te-mat')) || 0;
+  var E  = SIV('te-E') || 0;   // GPa
+  var dL = a * L * dt * 1000;            // mm
+  var strain = a * dt * 1000;            // mm/m
+  var stress = E * 1000 * a * dt;        // MPa  (GPa·1000=MPa)
+  setPrimary('te-r-dl', dL, 'mm');
+  setText('te-r-strain', 'Thermal strain: ' + fmt(strain,3) + ' mm/m');
+  setText('te-r-stress', 'Restrained stress: ' + VU(Math.abs(stress), 'MPa', 1));
+  setText('te-r-note', dL >= 0 ? 'Expansion (heating)' : 'Contraction (cooling)');
+  var amag = Math.abs(dL);
+  if (amag > 50)       setPill('te-pill', 'pill-warn', '' + VU(amag,'mm',0) + ' free movement: provide expansion joints/loops or restrain & check anchor thrust');
+  else if (amag > 0)   setPill('te-pill', 'pill-ok', '✓ ' + VU(amag,'mm',1) + ' free movement · ' + VU(Math.abs(stress),'MPa',0) + ' if fully restrained');
+  else                 setPill('te-pill', 'pill-info', '–');
+}
+
+/* ══════════════════════════════
+   NEW — Pipeline Period & Critical Time
+══════════════════════════════ */
+function calcPC() {
+  var L = SIV('pc-L') || 0;
+  var a = SIV('pc-a') || 0;
+  var T = SIV('pc-T') || 0;
+  var Tc = a > 0 ? 2 * L / a : 0;
+  var phase = a > 0 ? L / a : 0;
+  document.getElementById('pc-r-tc').innerHTML = fmt(Tc, 2) + '<span class="result-unit">s</span>';
+  setText('pc-r-phase', 'Wave travel L/a: ' + fmt(phase, 2) + ' s');
+  setText('pc-r-ratio', 'T / T_c: ' + (Tc > 0 ? fmt(T / Tc, 2) : '–'));
+  if (T < Tc) {
+    setText('pc-r-class', 'Closure type: RAPID');
+    setPill('pc-pill', 'pill-danger', 'T = ' + fmt(T,1) + ' s < T_c = ' + fmt(Tc,1) + ' s → rapid: full Joukowsky surge (ΔH = aV/g)');
+  } else {
+    setText('pc-r-class', 'Closure type: slow / gradual');
+    setPill('pc-pill', 'pill-ok', '✓ T = ' + fmt(T,1) + ' s ≥ T_c = ' + fmt(Tc,1) + ' s → slow: surge reduced (use Michaud)');
+  }
+}
+
+/* ══════════════════════════════
+   NEW — Slow-Closure Surge (Michaud)
+══════════════════════════════ */
+function calcMI() {
+  var L = SIV('mi-L') || 0;
+  var V = SIV('mi-V') || 0;
+  var a = SIV('mi-a') || 0;
+  var T = SIV('mi-T') || 0;
+  var Tc = a > 0 ? 2 * L / a : 0;
+  var jou = a * V / G;
+  var mic = T > 0 ? 2 * L * V / (G * T) : Infinity;
+  var gov, govName;
+  if (T <= Tc) { gov = jou; govName = 'Joukowsky (rapid closure)'; }
+  else { gov = Math.min(mic, jou); govName = 'Michaud (slow closure)'; }
+  setPrimary('mi-r-dh', gov, 'm');
+  setText('mi-r-jou', 'Joukowsky (max): ' + VU(jou,'m',1));
+  setText('mi-r-mic', 'Michaud (slow): ' + (isFinite(mic) ? VU(mic,'m',1) : '–'));
+  setText('mi-r-tc', 'Critical time T_c: ' + fmt(Tc, 2) + ' s');
+  setText('mi-r-gov', 'Governed by: ' + govName);
+  if (T <= Tc) setPill('mi-pill', 'pill-danger', 'T ≤ T_c: rapid closure, full ΔH = ' + VU(jou,'m',1) + '. Slow the valve to cut surge.');
+  else setPill('mi-pill', 'pill-ok', '✓ Slow closure: ΔH ≈ ' + VU(gov,'m',1) + ' (' + fmt(gov/jou*100,0) + '% of Joukowsky)');
+}
+
+/* ══════════════════════════════
+   NEW — Air Valve Sizing
+══════════════════════════════ */
+function calcAV() {
+  var D  = (SIV('av-D') || 0) / 1000; // m
+  var V  = SIV('av-V') || 0;          // m/s
+  var dp = (SIV('av-dp') || 0) * 1e5; // bar→Pa
+  var Cd = SIV('av-cd') || 0.6;
+  var rhoA = 1.2;
+  var Apipe = Math.PI / 4 * D * D;
+  var Qw = Apipe * V;                 // m³/s water (= air displaced)
+  var Qa = Qw;                        // m³/s air
+  var Ao = (Cd > 0 && dp > 0) ? Qa / (Cd * Math.sqrt(2 * dp / rhoA)) : 0; // m²
+  var doo = Ao > 0 ? Math.sqrt(4 * Ao / Math.PI) * 1000 : 0;              // mm
+  var noms = [25, 50, 80, 100, 150, 200, 250, 300];
+  var nom = noms.find(function(s){ return s >= doo; }) || ('>' + noms[noms.length-1]);
+  setPrimary('av-r-do', doo, 'mm');
+  setText('av-r-qw', 'Water rate: ' + VU(Qw * 3600,'m³/h',1));
+  setText('av-r-qa', 'Required air flow: ' + VU(Qa * 1000,'L/s',1));
+  setText('av-r-nom', 'Suggested nominal AV: ' + VU(nom, 'mm', 1));
+  setPill('av-pill', 'pill-info', '• Min orifice ≈ ' + VU(doo,'mm',0) + ' at ' + VU(dp/1e5,'bar',2) + ' Δp. Use combination AV; size vacuum (large) for draining/burst.');
+}
+
+/* ══════════════════════════════
+   NEW — Pressure Class Check (PN)
+══════════════════════════════ */
+function calcPN() {
+  var pw  = SIV('pn-pw') || 0;
+  var ps  = SIV('pn-ps') || 0;
+  var pn  = SIV('pn-pnv') || 0;
+  var fac = SIV('pn-fac') || 1;
+  var tot = pw + ps;
+  var all = pn * fac;
+  var util = all > 0 ? tot / all * 100 : 0;
+  setPrimary('pn-r-tot', tot, 'bar');
+  setText('pn-r-all', 'Allowable: ' + VU(all,'bar',1) + ' (PN ' + fmt(pn,0) + ' × ' + fmt(fac,2) + ')');
+  setText('pn-r-util', 'Utilization: ' + fmt(util, 0) + ' %');
+  setText('pn-r-marg', 'Margin: ' + VU(all - tot,'bar',1));
+  if (tot > all)        setPill('pn-pill', 'pill-danger', 'FAIL: total ' + VU(tot,'bar',1) + ' exceeds ' + VU(all,'bar',1) + '. Upgrade class or add surge protection.');
+  else if (util > 90)   setPill('pn-pill', 'pill-warn', 'Tight: ' + fmt(util,0) + '% of class used: little margin for uncertainty');
+  else                  setPill('pn-pill', 'pill-ok', '✓ PASS: ' + VU(tot,'bar',1) + ' ≤ ' + VU(all,'bar',1) + ' (' + fmt(util,0) + '% utilization)');
+}
+
+/* ══════════════════════════════
+   NEW — Hydraulic Retention Time
+══════════════════════════════ */
+function calcHRT() {
+  var Q = SIV('hrt-Q') || 0;   // m³/h
+  var V = SIV('hrt-V') || 0;   // m³
+  var T = SIV('hrt-T') || 0;   // h target
+  var hrt = Q > 0 ? V / Q : 0;                            // h
+  var reqV = Q * T;
+  document.getElementById('hrt-r-t').innerHTML = fmt(hrt, 2) + '<span class="result-unit">h</span>';
+  setText('hrt-r-min', 'In minutes: ' + fmt(hrt * 60, 0) + ' min');
+  setText('hrt-r-req', 'Volume for target: ' + VU(reqV,'m³',0));
+  setText('hrt-r-day', 'Throughput: ' + VU(Q * 24,'m³/day',0));
+  if (T > 0 && hrt < T)      setPill('hrt-pill', 'pill-warn', 'HRT ' + fmt(hrt,2) + ' h < target ' + fmt(T,2) + ' h: need ≥ ' + VU(reqV,'m³',0) + ' (add ' + VU(reqV - V,'m³',0) + ')');
+  else if (T > 0)            setPill('hrt-pill', 'pill-ok', '✓ HRT ' + fmt(hrt,2) + ' h ≥ target ' + fmt(T,2) + ' h');
+  else                       setPill('hrt-pill', 'pill-info', '• HRT = ' + fmt(hrt,2) + ' h (' + fmt(hrt*60,0) + ' min)');
+}
+
+/* ══════════════════════════════
+   NEW — Clarifier SOR & Weir Loading
+══════════════════════════════ */
+function calcCLA() {
+  var Q = SIV('cla-Q') || 0;   // m³/h
+  var D = SIV('cla-D') || 0;   // m
+  var W = SIV('cla-W') || 0;   // m
+  var Qd = Q * 24;                                        // m³/day
+  var A = Math.PI / 4 * D * D;                            // m²
+  var sor = A > 0 ? Qd / A : 0;                           // m/d
+  var weir = W > 0 ? Qd / W : 0;                          // m³/m·d
+  var up = A > 0 ? Q / A : 0;                             // m/h
+  document.getElementById('cla-r-sor').innerHTML = fmt(sor, 1) + '<span class="result-unit">m/d</span>';
+  setText('cla-r-area', 'Surface area: ' + VU(A,'m²',1));
+  setText('cla-r-weir', 'Weir loading: ' + fmt(weir,1) + ' m³/m·d');
+  setText('cla-r-up', 'Upflow velocity: ' + fmt(up,2) + ' m/h');
+  var msg = [];
+  if (sor > 48) msg.push('SOR ' + fmt(sor,0) + ' high (>48 m/d)');
+  if (weir > 375) msg.push('weir loading ' + fmt(weir,0) + ' high (>375)');
+  if (msg.length) setPill('cla-pill', 'pill-warn', '' + msg.join(' · ') + ': carry-over risk, enlarge tank/weir');
+  else setPill('cla-pill', 'pill-ok', '✓ SOR ' + fmt(sor,1) + ' m/d & weir ' + fmt(weir,0) + ' m³/m·d: within typical limits');
+}
+
+/* ══════════════════════════════
+   NEW — Coagulant / Chemical Dose
+══════════════════════════════ */
+function calcCO() {
+  var Q = SIV('co-Q') || 0;    // m³/h
+  var d = SIV('co-d') || 0;    // mg/L
+  var s = (SIV('co-s') || 0) / 100;
+  var rho = SIV('co-rho') || 1;
+  var Qd = Q * 24;                                        // m³/day
+  var kg = d * Qd / 1000;                                 // kg/day neat
+  var sold = (s > 0 && rho > 0) ? kg / (s * rho) : 0;     // L/day solution
+  document.getElementById('co-r-kg').innerHTML = fmt(kg, 1) + '<span class="result-unit">kg/day</span>';
+  setText('co-r-ty', 'Annual: ' + fmt(kg * 365 / 1000, 1) + ' t/yr');
+  setText('co-r-sol', 'Solution feed: ' + fmt(sold / 24, 1) + ' L/h');
+  setText('co-r-sold', 'Solution: ' + fmt(sold, 0) + ' L/day');
+  setPill('co-pill', 'pill-info', '• ' + fmt(d,0) + ' mg/L on ' + VU(Qd,'m³/d',0) + ' → ' + fmt(kg,0) + ' kg/d neat (' + fmt(sold,0) + ' L/d at ' + fmt(s*100,0) + '%)');
+}
+
+/* ══════════════════════════════
+   NEW — Weir / Flume Flow Measurement
+══════════════════════════════ */
+function calcWF() {
+  var type = document.getElementById('wf-type').value;
+  var H = SIV('wf-H') || 0;
+  var b = SIV('wf-b') || 0;
+  var bwrap = document.getElementById('wf-bwrap');
+  var Q, eq;
+  if (type === 'v90') {
+    Q = 1.38 * Math.pow(H, 2.5); eq = 'Q = 1.38·H^2.5';
+    bwrap.style.display = 'none';
+  } else if (type === 'cipo') {
+    Q = 1.86 * b * Math.pow(H, 1.5); eq = 'Q = 1.86·b·H^1.5';
+    bwrap.style.display = '';
+  } else {
+    Q = 1.84 * b * Math.pow(H, 1.5); eq = 'Q = 1.84·b·H^1.5';
+    bwrap.style.display = '';
+  }
+  setPrimary('wf-r-q', Q * 1000, 'L/s');
+  setText('wf-r-m3h', VU(Q * 3600,'m³/h',1));
+  setText('wf-r-m3s', VU(Q,'m³/s',4));
+  setText('wf-r-eq', 'Equation: ' + eq);
+  setPill('wf-pill', 'pill-info', '• ' + VU(Q*1000,'L/s',1) + ' at H = ' + VU(H,'m',3) + ' (free-flow nappe assumed)');
+}
+
+/* ══════════════════════════════
+   NEW — Critical Depth & Froude
+══════════════════════════════ */
+function calcCR() {
+  var Q = SIV('cr-Q') || 0;   // m³/s
+  var b = SIV('cr-b') || 0;   // m
+  var y = SIV('cr-y') || 0;   // m
+  var A = b * y;
+  var V = A > 0 ? Q / A : 0;
+  var Fr = y > 0 ? V / Math.sqrt(G * y) : 0;
+  var q = b > 0 ? Q / b : 0;                              // unit discharge
+  var yc = Math.pow(q * q / G, 1/3);
+  var Vc = yc > 0 ? q / yc : 0;
+  document.getElementById('cr-r-fr').innerHTML = fmt(Fr, 3) + '<span class="result-unit"></span>';
+  setText('cr-r-v', 'Velocity: ' + VU(V,'m/s',2));
+  setText('cr-r-yc', 'Critical depth y_c: ' + VU(yc,'m',3));
+  setText('cr-r-vc', 'Critical velocity: ' + VU(Vc,'m/s',2));
+  if (Fr < 0.95)      { setText('cr-r-reg', 'Regime: subcritical'); setPill('cr-pill', 'pill-ok', '✓ Fr = ' + fmt(Fr,3) + ' < 1: subcritical (tranquil) flow, depth > y_c'); }
+  else if (Fr > 1.05) { setText('cr-r-reg', 'Regime: supercritical'); setPill('cr-pill', 'pill-warn', 'Fr = ' + fmt(Fr,3) + ' > 1: supercritical (rapid), risk of hydraulic jump downstream'); }
+  else                { setText('cr-r-reg', 'Regime: near-critical'); setPill('cr-pill', 'pill-danger', 'Fr ≈ ' + fmt(Fr,3) + ': near-critical & unstable; redesign away from Fr = 1'); }
+}
+
+/* ══════════════════════════════
+   NEW — Water Demand & Peak Factors
+══════════════════════════════ */
+function calcDM() {
+  var pop = SIV('dm-pop') || 0;
+  var pc  = SIV('dm-pc') || 0;
+  var md  = SIV('dm-md') || 1;
+  var ph  = SIV('dm-ph') || 1;
+  var nrw = (SIV('dm-nrw') || 0) / 100;
+  var avg = pop * pc / 1000;                 // m³/d (consumption)
+  if (nrw < 1) avg = avg / (1 - nrw);        // gross of NRW
+  var maxd = avg * md;
+  var peakh = avg * ph;                       // m³/d basis
+  setPrimary('dm-r-md', maxd, 'm³/d');
+  setText('dm-r-avg', 'Average day: ' + VU(avg,'m³/d',0));
+  setText('dm-r-ph',  'Peak hour: ' + VU(peakh / 24,'m³/h',0));
+  setText('dm-r-phl', 'Peak hour: ' + VU(peakh * 1000 / 86400,'L/s',1));
+  setText('dm-r-mdls','Max day: ' + VU(maxd * 1000 / 86400,'L/s',1));
+  setPill('dm-pill', 'pill-info', '• Treatment → size on ' + VU(maxd,'m³/d',0) + ' (max-day); network/pumps → ' + VU(peakh/24,'m³/h',0) + ' (peak-hour)');
+}
+
+/* ══════════════════════════════
+   NEW — Balancing / Storage Volume
+══════════════════════════════ */
+function calcBS() {
+  var mdd = SIV('bs-mdd') || 0;   // m³/d
+  var bal = (SIV('bs-bal') || 0) / 100;
+  var emh = SIV('bs-emh') || 0;    // hours
+  var ff  = SIV('bs-ff') || 0;     // L/s
+  var fd  = SIV('bs-fd') || 0;     // h
+  var vBal = bal * mdd;
+  var vEm  = emh * (mdd / 24);                                // avg hourly × hours (use mdd/24 as design hourly)
+  var vFire= ff * fd * 3.6;                                   // L/s × h × 3.6 = m³
+  var tot  = vBal + vEm + vFire;
+  setPrimary('bs-r-tot', tot, 'm³');
+  setText('bs-r-bal', 'Balancing: ' + VU(vBal,'m³',0));
+  setText('bs-r-em',  'Emergency: ' + VU(vEm,'m³',0));
+  setText('bs-r-fire','Fire reserve: ' + VU(vFire,'m³',0));
+  setText('bs-r-hrs', '≈ ' + (mdd > 0 ? fmt(tot / (mdd / 24), 1) : '–') + ' h of max-day demand');
+  setPill('bs-pill', 'pill-info', '• Total ' + VU(tot,'m³',0) + ' = ' + fmt(vBal,0) + ' balancing + ' + fmt(vEm,0) + ' emergency + ' + fmt(vFire,0) + ' fire');
+}
+
+/* ══════════════════════════════
+   Init all calculators
+══════════════════════════════ */
+window.addEventListener('DOMContentLoaded', function() {
+  unitsInit();
+  runAllCalcs();
+});
+</script>
+
+<script>
+/* Single-calculator page: run only this card's calculator. */
+(function(){ var fns = ["calcMOC"];
+  window.runAllCalcs = function(){ fns.forEach(function(f){ try { if (typeof window[f] === 'function') window[f](); } catch(e) {} }); };
+})();
+</script>
+
+<!-- ═══ CALCULATOR TOOLBAR (search + category nav) styles ═══ -->
+<style>
+  .calc-toolbar { position: sticky; top: 52px; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border); backdrop-filter: blur(14px) saturate(180%); -webkit-backdrop-filter: blur(14px) saturate(180%); }
+  .calc-toolbar-inner { max-width: var(--max-w); margin: 0 auto; padding: 11px 24px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .calc-search { position: relative; flex: 1 1 240px; min-width: 180px; max-width: 360px; }
+  .calc-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-tertiary); pointer-events: none; }
+  .calc-search input { width: 100%; box-sizing: border-box; padding: 9px 16px 9px 38px; border-radius:3px; border: 1px solid var(--border); background: var(--bg-3); color: var(--text-primary); font-size: 14px; font-family: inherit; outline: none; }
+  .calc-search input:focus { border-color: var(--accent); }
+  .calc-chips { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .calc-chip { font-size: 12px; font-weight: 500; padding: 6px 13px; border-radius:3px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); cursor: pointer; font-family: inherit; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+  .calc-chip:hover { background: var(--bg-4); color: var(--text-primary); }
+  .calc-chip.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .calc-noresults { display: none; text-align: center; padding: 50px 20px; color: var(--text-tertiary); font-size: 15px; }
+  @media (max-width: 600px) {
+    .calc-toolbar { top: 52px; }
+    .calc-toolbar-inner { padding: 10px 16px; gap: 10px; }
+    .calc-search { max-width: none; flex-basis: 100%; }
+  }
+  @media print { .calc-toolbar { display: none !important; } }
+</style>
+
+<!-- ═══ CALCULATOR ENHANCEMENTS — copy / print / share / reset / references ═══ -->
+<script>
+(function(){
+  var COPY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  var PRINT_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>';
+  var SHARE_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+  var RESET_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v6h6"/><path d="M3.5 8a9 9 0 1 0 2.3-3.6L3 8"/></svg>';
+
+  var REF = {
+    "Pump Hydraulic Power": {ref:"Hydraulic & shaft power · ISO 9906 pump performance", art:"pump-engineering.html"},
+    "System Head Curve & Operating Point": {ref:"Pump ∩ system curve · duty point near BEP", art:"system-head-curve-operating-point.html"},
+    "Pump Energy & Specific Energy Cost": {ref:"Life-cycle energy · specific energy kWh/m³ (OPEX driver)", art:"sustainable-pump-selection.html"},
+    "NPSH Available": {ref:"Cavitation margin · ISO 9906 / HI 9.6.1: keep NPSHa ≥ NPSHr + 0.5 m", art:"npsh-water-infrastructure.html"},
+    "Pump Affinity Laws (VSD)": {ref:"Affinity laws for variable-speed pumping (Q∝N, H∝N², P∝N³)", art:"vfd-myth-hydraulic-design.html"},
+    "Pump Specific Speed Nₛ": {ref:"Impeller geometry classification · Hydraulic Institute", art:"pump-engineering.html"},
+    "Pipe Friction Loss: Hazen-Williams": {ref:"Empirical head loss · AWWA C150: water only, fully turbulent", art:"hydraulic-design.html"},
+    "Flow Velocity & Reynolds Number": {ref:"Flow regime · laminar Re<2000, turbulent Re>4000", art:"hydraulic-design.html"},
+    "Minor Losses: Fittings & Valves (K-method)": {ref:"Local losses · Crane TP-410 resistance coefficients", art:"hydraulic-design.html"},
+    "Darcy-Weisbach Friction Loss": {ref:"Universal head loss · Colebrook-White / Moody friction factor", art:"hydraulic-design.html"},
+    "Colebrook-White Friction Factor": {ref:"Implicit friction factor · Moody chart · Swamee-Jain cross-check", art:"hydraulic-design.html"},
+    "Pressure & Head Converter": {ref:"Head ↔ pressure for water (ρ = 1000 kg/m³)", art:""},
+    "Thrust Block Sizing": {ref:"Unbalanced thrust at bends/tees · AWWA M11 & M55", art:"pipeline-design.html"},
+    "Flexible Pipe Deflection: Iowa": {ref:"Modified Iowa (Spangler) · AWWA M45/M55 · 5% limit", art:"above-ground-pipeline-design.html"},
+    "Pipe Flotation / Buoyancy": {ref:"Uplift check · empty pipe, high water table · FoS ≥ 1.2", art:"pipeline-design.html"},
+    "Pipeline Thermal Expansion": {ref:"Free movement ΔL = αLΔT · restrained σ = EαΔT", art:"above-ground-pipeline-design.html"},
+    "Barlow's Formula: Pipe Pressure Rating": {ref:"Hoop stress & wall thickness · AWWA C200 / ASME B31", art:"pipeline-design.html"},
+    "Water Hammer Surge: Joukowsky": {ref:"Joukowsky head rise · instantaneous closure (upper bound)", art:"surge-transients.html"},
+    "Wave Speed (Celerity)": {ref:"Pressure-wave celerity · fluid + pipe-wall elasticity", art:"surge-transients.html"},
+    "Surge Vessel: Pre-charge & Volume": {ref:"Air-vessel sizing · Boyle's gas law (PVⁿ = const)", art:"surge-vessel.html"},
+    "Pipeline Period & Critical Time": {ref:"Critical time T_c = 2L/a · rapid vs slow closure", art:"surge-transients.html"},
+    "Slow-Closure Surge: Michaud": {ref:"Gradual closure ΔH = 2LV/gT vs Joukowsky bound", art:"control-valve-transients-hammer.html"},
+    "Air Valve Sizing": {ref:"Air release / vacuum · filling & draining · AWWA C512", art:"air-valves-pipeline-safety.html"},
+    "Pressure Class Check (PN)": {ref:"Working + surge vs pipe rated class (PN)", art:"surge-analysis-risk.html"},
+    "Manning's: Gravity Pipe": {ref:"Uniform open-channel flow · Manning's roughness n", art:"hydraulic-design.html"},
+    "Manning's: Open Channel": {ref:"Uniform open-channel flow · Manning's roughness n", art:"hydraulic-design.html"},
+    "Critical Depth & Froude Number": {ref:"Open-channel regime · Fr = V/√(gy) · critical depth", art:"hydraulic-design.html"},
+    "Water Demand & Peak Factors": {ref:"Design flows · max-day & peak-hour factors", art:""},
+    "Balancing / Storage Volume": {ref:"Service reservoir · balancing + emergency + fire (Rippl)", art:"boundary-conditions-reservoir-tank.html"},
+    "Reservoir / Tank Sizing": {ref:"Balancing / equalization storage from diurnal demand", art:"boundary-conditions-reservoir-tank.html"},
+    "Chlorine Dosing & CT Check": {ref:"Disinfection CT · USEPA SWTR log-inactivation", art:"chlorine-swro-disinfection.html"},
+    "Hydraulic Retention Time": {ref:"Detention time HRT = V/Q · contact & settling basins", art:"boundary-conditions-reservoir-tank.html"},
+    "Clarifier SOR & Weir Loading": {ref:"Surface overflow & weir loading rates · Ten-State Standards", art:""},
+    "Coagulant / Chemical Dose": {ref:"Chemical mass balance · confirm dose by jar test", art:"chlorine-swro-disinfection.html"},
+    "Weir / Flume Flow Measurement": {ref:"Open-channel weirs · ISO 1438 · free-flow nappe", art:""},
+    "Economic Pipe Diameter": {ref:"Least life-cycle cost · capital + pumping energy (NPV)", art:"pipeline-design.html"},
+    "Chilled Water Flow": {ref:"Sensible heat of water · Q = kW / (4.187 × ΔT), 1 TR = 3.517 kW", art:"chiller-plant-design.html"},
+    "Cooling Load (rule of thumb)": {ref:"Planning load density in W/m² · confirm with a full heat-balance load calculation", art:"cooling-load-modelling-tall-buildings.html"},
+    "Fan Power": {ref:"Air power P = Q × Δp / η · motor about shaft power / 0.9", art:"outdoor-air-ventilation-tall-buildings.html"},
+    "Duct Sizing (velocity)": {ref:"Continuity A = Q / V · equivalent round duct D = √(4A/π)", art:"mep-course/module-1-hvac.html"},
+    "Cable Voltage Drop": {ref:"Three-phase ΔU = √3 × I × R × L, copper ρ = 0.0225 Ω·mm²/m, resistance only · limits per IEC 60364-5-52", art:"mep-course/module-4-electrical.html"},
+    "Motor Full-Load Current": {ref:"Three-phase I = P / (√3 × U × pf × η) · protective device at least 1.25 × FLC", art:"mep-course/module-4-electrical.html"},
+    "Generator / Transformer Sizing": {ref:"kVA = connected kW × demand factor / pf, plus spare · next standard rating", art:"mep-course/module-4-electrical.html"},
+    "Sprinkler Demand": {ref:"Design density × area of operation + hose allowance · NFPA 13 / EN 12845", art:"firefighting-tall-buildings.html"},
+    "Fire Pump & Storage": {ref:"NFPA 20 pump envelope: 150% flow, churn at most 140% of rated head · storage = flow × duration", art:"firefighting-tall-buildings.html"},
+    "Hunter Fixture-Unit Demand": {ref:"Hunter's curves for flush tanks and flush valves · probable simultaneous demand (IPC / UPC)", art:"domestic-water-tall-buildings.html"},
+    "Hot-Water Storage": {ref:"Storage as a share of daily demand · heater sized for 2 h recovery", art:"domestic-hot-water-legionella-tall-buildings.html"},
+    "Lift Traffic (HC & interval)": {ref:"Five-minute handling capacity HC = 300 × P × N / (RTT × population), P = 80% of car capacity · CIBSE Guide D", art:"vertical-transportation-mep-tall-buildings.html"},
+    "Fire-Alarm Battery": {ref:"Ah = (standby current × hours + alarm current × minutes / 60) × 1.25 · BS 5839-1 / NFPA 72", art:"mep-course/module-5-fa-elv.html"}
+  };
+
+  function copyCalc(card){
+    var title=card.querySelector('h2').textContent.trim();
+    var L=[title+' | abokhatwa.com/calculators',''];
+    L.push('INPUTS');
+    card.querySelectorAll('.field').forEach(function(f){
+      var lab=f.querySelector('label'), inp=f.querySelector('input,select');
+      if(!lab||!inp) return;
+      var val = inp.tagName==='SELECT' ? inp.options[inp.selectedIndex].text : inp.value;
+      var u=f.querySelector('.unit');
+      L.push('  · '+lab.textContent.trim()+': '+val+(u?' '+u.textContent.trim():''));
+    });
+    L.push('','RESULTS');
+    card.querySelectorAll('.result-box').forEach(function(rb){
+      var p=rb.querySelector('.result-primary');
+      if(p){
+        var ue=p.querySelector('.result-unit');
+        var num = ue ? p.textContent.slice(0, p.textContent.length-ue.textContent.length).trim() : p.textContent.trim();
+        L.push('  · '+(num+(ue?' '+ue.textContent.trim():'')).replace(/\s+/g,' ').trim());
+      }
+      rb.querySelectorAll('.result-secondaries span').forEach(function(s){
+        var t=s.textContent.trim(); if(t) L.push('  · '+t);
+      });
+      var pill=rb.querySelector('.pill'); var pt=pill?pill.textContent.trim():'';
+      if(pt && pt!=='–') L.push('  '+pt);
+    });
+    var txt=L.join('\n');
+    if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(txt);
+    var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+
+  function printCalc(card){
+    var head=card.querySelector('.calc-print-head');
+    if(!head){ head=document.createElement('div'); head.className='calc-print-head'; card.insertBefore(head, card.firstChild); }
+    var d=new Date().toISOString().slice(0,10);
+    head.innerHTML='<strong>'+card.querySelector('h2').textContent.trim()+'</strong>Mohamed Abokhatwa · abokhatwa.com/calculators · '+d;
+    document.body.classList.add('print-single');
+    card.classList.add('print-target');
+    window.onafterprint=function(){
+      document.body.classList.remove('print-single');
+      card.classList.remove('print-target');
+      window.onafterprint=null;
+    };
+    window.print();
+  }
+
+  function enhance(){
+    document.querySelectorAll('.calc-card').forEach(function(card){
+      var h2=card.querySelector('h2'); if(!h2) return;
+      var title=h2.textContent.trim();
+      var actions=document.createElement('div');
+      actions.className='calc-actions';
+      actions.innerHTML=
+        '<button type="button" class="calc-act act-copy">'+COPY_SVG+'<span>Copy</span></button>'+
+        '<button type="button" class="calc-act act-share">'+SHARE_SVG+'<span>Share</span></button>'+
+        '<button type="button" class="calc-act act-print">'+PRINT_SVG+'<span>Print / PDF</span></button>'+
+        '<button type="button" class="calc-act act-reset">'+RESET_SVG+'<span>Reset</span></button>';
+      var rb=card.querySelector('.result-box');
+      if(rb&&rb.parentNode){ rb.parentNode.insertBefore(actions, rb.nextSibling); }
+      else { card.appendChild(actions); }
+      actions.querySelector('.act-copy').addEventListener('click',function(){
+        var b=this;
+        copyCalc(card).then(function(){
+          b.classList.add('done'); b.querySelector('span').textContent='Copied ✓';
+          setTimeout(function(){ b.classList.remove('done'); b.querySelector('span').textContent='Copy'; },1600);
+        });
+      });
+      actions.querySelector('.act-share').addEventListener('click',function(){
+        var b=this;
+        shareCard(card).then(function(){
+          b.classList.add('done'); b.querySelector('span').textContent='Link copied ✓';
+          setTimeout(function(){ b.classList.remove('done'); b.querySelector('span').textContent='Share'; },1800);
+        });
+      });
+      actions.querySelector('.act-print').addEventListener('click',function(){ printCalc(card); });
+      actions.querySelector('.act-reset').addEventListener('click',function(){ resetCard(card); });
+      var r=REF[title];
+      if(r){
+        var ref=document.createElement('div');
+        ref.className='calc-ref';
+        ref.innerHTML='<strong>Reference:</strong> '+r.ref+(r.art?' &nbsp;·&nbsp; <a href="'+r.art+'">Read the theory →</a>':'');
+        card.appendChild(ref);
+      }
+    });
+  }
+
+  /* ── Shareable URL + Reset to defaults ── */
+  var DEFAULTS={};
+  function captureDefaults(){
+    document.querySelectorAll('.calc-card input, .calc-card select').forEach(function(el){
+      if(el.id) DEFAULTS[el.id]=el.value;
+    });
+  }
+  function recompute(card){
+    card.querySelectorAll('input,select').forEach(function(el){
+      el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}));
+    });
+  }
+  function resetCard(card){
+    card.querySelectorAll('input,select').forEach(function(el){
+      if(el.id && DEFAULTS[el.id]!==undefined) el.value=DEFAULTS[el.id];
+    });
+    recompute(card);
+  }
+  function shareCard(card){
+    var parts=[];
+    card.querySelectorAll('input,select').forEach(function(el){
+      if(el.id) parts.push(encodeURIComponent(el.id)+'='+encodeURIComponent(el.value));
+    });
+    var url=location.origin+location.pathname+'#'+parts.join('&');
+    if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(url);
+    var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+  function applyURL(){
+    var h=(location.hash||'').replace(/^#/,'');
+    if(!h || h.indexOf('=')<0) return;
+    var touched=[];
+    h.split('&').forEach(function(kv){
+      var i=kv.indexOf('='); if(i<0) return;
+      var id=decodeURIComponent(kv.slice(0,i)), val=decodeURIComponent(kv.slice(i+1));
+      var el=document.getElementById(id);
+      if(el && (el.tagName==='INPUT'||el.tagName==='SELECT')){ el.value=val; touched.push(el); }
+    });
+    if(!touched.length) return;
+    var cards=[]; touched.forEach(function(el){ var c=el.closest('.calc-card'); if(c&&cards.indexOf(c)<0) cards.push(c); });
+    cards.forEach(recompute);
+    if(cards[0]) setTimeout(function(){ cards[0].scrollIntoView({block:'center'}); },150);
+  }
+
+  /* ── Search + category quick-nav toolbar ── */
+  var SHORT={'Pumps & Energy':'Pumps','Pump Engineering':'Pump Eng.','Pipe Hydraulics & Flow':'Hydraulics','Advanced Pipe Design':'Pipe Design','Pipe Structural & Selection':'Structural','Transient Analysis & Surge Protection':'Surge','Open Channel & Gravity Flow':'Open Channel','Water Demand & Planning':'Demand','Storage & Water Quality':'Storage','Economic Optimization':'Economic','HVAC & Cooling':'HVAC','Electrical':'Electrical','Fire Protection':'Fire','Plumbing & PHE':'Plumbing','Vertical Transport & ELV':'Lifts & ELV'};
+  function buildToolbar(){
+    if(document.body.classList.contains('calc-single')) return;
+    var page=document.querySelector('.calc-page'); if(!page) return;
+    var cats=[];
+    document.querySelectorAll('.calc-category').forEach(function(h){
+      var grid=h.nextElementSibling;
+      while(grid && !grid.classList.contains('calc-grid')) grid=grid.nextElementSibling;
+      if(!grid) return;
+      var h3=h.querySelector('h3');
+      cats.push({name:h3?h3.textContent.trim():'', header:h, grid:grid});
+    });
+    if(!cats.length) return;
+    var n=document.querySelectorAll('.calc-card').length;
+    var chips='<button class="calc-chip active" data-cat="__all">All</button>'+
+      cats.map(function(c,i){ return '<button class="calc-chip" data-cat="'+i+'">'+(SHORT[c.name]||c.name)+'</button>'; }).join('');
+    var bar=document.createElement('div'); bar.className='calc-toolbar';
+    bar.innerHTML='<div class="calc-toolbar-inner">'+
+      '<div class="calc-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>'+
+      '<input type="search" id="calcSearch" placeholder="Search '+n+' calculators…" autocomplete="off"></div>'+
+      '<div class="calc-chips">'+chips+'</div></div>';
+    page.parentNode.insertBefore(bar, page);
+    var noRes=document.createElement('div'); noRes.className='calc-noresults'; noRes.textContent='No calculators match your search.';
+    page.insertBefore(noRes, page.firstChild);
+    var state={cat:'__all', q:''};
+    function apply(){
+      var q=state.q.trim().toLowerCase(), total=0;
+      cats.forEach(function(c, ci){
+        var vis=false;
+        c.grid.querySelectorAll('.calc-card').forEach(function(card){
+          var inCat = state.cat==='__all' || ci===+state.cat;
+          var p=card.querySelector('.card-header-text p');
+          var txt=(card.querySelector('h2').textContent+' '+(p?p.textContent:'')).toLowerCase();
+          var show = inCat && (!q || txt.indexOf(q)>=0);
+          card.style.display = show?'':'none';
+          if(show){ vis=true; total++; }
+        });
+        c.header.style.display = vis?'':'none';
+        c.grid.style.display = vis?'':'none';
+      });
+      noRes.style.display = total?'none':'block';
+    }
+    document.getElementById('calcSearch').addEventListener('input',function(){ state.q=this.value; apply(); });
+    bar.querySelectorAll('.calc-chip').forEach(function(ch){
+      ch.addEventListener('click',function(){
+        bar.querySelectorAll('.calc-chip').forEach(function(x){ x.classList.remove('active'); });
+        this.classList.add('active'); state.cat=this.dataset.cat; apply();
+        window.scrollTo({ top: Math.max(0, page.offsetTop-70), behavior:'smooth' });
+      });
+    });
+  }
+
+  /* ── Analytics: one calculator_use event per card per visit, on the first edit ── */
+  function trackUse(){
+    var seen={};
+    document.addEventListener('input',onUse,true); document.addEventListener('change',onUse,true);
+    function onUse(e){
+      var card=e.target && e.target.closest && e.target.closest('.calc-card'); if(!card||seen[card.id]) return;
+      seen[card.id]=1;
+      var h=card.querySelector('h2');
+      if(window.gtag) gtag('event','calculator_use',{calculator_id:card.id, calculator_name:h?h.textContent.trim():card.id,
+        page_type:document.body.classList.contains('calc-single')?'single':'all'});
+    }
+  }
+
+  function init(){ enhance(); captureDefaults(); applyURL(); buildToolbar(); trackUse(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+  else init();
+})();
+</script>
+
+<script src="theme.js?v=13"></script>
+</body>
+</html>

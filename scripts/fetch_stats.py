@@ -101,14 +101,27 @@ def main():
                              order='engagedSessions', limit=40)
                if r['engagedSessions'] > 0]
 
-    pages = []
+    # One row per path. GA4 splits a page into several rows when its title
+    # changed, or when someone read it through a translation proxy.
+    by_path = {}
     for r in ga(['pagePath', 'pageTitle'], ['screenPageViews'] + eng,
-                order='userEngagementDuration', limit=300):
+                order='userEngagementDuration', limit=1000):
         p = r['pagePath']
+        if p.endswith('/index.html'):
+            p = p[:-len('index.html')]
         if r['engagedSessions'] == 0 or not p.startswith('/') or p.startswith('/legacy'):
             continue
-        r['pageTitle'] = r['pageTitle'].split(' | ')[0].strip()
-        pages.append(r)
+        t = by_path.setdefault(p, {'pagePath': p, 'pageTitle': '', 'screenPageViews': 0,
+                                   'engagedSessions': 0, 'userEngagementDuration': 0.0, '_v': -1})
+        if r['screenPageViews'] > t['_v']:
+            t['_v'] = r['screenPageViews']
+            t['pageTitle'] = r['pageTitle'].split(' | ')[0].split(' \u2014 ')[0].strip()
+        for m in ('screenPageViews', 'engagedSessions', 'userEngagementDuration'):
+            t[m] += r[m]
+    pages = sorted(by_path.values(), key=lambda r: -r['userEngagementDuration'])
+    for t in pages:
+        t.pop('_v')
+        t['userEngagementDuration'] = round(t['userEngagementDuration'], 1)
 
     devices = ga(['deviceCategory'], eng, order='engagedSessions')
 
@@ -118,9 +131,12 @@ def main():
     g_start = (today - dt.timedelta(days=480)).isoformat()
     g_daily = gsc(['date'], g_start, g_end)
     g_tot = gsc([], g_start, g_end)
-    g_queries = gsc(['query'], g_start, g_end, limit=12)
-    g_pages = gsc(['page'], g_start, g_end, limit=12)
-    g_countries = gsc(['country'], g_start, g_end, limit=40)
+    def top(rows, n):
+        return sorted(rows, key=lambda r: (-r['clicks'], -r['impressions']))[:n]
+    g_queries = sorted(gsc(['query'], g_start, g_end, limit=5000),
+                       key=lambda r: -r['impressions'])[:15]
+    g_pages = top(gsc(['page'], g_start, g_end, limit=1000), 15)
+    g_countries = top(gsc(['country'], g_start, g_end, limit=300), 40)
 
     data = {
         'generated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),

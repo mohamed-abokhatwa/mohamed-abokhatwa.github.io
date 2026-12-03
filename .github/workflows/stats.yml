@@ -1,0 +1,51 @@
+name: Readership stats
+
+# Once a day, pull reader numbers from GA4 and Search Console and publish
+# them as readership.json on the "stats" branch, which readership.html reads.
+# Google sign-in is keyless: GitHub's OIDC token is exchanged for a
+# short-lived token of the site-stats-reader service account, and only this
+# repository is allowed to make that exchange. Nothing secret is stored here.
+# The stats branch holds a single commit that is replaced each run, so main
+# never collects data commits.
+
+on:
+  schedule:
+    - cron: '23 4 * * *'      # 07:23 Riyadh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/936357499780/locations/global/workloadIdentityPools/github/providers/github-actions
+          service_account: site-stats-reader@abokhatwa-site-stats.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/webmasters.readonly
+
+      - name: Fetch GA4 and Search Console numbers
+        env:
+          GOOGLE_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 scripts/fetch_stats.py "$RUNNER_TEMP/readership.json"
+
+      - name: Publish to the stats branch
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          out="$RUNNER_TEMP/stats"
+          mkdir -p "$out" && cp "$RUNNER_TEMP/readership.json" "$out/"
+          cd "$out"
+          git init -q -b stats
+          git add readership.json
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Readership data $(date -u +%F)"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" stats

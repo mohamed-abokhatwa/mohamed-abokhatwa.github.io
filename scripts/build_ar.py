@@ -104,6 +104,7 @@ COMMON = [
     ('&copy; 2026 Mohamed Abokhatwa', '&copy; 2026 محمد أبوخطوة'),
     ('<span>Riyadh, Saudi Arabia</span>', '<span>الرياض، المملكة العربية السعودية</span>'),
     ('<a href="/">All articles</a>', '<a href="index-ar.html">كل المقالات</a>'),
+    ('<a href="readership.html">Readership</a>', '<a href="readership.html">القرّاء</a>'),
     ('>Book a Consultation</span>', '>احجز استشارة</span>'),
     ('aria-label="Chat on WhatsApp"', 'aria-label="تواصل عبر واتساب"'),
     ('>WhatsApp</span>', '>واتساب</span>'),

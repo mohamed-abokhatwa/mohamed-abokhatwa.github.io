@@ -9,7 +9,7 @@ The spec module must define a dict called SPEC. See specs/_example.py.
 Boilerplate (head, styles, nav, footer, newsletter) comes from scripts/_tmpl_*.html,
 which were extracted from an existing published article so every page stays identical.
 """
-import io, os, re, sys, importlib.util
+import io, os, re, sys, glob, importlib.util
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
@@ -83,7 +83,7 @@ def build_html(s):
         + f'  "headline": "{s["title"]}",\n'
         + f'  "description": "{s["ld_desc"]}",\n'
         + f'  "image": "https://abokhatwa.com/og-{s["slug"]}.jpg",\n'
-        + f'  "datePublished": "{s["date_iso"]}",\n  "dateModified": "{s["date_iso"]}",\n'
+        + f'  "datePublished": "{s["date_iso"]}",\n  "dateModified": "{s.get("date_mod", s["date_iso"])}",\n'
         + '  "author": { "@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html" },\n'
         + '  "publisher": { "@type": "Person", "name": "Mohamed Abokhatwa" },\n'
         + f'  "mainEntityOfPage": {{ "@type": "WebPage", "@id": "https://abokhatwa.com/{s["slug"]}.html" }}\n'
@@ -189,6 +189,43 @@ def wire_site(s):
                  '    <priority>0.85</priority>\n  </url>\n  ' % (slug, s['date_iso']))
         io.open(p, 'w', encoding='utf-8').write(t[:k] + entry + t[k:])
 
+def refresh_existing(s):
+    """A rewrite of a page that is already wired in: update its registry entry, its card in both indexes,
+    its Arabic title and its sitemap date in place (position, date and visibility of the card are kept)."""
+    slug = s['slug']
+    p = 'article-features.js'; t = io.open(p, encoding='utf-8').read()
+    t = re.sub(r"(\{ url:'%s\.html',\s*title:')(?:[^'\\]|\\.)*(',\s*cat:'[a-z]+',\s*thumb:'[^']+',\s*mins:)\d+(,\s*tag:')[^']*(')" % re.escape(slug),
+               lambda m: m.group(1) + s['reg_title'].replace("'", "\\'") + m.group(2) + str(s['mins']) + m.group(3) + s['reg_tag'] + m.group(4), t, count=1)
+    t = re.sub(r'("%s\.html":")[^"]*(")' % re.escape(slug), lambda m: m.group(1) + s['ar_title'] + m.group(2), t, count=1)
+    io.open(p, 'w', encoding='utf-8').write(t)
+    for idx, lang in (('index.html', 'en'), ('index-ar.html', 'ar')):
+        t = io.open(idx, encoding='utf-8').read()
+        m = re.search(r'<a href="%s\.html" class="article-card[^"]*" data-cat="[a-z]+" data-search="[^"]*">.*?</a>' % re.escape(slug), t, re.S)
+        if not m: sys.exit(f'FATAL: no card for {slug} in {idx}')
+        c = m.group(0)
+        c = re.sub(r'data-search="[^"]*"', 'data-search="%s"' % (s['en_search'] if lang == 'en' else s['ar_search']), c, count=1)
+        c = re.sub(r'(<span class="article-card-tag">)[^<]*', lambda q: q.group(1) + s['en_tag'], c, count=1)
+        c = re.sub(r'(<div class="article-card-title">)[^<]*', lambda q: q.group(1) + (s['en_title'] if lang == 'en' else s['ar_title']), c, count=1)
+        c = re.sub(r'(<p class="article-card-excerpt">).*?(</p>)', lambda q: q.group(1) + (s['en_excerpt'] if lang == 'en' else s['ar_excerpt']) + q.group(2), c, count=1, flags=re.S)
+        if lang == 'en': c = re.sub(r'<span>\d+ min read</span>', '<span>%d min read</span>' % s['mins'], c, count=1)
+        else: c = re.sub(r'<span>[٠-٩0-9]+ (?:دقيقة|دقائق)</span>', '<span>%s دقيقة</span>' % str(s['mins']).translate(AR_DIGITS), c, count=1)
+        c = re.sub(r'(<img src="thumbs/%s\.webp"[^>]*alt=")[^"]*' % re.escape(slug), lambda q: q.group(1) + s['en_title'], c, count=1)
+        t = t[:m.start()] + c + t[m.end():]
+        io.open(idx, 'w', encoding='utf-8').write(t)
+    for cp in glob.glob('*.html'):            # the category page card
+        t = io.open(cp, encoding='utf-8').read()
+        if 'cat-grid' not in t: continue
+        m = re.search(r'<a href="%s\.html" class="card">.*?</a>' % re.escape(slug), t, re.S)
+        if not m: continue
+        c = m.group(0)
+        c = re.sub(r'(<div class="card-title">)[^<]*', lambda q: q.group(1) + s['title'], c)
+        c = re.sub(r'(alt=")[^"]*', lambda q: q.group(1) + s['title'], c)
+        c = re.sub(r'(<div class="card-meta">)\d+', lambda q: q.group(1) + str(s['mins']), c)
+        io.open(cp, 'w', encoding='utf-8').write(t[:m.start()] + c + t[m.end():])
+    p = 'sitemap.xml'; t = io.open(p, encoding='utf-8').read()
+    t = re.sub(r'(<loc>https://abokhatwa\.com/%s\.html</loc>\s*<lastmod>)[^<]*' % re.escape(slug), lambda q: q.group(1) + s.get('date_mod', s['date_iso']), t, count=1)
+    io.open(p, 'w', encoding='utf-8').write(t)
+
 def main():
     spec_path = sys.argv[1]
     name = os.path.splitext(os.path.basename(spec_path))[0]
@@ -204,7 +241,8 @@ def main():
     if s['slug'] in B:
         html = ssb.place(html, ssb.render(s['slug'], B))
     io.open(out, 'w', encoding='utf-8').write(html)
-    wire_site(s)
+    if s.get('rewrite'): refresh_existing(s)
+    else: wire_site(s)
     print(f"✓ {out}  ({os.path.getsize(out)//1024} KB, cat={s['cat']}, {s['mins']} min)")
 
 if __name__ == '__main__':

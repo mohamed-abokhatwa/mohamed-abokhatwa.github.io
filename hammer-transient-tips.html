@@ -442,33 +442,40 @@
   </div>
   <div class="ss-code">
     <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
-    <pre><code>// SurgeSpace&#x27;s rising main without protection: plan the air valves by AWWA M51 practice, then test with a surge run.
+    <pre><code>// SurgeSpace&#x27;s built-in rising main without protection: 5 km DN600, 500 L/s, a high point at 2.6 km, pumps trip.
 await ss.load_example({ id: &#x27;rising-bare&#x27; });
 const rows = [];
+const avs = () =&gt; ss.get_model().then((m) =&gt; m.nodes.filter((n) =&gt; (n.devices ?? []).includes(&#x27;airValve&#x27;)).map((n) =&gt; n.id));
 const go = async (label) =&gt; { const r = await ss.run_analysis({});
   rows.push({ case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres,
-    air_valves: r.air_valves.length, air_in_litres: +r.air_valves.reduce((t, a) =&gt; t + a.max_air_litres, 0).toFixed(1) }); };
-await go(&#x27;As built, no air valves&#x27;);
-const plan = await ss.plan_air_valves({ apply: true });                 // free plan: placement and sizing
+    air_valves: r.air_valves.length, air_in_litres: +r.air_valves.reduce((t, a) =&gt; t + a.max_air_litres, 0).toFixed(0) }); };
+await go(&#x27;As built: one valve at the high point, DN100 in, DN25 out&#x27;);
+await ss.remove_device({ node: &#x27;HP2600&#x27;, device: &#x27;airValve&#x27; });
+await go(&#x27;No air valves&#x27;);
+const plan = await ss.plan_air_valves({ apply: true });                 // AWWA M51 placement and sizing (free plan)
 table(plan.valves);
-await go(&#x27;With the planned air valves (double)&#x27;);
-// Make every air valve a three-stage (anti-slam) valve and run again.
-const avs = (await ss.get_model()).nodes.filter((n) =&gt; (n.devices ?? []).includes(&#x27;airValve&#x27;)).map((n) =&gt; n.id);
-for (const id of avs) await ss.set_device({ node: id, device: &#x27;airValve&#x27;, values: { type: &#x27;threeStage&#x27; } });
-await go(&#x27;The same valves, three-stage anti-slam&#x27;);
-// SurgeSpace&#x27;s protected version of the same main: a 30 m³ vessel at the pump and the one air valve.
-await ss.load_example({ id: &#x27;rising&#x27; });
-await go(&#x27;Vessel 30 m³ at the pump, one air valve&#x27;);
+await go(&#x27;M51 plan, double air valves&#x27;);
+for (const id of await avs()) await ss.set_device({ node: id, device: &#x27;airValve&#x27;, values: { type: &#x27;threeStage&#x27; } });
+await go(&#x27;M51 plan, three-stage anti-slam&#x27;);
+for (const id of await avs()) await ss.set_device({ node: id, device: &#x27;airValve&#x27;, values: { type: &#x27;double&#x27;, outflow_mm: 25 } });
+await go(&#x27;M51 plan, every valve releasing through DN25&#x27;);
+for (const id of await avs()) if (id !== &#x27;HP2600&#x27;) await ss.remove_device({ node: id, device: &#x27;airValve&#x27; });
+await go(&#x27;High point only, DN150 in, DN25 out&#x27;);
+await ss.load_example({ id: &#x27;rising&#x27; });                                // the same main with a 30 m3 vessel at the pump
+await go(&#x27;Vessel 30 m³ at the pump, the high-point valve&#x27;);
 table(rows);</code></pre>
   </div>
   <table class="ss-exp">
     <caption>What SurgeSpace prints</caption>
     <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Cavity (L)</th><th class="n">Air valves</th></tr></thead>
     <tbody>
-    <tr><td>As built, no air valves</td><td class="n">99.1</td><td class="n">&minus;10.1</td><td class="n">49</td><td class="n">1</td></tr>
-    <tr><td>With the planned air valves (double)</td><td class="n">206.3</td><td class="n">&minus;10.1</td><td class="n">42</td><td class="n">8</td></tr>
-    <tr><td>The same valves, three-stage anti-slam</td><td class="n">204.4</td><td class="n">&minus;10.1</td><td class="n">35</td><td class="n">8</td></tr>
-    <tr><td>Vessel 30 m³ at the pump, one air valve</td><td class="n">75.5</td><td class="n">&minus;0.4</td><td class="n">0</td><td class="n">1</td></tr>
+    <tr><td>As built: one valve at the high point, DN100 in, DN25 out</td><td class="n">99.1</td><td class="n">&minus;10.1</td><td class="n">49</td><td class="n">1</td></tr>
+    <tr><td>No air valves</td><td class="n">197.8</td><td class="n">&minus;10.1</td><td class="n">4,925</td><td class="n">0</td></tr>
+    <tr><td>M51 plan, double air valves</td><td class="n">216.7</td><td class="n">&minus;10.1</td><td class="n">36</td><td class="n">8</td></tr>
+    <tr><td>M51 plan, three-stage anti-slam</td><td class="n">214.7</td><td class="n">&minus;10.1</td><td class="n">33</td><td class="n">8</td></tr>
+    <tr><td>M51 plan, every valve releasing through DN25</td><td class="n">134.3</td><td class="n">&minus;10.1</td><td class="n">3</td><td class="n">8</td></tr>
+    <tr><td>High point only, DN150 in, DN25 out</td><td class="n">98.6</td><td class="n">&minus;10.1</td><td class="n">45</td><td class="n">1</td></tr>
+    <tr><td>Vessel 30 m³ at the pump, the high-point valve</td><td class="n">75.5</td><td class="n">&minus;0.4</td><td class="n">0</td><td class="n">1</td></tr>
     </tbody>
   </table>
     <p>Exactly the surprise of question 1: eight air valves placed by the book raise the peak from 99.1 m to over 200 m, because the pockets they admit close again. Anti-slam valves barely help here. SurgeSpace&rsquo;s protected version of the same main, a 30 m&sup3; vessel at the pump with one air valve, holds 75.5 m and &minus;0.4 m.</p>

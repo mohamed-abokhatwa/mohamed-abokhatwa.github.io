@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Build surge-course.html: the surge articles in reading order, in modules, each with a SurgeSpace exercise.
+
+Titles, descriptions and reading times come from the article pages and the registry, so the page follows
+rewrites. Slugs in MODULES whose page does not exist yet are skipped (planned articles drop in when built).
+Run after adding or rewriting a surge article:  python3 scripts/gen_surge_course.py
+"""
+import io, os, re, html, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+
+MODULES = [
+    ('Why and when', 'What a surge study is for, which events to run, and the steps from data to a checked result.',
+     ['surge-analysis-risk', 'surge-scenarios-pump-stations', 'hammer-transient-simulation-workflow', 'water-hammer-control-valve',
+      'surgespace-vs-hammer-pump-trip'],
+     ('surge-scenarios-pump-stations', 'Run the pump-station scenarios on a 5 km main with a ridge, and see which one governs.')),
+    ('Building the model', 'The inputs that set the answer: wave speed, pump data, boundaries, network detail and the numerical settings.',
+     ['wave-speed-surge-analysis', 'pump-trip-data-inertia-specific-speed', 'boundary-conditions-reservoir-tank', 'transient-model-demands-network-detail',
+      'surge-model-time-step-convergence', 'drawings-to-surge-model', 'hdpe-pvc-viscoelastic-surge'],
+     ('wave-speed-surge-analysis', 'Change the wave speed of the reference main and watch the surge move while the vessel hardly does.')),
+    ('Column separation', 'What happens when the head reaches vapour, why collapse peaks are quoted as ranges, and how to read them.',
+     ['column-separation-cavity-collapse'],
+     ('column-separation-cavity-collapse', 'Trip the unprotected main and compare the cavity and its collapse across the model variants.')),
+    ('Protection devices', 'Vessels, tanks, relief and anticipating valves and inertia: how each works, how to size it, and how to choose.',
+     ['surge-vessel', 'pre-charge-pressure', 'surge-vessel-differential-orifice', 'surge-vessel-type-selection', 'one-way-surge-tank-design',
+      'surge-tank-differential-surge-tank', 'surge-relief-valve-sizing', 'surge-anticipating-valve-vs-relief', 'pump-inertia-flywheel-surge',
+      'choosing-surge-protection', 'least-cost-surge-protection-ga'],
+     ('choosing-surge-protection', 'Protect the same main with a vessel, a one-way tank, a relief valve and a flywheel, and compare.')),
+    ('Valves and air', 'Check valves, air valves, control valves and valve closure: the devices that can make a transient worse.',
+     ['check-valve-hammer', 'air-admission-networks', 'control-valve-transients-hammer', 'valve-closure-gravity-main', 'hammer-transient-tips'],
+     ('air-admission-networks', 'Have SurgeSpace draw the AWWA M51 air valve plan and test it with a pump trip.')),
+    ('Systems', 'Boosters, networks, force mains, filling and normal operation, and special systems.',
+     ['booster-stations-series-surge', 'looped-network-prv-transients', 'wastewater-force-main-surge', 'pipeline-filling-draining-restart-surge',
+      'pump-start-stop-vfd-ramp-surge', 'daily-operation-governing-hour', 'swro-hp-pump-trip-surge', 'tower-pumped-riser-surge', 'hydropower-load-rejection'],
+     ('booster-stations-series-surge', 'Trip one booster in a series pair and see the surge arrive at both stations.')),
+    ('Results, limits and evidence', 'Reading the envelope against the pipe, forces, uncertainty, field tests, live data and the report.',
+     ['surge-envelope-pipe-pressure-limits', 'transient-forces-pipe-supports', 'surge-sensitivity-uncertainty', 'surge-model-field-validation',
+      'transient-analysis-scada', 'surge-study-report-review-checklist'],
+     ('surge-envelope-pipe-pressure-limits', 'Plot the envelope against PFA, PMA and the vacuum limit of the pipe, and find what governs.')),
+]
+
+def page_info(slug):
+    p = slug + '.html'
+    if not os.path.exists(p): return None
+    t = io.open(p, encoding='utf-8').read()
+    title = html.unescape(re.search(r'<title>(.*?)</title>', t, re.S).group(1)).split(' | ')[0].strip()
+    desc = html.unescape(re.search(r'<meta name="description" content="([^"]*)"', t).group(1))
+    first = re.split(r'(?<=\.)\s', desc, maxsplit=1)[0]
+    if len(first) > 200: first = first[:197].rsplit(' ', 1)[0].rstrip(',;:') + '&hellip;'
+    first = esc(first).replace('&amp;hellip;', '&hellip;')
+    reg = io.open('article-features.js', encoding='utf-8').read()
+    m = re.search(r"url:'%s\.html'[^}]*?mins:(\d+)" % re.escape(slug), reg)
+    has_box = 'id="run-in-surgespace"' in t
+    thumb = 'thumbs/%s.webp' % slug if os.path.exists('thumbs/%s.webp' % slug) else None
+    return dict(slug=slug, title=title, desc=first, mins=int(m.group(1)) if m else None, box=has_box, thumb=thumb)
+
+def esc(s): return html.escape(s, quote=True)
+
+def build():
+    shell = io.open('surge-transients.html', encoding='utf-8').read()
+    head_end = shell.index('</head>'); nav_end = shell.index('</script>', shell.index('</nav>')) + len('</script>')
+    foot = shell.index('<footer>')
+    mods_html = []; n_art = 0; n_min = 0; ld_parts = []
+    for k, (name, intro, slugs, ex) in enumerate(MODULES):
+        rows = []
+        for s in slugs:
+            i = page_info(s)
+            if not i: continue
+            n_art += 1; n_min += i['mins'] or 0
+            ld_parts.append(i)
+            img = f'<img src="{i["thumb"]}" alt="" width="160" height="100" loading="lazy">' if i['thumb'] else ''
+            rows.append(f'''      <li class="sc-item">
+        <a href="{s}.html" class="sc-link">{img}<span class="sc-text"><span class="sc-title">{esc(i["title"])}</span>
+          <span class="sc-desc">{i["desc"]}</span></span><span class="sc-min">{i["mins"]} min</span></a>
+      </li>''')
+        if not rows: continue
+        ei = page_info(ex[0])
+        exr = ''
+        if ei and ei['box']:
+            exr = f'''    <div class="sc-ex"><span class="sc-ex-k">SurgeSpace exercise</span>
+      <p>{esc(ex[1])} <a href="{ex[0]}.html#run-in-surgespace">Open the script &rarr;</a></p></div>'''
+        mods_html.append(f'''  <section class="sc-mod" id="module-{len(mods_html) + 1}">
+    <div class="sc-mod-head"><span class="sc-num">Module {len(mods_html) + 1}</span><h2>{esc(name)}</h2><p>{esc(intro)}</p></div>
+    <ol class="sc-list">
+{chr(10).join(rows)}
+    </ol>
+{exr}
+  </section>''')
+    hours = round(n_min / 60)
+    title = 'Surge Analysis Course: Water Hammer from First Principles to a Checked Design'
+    desc = (f'A free self-study course in surge analysis for water and wastewater pipelines: {n_art} articles in {len(mods_html)} modules, '
+            'from Joukowsky and wave speed to vessels, air valves, control valves, field tests and the surge report, '
+            'each module with a SurgeSpace exercise.')
+    css = '''  <style>
+    .sc-hero{padding:120px 24px 48px;max-width:var(--max-w);margin:0 auto;border-bottom:1px solid var(--border);}
+    .sc-hero .back{display:inline-flex;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:28px;}
+    .sc-hero h1{font-family:var(--font-display);font-size:clamp(30px,4.6vw,50px);font-weight:700;letter-spacing:-.03em;margin-bottom:14px;text-wrap:balance;}
+    .sc-hero p{font-size:17px;color:var(--text-secondary);max-width:680px;line-height:1.7;}
+    .sc-kicker{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+    .sc-facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;font-variant-numeric:tabular-nums;}
+    .sc-facts div{display:flex;flex-direction:column;gap:2px;}
+    .sc-facts b{font-size:26px;font-family:var(--font-display);}
+    .sc-facts span{font-size:12px;color:var(--text-tertiary);letter-spacing:.06em;text-transform:uppercase;}
+    .sc-body{max-width:var(--max-w);margin:0 auto;padding:24px 24px 100px;display:grid;gap:8px;}
+    .sc-mod{padding:40px 0 32px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:280px 1fr;gap:12px 40px;}
+    .sc-mod-head h2{font-family:var(--font-display);font-size:24px;letter-spacing:-.02em;margin:6px 0 8px;}
+    .sc-mod-head p{font-size:14px;color:var(--text-secondary);line-height:1.6;}
+    .sc-num{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+    .sc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:sc;}
+    .sc-item{counter-increment:sc;}
+    .sc-link{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:center;padding:10px;border:1px solid var(--glass-border);border-radius:var(--radius);background:var(--glass);text-decoration:none;color:inherit;transition:border-color .2s;}
+    .sc-link:hover{border-color:var(--accent);}
+    .sc-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+    .sc-link img{width:96px;height:60px;object-fit:cover;border-radius:2px;display:block;filter:grayscale(60%);}
+    .sc-text{display:flex;flex-direction:column;gap:4px;min-width:0;}
+    .sc-title{font-weight:600;font-size:15px;line-height:1.4;color:var(--text-primary);}
+    .sc-desc{font-size:13px;color:var(--text-secondary);line-height:1.5;}
+    .sc-min{font-size:12px;color:var(--text-tertiary);white-space:nowrap;font-variant-numeric:tabular-nums;}
+    .sc-ex{grid-column:2;margin-top:8px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--bg-2, transparent);}
+    .sc-ex-k{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+    .sc-ex p{font-size:14px;line-height:1.6;margin:0;color:var(--text-secondary);}
+    .sc-ex a{color:var(--accent);}
+    .sc-how{max-width:var(--max-w);margin:0 auto;padding:32px 24px 0;font-size:15px;color:var(--text-secondary);line-height:1.7;}
+    .sc-how p{max-width:760px;}
+    @media(max-width:860px){.sc-mod{grid-template-columns:1fr;}.sc-ex{grid-column:1;}.sc-link{grid-template-columns:72px 1fr;}.sc-link img{width:72px;height:46px;}.sc-min{grid-column:2;}}
+    @media(max-width:768px){.sc-hero{padding:100px 20px 40px;}.sc-body,.sc-how{padding-left:20px;padding-right:20px;}}
+  </style>'''
+    import json
+    ld = {"@context": "https://schema.org", "@type": "Course", "name": title, "description": desc,
+          "url": "https://abokhatwa.com/surge-course.html", "isAccessibleForFree": True, "inLanguage": "en",
+          "provider": {"@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html"},
+          "hasPart": [{"@type": "Article", "name": i['title'], "url": "https://abokhatwa.com/%s.html" % i['slug']} for i in ld_parts]}
+    head = shell[:head_end]
+    head = re.sub(r'<title>.*?</title>', '<title>%s | Mohamed Abokhatwa</title>' % esc(title), head, flags=re.S)
+    head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(desc), head)
+    head = head.replace('https://abokhatwa.com/surge-transients.html', 'https://abokhatwa.com/surge-course.html')
+    head = re.sub(r'  <style>.*?</style>', lambda m: css, head, count=1, flags=re.S)
+    head = re.sub(r'  <script type="application/ld\+json">.*?</script>', lambda m: '  <script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=1) + '\n  </script>', head, count=1, flags=re.S)
+    og = ('  <meta property="og:title" content="%s">\n  <meta property="og:description" content="%s">\n  <meta property="og:type" content="website">\n'
+          '  <meta property="og:url" content="https://abokhatwa.com/surge-course.html">\n  <meta property="og:image" content="https://abokhatwa.com/og-surge-vessel.jpg">\n'
+          '  <meta name="twitter:card" content="summary_large_image">\n') % (esc(title), esc(desc))
+    head = head.replace('  <link rel="canonical"', og + '  <link rel="canonical"', 1)
+    body = f'''
+<header class="sc-hero">
+  <a href="surge-transients.html" class="back">&#8592; Surge &amp; Transients</a>
+  <div class="sc-kicker">Free course &middot; self-paced</div>
+  <h1>Surge Analysis: Water Hammer from First Principles to a Checked Design</h1>
+  <p>The surge articles of this site in the order to read them. Each module ends with a SurgeSpace exercise: a script you paste into the program, with the numbers it should print, so you can check your model against the article.</p>
+  <div class="sc-facts"><div><b>{len(mods_html)}</b><span>modules</span></div><div><b>{n_art}</b><span>articles</span></div><div><b>{hours}</b><span>hours of reading</span></div></div>
+</header>
+<div class="sc-how"><p>Read a module, then run its exercise in <a href="https://surgespace.engspace.app/">SurgeSpace</a> (the free plan runs every exercise). Every article also carries its own exercise near the end, under <em>Run it in SurgeSpace</em>, with the matching steps in Bentley HAMMER and links to the calculators for the hand checks.</p></div>
+<main class="sc-body">
+{chr(10).join(mods_html)}
+</main>
+'''
+    out = head + '</head>\n<body>\n' + shell[shell.index('<nav class="nav">'):nav_end] + '\n' + body + '\n' + shell[foot:]
+    return out, n_art
+
+if __name__ == '__main__':
+    out, n = build()
+    check = '--check' in sys.argv
+    cur = io.open('surge-course.html', encoding='utf-8').read() if os.path.exists('surge-course.html') else ''
+    if check:
+        if cur != out: print('surge-course.html is stale: run python3 scripts/gen_surge_course.py'); sys.exit(1)
+        sys.exit(0)
+    io.open('surge-course.html', 'w', encoding='utf-8').write(out)
+    print('surge-course.html: %d articles' % n)

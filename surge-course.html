@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surge Analysis Course: Water Hammer from First Principles to a Checked Design | Mohamed Abokhatwa</title>
+  <meta name="description" content="A free self-study course in surge analysis for water and wastewater pipelines: 31 articles in 6 modules, from Joukowsky and wave speed to vessels, air valves, control valves, field tests and the surge report, each module with a SurgeSpace exercise.">
+  <meta property="og:title" content="Surge Analysis Course: Water Hammer from First Principles to a Checked Design">
+  <meta property="og:description" content="A free self-study course in surge analysis for water and wastewater pipelines: 31 articles in 6 modules, from Joukowsky and wave speed to vessels, air valves, control valves, field tests and the surge report, each module with a SurgeSpace exercise.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abokhatwa.com/surge-course.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-surge-vessel.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://abokhatwa.com/surge-course.html">
+  <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <style>
+    .sc-hero{padding:120px 24px 48px;max-width:var(--max-w);margin:0 auto;border-bottom:1px solid var(--border);}
+    .sc-hero .back{display:inline-flex;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:28px;}
+    .sc-hero h1{font-family:var(--font-display);font-size:clamp(30px,4.6vw,50px);font-weight:700;letter-spacing:-.03em;margin-bottom:14px;text-wrap:balance;}
+    .sc-hero p{font-size:17px;color:var(--text-secondary);max-width:680px;line-height:1.7;}
+    .sc-kicker{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+    .sc-facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;font-variant-numeric:tabular-nums;}
+    .sc-facts div{display:flex;flex-direction:column;gap:2px;}
+    .sc-facts b{font-size:26px;font-family:var(--font-display);}
+    .sc-facts span{font-size:12px;color:var(--text-tertiary);letter-spacing:.06em;text-transform:uppercase;}
+    .sc-body{max-width:var(--max-w);margin:0 auto;padding:24px 24px 100px;display:grid;gap:8px;}
+    .sc-mod{padding:40px 0 32px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:280px 1fr;gap:12px 40px;}
+    .sc-mod-head h2{font-family:var(--font-display);font-size:24px;letter-spacing:-.02em;margin:6px 0 8px;}
+    .sc-mod-head p{font-size:14px;color:var(--text-secondary);line-height:1.6;}
+    .sc-num{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+    .sc-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:sc;}
+    .sc-item{counter-increment:sc;}
+    .sc-link{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:center;padding:10px;border:1px solid var(--glass-border);border-radius:var(--radius);background:var(--glass);text-decoration:none;color:inherit;transition:border-color .2s;}
+    .sc-link:hover{border-color:var(--accent);}
+    .sc-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+    .sc-link img{width:96px;height:60px;object-fit:cover;border-radius:2px;display:block;filter:grayscale(60%);}
+    .sc-text{display:flex;flex-direction:column;gap:4px;min-width:0;}
+    .sc-title{font-weight:600;font-size:15px;line-height:1.4;color:var(--text-primary);}
+    .sc-desc{font-size:13px;color:var(--text-secondary);line-height:1.5;}
+    .sc-min{font-size:12px;color:var(--text-tertiary);white-space:nowrap;font-variant-numeric:tabular-nums;}
+    .sc-ex{grid-column:2;margin-top:8px;padding:14px 16px;border-left:3px solid var(--accent);background:var(--bg-2, transparent);}
+    .sc-ex-k{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+    .sc-ex p{font-size:14px;line-height:1.6;margin:0;color:var(--text-secondary);}
+    .sc-ex a{color:var(--accent);}
+    .sc-how{max-width:var(--max-w);margin:0 auto;padding:32px 24px 0;font-size:15px;color:var(--text-secondary);line-height:1.7;}
+    .sc-how p{max-width:760px;}
+    @media(max-width:860px){.sc-mod{grid-template-columns:1fr;}.sc-ex{grid-column:1;}.sc-link{grid-template-columns:72px 1fr;}.sc-link img{width:72px;height:46px;}.sc-min{grid-column:2;}}
+    @media(max-width:768px){.sc-hero{padding:100px 20px 40px;}.sc-body,.sc-how{padding-left:20px;padding-right:20px;}}
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Course",
+ "name": "Surge Analysis Course: Water Hammer from First Principles to a Checked Design",
+ "description": "A free self-study course in surge analysis for water and wastewater pipelines: 31 articles in 6 modules, from Joukowsky and wave speed to vessels, air valves, control valves, field tests and the surge report, each module with a SurgeSpace exercise.",
+ "url": "https://abokhatwa.com/surge-course.html",
+ "isAccessibleForFree": true,
+ "inLanguage": "en",
+ "provider": {
+  "@type": "Person",
+  "name": "Mohamed Abokhatwa",
+  "url": "https://abokhatwa.com/about.html"
+ },
+ "hasPart": [
+  {
+   "@type": "Article",
+   "name": "Surge Analysis: An Essential Risk Mitigation Strategy for Pressurized Pipeline Systems",
+   "url": "https://abokhatwa.com/surge-analysis-risk.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Surge Scenarios in Pumping Stations: Which One Governs the Design",
+   "url": "https://abokhatwa.com/surge-scenarios-pump-stations.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Bentley HAMMER Tutorial: Transient Simulation Step by Step",
+   "url": "https://abokhatwa.com/hammer-transient-simulation-workflow.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Control Valve Closure Time & Water Hammer",
+   "url": "https://abokhatwa.com/water-hammer-control-valve.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Wave Speed in Surge Analysis: The Number That Sets the Surge but Barely Moves the Surge Vessel",
+   "url": "https://abokhatwa.com/wave-speed-surge-analysis.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Pump Data for a Pump Trip: Inertia, Specific Speed and Four-Quadrant Curves When the Vendor Gives You Nothing",
+   "url": "https://abokhatwa.com/pump-trip-data-inertia-specific-speed.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Demystifying Boundary Conditions: Reservoir vs. Tank in Bentley HAMMER",
+   "url": "https://abokhatwa.com/boundary-conditions-reservoir-tank.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Demands, Branches and Dead Ends in a Transient Model: What Skeletonisation Must Keep",
+   "url": "https://abokhatwa.com/transient-model-demands-network-detail.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Is Your HAMMER Run Right? Time Step, Wave-Speed Adjustment, Convergence and Run Duration",
+   "url": "https://abokhatwa.com/surge-model-time-step-convergence.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Surge Vessel Sizing for Pumping Stations: A Worked DN800 Example",
+   "url": "https://abokhatwa.com/surge-vessel.html"
+  },
+  {
+   "@type": "Article",
+   "name": "The Pre-Charge Pressure of the Surge Vessel",
+   "url": "https://abokhatwa.com/pre-charge-pressure.html"
+  },
+  {
+   "@type": "Article",
+   "name": "The Differential Orifice: Why a Surge Vessel Should Empty Freely and Refill Slowly",
+   "url": "https://abokhatwa.com/surge-vessel-differential-orifice.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Bladder, Diaphragm or Air-over-Water: Choosing the Surge Vessel Type",
+   "url": "https://abokhatwa.com/surge-vessel-type-selection.html"
+  },
+  {
+   "@type": "Article",
+   "name": "One-Way Surge Tanks at the Knee: Cutting the Surge Vessel by Nearly Two-Thirds",
+   "url": "https://abokhatwa.com/one-way-surge-tank-design.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Surge Relief Valve Sizing: What a Valve at the Pump Can and Cannot Protect",
+   "url": "https://abokhatwa.com/surge-relief-valve-sizing.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Pump Inertia and the Flywheel: When Spinning Mass Can Replace a Surge Vessel",
+   "url": "https://abokhatwa.com/pump-inertia-flywheel-surge.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Choosing Surge Protection: Vessel, One-Way Tank, Relief Valve or Flywheel on the Same Pipeline",
+   "url": "https://abokhatwa.com/choosing-surge-protection.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Check Valve Slam: The Dynamic Characteristic, from the Surge Model to the Data Sheet",
+   "url": "https://abokhatwa.com/check-valve-hammer.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Air Valves on a Rising Main: The M51 Plan, Tested by a Surge Run",
+   "url": "https://abokhatwa.com/air-admission-networks.html"
+  },
+  {
+   "@type": "Article",
+   "name": "FCVs and PRVs in a Surge Run: Locked, Acting or Closing",
+   "url": "https://abokhatwa.com/control-valve-transients-hammer.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Tips for Using HAMMER to Understand Interesting Transient Results",
+   "url": "https://abokhatwa.com/hammer-transient-tips.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Booster Stations in Series: When One Trip Becomes a Surge at Both Stations",
+   "url": "https://abokhatwa.com/booster-stations-series-surge.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Surge in Wastewater Force Mains: Plastic Pipe, Low Heads, Sewage Air Valves and Thousands of Cycles",
+   "url": "https://abokhatwa.com/wastewater-force-main-surge.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Filling, Draining and Restarting a Transmission Main: Air Valve Slam, Trapped Air and Safe Rates",
+   "url": "https://abokhatwa.com/pipeline-filling-draining-restart-surge.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Pump Starts, Controlled Stops and Drive Ramps: Sizing Normal Operations from the Surge Model",
+   "url": "https://abokhatwa.com/pump-start-stop-vfd-ramp-surge.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Reading the Surge Envelope Against the Pipe’s Real Limits: PFA, PMA, Vacuum and Fatigue",
+   "url": "https://abokhatwa.com/surge-envelope-pipe-pressure-limits.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Transient Forces on Pipe Supports and Bends: From HAMMER Heads to Loads the Structure Can Take",
+   "url": "https://abokhatwa.com/transient-forces-pipe-supports.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Sensitivity and Uncertainty in Surge Analysis: Bounding the Result Instead of Quoting One Number",
+   "url": "https://abokhatwa.com/surge-sensitivity-uncertainty.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Validating a Surge Model with a Field Pump-Trip Test: Loggers, Wave Speed and Calibration",
+   "url": "https://abokhatwa.com/surge-model-field-validation.html"
+  },
+  {
+   "@type": "Article",
+   "name": "Beyond Static Design: Integrating Transient Analysis with SCADA for Smart Pipelines",
+   "url": "https://abokhatwa.com/transient-analysis-scada.html"
+  },
+  {
+   "@type": "Article",
+   "name": "The Surge Study Report: What to Deliver and What a Reviewer Checks",
+   "url": "https://abokhatwa.com/surge-study-report-review-checklist.html"
+  }
+ ]
+}
+  </script>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="mep-course/">Course</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<header class="sc-hero">
+  <a href="surge-transients.html" class="back">&#8592; Surge &amp; Transients</a>
+  <div class="sc-kicker">Free course &middot; self-paced</div>
+  <h1>Surge Analysis: Water Hammer from First Principles to a Checked Design</h1>
+  <p>The surge articles of this site in the order to read them. Each module ends with a SurgeSpace exercise: a script you paste into the program, with the numbers it should print, so you can check your model against the article.</p>
+  <div class="sc-facts"><div><b>6</b><span>modules</span></div><div><b>31</b><span>articles</span></div><div><b>10</b><span>hours of reading</span></div></div>
+</header>
+<div class="sc-how"><p>Read a module, then run its exercise in <a href="https://surgespace.engspace.app/">SurgeSpace</a> (the free plan runs every exercise). Every article also carries its own exercise near the end, under <em>Run it in SurgeSpace</em>, with the matching steps in Bentley HAMMER and links to the calculators for the hand checks.</p></div>
+<main class="sc-body">
+  <section class="sc-mod" id="module-1">
+    <div class="sc-mod-head"><span class="sc-num">Module 1</span><h2>Why and when</h2><p>What a surge study is for, which events to run, and the steps from data to a checked result.</p></div>
+    <ol class="sc-list">
+      <li class="sc-item">
+        <a href="surge-analysis-risk.html" class="sc-link"><img src="thumbs/surge-analysis-risk.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Surge Analysis: An Essential Risk Mitigation Strategy for Pressurized Pipeline Systems</span>
+          <span class="sc-desc">Surge analysis as an essential risk mitigation strategy for pressurized pipelines: transient events, protection devices, and design integration.</span></span><span class="sc-min">5 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="surge-scenarios-pump-stations.html" class="sc-link"><img src="thumbs/surge-scenarios-pump-stations.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Surge Scenarios in Pumping Stations: Which One Governs the Design</span>
+          <span class="sc-desc">A scenario-by-scenario analysis of hydraulic transients in pumping stations (pump trip, start-up, check-valve slam, and valve closure), and which event truly governs the transient design envelope.</span></span><span class="sc-min">11 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="hammer-transient-simulation-workflow.html" class="sc-link"><img src="thumbs/hammer-transient-simulation-workflow.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Bentley HAMMER Tutorial: Transient Simulation Step by Step</span>
+          <span class="sc-desc">A Bentley HAMMER tutorial for your first transient run: pump shutdown set-up, wave speed, calculation options, initial conditions from a steady or EPS run, and reading the envelope along the profile.</span></span><span class="sc-min">9 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="water-hammer-control-valve.html" class="sc-link"><span class="sc-text"><span class="sc-title">Control Valve Closure Time &amp; Water Hammer</span>
+          <span class="sc-desc">How control valve closure time directly drives water hammer pressure surges: engineering analysis, Joukowsky equation, and closure time optimization for…</span></span><span class="sc-min">15 min</span></a>
+      </li>
+    </ol>
+    <div class="sc-ex"><span class="sc-ex-k">SurgeSpace exercise</span>
+      <p>Run the pump-station scenarios on a 5 km main with a ridge, and see which one governs. <a href="surge-scenarios-pump-stations.html#run-in-surgespace">Open the script &rarr;</a></p></div>
+  </section>
+  <section class="sc-mod" id="module-2">
+    <div class="sc-mod-head"><span class="sc-num">Module 2</span><h2>Building the model</h2><p>The inputs that set the answer: wave speed, pump data, boundaries, network detail and the numerical settings.</p></div>
+    <ol class="sc-list">
+      <li class="sc-item">
+        <a href="wave-speed-surge-analysis.html" class="sc-link"><img src="thumbs/wave-speed-surge-analysis.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Wave Speed in Surge Analysis: The Number That Sets the Surge but Barely Moves the Surge Vessel</span>
+          <span class="sc-desc">How wave speed sets the Joukowsky head, the 2L/a timing, column separation and peak pressure on a 12 km DN800 pumping main, and why the surge vessel barely changes on ductile iron or steel&hellip;</span></span><span class="sc-min">37 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="pump-trip-data-inertia-specific-speed.html" class="sc-link"><img src="thumbs/pump-trip-data-inertia-specific-speed.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Pump Data for a Pump Trip: Inertia, Specific Speed and Four-Quadrant Curves When the Vendor Gives You Nothing</span>
+          <span class="sc-desc">How to model a pump trip without vendor data: inertia from the Thorley correlations behind the HAMMER calculator, units, specific speed and the four-quadrant curve, when the estimate matters (tau&hellip;</span></span><span class="sc-min">20 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="boundary-conditions-reservoir-tank.html" class="sc-link"><img src="thumbs/boundary-conditions-reservoir-tank.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Demystifying Boundary Conditions: Reservoir vs. Tank in Bentley HAMMER</span>
+          <span class="sc-desc">Demystifying boundary conditions in Bentley HAMMER: reservoir vs tank modeling, hydraulic grade line, and transient simulation accuracy.</span></span><span class="sc-min">9 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="transient-model-demands-network-detail.html" class="sc-link"><img src="thumbs/transient-model-demands-network-detail.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Demands, Branches and Dead Ends in a Transient Model: What Skeletonisation Must Keep</span>
+          <span class="sc-desc">How network detail changes a surge result: fixed against pressure-dependent demands, offtakes as branches to tanks, closed branches and dead ends, and the rules for skeletonising a model for&hellip;</span></span><span class="sc-min">13 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="surge-model-time-step-convergence.html" class="sc-link"><img src="thumbs/surge-model-time-step-convergence.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Is Your HAMMER Run Right? Time Step, Wave-Speed Adjustment, Convergence and Run Duration</span>
+          <span class="sc-desc">How to check a surge model before trusting it: why one time step forces length or wave-speed adjustments, what they did to a 12 km DN800 main, cleaning short pipes, halving the step, run duration&hellip;</span></span><span class="sc-min">23 min</span></a>
+      </li>
+    </ol>
+    <div class="sc-ex"><span class="sc-ex-k">SurgeSpace exercise</span>
+      <p>Change the wave speed of the reference main and watch the surge move while the vessel hardly does. <a href="wave-speed-surge-analysis.html#run-in-surgespace">Open the script &rarr;</a></p></div>
+  </section>
+  <section class="sc-mod" id="module-3">
+    <div class="sc-mod-head"><span class="sc-num">Module 3</span><h2>Protection devices</h2><p>Vessels, tanks, relief and anticipating valves and inertia: how each works, how to size it, and how to choose.</p></div>
+    <ol class="sc-list">
+      <li class="sc-item">
+        <a href="surge-vessel.html" class="sc-link"><img src="thumbs/surge-vessel.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Surge Vessel Sizing for Pumping Stations: A Worked DN800 Example</span>
+          <span class="sc-desc">How to size a surge vessel at a pumping station, worked on a 12 km DN800 main: gas law in absolute pressure, a first estimate, transient checks with column separation, and the Bentley HAMMER set-up.</span></span><span class="sc-min">37 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="pre-charge-pressure.html" class="sc-link"><span class="sc-text"><span class="sc-title">The Pre-Charge Pressure of the Surge Vessel</span>
+          <span class="sc-desc">Bladder pre-charge or air-over-water gas volume: why both work only in absolute pressure, the unit traps, and transient-checked settings on a 12 km DN800 main.</span></span><span class="sc-min">41 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="surge-vessel-differential-orifice.html" class="sc-link"><img src="thumbs/surge-vessel-differential-orifice.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">The Differential Orifice: Why a Surge Vessel Should Empty Freely and Refill Slowly</span>
+          <span class="sc-desc">How the connection between a surge vessel and the main sets both ends of the transient envelope: why outflow loss deepens the downsurge and throttled inflow cuts the upsurge, six connections&hellip;</span></span><span class="sc-min">36 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="surge-vessel-type-selection.html" class="sc-link"><img src="thumbs/surge-vessel-type-selection.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Bladder, Diaphragm or Air-over-Water: Choosing the Surge Vessel Type</span>
+          <span class="sc-desc">How to choose between bladder, diaphragm and air-over-water surge vessels for the same hydraulic duty: the pre-charge penalty on shell volume, the gas path, compressor and level-control sizing&hellip;</span></span><span class="sc-min">37 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="one-way-surge-tank-design.html" class="sc-link"><img src="thumbs/one-way-surge-tank-design.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">One-Way Surge Tanks at the Knee: Cutting the Surge Vessel by Nearly Two-Thirds</span>
+          <span class="sc-desc">How a one-way surge tank at the knee of a rising pumping main shrinks the surge vessel at the pump: the physics, a worked 12 km DN800 example with four protection options, sizing tank and vessel&hellip;</span></span><span class="sc-min">33 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="surge-relief-valve-sizing.html" class="sc-link"><img src="thumbs/surge-relief-valve-sizing.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Surge Relief Valve Sizing: What a Valve at the Pump Can and Cannot Protect</span>
+          <span class="sc-desc">How to size a surge relief valve at a pump station, and what it can and cannot protect: pump-trip column separation, collapse peaks under two cavity models, relief flow, capacity at full lift, Kv&hellip;</span></span><span class="sc-min">32 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="pump-inertia-flywheel-surge.html" class="sc-link"><img src="thumbs/pump-inertia-flywheel-surge.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Pump Inertia and the Flywheel: When Spinning Mass Can Replace a Surge Vessel</span>
+          <span class="sc-desc">How added pump inertia protects a pumping main after a power failure: the rundown equation, stored energy, time constant and GD2, six inertias modelled on a 12 km DN800 main, flywheel disc sizing&hellip;</span></span><span class="sc-min">33 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="choosing-surge-protection.html" class="sc-link"><img src="thumbs/choosing-surge-protection.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Choosing Surge Protection: Vessel, One-Way Tank, Relief Valve or Flywheel on the Same Pipeline</span>
+          <span class="sc-desc">How to choose surge protection for a pumped water main: a surge vessel, a flywheel and a surge relief valve compared on one 12 km DN800 pipeline after a pump trip, with the one-way tank and air&hellip;</span></span><span class="sc-min">36 min</span></a>
+      </li>
+    </ol>
+    <div class="sc-ex"><span class="sc-ex-k">SurgeSpace exercise</span>
+      <p>Protect the same main with a vessel, a one-way tank, a relief valve and a flywheel, and compare. <a href="choosing-surge-protection.html#run-in-surgespace">Open the script &rarr;</a></p></div>
+  </section>
+  <section class="sc-mod" id="module-4">
+    <div class="sc-mod-head"><span class="sc-num">Module 4</span><h2>Valves and air</h2><p>Check valves, air valves, control valves and valve closure: the devices that can make a transient worse.</p></div>
+    <ol class="sc-list">
+      <li class="sc-item">
+        <a href="check-valve-hammer.html" class="sc-link"><img src="thumbs/check-valve-hammer.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Check Valve Slam: The Dynamic Characteristic, from the Surge Model to the Data Sheet</span>
+          <span class="sc-desc">How to predict check valve slam: the dynamic characteristic (reverse velocity against deceleration), why the deceleration comes from the event and not the valve, worked on a three-pump station&hellip;</span></span><span class="sc-min">12 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="air-admission-networks.html" class="sc-link"><img src="thumbs/air-admission-networks.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Air Valves on a Rising Main: The M51 Plan, Tested by a Surge Run</span>
+          <span class="sc-desc">An AWWA M51 air valve plan for a 5 km DN600 rising main, checked by hand and tested with pump-trip surge runs in SurgeSpace: why eight correctly sized valves raised the peak, what anti-slam valves&hellip;</span></span><span class="sc-min">13 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="control-valve-transients-hammer.html" class="sc-link"><img src="thumbs/control-valve-transients-hammer.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">FCVs and PRVs in a Surge Run: Locked, Acting or Closing</span>
+          <span class="sc-desc">How to model a flow control valve and a pressure reducing valve in a surge study: locked, acting with pilot lag, or closing on power failure.</span></span><span class="sc-min">12 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="hammer-transient-tips.html" class="sc-link"><img src="thumbs/hammer-transient-tips.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Tips for Using HAMMER to Understand Interesting Transient Results</span>
+          <span class="sc-desc">A practitioner&#x27;s guide to interpreting transient results in Bentley OpenFlows HAMMER: profile animation setup, Extended Node Data, and the five most common…</span></span><span class="sc-min">12 min</span></a>
+      </li>
+    </ol>
+    <div class="sc-ex"><span class="sc-ex-k">SurgeSpace exercise</span>
+      <p>Have SurgeSpace draw the AWWA M51 air valve plan and test it with a pump trip. <a href="air-admission-networks.html#run-in-surgespace">Open the script &rarr;</a></p></div>
+  </section>
+  <section class="sc-mod" id="module-5">
+    <div class="sc-mod-head"><span class="sc-num">Module 5</span><h2>Systems</h2><p>Boosters, networks, force mains, filling and normal operation, and special systems.</p></div>
+    <ol class="sc-list">
+      <li class="sc-item">
+        <a href="booster-stations-series-surge.html" class="sc-link"><img src="thumbs/booster-stations-series-surge.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Booster Stations in Series: When One Trip Becomes a Surge at Both Stations</span>
+          <span class="sc-desc">Surge in pumping stations in series: three trip scenarios on an in-line booster, the booster that drains its own suction main, low-suction interlocks, decoupling with a break tank and vessels&hellip;</span></span><span class="sc-min">14 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="wastewater-force-main-surge.html" class="sc-link"><img src="thumbs/wastewater-force-main-surge.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Surge in Wastewater Force Mains: Plastic Pipe, Low Heads, Sewage Air Valves and Thousands of Cycles</span>
+          <span class="sc-desc">Surge in wastewater force mains: wave speed in PE and PVC, a 3 km DN400 PE force main tripped with and without inertia and a vessel, protection options for sewage, the cycle counts of&hellip;</span></span><span class="sc-min">14 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="pipeline-filling-draining-restart-surge.html" class="sc-link"><img src="thumbs/pipeline-filling-draining-restart-surge.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Filling, Draining and Restarting a Transmission Main: Air Valve Slam, Trapped Air and Safe Rates</span>
+          <span class="sc-desc">The surge risks of filling, draining and restarting a pipeline: air valve slam against filling velocity, trapped air compressed by an accelerating column, air valve capacity for exhaust and&hellip;</span></span><span class="sc-min">18 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="pump-start-stop-vfd-ramp-surge.html" class="sc-link"><img src="thumbs/pump-start-stop-vfd-ramp-surge.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Pump Starts, Controlled Stops and Drive Ramps: Sizing Normal Operations from the Surge Model</span>
+          <span class="sc-desc">How to size stop ramps, start ramps and pump control valve times from a surge model: the lowest head against the stop ramp, the speed at which the pump stops delivering, why starts are limited by&hellip;</span></span><span class="sc-min">14 min</span></a>
+      </li>
+    </ol>
+    <div class="sc-ex"><span class="sc-ex-k">SurgeSpace exercise</span>
+      <p>Trip one booster in a series pair and see the surge arrive at both stations. <a href="booster-stations-series-surge.html#run-in-surgespace">Open the script &rarr;</a></p></div>
+  </section>
+  <section class="sc-mod" id="module-6">
+    <div class="sc-mod-head"><span class="sc-num">Module 6</span><h2>Results, limits and evidence</h2><p>Reading the envelope against the pipe, forces, uncertainty, field tests, live data and the report.</p></div>
+    <ol class="sc-list">
+      <li class="sc-item">
+        <a href="surge-envelope-pipe-pressure-limits.html" class="sc-link"><img src="thumbs/surge-envelope-pipe-pressure-limits.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Reading the Surge Envelope Against the Pipe’s Real Limits: PFA, PMA, Vacuum and Fatigue</span>
+          <span class="sc-desc">How to judge a surge envelope against the limits that apply: EN 805 DP, MDP and STP against PFA, PMA and PEA, surge allowances for ductile iron, steel, PE, GRP and PVC, vacuum collapse of&hellip;</span></span><span class="sc-min">17 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="transient-forces-pipe-supports.html" class="sc-link"><img src="thumbs/transient-forces-pipe-supports.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Transient Forces on Pipe Supports and Bends: From HAMMER Heads to Loads the Structure Can Take</span>
+          <span class="sc-desc">How to turn surge results into loads: bend thrust at the transient maximum, the unbalanced force on straight legs while a wave crosses them, dynamic load factors for support frequencies, and what&hellip;</span></span><span class="sc-min">14 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="surge-sensitivity-uncertainty.html" class="sc-link"><img src="thumbs/surge-sensitivity-uncertainty.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Sensitivity and Uncertainty in Surge Analysis: Bounding the Result Instead of Quoting One Number</span>
+          <span class="sc-desc">How to bound a surge result: input ranges, a tornado chart for each limit, sweeps that reveal thresholds, 300 sampled runs of the reference vessel design, and sizing on a corner case or a&hellip;</span></span><span class="sc-min">15 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="surge-model-field-validation.html" class="sc-link"><img src="thumbs/surge-model-field-validation.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Validating a Surge Model with a Field Pump-Trip Test: Loggers, Wave Speed and Calibration</span>
+          <span class="sc-desc">How to validate a surge model with a pump-trip test: transducer positions and logging rates, what 1 Hz SCADA misses, reading the wave speed from the arrival time, and calibrating wave speed and&hellip;</span></span><span class="sc-min">16 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="transient-analysis-scada.html" class="sc-link"><img src="thumbs/transient-analysis-scada.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">Beyond Static Design: Integrating Transient Analysis with SCADA for Smart Pipelines</span>
+          <span class="sc-desc">Integrating transient analysis with SCADA for smart pipelines: beyond static design for real-time hydraulic monitoring.</span></span><span class="sc-min">9 min</span></a>
+      </li>
+      <li class="sc-item">
+        <a href="surge-study-report-review-checklist.html" class="sc-link"><img src="thumbs/surge-study-report-review-checklist.webp" alt="" width="160" height="100" loading="lazy"><span class="sc-text"><span class="sc-title">The Surge Study Report: What to Deliver and What a Reviewer Checks</span>
+          <span class="sc-desc">What a surge study report must contain and how to present it: structure, data and assumptions registers, the scenario matrix, pressure envelopes along the profile, histories at critical points, a&hellip;</span></span><span class="sc-min">18 min</span></a>
+      </li>
+    </ol>
+    <div class="sc-ex"><span class="sc-ex-k">SurgeSpace exercise</span>
+      <p>Plot the envelope against PFA, PMA and the vacuum limit of the pipe, and find what governs. <a href="surge-envelope-pipe-pressure-limits.html#run-in-surgespace">Open the script &rarr;</a></p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<script src="theme.js?v=14"></script>
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<style>
+.fab-glass, .fab-consult {
+  position:fixed; bottom:2rem; z-index:9999;
+  display:flex; align-items:center; gap:.6rem;
+  background:var(--sheet-2);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--text-primary); padding:.85rem 1.6rem;
+  border-radius:3px; font-weight:600;
+  font-size:.9rem; cursor:pointer;
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 8px 32px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.4);
+  text-decoration:none;
+  
+  transition:transform .2s, box-shadow .2s;
+}
+.fab-glass:hover, .fab-consult:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 40px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.fab-wa { left:2rem; }
+.fab-consult { right:2rem; }
+@media(max-width:600px){
+  .fab-glass-text, .fab-text { display:none; }
+  .fab-glass, .fab-consult {
+    width:52px; height:52px;
+    padding:0; border-radius:50%;
+    justify-content:center;
+  }
+}
+</style>
+
+</body>
+</html>

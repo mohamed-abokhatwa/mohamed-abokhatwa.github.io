@@ -1,31 +1,38 @@
 {
  "script": "check-valve.js",
  "model": {
-  "nodes": 4,
-  "pipes": 1,
-  "pumps": 1,
+  "nodes": 5,
+  "pipes": 2,
+  "pumps": 3,
   "valves": 1
  },
  "error": null,
- "seconds": 0.4,
+ "seconds": 5,
  "output": [
-  "case\tmax_m\tmin_m\treverse_flow\tlowest_speed_pct\nIdeal non-return valve (shuts as the flow reverses)\t85\t-10.1\tfalse\t0\nNo non-return valve, four-quadrant pump\t85\t-10.1\ttrue\t-61"
+  "event\tmax_m\tmin_m\tslams\ttime_step_s\nOne pump trips, two run on\t85\t33.1\t0\t0.00476\nPower failure, no protection\t85\t-10.1\t0\t0.00476\nPower failure with the vessel\t85\t5\t0\t0.00476"
  ],
  "tables": [
   [
    {
-    "case": "Ideal non-return valve (shuts as the flow reverses)",
+    "event": "One pump trips, two run on",
     "max_m": 85,
-    "min_m": -10.1,
-    "reverse_flow": false,
-    "lowest_speed_pct": 0
+    "min_m": 33.1,
+    "slams": 0,
+    "time_step_s": 0.00476
    },
    {
-    "case": "No non-return valve, four-quadrant pump",
+    "event": "Power failure, no protection",
     "max_m": 85,
     "min_m": -10.1,
-    "reverse_flow": true,
-    "lowest_speed_pct": -61
+    "slams": 0,
+    "time_step_s": 0.00476
+   },
+   {
+    "event": "Power failure with the vessel",
+    "max_m": 85,
+    "min_m": 5,
+    "slams": 0,
+    "time_step_s": 0.00476
    }
   ]
  ],
@@ -57,10 +64,12 @@
    "out": {
     "nodes": [
      "M0",
+     "H30",
      "END"
     ],
     "pipes": [
-     "P-1"
+     "P-1",
+     "P-2"
     ]
    }
   },
@@ -69,10 +78,12 @@
    "ok": true,
    "out": {
     "pumps": [
-     "PU-1"
+     "PU-1",
+     "PU-2",
+     "PU-3"
     ],
-    "inertia_kgm2_each": 44.02,
-    "curve": "0:100, 700:80, 980:60.8"
+    "inertia_kgm2_each": 9.62,
+    "curve": "0:100, 233.3:80, 326.6:60.8"
    }
   },
   {
@@ -105,10 +116,78 @@
    }
   },
   {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 85,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": 33.1,
+     "pipe": "P-2",
+     "chainage_m": 11790,
+     "time_s": 12.59
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 85.0 m in P-1 (63 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 33.1 m in P-2 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 5,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU-2",
+      "lowest_speed_pct": 100,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU-3",
+      "lowest_speed_pct": 100,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.00476,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
    "cmd": "set_operations",
    "ok": true,
    "out": {
-    "operations": 1
+    "operations": 2
    }
   },
   {
@@ -123,14 +202,14 @@
     },
     "lowest_pressure_m": {
      "value": -10.1,
-     "pipe": "P-1",
-     "chainage_m": 8279,
-     "time_s": 16.52
+     "pipe": "P-2",
+     "chainage_m": 8255,
+     "time_s": 16.62
     },
     "vapour_cavity": {
-     "litres": 3,
-     "pipe": "P-1",
-     "chainage_m": 8279
+     "litres": 0,
+     "pipe": "P-2",
+     "chainage_m": 8255
     },
     "checks": [
      {
@@ -141,12 +220,12 @@
      {
       "level": "fail",
       "title": "Minimum pressure below the limit",
-      "detail": "-10.1 m in P-1 at 8279.5 m (limit 3.0 m)."
+      "detail": "-10.1 m in P-2 at 8255.0 m (limit 3.0 m)."
      },
      {
       "level": "fail",
       "title": "Column separation (vapour cavity)",
-      "detail": "Largest cavity 3 L in P-1 at 8279.5 m. The collapse can cause pressure peaks above the normal surge."
+      "detail": "Largest cavity 0 L in P-2 at 8255.0 m. The collapse can cause pressure peaks above the normal surge."
      },
      {
       "level": "pass",
@@ -162,20 +241,55 @@
       "id": "PU-1",
       "lowest_speed_pct": 0,
       "reverse_flow": false
+     },
+     {
+      "id": "PU-2",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU-3",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
      }
     ],
     "turbines": [],
     "run": {
-     "time_step_s": 0.04991,
+     "time_step_s": 0.00476,
      "warnings": []
     }
    }
   },
   {
-   "cmd": "set_properties",
+   "cmd": "add_device",
    "ok": true,
    "out": {
-    "changed": 1
+    "node": "M0",
+    "device": "vessel",
+    "values": {
+     "volume_m3": 20,
+     "gas_volume_m3": 3.5,
+     "connection_mm": 400,
+     "k_in": 10,
+     "k_out": 2,
+     "polytropic_n": 1.2,
+     "shape": "vertical",
+     "bladder": false
+    }
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 2
    }
   },
   {
@@ -189,16 +303,12 @@
      "time_s": 0
     },
     "lowest_pressure_m": {
-     "value": -10.1,
-     "pipe": "P-1",
-     "chainage_m": 8437,
-     "time_s": 16.27
+     "value": 5,
+     "pipe": "P-2",
+     "chainage_m": 980,
+     "time_s": 45.8
     },
-    "vapour_cavity": {
-     "litres": 2,
-     "pipe": "P-1",
-     "chainage_m": 8437
-    },
+    "vapour_cavity": "none",
     "checks": [
      {
       "level": "pass",
@@ -206,44 +316,56 @@
       "detail": "Highest 85.0 m in P-1 (63 % of class)."
      },
      {
-      "level": "fail",
-      "title": "Minimum pressure below the limit",
-      "detail": "-10.1 m in P-1 at 8436.7 m (limit 3.0 m)."
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 5.0 m in P-2 (limit 3.0 m)."
      },
      {
-      "level": "fail",
-      "title": "Column separation (vapour cavity)",
-      "detail": "Largest cavity 2 L in P-1 at 8436.7 m. The collapse can cause pressure peaks above the normal surge."
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 3.50–16.24 m³ of 20 m³ (start 3.50 m³); lowest water volume 3.76 m³."
      },
      {
       "level": "pass",
       "title": "Exact geometry",
       "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
-     },
-     {
-      "level": "warn",
-      "title": "Note",
-      "detail": "Pump PU-1 turned backwards (lowest speed -61 % of rated, generic four-quadrant characteristic: use the manufacturer's Suter data for design). Check the motor and coupling for reverse rotation."
      }
     ],
     "slams": [],
-    "vessels": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 3.5,
+      "gas_max_m3": 16.24,
+      "volume_m3": 20,
+      "emptied": false
+     }
+    ],
     "air_valves": [],
     "pumps": [
      {
       "id": "PU-1",
-      "lowest_speed_pct": -61,
-      "reverse_flow": true
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU-2",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU-3",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
      }
     ],
     "turbines": [],
     "run": {
-     "time_step_s": 0.04991,
-     "warnings": [
-      "Pump PU-1 turned backwards (lowest speed -61 % of rated, generic four-quadrant characteristic: use the manufacturer's Suter data for design). Check the motor and coupling for reverse rotation."
-     ]
+     "time_step_s": 0.00476,
+     "warnings": []
     }
    }
   }
- ]
+ ],
+ "captures": []
 }

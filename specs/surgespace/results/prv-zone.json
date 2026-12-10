@@ -1,0 +1,505 @@
+{
+ "script": "prv-zone.js",
+ "model": {
+  "nodes": 6,
+  "pipes": 3,
+  "pumps": 0,
+  "valves": 2
+ },
+ "error": null,
+ "seconds": 0.3,
+ "output": [
+  "case\tmain_max_m\tzone_max_m\nZone valve closes in 5 s\t264.8\t265.6\nZone valve closes in 60 s\t261.4\t263.6\n60 s, relief valve DN100 at the zone valve, 70 m\t175.6\t91.9\n60 s, relief valve DN150 at the zone valve, 70 m\t168.7\t78.8"
+ ],
+ "tables": [
+  [
+   {
+    "case": "Zone valve closes in 5 s",
+    "main_max_m": 264.8,
+    "zone_max_m": 265.6
+   },
+   {
+    "case": "Zone valve closes in 60 s",
+    "main_max_m": 261.4,
+    "zone_max_m": 263.6
+   },
+   {
+    "case": "60 s, relief valve DN100 at the zone valve, 70 m",
+    "main_max_m": 175.6,
+    "zone_max_m": 91.9
+   },
+   {
+    "case": "60 s, relief valve DN150 at the zone valve, 70 m",
+    "main_max_m": 168.7,
+    "zone_max_m": 78.8
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "R1"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "U"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "D"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "Z"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "Z2"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "R2"
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "MAIN",
+    "length_m": 5000
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "ZONE",
+    "length_m": 2000
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "TAIL",
+    "length_m": 20
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "PRV-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 265.6,
+     "pipe": "ZONE",
+     "chainage_m": 2000,
+     "time_s": 9.71
+    },
+    "lowest_pressure_m": {
+     "value": 18,
+     "pipe": "TAIL",
+     "chainage_m": 0,
+     "time_s": 5.98
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "265.6 m in ZONE at 2000.0 m, class 100.0 m (266 %)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 18.0 m in TAIL (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04785,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "U",
+     "elevation_m": 0,
+     "steady_pressure_m": 143.1,
+     "max_pressure_m": 264.8,
+     "min_pressure_m": 47.4
+    },
+    {
+     "id": "D",
+     "elevation_m": 0,
+     "steady_pressure_m": 50,
+     "max_pressure_m": 264.3,
+     "min_pressure_m": 50
+    },
+    {
+     "id": "Z",
+     "elevation_m": 0,
+     "steady_pressure_m": 43.1,
+     "max_pressure_m": 265.6,
+     "min_pressure_m": 43.1
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 263.6,
+     "pipe": "ZONE",
+     "chainage_m": 2000,
+     "time_s": 64.64
+    },
+    "lowest_pressure_m": {
+     "value": 39,
+     "pipe": "TAIL",
+     "chainage_m": 0,
+     "time_s": 60.96
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "263.6 m in ZONE at 2000.0 m, class 100.0 m (264 %)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 39.0 m in TAIL (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04785,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "U",
+     "elevation_m": 0,
+     "steady_pressure_m": 143.1,
+     "max_pressure_m": 261.4,
+     "min_pressure_m": 50
+    },
+    {
+     "id": "D",
+     "elevation_m": 0,
+     "steady_pressure_m": 50,
+     "max_pressure_m": 261.5,
+     "min_pressure_m": 50
+    },
+    {
+     "id": "Z",
+     "elevation_m": 0,
+     "steady_pressure_m": 43.1,
+     "max_pressure_m": 263.6,
+     "min_pressure_m": 43.1
+    }
+   ]
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "Z",
+    "device": "relief",
+    "values": {
+     "set_head_m": 70,
+     "diameter_mm": 100
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 175.6,
+     "pipe": "MAIN",
+     "chainage_m": 5000,
+     "time_s": 67.61
+    },
+    "lowest_pressure_m": {
+     "value": 41,
+     "pipe": "TAIL",
+     "chainage_m": 0,
+     "time_s": 60.96
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "175.6 m in MAIN at 5000.0 m, class 100.0 m (176 %)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 41.0 m in TAIL (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04785,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "U",
+     "elevation_m": 0,
+     "steady_pressure_m": 143.1,
+     "max_pressure_m": 175.6,
+     "min_pressure_m": 143.1
+    },
+    {
+     "id": "D",
+     "elevation_m": 0,
+     "steady_pressure_m": 50,
+     "max_pressure_m": 91.9,
+     "min_pressure_m": 50
+    },
+    {
+     "id": "Z",
+     "elevation_m": 0,
+     "steady_pressure_m": 43.1,
+     "max_pressure_m": 88.3,
+     "min_pressure_m": 43.1
+    }
+   ]
+  },
+  {
+   "cmd": "remove_device",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "Z",
+    "device": "relief",
+    "values": {
+     "set_head_m": 70,
+     "diameter_mm": 150
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 168.7,
+     "pipe": "MAIN",
+     "chainage_m": 5000,
+     "time_s": 68.33
+    },
+    "lowest_pressure_m": {
+     "value": 41.1,
+     "pipe": "TAIL",
+     "chainage_m": 0,
+     "time_s": 60.96
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "168.7 m in MAIN at 5000.0 m, class 100.0 m (169 %)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 41.1 m in TAIL (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04785,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "U",
+     "elevation_m": 0,
+     "steady_pressure_m": 143.1,
+     "max_pressure_m": 168.7,
+     "min_pressure_m": 143.1
+    },
+    {
+     "id": "D",
+     "elevation_m": 0,
+     "steady_pressure_m": 50,
+     "max_pressure_m": 78.8,
+     "min_pressure_m": 50
+    },
+    {
+     "id": "Z",
+     "elevation_m": 0,
+     "steady_pressure_m": 43.1,
+     "max_pressure_m": 73.8,
+     "min_pressure_m": 43.1
+    }
+   ]
+  },
+  {
+   "cmd": "remove_device",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  }
+ ],
+ "captures": []
+}

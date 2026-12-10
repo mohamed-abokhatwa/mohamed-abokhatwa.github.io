@@ -67,6 +67,7 @@ def with_breadcrumb(name, s):
 
 HUBS = [
     ('surge-transients.html', 'Surge and transients'),
+    ('surge-course.html', 'Surge analysis: a self-paced course in reading order, with a SurgeSpace exercise in each module'),
     ('hydraulic-design.html', 'Hydraulic design'),
     ('pipeline-design.html', 'Pipeline design'),
     ('pump-engineering.html', 'Pump engineering'),

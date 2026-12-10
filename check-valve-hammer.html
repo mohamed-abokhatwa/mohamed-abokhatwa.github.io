@@ -11,82 +11,131 @@
   </script>
   <meta charset="UTF-8">
   <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="preconnect" href="https://www.googletagmanager.com">
   <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
   <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>From Modeling to Procurement: A Guide to Check Valve Analysis in Bentley HAMMER | Mohamed Abokhatwa</title>
+  <title>Check Valve Slam: The Dynamic Characteristic, from the Surge Model to the Data Sheet | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
   <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
   <style>
-    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;border-bottom:1px solid var(--border);}
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;}
     .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
     .article-hero .back:hover{color:var(--text-primary);}
     .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
-    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:800px;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:880px;}
     .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
     .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
     .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
     .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
-    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;}
-    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;scroll-margin-top:90px;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;scroll-margin-top:90px;}
     .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
     .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
     .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
     .article-body strong{color:var(--text-primary);font-weight:500;}
     .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
-    .refs li{font-size:14px;color:var(--text-tertiary);line-height:1.8;margin-bottom:4px;}
+    .lead{font-size:21px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:400;margin-bottom:1.6rem !important;}
+    sup.cite{font-size:11px;color:var(--accent);font-weight:600;vertical-align:super;}
+
+    .article-body .eq{background:var(--bg-3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:6px 20px;margin:22px 0;overflow-x:auto;color:var(--text-primary);}
+
+    .callout{border-radius:3px;padding:20px 24px;margin:28px 0;font-size:16px;line-height:1.7;border:1px solid var(--border);background:var(--bg-3);color:var(--text-secondary);border-left:3px solid var(--accent);}
+    .callout .lbl{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--accent);}
+    .callout strong{color:var(--text-primary);}
+    .callout.warn{border-left-color:var(--danger);} .callout.warn .lbl{color:var(--danger);}
+    .callout.key{border-left-color:var(--warning);} .callout.key .lbl{color:var(--warning);}
+    .callout.green{border-left-color:var(--success);} .callout.green .lbl{color:var(--success);}
+
+    .tbl-wrap{overflow-x:auto;margin:24px 0;}
+    .article-body table{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg-3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+    .article-body caption{caption-side:top;text-align:start;font-size:13px;color:var(--text-tertiary);margin-bottom:10px;}
+    .article-body th{background:var(--bg-4);color:var(--text-primary);text-align:start;padding:11px 14px;font-weight:600;font-size:13px;}
+    .article-body td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text-secondary);line-height:1.6;}
+    .article-body td.num,.article-body th.num{text-align:end;font-variant-numeric:tabular-nums;}
+
+    ul.clean li{margin-bottom:9px;}
+
+    .schematic{margin:30px 0;border:1px solid var(--border);border-radius:3px;background:var(--bg-3);padding:22px 20px 10px;box-shadow:var(--shadow-glass);}
+    .schematic svg{width:100%;height:auto;display:block;}
+    .schematic .cap{font-size:13px;color:var(--text-tertiary);margin-top:12px;text-align:center;line-height:1.5;}
+
+    .fig{margin:30px 0;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-glass);}
+    .fig-head{padding:18px 22px 6px;}
+    .fig-head .ftitle{font-weight:700;font-size:15px;color:var(--air);}
+    .fig-head .fsub{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;}
+    .chart-box{position:relative;height:430px;padding:8px 14px 18px;}
+    @media(max-width:640px){.chart-box{height:340px;}}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 22px 22px;border-top:1px solid var(--border);background:var(--bg-2);}
+    .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+    .ctrl label span{color:var(--air);font-variant-numeric:tabular-nums;}
+    .ctrl input[type=range]{width:100%;accent-color:var(--danger);}
+    .ctrl .hint{font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
+    .ctrl select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:3px;font-size:13px;font-family:inherit;background:var(--sheet);color:var(--text-primary);}
+    .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);}
+    .readout .cell{padding:14px 16px;border-right:1px solid var(--border);}
+    .readout .cell:last-child{border-right:none;}
+    .readout .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+    .readout .v{font-size:22px;font-weight:700;color:var(--air);font-variant-numeric:tabular-nums;margin-top:2px;}
+    .readout .v small{font-size:13px;font-weight:500;color:var(--text-secondary);}
+    .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600;}
+    .badge.good{background:var(--success-w);color:var(--success);}
+    .badge.warn{background:var(--warning-w);color:var(--warning);}
+    .badge.bad{background:var(--danger-w);color:var(--danger);}
+    .fig-note{font-size:15px;color:var(--text-tertiary);margin-top:-8px;}
+
+    .article-body ol.refs{counter-reset:ref;list-style:none;padding:0;font-size:14px;}
+    .article-body ol.refs li{counter-increment:ref;padding:10px 0 10px 38px;position:relative;border-bottom:1px solid var(--border);color:var(--text-secondary);line-height:1.55;margin-bottom:0;}
+    .article-body ol.refs li::before{content:"["counter(ref)"]";position:absolute;left:0;top:10px;color:var(--accent);font-weight:700;}
+    .article-body ol.refs em{color:var(--text-tertiary);}
+    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+    .breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+    .breadcrumb a:hover{color:var(--text-primary);}
+    .breadcrumb-sep{opacity:.4;}
+    .breadcrumb-current{color:var(--text-secondary);}
+
+    .fig-head{position:relative;}
+    .calc-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;font-weight:600;color:var(--air);text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:4px 11px;background:var(--sheet);transition:.18s;}
+    .calc-link:hover{border-color:var(--air);background:var(--bg-2);}
   </style>
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-  <meta name="description" content="Check valve analysis in Bentley HAMMER, from modeling to procurement, slam prevention and reverse flow protection.">
-  <meta property="og:title" content="Check Valve Analysis in Bentley HAMMER | Mohamed Abokhatwa">
-  <meta property="og:description" content="Check valve analysis in Bentley HAMMER, from modeling to procurement, slam prevention and reverse flow protection.">
+  <meta name="description" content="How to predict check valve slam: the dynamic characteristic (reverse velocity against deceleration), why the deceleration comes from the event and not the valve, worked on a three-pump station with SurgeSpace and a hand check, and what to write in the data sheet.">
+  <meta property="og:title" content="Check Valve Slam: The Dynamic Characteristic, from the Surge Model to the Data Sheet | Mohamed Abokhatwa">
+  <meta property="og:description" content="One pump of three trips: the flow reverses 0.33 s later. A swing check valve closes against 1.03 m/s of reverse flow, a nozzle valve against 0.10 m/s. With a surge vessel the reversal is faster still. Reading the dynamic characteristic, and what to put in the data sheet.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abokhatwa.com/check-valve-hammer.html">
   <meta property="og:image" content="https://abokhatwa.com/og-check-valve-hammer.jpg">
-  <meta property="og:image:alt" content="Check Valve Analysis in Bentley HAMMER">
+  <meta property="og:image:alt" content="A large check valve on a pump discharge header in a pump station, with its disc visible through a cut-away">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Check Valve Analysis in Bentley HAMMER | Mohamed Abokhatwa">
-  <meta name="twitter:description" content="Check valve analysis in Bentley HAMMER, from modeling to procurement, slam prevention and reverse flow protection.">
+  <meta name="twitter:title" content="Check Valve Slam: The Dynamic Characteristic, from the Surge Model to the Data Sheet | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="One pump of three trips: the flow reverses 0.33 s later. A swing check valve closes against 1.03 m/s of reverse flow, a nozzle valve against 0.10 m/s. With a surge vessel the reversal is faster still. Reading the dynamic characteristic, and what to put in the data sheet.">
   <link rel="canonical" href="https://abokhatwa.com/check-valve-hammer.html">
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Check Valve Analysis in Bentley HAMMER | Mohamed Abokhatwa",
-  "description": "Check valve analysis in Bentley HAMMER, from modeling to procurement, slam prevention and reverse flow protection.",
-  "image": "https://abokhatwa.com/check-valve-hammer.jpg",
+  "headline": "Check Valve Slam: The Dynamic Characteristic, from the Surge Model to the Data Sheet",
+  "description": "Check valve slam predicted from the dynamic characteristic, on a three-pump station feeding a 12 km main, with SurgeSpace runs, a hand check and data-sheet requirements.",
+  "image": "https://abokhatwa.com/og-check-valve-hammer.jpg",
   "datePublished": "2026-04-01",
-  "dateModified": "2026-05-25",
-  "author": {
-    "@type": "Person",
-    "name": "Mohamed Abokhatwa",
-    "url": "https://abokhatwa.com/about.html"
-  },
-  "publisher": {
-    "@type": "Person",
-    "name": "Mohamed Abokhatwa"
-  },
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://abokhatwa.com/check-valve-hammer.html"
-  }
+  "dateModified": "2026-12-10",
+  "author": { "@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html" },
+  "publisher": { "@type": "Person", "name": "Mohamed Abokhatwa" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://abokhatwa.com/check-valve-hammer.html" }
 }
   </script>
-<style>
-.breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
-.breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
-.breadcrumb a:hover{color:var(--text-primary);}
-.breadcrumb-sep{opacity:.4;}
-.breadcrumb-current{color:var(--text-secondary);}.breadcrumb a.breadcrumb-current{color:var(--accent);}.breadcrumb a.breadcrumb-current:hover{opacity:.75;}
-</style>
-  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Surge & Transients", "item": "https://abokhatwa.com/surge-transients.html"}, {"@type": "ListItem", "position": 3, "name": "From Modeling to Procurement: A Guide to Check Valve Analysis in Bentley HAMMER", "item": "https://abokhatwa.com/check-valve-hammer.html"}]}</script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Check Valve Slam: The Dynamic Characteristic, from the Surge Model to the Data Sheet", "item": "https://abokhatwa.com/check-valve-hammer.html"}]}</script>
 </head>
 <body>
 <nav class="nav">
@@ -113,7 +162,6 @@
       <span></span><span></span><span></span>
     </button>
   </div>
-
 </nav>
 <script>
   document.getElementById('navToggle').addEventListener('click', function() {
@@ -125,80 +173,193 @@
 
 <div class="article-hero">
   <a href="/" class="back">&#8592; All articles</a>
-<div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><a href="surge-transients.html" class="breadcrumb-current">Surge & Transients</a></div>
-  <span class="tag">Transient Analysis &middot; Check Valve &middot; Procurement</span>
-  <h1>From Modeling to Procurement: A Guide to Check Valve Analysis in Bentley HAMMER</h1>
+  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Surge &amp; Transient Analysis</span></div>
+  <span class="tag">Surge Analysis &middot; Check Valve &middot; Procurement</span>
+  <h1>Check Valve Slam: The Dynamic Characteristic, from the Surge Model to the Data Sheet</h1>
   <div class="byline">
     <span>Mohamed Abokhatwa</span>
     <span style="color:var(--border-light)">|</span>
     <span>Mechanical Manager &middot; MSc, PMP, PMI-RMP, Envision SP</span>
     <span style="color:var(--border-light)">|</span>
-    <span>April 2026</span>
+    <span>Updated December 2026</span>
     <span style="color:var(--border-light)">|</span>
-    <span>5 min read</span>
+    <span data-mins-fixed>12 min read</span>
   </div>
 </div>
 
 <div class="hero-img-wrap">
-  <img fetchpriority="high" width="800" height="609" src="check-valve-hammer.webp" alt="Check Valve Analysis in Bentley HAMMER">
+  <img fetchpriority="high" width="1376" height="768" src="check-valve-hammer.webp" alt="A large check valve on a pump discharge header in a pump station, with its disc visible through a cut-away">
 </div>
 
 <div class="article-body">
-<h2>Introduction</h2>
-<p>Check valves are among the most frequently overlooked components in surge analysis, yet they can function as both <strong>protective devices and failure points</strong>. How you model a check valve in Bentley HAMMER directly translates into procurement specifications and installation requirements. The decision made in the model is worth thousands in cost implications.</p>
+
+<p class="lead">A check valve slams when the flow through it reverses before the disc reaches its seat: the disc meets a reverse current and stops it at once. How fast that reverse current builds up is set by the system, through the deceleration of the flow; how much of it the valve lets through is set by the valve, through its <strong>dynamic characteristic</strong>. On a station of three pumps feeding the 12&nbsp;km reference main, one pump tripping while the other two run reverses its flow <strong>0.33&nbsp;s</strong> after the trip. A swing check valve then closes against <strong>1.03&nbsp;m/s</strong> of reverse flow, a nozzle check valve against <strong>0.10&nbsp;m/s</strong>: a spike of about 105&nbsp;m against 10&nbsp;m in the pump&rsquo;s own discharge pipe. Add the surge vessel that protects the main and the reversal comes faster still. This article shows how to read the characteristic, where the deceleration comes from, and what to write in the data sheet.</p>
+
+<h2 id="slam">1 &middot; What a slam is</h2>
+<p>A pump&rsquo;s non-return valve should close as the forward flow stops. A real disc has mass and travel and is pushed shut by the reversing flow itself, so it lags. While it travels, the flow reverses and accelerates backwards through the closing valve. When the disc lands it stops that reverse velocity \(V_R\) in an instant, and the pipe on its downstream side sees a Joukowsky rise [1][2]:</p>
+<div class="eq">\[ \Delta H_{spool} \approx \frac{a\,V_R}{g}, \qquad \Delta H_{header} = \frac{Q_R}{Y_{header}}, \qquad Q_R = V_R\,A_{valve} \]</div>
+<p>The first is the spike in the short discharge pipe between the valve and the header, lasting the time a wave takes to cross that pipe and back. It is what bangs the valve, the bolting and the supports. The second is what the header and the main see: the reverse flow \(Q_R\) stopped against the admittance of everything connected to the header, the main (\(gA/a\)) and the pumps still running (the slope of their curves). Both grow with \(V_R\), and \(V_R\) is the number the surge model has to produce.</p>
+
+<h2 id="characteristic">2 &middot; The dynamic characteristic</h2>
+<p>Thorley and Provoost showed that for a given valve the reverse velocity at closure depends almost only on how fast the forward flow was decelerating when it passed through zero [1][3]. Manufacturers who test their valves publish this as a curve of \(V_R\) against the deceleration \(dV/dt\), measured in the valve bore. A quick valve (a short stroke, a light disc, a spring, as in a nozzle or axial-flow check valve) has a low curve; a swing check valve with a heavy disc and a long arc of travel has a high one; tilting-disc valves sit between [3][4].</p>
+<p>The curves below are illustrative, of the shape and order published for each type. For design, use the curve of the valve being bought, measured in the size being bought.</p>
+
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Reverse velocity at closure against deceleration</div>
+    <div class="fsub">Illustrative dynamic characteristics of a swing, a tilting-disc and a nozzle check valve (log scales). The bands mark the decelerations computed for the three events of section 3 on the same station. Readouts for the deceleration chosen: \(V_R\), the spike \(aV_R/g\) in the pump&rsquo;s DN400 discharge pipe (\(a\) = 1,000&nbsp;m/s) and the jump at this station&rsquo;s header (9.4&nbsp;m per m/s stopped).</div>
+  </div>
+  <div class="chart-box"><canvas id="dynChart"></canvas></div>
+  <div class="controls">
+    <div class="ctrl">
+      <label>Deceleration at reversal <span id="vDec">6.0 m/s&sup2;</span></label>
+      <input type="range" id="sDec" min="-0.3" max="1.3" value="0.778" step="0.01">
+      <div class="hint">0.5 to 20&nbsp;m/s&sup2;, in the valve bore.</div>
+    </div>
+  </div>
+  <div class="readout">
+    <div class="cell"><div class="k">Swing: V<sub>R</sub> / spike / header</div><div class="v" id="rSw" style="font-size:16px;">&ndash;</div></div>
+    <div class="cell"><div class="k">Tilting disc</div><div class="v" id="rTd" style="font-size:16px;">&ndash;</div></div>
+    <div class="cell"><div class="k">Nozzle</div><div class="v" id="rNz" style="font-size:16px;">&ndash;</div></div>
+  </div>
+</div>
+<p class="fig-note">The spike is an upper bound for a discharge pipe long enough to carry it; on a very short spool it is cut by the reflection from the header. The header jump uses this station&rsquo;s admittance: the DN800 main plus two pumps still running.</p>
+
+<h2 id="decel">3 &middot; The deceleration comes from the system</h2>
+<p>The same valve slams hard on one event and not at all on another, because the deceleration is a property of the event. Take a station of three equal pumps, each 233&nbsp;L/s at 80&nbsp;m (100&nbsp;m shut-off), each with a DN400 discharge and its own check valve, feeding the reference main: 12&nbsp;km of DN800, \(a\) = 1,050&nbsp;m/s, 44.8&nbsp;m at the far reservoir [5]. Three events, each computed in SurgeSpace with the check valve modelled by its dynamic characteristic:</p>
+<ul class="clean">
+  <li><strong>One pump trips, two run on.</strong> The header is held up by the running pumps, so the tripped pump, losing speed, soon cannot deliver against it. Its flow reverses <strong>0.33&nbsp;s</strong> after the trip at a deceleration of about <strong>5 to 6.5&nbsp;m/s&sup2;</strong>. This is the classic slam case of parallel pumps.</li>
+  <li><strong>Power failure, all three trip, no protection.</strong> The pumps and the column slow down together; the main drains towards the reservoir and the flow at the pump reverses only after <strong>24&nbsp;s</strong>, at about <strong>1.2&nbsp;m/s&sup2;</strong>. Every valve type closes gently.</li>
+  <li><strong>Power failure with the series surge vessel</strong> (20&nbsp;m&sup3;, 3.5&nbsp;m&sup3; of gas) at the header. The vessel holds the header near its steady head while the pumps run down, so they lose the ability to deliver within a fraction of a second: reversal <strong>0.22&nbsp;s</strong> after the trip at <strong>8 to 12&nbsp;m/s&sup2;</strong>. The device that protects the main makes the check valves work hardest [2][6].</li>
+</ul>
+
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Flow through the tripped pump&rsquo;s check valve, and the header head</div>
+    <div class="fsub">SurgeSpace, 5&nbsp;ms time step, frames every 0.02&ndash;0.04&nbsp;s. Velocity in the DN400 valve bore (left axis, negative = reverse) and pressure head at the header (right axis). The trip is at 1&nbsp;s.</div>
+  </div>
+  <div class="chart-box"><canvas id="hisChart"></canvas></div>
+  <div class="controls">
+    <div class="ctrl">
+      <label>Event</label>
+      <select id="sEv">
+        <option value="one" selected>One pump of three trips</option>
+        <option value="all">Power failure, no protection</option>
+        <option value="vessel">Power failure with the vessel</option>
+      </select>
+    </div>
+    <div class="ctrl">
+      <label>Check valve</label>
+      <select id="sVa">
+        <option value="ideal">Ideal (closes at zero flow)</option>
+        <option value="swing" selected>Swing</option>
+        <option value="tilting">Tilting disc</option>
+        <option value="nozzle">Nozzle</option>
+      </select>
+    </div>
+  </div>
+  <div class="readout">
+    <div class="cell"><div class="k">Flow reverses</div><div class="v" id="rRev">&ndash;</div></div>
+    <div class="cell"><div class="k">V<sub>R</sub> at closure</div><div class="v" id="rVr">&ndash;</div></div>
+    <div class="cell"><div class="k">Spike aV<sub>R</sub>/g</div><div class="v" id="rSp">&ndash;</div></div>
+    <div class="cell"><div class="k">Lowest head on the line</div><div class="v" id="rLm">&ndash;</div></div>
+  </div>
+</div>
+<p class="fig-note">One pump of three: swing 1.03&nbsp;m/s, tilting disc 0.53&nbsp;m/s, nozzle 0.10&nbsp;m/s. Power failure without protection: 0.15, 0.07 and 0.01&nbsp;m/s. With the vessel: 1.62, 0.84 and 0.22&nbsp;m/s. With the vessel the header jump stays under 5&nbsp;m because the vessel beside it absorbs it, but the swing valve&rsquo;s reverse flow drains the vessel enough to take the line minimum to +2.3&nbsp;m, below the +3.0&nbsp;m criterion that the ideal valve meets with +5.0&nbsp;m.</p>
+
+<p>Two things follow. First, the slam study is about the events with a <em>fast</em> reversal, which are often not the power failure that governs the rest of the surge study: a single pump tripping, and any trip with a vessel at the station. Second, the reverse flow a slow valve lets through is water taken from the main or the vessel; it lowers the minimum as well as producing the spike.</p>
+
+<h2 id="check">4 &middot; Checking the model</h2>
+<p>The parallel-pump trip can be checked by hand. Until the first reflection returns from the reservoir (2L/a = 22.9&nbsp;s) the main acts on the header as a fixed impedance \(B = a/gA\) = 212.8&nbsp;s/m&sup2;. With the two running pumps on their curves, the tripped pump running down with a radial-pump torque (45&nbsp;% of the duty power at zero flow) and \(I\) = 9.62&nbsp;kg&middot;m&sup2; each (SurgeSpace&rsquo;s estimate for a 228&nbsp;kW, 1,480&nbsp;rpm set), a small ODE gives the reversal; the header admittance gives the jump [1][7].</p>
+<div class="tbl-wrap"><table>
+  <caption>One pump of three trips: SurgeSpace against the hand model</caption>
+  <thead><tr><th>Quantity</th><th>SurgeSpace</th><th>Hand model (ODE + admittance)</th></tr></thead>
+  <tbody>
+    <tr><td>Flow reverses, after the trip</td><td>0.33&nbsp;s</td><td>0.34&nbsp;s</td></tr>
+    <tr><td>Header head at reversal</td><td>69.1&nbsp;m</td><td>69.1&nbsp;m (the two-pump operating point)</td></tr>
+    <tr><td>Deceleration at reversal, DN400 bore</td><td>5.0&ndash;6.5&nbsp;m/s&sup2;</td><td>4.9&nbsp;m/s&sup2;</td></tr>
+    <tr><td>Header jump, swing valve (V<sub>R</sub> = 1.03&nbsp;m/s)</td><td>9.5&nbsp;m</td><td>9.7&nbsp;m</td></tr>
+  </tbody>
+</table></div>
+<p>The reversal time and the jump agree. The deceleration differs by up to a quarter because the two models describe the pump&rsquo;s torque near zero flow differently, and that difference moves \(V_R\) by about 0.1&nbsp;m/s on the swing valve. That is the honest uncertainty of a slam prediction made with generic pump data; a four-quadrant curve of the actual pump narrows it.</p>
+
+<h2 id="datasheet">5 &middot; From the model to the data sheet</h2>
+<p>The April version of this article argued that a check-valve setting in the model is a procurement decision. The dynamic characteristic is how to make that decision with numbers:</p>
+<ol>
+  <li><strong>Find the governing deceleration</strong> from the surge model: run every event with a fast reversal (one pump tripping with the others running, the power failure with the vessel, a pump stopping against a closed-loop header) and read the deceleration at reversal at each pump.</li>
+  <li><strong>Set the allowable reverse velocity</strong> from what the discharge pipe and the header can take: the spike \(aV_R/g\) against the pipe class and the jump against the header&rsquo;s limits.</li>
+  <li><strong>Ask for the curve.</strong> The data sheet asks for the manufacturer&rsquo;s tested dynamic characteristic (\(V_R\) against \(dV/dt\)) for the size offered, and states that \(V_R\) at the design deceleration shall not exceed the allowable.</li>
+  <li><strong>Choose the type to suit.</strong> At 6&nbsp;m/s&sup2; and an allowable of, say, 0.3&nbsp;m/s, only the nozzle valve passes. Swing valves with lever and weight or with a spring close faster than plain ones; a dashpot that slows the last part of the stroke reduces the slam only if it acts after the flow has nearly stopped [3][4].</li>
+  <li><strong>Re-run with the chosen valve&rsquo;s curve.</strong> The reverse flow it lets through changes the minimum (section 3), so the protection check is repeated with the real valve.</li>
+</ol>
+<p>Cracking pressure, head loss and closing time still belong in the data sheet; they set energy use and how the valve behaves at low flow, but they do not predict a slam. Where a model accepts only a closing delay, the curve can be turned into one for the design event: the reverse velocity builds at roughly the same deceleration, so a delay of \(V_R/(dV/dt)\) reproduces it, 0.17&nbsp;s for the swing valve at 6&nbsp;m/s&sup2;.</p>
+
+<h2 id="software">6 &middot; Modelling it in SurgeSpace and in Bentley HAMMER</h2>
+<p><strong>SurgeSpace.</strong> Select the pump (or the valve, or the pipe carrying the check valve), open <strong>Properties</strong>, set the non-return valve to <em>dynamic</em> and paste the curve as pairs of deceleration and reverse velocity. <em>Delay</em> and <em>reverse velocity</em> modes cover valves with no curve. Every slam is listed in the run&rsquo;s design checks with its time and the reverse velocity stopped. Mind the time step: SurgeSpace chooses it from the pipes and the valve strokes, at most 0.05&nbsp;s, which is coarse for a reversal 0.3&nbsp;s after a trip. A short pipe at the header, or any valve operation with a short stroke, brings it down; this study used 5&nbsp;ms and checked that halving it changed \(V_R\) by less than 0.01&nbsp;m/s.</p>
+<p><strong>Bentley HAMMER.</strong> Each pump carries a check valve, and a separate check valve element can be placed on the discharge. Enter the valve&rsquo;s closing behaviour as the program asks for it (a closing time and, where offered, a delay or a reverse-velocity setting), converting the manufacturer&rsquo;s curve at the design deceleration as above. Run the single-pump trip as its own scenario, with the other pumps running [8].</p>
+
+<div class="callout green">
+  <span class="lbl">Related</span>
+  <ul class="clean">
+    <li><a href="pump-trip-data-inertia-specific-speed.html">Pump data for a pump trip: inertia and four-quadrant curves</a>: why the torque near zero flow matters.</li>
+    <li><a href="surge-vessel.html">Surge vessel design</a>: the vessel that speeds up the reversal.</li>
+    <li><a href="booster-stations-series-surge.html">Booster stations in series</a>: another case where a pump stops against a held head.</li>
+    <li><a href="surge-course.html">Surge analysis course</a>: the whole reading order, with a SurgeSpace exercise in each module.</li>
+  </ul>
+</div>
 
 <!-- surgespace:start -->
 <section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-check-valve-hammer">
-  <div class="ss-bar"><span class="ss-k" id="ss-h-check-valve-hammer">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 1 pipe &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-bar"><span class="ss-k" id="ss-h-check-valve-hammer">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 2 pipes &middot; SurgeSpace 3.0</span></div>
   <div class="ss-in">
-    <p>The script builds the reference main of this series (12 km of DN800 ductile iron, 700 L/s, HGL 85.0 m at the pump and 44.8 m at delivery, 136 m allowable) with a station outlet valve, so the load case of the articles, a station that stops at once and passes nothing, can be run beside a real pump trip. It trips the pump with an ideal non-return valve and with none, so the pump runs backwards.</p>
+    <p>The script builds the station of this article: three pumps of 233.3 L/s in parallel on the 12 km DN800 reference main, with a 30 m header pipe and 5 ms steps. It runs the three events of section 3 with ideal check valves; the dynamic characteristic is then entered by hand.</p>
   <div class="ss-steps">
     <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
-    <div class="ss-step"><span>For a real valve&rsquo;s slam, select the pump, open <strong>Properties</strong> and set the non-return valve to <em>dynamic</em>, with the manufacturer&rsquo;s curve of reverse velocity against deceleration. The run then reports every slam in the checks.</span></div>
-    <div class="ss-step"><span>The <em>delay</em> and <em>velocity</em> modes cover valves without a published curve.</span></div>
+    <div class="ss-step"><span>Select pump PU-1, open <strong>Properties</strong>, set the non-return valve to <em>dynamic</em> and paste the swing curve given at the end of the script. Do the same for PU-2 and PU-3.</span></div>
+    <div class="ss-step"><span>Run each event again. The <strong>Checks</strong> tab lists every slam with its time and the reverse velocity stopped; the pump graphs show the flow reversing.</span></div>
   </div>
   <div class="ss-code">
     <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
-    <pre><code>// Reference main of the abokhatwa.com surge series: 12 km of DN800 ductile iron, 700 L/s, one pump.
-await ss.new_model({ name: &#x27;Reference main&#x27; });
+    <pre><code>// Three pumps of 233.3 L/s in parallel, each with a DN400 discharge and a check valve, on the 12 km DN800 reference main.
+await ss.new_model({ name: &#x27;Three-pump station, check valve slam&#x27; });
 await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
 await ss.add_node({ id: &#x27;PS&#x27;, kind: &#x27;junction&#x27;, x: -40, y: 0, elevation_m: 0 });
-await ss.build_line({ points: [{ id: &#x27;M0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;END&#x27;, chainage_m: 12000, elevation_m: 0 }],
+// A 30 m header pipe is split off the main so the time step can follow a reversal that comes 0.3 s after a trip.
+await ss.build_line({ points: [{ id: &#x27;M0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;H30&#x27;, chainage_m: 30, elevation_m: 0 }, { id: &#x27;END&#x27;, chainage_m: 12000, elevation_m: 0 }],
   diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 44.8, x0: 0, y0: 0 });
-const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1,
-  duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
-const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });   // station outlet valve
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 3, duty_flow_lps: 233.3, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });
 await ss.set_properties({ type: &#x27;valve&#x27;, ids: [dv.id], values: { k_open: 0.2 } });
-await ss.set_run_settings({ duration_s: 150, min_pressure_m: 3, max_pressure_m: 136 });
-// Two load cases. INSTANT: the station stops at once and nothing passes it (the series&#x27; design case).
-// TRIP: a real power failure; the pump runs down on its inertia and the flooded sump can feed the line through it.
-const INSTANT = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }, { kind: &#x27;valve_close&#x27;, targets: [dv.id], start_s: 1, duration_s: 0.5 }];
-const TRIP = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }];
-await ss.set_operations({ operations: INSTANT });
-
-await ss.set_operations({ operations: TRIP });
+// A 0.1 s stroke on the open station valve moves nothing but makes SurgeSpace take 5 ms steps.
+const fine = { kind: &#x27;valve_open&#x27;, targets: [dv.id], start_s: 0.5, duration_s: 0.1 };
 const rows = [];
-const go = async (label) =&gt; { const r = await ss.run_analysis({}); const p = r.pumps[0];
-  rows.push({ case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, reverse_flow: p.reverse_flow, lowest_speed_pct: p.lowest_speed_pct }); };
-await go(&#x27;Ideal non-return valve (shuts as the flow reverses)&#x27;);
-// No non-return valve: the pump passes reverse flow and runs backwards as a turbine (four-quadrant data).
-await ss.set_properties({ type: &#x27;pump&#x27;, ids: ps.pumps, values: { check_valve: false, four_quadrant: &#x27;generic&#x27; } });
-await go(&#x27;No non-return valve, four-quadrant pump&#x27;);
+const go = async (label, tripped, T) =&gt; {
+  await ss.set_run_settings({ duration_s: T, min_pressure_m: 3, max_pressure_m: 136 });
+  await ss.set_operations({ operations: [{ kind: &#x27;pump_trip&#x27;, targets: tripped, start_s: 1 }, fine] });
+  const r = await ss.run_analysis({});
+  rows.push({ event: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, slams: r.slams.length, time_step_s: r.run.time_step_s });
+};
+await go(&#x27;One pump trips, two run on&#x27;, [ps.pumps[0]], 30);
+await go(&#x27;Power failure, no protection&#x27;, ps.pumps, 150);
+await ss.add_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
+await go(&#x27;Power failure with the vessel&#x27;, ps.pumps, 60);
 table(rows);
-// For a real valve&#x27;s slam: select the pump -&gt; Properties -&gt; non-return valve -&gt; &#x27;dynamic&#x27;, and enter the
-// manufacturer&#x27;s reverse velocity against deceleration curve. The run then reports every slam in Design checks.</code></pre>
+// Now select PU-1 -&gt; Properties -&gt; non-return valve -&gt; dynamic, paste a curve (deceleration m/s2, reverse velocity m/s),
+// for example the swing valve of the article: 0.5 0.15, 1 0.25, 2 0.45, 5 0.9, 10 1.5, 20 2.4 - and run again.</code></pre>
   </div>
   <table class="ss-exp">
     <caption>What SurgeSpace prints</caption>
-    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Reverse flow</th><th class="n">Lowest speed (%)</th></tr></thead>
+    <thead><tr><th>Event</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Slams</th><th class="n">Time step (s)</th></tr></thead>
     <tbody>
-    <tr><td>Ideal non-return valve (shuts as the flow reverses)</td><td class="n">85.0</td><td class="n">&minus;10.1</td><td class="n">no</td><td class="n">0</td></tr>
-    <tr><td>No non-return valve, four-quadrant pump</td><td class="n">85.0</td><td class="n">&minus;10.1</td><td class="n">yes</td><td class="n">&minus;61</td></tr>
+    <tr><td>One pump trips, two run on</td><td class="n">85.0</td><td class="n">33.1</td><td class="n">0</td><td class="n">0.0048</td></tr>
+    <tr><td>Power failure, no protection</td><td class="n">85.0</td><td class="n">&minus;10.1</td><td class="n">0</td><td class="n">0.0048</td></tr>
+    <tr><td>Power failure with the vessel</td><td class="n">85.0</td><td class="n">5.0</td><td class="n">0</td><td class="n">0.0048</td></tr>
     </tbody>
   </table>
-    <p>Without a non-return valve the pump turns backwards at 61 % of its speed: the duty the valve exists to stop. An ideal valve never slams; what the procurement specification must fix is how close to ideal the real valve is.</p>
+    <p>With ideal valves there is no slam. With the swing curve SurgeSpace reports V<sub>R</sub> = 1.03 m/s for one pump of three, 0.15 m/s for the power failure and 1.62 m/s with the vessel, as in the charts above; with the vessel the line minimum falls from +5.0 m to +2.3 m.</p>
   <div class="ss-meta">
-    <p><span>In HAMMER</span><span>A <em>Check Valve</em> on the pump with its closure model, or the pump&rsquo;s own check valve and the four-quadrant characteristic.</span></p>
+    <p><span>In HAMMER</span><span>Each pump&rsquo;s check valve with its closing time; convert the curve to a delay of V<sub>R</sub>/(dV/dt) at the design deceleration where only a delay can be entered.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a></span></p>
     <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a></span></p>
     <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
   </div>
@@ -206,40 +367,21 @@ table(rows);
 </section>
 <!-- surgespace:end -->
 
-<hr class="article-divider">
+<h2 id="refs">References &amp; standards</h2>
+<ol class="refs">
+  <li>Thorley, A.R.D. <em>Fluid Transients in Pipeline Systems</em>, 2nd ed. Professional Engineering Publishing, 2004: check valve behaviour, reverse velocity and slam.</li>
+  <li>Wylie, E.B. &amp; Streeter, V.L. <em>Fluid Transients in Systems</em>. Prentice Hall, 1993: pump and check valve boundary conditions.</li>
+  <li>Provoost, G.A. &ldquo;A critical analysis to determine dynamic characteristics of non-return valves.&rdquo; <em>4th International Conference on Pressure Surges</em>, BHRA, 1983.</li>
+  <li>Ballun, J.V. &ldquo;A methodology for predicting check valve slam.&rdquo; <em>Journal AWWA</em>, 99(3), 2007.</li>
+  <li>Abokhatwa, M. <em>Surge protection design series</em>, abokhatwa.com, 2026: the reference main and its verified solvers.</li>
+  <li>Boulos, P.F., Karney, B.W., Wood, D.J. &amp; Lingireddy, S. &ldquo;Hydraulic transient guidelines for protecting water distribution systems.&rdquo; <em>Journal AWWA</em>, 97(5), 2005.</li>
+  <li>Karassik, I.J., Messina, J.P., Cooper, P. &amp; Heald, C.C. <em>Pump Handbook</em>, 4th ed. McGraw-Hill, 2008: torque and power of radial pumps at part flow.</li>
+  <li>Bentley Systems. <em>OpenFlows HAMMER</em> documentation: pumps, check valves and transient scenarios.</li>
+  <li>AWWA C508. <em>Swing-Check Valves for Waterworks Service</em>; and EN 16767, <em>Industrial valves: steel and cast iron check valves</em>.</li>
+</ol>
 
-<h2>1. Modeling Logic Linked to Procurement Specs</h2>
-<h3>Closing Time</h3>
-<p>Defines the prevention window for reverse flow slamming. A check valve that closes too slowly allows significant reverse flow before disc seating, generating water hammer upon closure.</p>
-<p><strong>Specification Recommendation:</strong> Specify a <strong>Nozzle Check Valve</strong> for its short stroke, or a <strong>Spring-Assisted model</strong> to ensure rapid disc closure before significant reverse flow develops.</p>
+<div class="tags">#CheckValve #CheckValveSlam #NonReturnValve #DynamicCharacteristic #ReverseVelocity #PumpTrip #ParallelPumps #SurgeVessel #SurgeAnalysis #WaterHammer #SurgeSpace #BentleyHAMMER #Procurement #PumpStation</div>
 
-<h3>Cracking Pressure</h3>
-<p>Ensures disc stability during low-flow conditions. A valve that opens too easily may chatter; one that opens too late creates excessive pressure drop.</p>
-<p><strong>Specification Detail:</strong> Request <strong>Adjustable Spring</strong> in the Data Sheet for site-level adjustments during commissioning.</p>
-
-<hr class="article-divider">
-
-<h2>2. Managing Negative Pressure Risks</h2>
-<p>When pumps trip, systems risk hitting <strong>vapor pressure (~&minus;1.0 bar gauge)</strong>, triggering:</p>
-<ul>
-  <li>Column separation leading to cavitation implosion</li>
-  <li>Pipe buckling in large-diameter, thin-walled pipes (particularly HDPE and GRP)</li>
-</ul>
-<p>Check valve closure timing must be coordinated with air valve admission capacity to prevent these outcomes.</p>
-
-<hr class="article-divider">
-
-<h2>3. Engineering Solutions as Procurement Decisions</h2>
-<table>
-  <tr><th>Protection Device</th><th>Key Specification Detail</th></tr>
-  <tr><td>Air Release Valves (ARVs)</td><td>Specify Triple Acting / Non-Slam with Surge Arrestor Device</td></tr>
-  <tr><td>Surge Vessels (Bladder Tanks)</td><td>Specify bladder material (EPDM or Butyl) matched to transient response speed</td></tr>
-  <tr><td>Check Valves</td><td>Closing time, cracking pressure, adjustable spring: all in data sheet</td></tr>
-</table>
-<div class="callout">A 0.1-second adjustment in Bentley HAMMER is more than a variable. It is a <strong>procurement decision worth thousands</strong>. Switching valve types can often reduce the Maximum Pressure Rise enough to lower the entire pipeline's pressure class (e.g., PN25 to PN16), resulting in massive cost savings.</div>
-
-<hr class="article-divider">
-<div class="tags">#BentleyHAMMER #SurgeAnalysis #WaterEngineering #CheckValve #HydraulicModeling #WaterHammer #PipelineSafety</div>
 </div>
 
 <!-- Newsletter Section -->
@@ -263,11 +405,6 @@ table(rows);
   </div>
 </footer>
 
-
-
-
-
-
 <!-- Floating Consultation Button -->
 <div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
   <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
@@ -278,37 +415,83 @@ function mcSubmit(e) {
   var email = document.getElementById('mc-email').value.trim();
   var msg = document.getElementById('mc-msg');
   var input = document.getElementById('mc-email');
-
-  // Strong validation
   var parts = email.split('@');
-  var valid = parts.length === 2
-    && parts[0].length >= 2
-    && parts[1].includes('.')
-    && parts[1].split('.')[0].length >= 2
-    && parts[1].split('.').pop().length >= 2;
-
+  var valid = parts.length === 2 && parts[0].length >= 2 && parts[1].includes('.') && parts[1].split('.')[0].length >= 2 && parts[1].split('.').pop().length >= 2;
   if (!valid) {
     input.style.border = '1.5px solid #e34000';
     msg.style.color = '#e34000';
     msg.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
     return false;
   }
-
   input.style.border = '1.5px solid rgba(0,113,227,0.2)';
   msg.style.color = '#6e6e73';
   msg.textContent = 'Subscribing...';
-
   setTimeout(function() {
     document.getElementById('mc-newsletter-form').style.display = 'none';
     msg.style.color = '#0071e3';
     msg.style.fontSize = '1.1rem';
     msg.style.fontWeight = '600';
-    msg.textContent = 'Thank you! Please check your email to confirm your subscription.';
-  }, 900);
+    msg.textContent = '✓ Thank you for subscribing!';
+  }, 1200);
   return true;
 }
 </script>
-<!-- End Newsletter Section -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="chart-theme.js?v=14"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<script>
+
+const D={"cases":{"one:ideal":{"t":[0,0.04,0.08,0.11,0.15,0.19,0.23,0.27,0.3,0.34,0.38,0.42,0.46,0.5,0.53,0.57,0.61,0.65,0.69,0.72,0.76,0.8,0.84,0.88,0.91,0.95,0.99,1.03,1.07,1.1,1.14,1.18,1.22,1.26,1.3,1.33,1.37,1.41,1.45,1.49,1.52,1.56,1.6,1.64,1.68,1.71,1.75,1.79,1.83,1.87,1.9,1.94,1.98,2.02,2.06,2.1,2.13,2.17,2.21,2.25,2.29,2.32,2.36,2.4,2.44,2.48,2.51,2.55,2.59,2.63,2.67,2.7,2.74,2.78,2.82,2.86,2.9,2.93,2.97,3.01,3.05,3.09,3.12,3.16,3.2,3.24,3.28,3.31,3.35,3.39,3.43,3.47,3.5,3.54,3.58,3.62,3.66,3.7,3.73,3.77,3.81,3.85,3.89,3.92,3.96,4],"v":[1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.664,1.424,1.197,0.978,0.763,0.549,0.329,0.094,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,83.59,81.67,79.8,77.95,76.1,74.21,72.23,70.05,69.17,69.17,69.17,69.16,69.16,69.15,69.15,69.14,69.14,69.13,69.13,69.12,69.12,69.11,69.11,69.1,69.1,69.1,69.09,69.09,69.08,69.08,69.07,69.07,69.06,69.06,69.05,69.05,69.04,69.04,69.04,69.03,69.03,69.02,69.02,69.01,69.01,69,69,68.99,68.99,68.99,68.98,68.98,68.97,68.97,68.96,68.96,68.95,68.95,68.94,68.94,68.94,68.93,68.93,68.92,68.92,68.91,68.91,68.9,68.9,68.9,68.89,68.89,68.88,68.88,68.87,68.87,68.86,68.86,68.86],"vr":0,"jump":0.0,"t_rev":1.33,"decel":4.99,"line_min":33.1,"line_max":85},"one:swing":{"t":[0,0.04,0.08,0.11,0.15,0.19,0.23,0.27,0.3,0.34,0.38,0.42,0.46,0.5,0.53,0.57,0.61,0.65,0.69,0.72,0.76,0.8,0.84,0.88,0.91,0.95,0.99,1.03,1.07,1.1,1.14,1.18,1.22,1.26,1.3,1.33,1.37,1.41,1.45,1.49,1.52,1.56,1.6,1.64,1.68,1.71,1.75,1.79,1.83,1.87,1.9,1.94,1.98,2.02,2.06,2.1,2.13,2.17,2.21,2.25,2.29,2.32,2.36,2.4,2.44,2.48,2.51,2.55,2.59,2.63,2.67,2.7,2.74,2.78,2.82,2.86,2.9,2.93,2.97,3.01,3.05,3.09,3.12,3.16,3.2,3.24,3.28,3.31,3.35,3.39,3.43,3.47,3.5,3.54,3.58,3.62,3.66,3.7,3.73,3.77,3.81,3.85,3.89,3.92,3.96,4],"v":[1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.664,1.424,1.197,0.978,0.763,0.549,0.329,0.094,-0.161,-0.392,-0.603,-0.801,-0.988,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,83.59,81.67,79.8,77.95,76.1,74.21,72.23,70.05,67.65,65.43,63.39,61.48,59.67,69.15,69.15,69.14,69.14,69.13,69.13,69.12,69.12,69.11,69.11,69.11,69.1,69.1,69.09,69.09,69.08,69.08,69.07,69.07,69.06,69.06,69.06,69.05,69.05,69.04,69.04,69.03,69.03,69.02,69.02,69.02,69.01,69.01,69,69,68.99,68.99,68.98,68.98,68.97,68.97,68.97,68.96,68.96,68.95,68.95,68.94,68.94,68.93,68.93,68.93,68.92,68.92,68.91,68.91,68.9,68.9,68.89,68.89,68.89,68.88,68.88,68.87,68.87,68.86,68.86],"vr":1.033,"jump":9.5,"t_rev":1.33,"decel":6.46,"line_min":24.7,"line_max":85},"one:tilting":{"t":[0,0.04,0.08,0.11,0.15,0.19,0.23,0.27,0.3,0.34,0.38,0.42,0.46,0.5,0.53,0.57,0.61,0.65,0.69,0.72,0.76,0.8,0.84,0.88,0.91,0.95,0.99,1.03,1.07,1.1,1.14,1.18,1.22,1.26,1.3,1.33,1.37,1.41,1.45,1.49,1.52,1.56,1.6,1.64,1.68,1.71,1.75,1.79,1.83,1.87,1.9,1.94,1.98,2.02,2.06,2.1,2.13,2.17,2.21,2.25,2.29,2.32,2.36,2.4,2.44,2.48,2.51,2.55,2.59,2.63,2.67,2.7,2.74,2.78,2.82,2.86,2.9,2.93,2.97,3.01,3.05,3.09,3.12,3.16,3.2,3.24,3.28,3.31,3.35,3.39,3.43,3.47,3.5,3.54,3.58,3.62,3.66,3.7,3.73,3.77,3.81,3.85,3.89,3.92,3.96,4],"v":[1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.664,1.424,1.197,0.978,0.763,0.549,0.329,0.094,-0.161,-0.392,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,83.59,81.67,79.8,77.95,76.1,74.21,72.23,70.05,67.65,65.43,69.17,69.17,69.16,69.16,69.15,69.15,69.14,69.14,69.13,69.13,69.13,69.12,69.12,69.11,69.11,69.1,69.1,69.09,69.09,69.08,69.08,69.07,69.07,69.06,69.06,69.06,69.05,69.05,69.04,69.04,69.03,69.03,69.02,69.02,69.01,69.01,69,69,69,68.99,68.99,68.98,68.98,68.97,68.97,68.96,68.96,68.95,68.95,68.95,68.94,68.94,68.93,68.93,68.92,68.92,68.91,68.91,68.91,68.9,68.9,68.89,68.89,68.88,68.88,68.87,68.87,68.87,68.86],"vr":0.526,"jump":3.7,"t_rev":1.33,"decel":6.46,"line_min":29,"line_max":85},"one:nozzle":{"t":[0,0.04,0.08,0.11,0.15,0.19,0.23,0.27,0.3,0.34,0.38,0.42,0.46,0.5,0.53,0.57,0.61,0.65,0.69,0.72,0.76,0.8,0.84,0.88,0.91,0.95,0.99,1.03,1.07,1.1,1.14,1.18,1.22,1.26,1.3,1.33,1.37,1.41,1.45,1.49,1.52,1.56,1.6,1.64,1.68,1.71,1.75,1.79,1.83,1.87,1.9,1.94,1.98,2.02,2.06,2.1,2.13,2.17,2.21,2.25,2.29,2.32,2.36,2.4,2.44,2.48,2.51,2.55,2.59,2.63,2.67,2.7,2.74,2.78,2.82,2.86,2.9,2.93,2.97,3.01,3.05,3.09,3.12,3.16,3.2,3.24,3.28,3.31,3.35,3.39,3.43,3.47,3.5,3.54,3.58,3.62,3.66,3.7,3.73,3.77,3.81,3.85,3.89,3.92,3.96,4],"v":[1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.664,1.424,1.197,0.978,0.763,0.549,0.329,0.094,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,83.59,81.67,79.8,77.95,76.1,74.21,72.23,70.05,69.17,69.17,69.17,69.16,69.16,69.15,69.15,69.14,69.14,69.13,69.13,69.12,69.12,69.11,69.11,69.1,69.1,69.1,69.09,69.09,69.08,69.08,69.07,69.07,69.06,69.06,69.05,69.05,69.05,69.04,69.04,69.03,69.03,69.02,69.02,69.01,69.01,69,69,69,68.99,68.99,68.98,68.98,68.97,68.97,68.96,68.96,68.95,68.95,68.95,68.94,68.94,68.93,68.93,68.92,68.92,68.91,68.91,68.91,68.9,68.9,68.89,68.89,68.88,68.88,68.87,68.87,68.87,68.86,68.86],"vr":0.1,"jump":0.9,"t_rev":1.33,"decel":4.99,"line_min":32.5,"line_max":85},"all:ideal":{"t":[0,0.3,0.6,0.9,1.2,1.5,1.8,2.1,2.4,2.7,3,3.3,3.6,3.9,4.2,4.5,4.8,5.1,5.4,5.7,6,6.3,6.6,6.9,7.2,7.5,7.8,8.1,8.4,8.7,9,9.3,9.6,9.9,10.2,10.5,10.8,11.1,11.4,11.7,12,12.3,12.6,12.9,13.2,13.5,13.8,14.1,14.4,14.7,15,15.3,15.6,15.9,16.2,16.5,16.8,17.1,17.4,17.7,18,18.3,18.6,18.9,19.2,19.5,19.8,20.1,20.4,20.7,21,21.3,21.6,21.9,22.2,22.5,22.8,23.1,23.4,23.7,24,24.3,24.6,24.9,25.2,25.5,25.8,26.1,26.4,26.7,27,27.3,27.6,27.9,28.2,28.5,28.8,29.1,29.4,29.7,30,30.3,30.6,30.9,31.2,31.5,31.8,32.1,32.4,32.7,33,33.3,33.6,33.9,34.2,34.5,34.8,35.1,35.4,35.7,36,36.3,36.6,36.9,37.2,37.5,37.8,38.1,38.4,38.7,39,39.3,39.6,39.9,40.2,40.5,40.8,41.1,41.4,41.7,42,42.3,42.6,42.9,43.2,43.5,43.8,44.1,44.4,44.7,45,45.3,45.6,45.9,46.2,46.5,46.8,47.1,47.4,47.7,48,48.3,48.6,48.9,49.2,49.5,49.8,50.1,50.4,50.7,51,51.3,51.6,51.9,52.2,52.5,52.8,53.1,53.4,53.7,54,54.3,54.6,54.9,55.2,55.5,55.8,56.1,56.4,56.7,57,57.3,57.6,57.9,58.2,58.5,58.8,59.1,59.4,59.7,60],"v":[1.854,1.854,1.854,1.854,1.55,1.292,1.148,1.059,1.001,0.963,0.937,0.92,0.909,0.902,0.899,0.898,0.899,0.901,0.905,0.909,0.915,0.921,0.928,0.936,0.944,0.952,0.95,0.954,0.959,0.963,0.968,0.972,0.977,0.981,0.985,0.99,0.994,0.999,1.003,1.007,1.011,1.015,1.02,1.024,1.028,1.032,1.036,1.04,1.044,1.048,1.052,1.056,1.059,1.063,1.067,1.071,1.074,1.077,1.079,1.08,1.081,1.08,1.079,1.077,1.076,1.075,1.074,1.074,1.074,1.074,1.074,1.074,1.075,1.075,1.077,1.077,1.077,1.074,1.074,1.073,1.073,1.072,0.202,0.052,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,60.62,39.69,27.78,20.33,15.36,11.88,9.42,7.66,6.38,5.45,4.78,4.3,3.98,3.78,3.67,3.66,3.71,3.83,4,4.22,4.5,4.82,4.29,4.28,4.27,4.27,4.26,4.25,4.25,4.24,4.23,4.23,4.22,4.21,4.21,4.2,4.19,4.19,4.18,4.17,4.17,4.16,4.15,4.15,4.14,4.13,4.13,4.12,4.11,4.11,4.1,4.09,4.09,4.08,4.08,4.08,4.08,4.08,4.08,4.08,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.08,4.08,4.08,4.09,4.09,4.09,4.09,4.09,4.97,5,8.54,11.33,12.6,13.82,14.99,16.18,17.39,18.67,19.54,20.78,21.8,22.77,24.09,24.9,26.23,26.96,27.79,28.71,29.67,30.61,31.36,32.04,18.29,17.79,17.32,16.86,16.41,15.96,15.51,15.06,14.61,14.17,13.73,13.28,12.84,12.4,11.96,11.52,11.08,10.65,10.21,9.78,9.34,8.91,8.48,8.05,7.62,7.2,6.79,6.4,6.06,5.78,5.59,5.45,5.35,5.27,5.2,5.13,5.01,4.86,4.7,4.52,4.34,4.16,3.97,3.77,3.55,3.32,3.07,3.17,3,2.86,2.69,2.58,14.31,74.37,80.19,76.45,75.19,74.04,72.92,71.82,70.76,69.69,68.63,67.56,66.57,65.64,64.71,63.7,62.66,61.86,61.08,60.25,59.4,58.54,57.77,57.15,69.24,69.98,70.43,70.86,71.29,71.71,72.13,72.53,72.96,73.38,73.8,74.21,74.62,75.04,75.45,75.86,76.27,76.67,77.08],"vr":0,"jump":0.0,"t_rev":25.2,"decel":1.19,"line_min":-10.1,"line_max":85},"all:swing":{"t":[0,0.3,0.6,0.9,1.2,1.5,1.8,2.1,2.4,2.7,3,3.3,3.6,3.9,4.2,4.5,4.8,5.1,5.4,5.7,6,6.3,6.6,6.9,7.2,7.5,7.8,8.1,8.4,8.7,9,9.3,9.6,9.9,10.2,10.5,10.8,11.1,11.4,11.7,12,12.3,12.6,12.9,13.2,13.5,13.8,14.1,14.4,14.7,15,15.3,15.6,15.9,16.2,16.5,16.8,17.1,17.4,17.7,18,18.3,18.6,18.9,19.2,19.5,19.8,20.1,20.4,20.7,21,21.3,21.6,21.9,22.2,22.5,22.8,23.1,23.4,23.7,24,24.3,24.6,24.9,25.2,25.5,25.8,26.1,26.4,26.7,27,27.3,27.6,27.9,28.2,28.5,28.8,29.1,29.4,29.7,30,30.3,30.6,30.9,31.2,31.5,31.8,32.1,32.4,32.7,33,33.3,33.6,33.9,34.2,34.5,34.8,35.1,35.4,35.7,36,36.3,36.6,36.9,37.2,37.5,37.8,38.1,38.4,38.7,39,39.3,39.6,39.9,40.2,40.5,40.8,41.1,41.4,41.7,42,42.3,42.6,42.9,43.2,43.5,43.8,44.1,44.4,44.7,45,45.3,45.6,45.9,46.2,46.5,46.8,47.1,47.4,47.7,48,48.3,48.6,48.9,49.2,49.5,49.8,50.1,50.4,50.7,51,51.3,51.6,51.9,52.2,52.5,52.8,53.1,53.4,53.7,54,54.3,54.6,54.9,55.2,55.5,55.8,56.1,56.4,56.7,57,57.3,57.6,57.9,58.2,58.5,58.8,59.1,59.4,59.7,60],"v":[1.854,1.854,1.854,1.854,1.55,1.292,1.148,1.059,1.001,0.963,0.937,0.92,0.909,0.902,0.899,0.898,0.899,0.901,0.905,0.909,0.915,0.921,0.928,0.936,0.944,0.952,0.95,0.954,0.959,0.963,0.968,0.972,0.977,0.981,0.985,0.99,0.994,0.999,1.003,1.007,1.011,1.015,1.02,1.024,1.028,1.032,1.036,1.04,1.044,1.048,1.052,1.056,1.059,1.063,1.067,1.071,1.074,1.077,1.079,1.08,1.081,1.08,1.079,1.077,1.076,1.075,1.074,1.074,1.074,1.074,1.074,1.074,1.075,1.075,1.077,1.077,1.077,1.074,1.074,1.073,1.073,1.072,0.202,0.052,-0.044,-0.079,-0.094,-0.109,-0.124,-0.139,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,60.62,39.69,27.78,20.33,15.36,11.88,9.42,7.66,6.38,5.45,4.78,4.3,3.98,3.78,3.67,3.66,3.71,3.83,4,4.22,4.5,4.82,4.29,4.28,4.27,4.27,4.26,4.25,4.25,4.24,4.23,4.23,4.22,4.21,4.21,4.2,4.19,4.19,4.18,4.17,4.17,4.16,4.15,4.15,4.14,4.13,4.13,4.12,4.11,4.11,4.1,4.09,4.09,4.08,4.08,4.08,4.08,4.08,4.08,4.08,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.08,4.08,4.08,4.09,4.09,4.09,4.09,4.09,4.97,5,5,5,5.01,5.01,5.01,5.02,17.32,18.64,19.5,20.75,21.76,22.73,24.02,24.87,26.19,26.94,27.75,28.69,29.63,30.58,31.32,32.01,18.24,17.75,17.27,16.83,16.36,15.92,15.46,15.03,14.58,14.14,13.69,13.26,12.81,12.37,11.93,11.5,11.05,10.62,10.18,9.75,9.31,8.88,8.45,8.02,7.59,7.17,6.76,6.37,6.03,5.76,5.56,5.42,5.32,5.24,5.17,5.11,4.98,4.84,4.67,4.5,4.32,4.14,3.95,3.75,3.53,3.3,3.05,3.15,2.98,2.84,2.67,2.56,13.63,74.29,82.47,87.01,88.36,89.5,90.6,91.68,88.25,69.66,68.58,67.54,66.53,65.62,64.7,63.69,62.64,61.85,61.07,60.24,59.39,58.54,57.77,57.15,69.25,69.98,70.42,70.85,71.27,71.7,72.11,72.53,72.94,73.36,73.77,74.18,74.59,75.01,75.42,75.83,76.23,76.64,77.05],"vr":0.15,"jump":19.0,"t_rev":25.2,"decel":1.24,"line_min":-10.1,"line_max":92.6},"all:tilting":{"t":[0,0.3,0.6,0.9,1.2,1.5,1.8,2.1,2.4,2.7,3,3.3,3.6,3.9,4.2,4.5,4.8,5.1,5.4,5.7,6,6.3,6.6,6.9,7.2,7.5,7.8,8.1,8.4,8.7,9,9.3,9.6,9.9,10.2,10.5,10.8,11.1,11.4,11.7,12,12.3,12.6,12.9,13.2,13.5,13.8,14.1,14.4,14.7,15,15.3,15.6,15.9,16.2,16.5,16.8,17.1,17.4,17.7,18,18.3,18.6,18.9,19.2,19.5,19.8,20.1,20.4,20.7,21,21.3,21.6,21.9,22.2,22.5,22.8,23.1,23.4,23.7,24,24.3,24.6,24.9,25.2,25.5,25.8,26.1,26.4,26.7,27,27.3,27.6,27.9,28.2,28.5,28.8,29.1,29.4,29.7,30,30.3,30.6,30.9,31.2,31.5,31.8,32.1,32.4,32.7,33,33.3,33.6,33.9,34.2,34.5,34.8,35.1,35.4,35.7,36,36.3,36.6,36.9,37.2,37.5,37.8,38.1,38.4,38.7,39,39.3,39.6,39.9,40.2,40.5,40.8,41.1,41.4,41.7,42,42.3,42.6,42.9,43.2,43.5,43.8,44.1,44.4,44.7,45,45.3,45.6,45.9,46.2,46.5,46.8,47.1,47.4,47.7,48,48.3,48.6,48.9,49.2,49.5,49.8,50.1,50.4,50.7,51,51.3,51.6,51.9,52.2,52.5,52.8,53.1,53.4,53.7,54,54.3,54.6,54.9,55.2,55.5,55.8,56.1,56.4,56.7,57,57.3,57.6,57.9,58.2,58.5,58.8,59.1,59.4,59.7,60],"v":[1.854,1.854,1.854,1.854,1.55,1.292,1.148,1.059,1.001,0.963,0.937,0.92,0.909,0.902,0.899,0.898,0.899,0.901,0.905,0.909,0.915,0.921,0.928,0.936,0.944,0.952,0.95,0.954,0.959,0.963,0.968,0.972,0.977,0.981,0.985,0.99,0.994,0.999,1.003,1.007,1.011,1.015,1.02,1.024,1.028,1.032,1.036,1.04,1.044,1.048,1.052,1.056,1.059,1.063,1.067,1.071,1.074,1.077,1.079,1.08,1.081,1.08,1.079,1.077,1.076,1.075,1.074,1.074,1.074,1.074,1.074,1.074,1.075,1.075,1.077,1.077,1.077,1.074,1.074,1.073,1.073,1.072,0.202,0.052,-0.044,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,60.62,39.69,27.78,20.33,15.36,11.88,9.42,7.66,6.38,5.45,4.78,4.3,3.98,3.78,3.67,3.66,3.71,3.83,4,4.22,4.5,4.82,4.29,4.28,4.27,4.27,4.26,4.25,4.25,4.24,4.23,4.23,4.22,4.21,4.21,4.2,4.19,4.19,4.18,4.17,4.17,4.16,4.15,4.15,4.14,4.13,4.13,4.12,4.11,4.11,4.1,4.09,4.09,4.08,4.08,4.08,4.08,4.08,4.08,4.08,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.08,4.08,4.08,4.09,4.09,4.09,4.09,4.09,4.97,5,5,11.33,12.58,13.82,14.97,16.18,17.37,18.66,19.53,20.77,21.79,22.75,24.07,24.89,26.23,26.96,27.78,28.71,29.67,30.61,31.35,32.04,18.28,17.78,17.3,16.85,16.39,15.95,15.49,15.05,14.6,14.16,13.71,13.27,12.83,12.39,11.95,11.51,11.07,10.64,10.2,9.77,9.33,8.9,8.47,8.04,7.61,7.19,6.78,6.39,6.04,5.78,5.58,5.44,5.34,5.26,5.19,5.13,5,4.85,4.69,4.52,4.34,4.16,3.96,3.77,3.55,3.32,3.07,3.17,3,2.86,2.69,2.58,14.23,74.36,82.55,76.47,75.18,74.04,72.92,71.82,70.76,69.7,68.63,67.56,66.57,65.64,64.71,63.71,62.66,61.87,61.09,60.26,59.4,58.55,57.78,57.15,69.25,69.99,70.44,70.87,71.3,71.72,72.14,72.55,72.97,73.39,73.8,74.22,74.63,75.05,75.46,75.87,76.28,76.68,77.09],"vr":0.07,"jump":13.7,"t_rev":25.2,"decel":1.24,"line_min":-10.1,"line_max":86.3},"all:nozzle":{"t":[0,0.3,0.6,0.9,1.2,1.5,1.8,2.1,2.4,2.7,3,3.3,3.6,3.9,4.2,4.5,4.8,5.1,5.4,5.7,6,6.3,6.6,6.9,7.2,7.5,7.8,8.1,8.4,8.7,9,9.3,9.6,9.9,10.2,10.5,10.8,11.1,11.4,11.7,12,12.3,12.6,12.9,13.2,13.5,13.8,14.1,14.4,14.7,15,15.3,15.6,15.9,16.2,16.5,16.8,17.1,17.4,17.7,18,18.3,18.6,18.9,19.2,19.5,19.8,20.1,20.4,20.7,21,21.3,21.6,21.9,22.2,22.5,22.8,23.1,23.4,23.7,24,24.3,24.6,24.9,25.2,25.5,25.8,26.1,26.4,26.7,27,27.3,27.6,27.9,28.2,28.5,28.8,29.1,29.4,29.7,30,30.3,30.6,30.9,31.2,31.5,31.8,32.1,32.4,32.7,33,33.3,33.6,33.9,34.2,34.5,34.8,35.1,35.4,35.7,36,36.3,36.6,36.9,37.2,37.5,37.8,38.1,38.4,38.7,39,39.3,39.6,39.9,40.2,40.5,40.8,41.1,41.4,41.7,42,42.3,42.6,42.9,43.2,43.5,43.8,44.1,44.4,44.7,45,45.3,45.6,45.9,46.2,46.5,46.8,47.1,47.4,47.7,48,48.3,48.6,48.9,49.2,49.5,49.8,50.1,50.4,50.7,51,51.3,51.6,51.9,52.2,52.5,52.8,53.1,53.4,53.7,54,54.3,54.6,54.9,55.2,55.5,55.8,56.1,56.4,56.7,57,57.3,57.6,57.9,58.2,58.5,58.8,59.1,59.4,59.7,60],"v":[1.854,1.854,1.854,1.854,1.55,1.292,1.148,1.059,1.001,0.963,0.937,0.92,0.909,0.902,0.899,0.898,0.899,0.901,0.905,0.909,0.915,0.921,0.928,0.936,0.944,0.952,0.95,0.954,0.959,0.963,0.968,0.972,0.977,0.981,0.985,0.99,0.994,0.999,1.003,1.007,1.011,1.015,1.02,1.024,1.028,1.032,1.036,1.04,1.044,1.048,1.052,1.056,1.059,1.063,1.067,1.071,1.074,1.077,1.079,1.08,1.081,1.08,1.079,1.077,1.076,1.075,1.074,1.074,1.074,1.074,1.074,1.074,1.075,1.075,1.077,1.077,1.077,1.074,1.074,1.073,1.073,1.072,0.202,0.052,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,60.62,39.69,27.78,20.33,15.36,11.88,9.42,7.66,6.38,5.45,4.78,4.3,3.98,3.78,3.67,3.66,3.71,3.83,4,4.22,4.5,4.82,4.29,4.28,4.27,4.27,4.26,4.25,4.25,4.24,4.23,4.23,4.22,4.21,4.21,4.2,4.19,4.19,4.18,4.17,4.17,4.16,4.15,4.15,4.14,4.13,4.13,4.12,4.11,4.11,4.1,4.09,4.09,4.08,4.08,4.08,4.08,4.08,4.08,4.08,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.09,4.08,4.08,4.08,4.09,4.09,4.09,4.09,4.09,4.97,5,8.54,11.33,12.6,13.82,14.99,16.18,17.38,18.67,19.54,20.78,21.8,22.76,24.09,24.9,26.23,26.96,27.79,28.71,29.67,30.61,31.36,32.04,18.29,17.79,17.32,16.86,16.4,15.96,15.51,15.06,14.61,14.17,13.72,13.28,12.84,12.4,11.96,11.52,11.08,10.65,10.21,9.78,9.34,8.91,8.48,8.05,7.62,7.2,6.79,6.4,6.05,5.78,5.59,5.45,5.35,5.27,5.2,5.13,5.01,4.86,4.7,4.52,4.34,4.16,3.97,3.77,3.55,3.32,3.07,3.17,3,2.86,2.69,2.58,14.35,74.37,80.19,76.45,75.19,74.04,72.92,71.82,70.76,69.69,68.63,67.56,66.57,65.64,64.71,63.7,62.66,61.86,61.08,60.25,59.4,58.54,57.77,57.15,69.24,69.98,70.43,70.86,71.29,71.71,72.13,72.52,72.96,73.38,73.8,74.21,74.63,75.04,75.45,75.86,76.27,76.67,77.08],"vr":0.01,"jump":13.3,"t_rev":25.2,"decel":1.19,"line_min":-10.1,"line_max":85},"vessel:ideal":{"t":[0,0.04,0.08,0.11,0.15,0.19,0.23,0.27,0.3,0.34,0.38,0.42,0.46,0.5,0.53,0.57,0.61,0.65,0.69,0.72,0.76,0.8,0.84,0.88,0.91,0.95,0.99,1.03,1.07,1.1,1.14,1.18,1.22,1.26,1.3,1.33,1.37,1.41,1.45,1.49,1.52,1.56,1.6,1.64,1.68,1.71,1.75,1.79,1.83,1.87,1.9,1.94,1.98,2.02,2.06,2.1,2.13,2.17,2.21,2.25,2.29,2.32,2.36,2.4,2.44,2.48,2.51,2.55,2.59,2.63,2.67,2.7,2.74,2.78,2.82,2.86,2.9,2.93,2.97,3.01,3.05,3.09,3.12,3.16,3.2,3.24,3.28,3.31,3.35,3.39,3.43,3.47,3.5,3.54,3.58,3.62,3.66,3.7,3.73,3.77,3.81,3.85,3.89,3.92,3.96,4],"v":[1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.594,1.258,0.923,0.567,0.118,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,84.95,84.5,83.71,82.54,80.75,79.64,78.91,78.19,77.48,76.79,76.11,75.45,74.79,74.15,73.53,72.91,72.3,71.71,71.12,70.55,69.98,69.43,68.88,68.34,67.81,67.29,66.78,66.28,65.79,65.3,64.82,64.34,63.88,63.42,62.97,62.52,62.09,61.65,61.23,60.81,60.39,59.98,59.58,59.18,58.79,58.4,58.02,57.65,57.27,56.91,56.54,56.19,55.83,55.49,55.14,54.8,54.46,54.13,53.8,53.48,53.16,52.84,52.53,52.22,51.92,51.61,51.32,51.02,50.73,50.44,50.15,49.87,49.59,49.31,49.04,48.77,48.5,48.24,47.98],"vr":0,"jump":0.0,"t_rev":1.22,"decel":7.69,"line_min":5,"line_max":85},"vessel:swing":{"t":[0,0.04,0.08,0.11,0.15,0.19,0.23,0.27,0.3,0.34,0.38,0.42,0.46,0.5,0.53,0.57,0.61,0.65,0.69,0.72,0.76,0.8,0.84,0.88,0.91,0.95,0.99,1.03,1.07,1.1,1.14,1.18,1.22,1.26,1.3,1.33,1.37,1.41,1.45,1.49,1.52,1.56,1.6,1.64,1.68,1.71,1.75,1.79,1.83,1.87,1.9,1.94,1.98,2.02,2.06,2.1,2.13,2.17,2.21,2.25,2.29,2.32,2.36,2.4,2.44,2.48,2.51,2.55,2.59,2.63,2.67,2.7,2.74,2.78,2.82,2.86,2.9,2.93,2.97,3.01,3.05,3.09,3.12,3.16,3.2,3.24,3.28,3.31,3.35,3.39,3.43,3.47,3.5,3.54,3.58,3.62,3.66,3.7,3.73,3.77,3.81,3.85,3.89,3.92,3.96,4],"v":[1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.594,1.258,0.923,0.567,0.118,-0.486,-0.883,-1.182,-1.428,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,84.95,84.5,83.71,82.54,80.75,77.83,75.16,72.66,70.25,75.09,74.45,73.82,73.19,72.58,71.98,71.39,70.81,70.24,69.68,69.13,68.59,68.06,67.54,67.02,66.51,66.02,65.52,65.04,64.57,64.1,63.63,63.18,62.73,62.29,61.85,61.43,61,60.59,60.17,59.77,59.37,58.98,58.59,58.2,57.82,57.45,57.08,56.72,56.36,56,55.65,55.3,54.96,54.62,54.29,53.96,53.63,53.31,52.99,52.68,52.37,52.06,51.76,51.46,51.16,50.87,50.58,50.29,50.01,49.72,49.45,49.17,48.9,48.63,48.36,48.1,47.84,47.58,47.33],"vr":1.616,"jump":4.8,"t_rev":1.22,"decel":11.74,"line_min":2.3,"line_max":85},"vessel:tilting":{"t":[0,0.04,0.08,0.11,0.15,0.19,0.23,0.27,0.3,0.34,0.38,0.42,0.46,0.5,0.53,0.57,0.61,0.65,0.69,0.72,0.76,0.8,0.84,0.88,0.91,0.95,0.99,1.03,1.07,1.1,1.14,1.18,1.22,1.26,1.3,1.33,1.37,1.41,1.45,1.49,1.52,1.56,1.6,1.64,1.68,1.71,1.75,1.79,1.83,1.87,1.9,1.94,1.98,2.02,2.06,2.1,2.13,2.17,2.21,2.25,2.29,2.32,2.36,2.4,2.44,2.48,2.51,2.55,2.59,2.63,2.67,2.7,2.74,2.78,2.82,2.86,2.9,2.93,2.97,3.01,3.05,3.09,3.12,3.16,3.2,3.24,3.28,3.31,3.35,3.39,3.43,3.47,3.5,3.54,3.58,3.62,3.66,3.7,3.73,3.77,3.81,3.85,3.89,3.92,3.96,4],"v":[1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.594,1.258,0.923,0.567,0.118,-0.486,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,84.95,84.5,83.71,82.54,80.75,77.83,78.57,77.86,77.16,76.48,75.81,75.15,74.5,73.86,73.24,72.63,72.03,71.44,70.86,70.29,69.73,69.17,68.63,68.1,67.58,67.06,66.55,66.05,65.56,65.08,64.6,64.13,63.67,63.21,62.76,62.32,61.89,61.46,61.03,60.62,60.21,59.8,59.4,59,58.61,58.23,57.85,57.48,57.11,56.74,56.38,56.03,55.67,55.33,54.99,54.65,54.31,53.98,53.66,53.33,53.02,52.7,52.39,52.08,51.78,51.48,51.18,50.89,50.6,50.31,50.02,49.74,49.47,49.19,48.92,48.65,48.38,48.12,47.86],"vr":0.84,"jump":0.7,"t_rev":1.22,"decel":11.74,"line_min":4.7,"line_max":85},"vessel:nozzle":{"t":[0,0.04,0.08,0.11,0.15,0.19,0.23,0.27,0.3,0.34,0.38,0.42,0.46,0.5,0.53,0.57,0.61,0.65,0.69,0.72,0.76,0.8,0.84,0.88,0.91,0.95,0.99,1.03,1.07,1.1,1.14,1.18,1.22,1.26,1.3,1.33,1.37,1.41,1.45,1.49,1.52,1.56,1.6,1.64,1.68,1.71,1.75,1.79,1.83,1.87,1.9,1.94,1.98,2.02,2.06,2.1,2.13,2.17,2.21,2.25,2.29,2.32,2.36,2.4,2.44,2.48,2.51,2.55,2.59,2.63,2.67,2.7,2.74,2.78,2.82,2.86,2.9,2.93,2.97,3.01,3.05,3.09,3.12,3.16,3.2,3.24,3.28,3.31,3.35,3.39,3.43,3.47,3.5,3.54,3.58,3.62,3.66,3.7,3.73,3.77,3.81,3.85,3.89,3.92,3.96,4],"v":[1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.854,1.594,1.258,0.923,0.567,0.118,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"ps":[85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,85.06,84.95,84.5,83.71,82.54,80.75,79.62,78.89,78.17,77.46,76.77,76.09,75.43,74.78,74.14,73.51,72.89,72.29,71.69,71.11,70.53,69.97,69.41,68.86,68.33,67.8,67.28,66.77,66.27,65.77,65.28,64.8,64.33,63.87,63.41,62.96,62.51,62.07,61.64,61.22,60.79,60.38,59.97,59.57,59.17,58.78,58.39,58.01,57.64,57.26,56.9,56.54,56.18,55.82,55.48,55.13,54.79,54.46,54.12,53.8,53.47,53.15,52.84,52.52,52.21,51.91,51.61,51.31,51.01,50.72,50.43,50.15,49.86,49.58,49.31,49.03,48.76,48.5,48.23,47.97],"vr":0.218,"jump":1.1,"t_rev":1.22,"decel":7.69,"line_min":5,"line_max":85}},"ode":{"t_rev":0.343,"decel":4.85,"header":69.11,"jump_per_mps":9.37}};
+const FF="'IBM Plex Sans', system-ui, sans-serif";
+const AX={grid:{color:'#eef2f5'},ticks:{font:{family:FF,size:11}}};
+const TTL={family:FF,size:12,weight:'600'};
+const LEGF={family:FF,size:11.5};
+const LBL={size:10,family:FF};
+const CV={swing:[[0.5,0.15],[1,0.25],[2,0.45],[5,0.9],[10,1.5],[20,2.4]],tilting:[[0.5,0.07],[1,0.12],[2,0.22],[5,0.45],[10,0.75],[20,1.2]],nozzle:[[0.5,0.01],[1,0.02],[2,0.04],[5,0.08],[10,0.14],[20,0.25]]};
+const COL={swing:'#c2410c',tilting:'#7c3aed',nozzle:'#0f766e',ideal:'#64748b'};
+const NAME={swing:'Swing',tilting:'Tilting disc',nozzle:'Nozzle',ideal:'Ideal'};
+const interp=(c,x)=>{if(x<=c[0][0])return c[0][1];for(let i=1;i<c.length;i++)if(x<=c[i][0])return c[i-1][1]+(c[i][1]-c[i-1][1])*(x-c[i-1][0])/(c[i][0]-c[i-1][0]);return c[c.length-1][1];};
+const JPM=D.ode.jump_per_mps;
+/* ---------- chart 1: dynamic characteristics ---------- */
+const band=(lo,hi,txt,col)=>({type:'box',xMin:lo,xMax:hi,backgroundColor:col,borderWidth:0,label:{display:true,content:txt,position:{x:'center',y:'start'},font:LBL,color:'#334155'}});
+const dyn=new Chart(document.getElementById('dynChart'),{type:'line',
+  data:{datasets:Object.keys(CV).map(k=>({label:NAME[k],data:CV[k].map(p=>({x:p[0],y:p[1]})),borderColor:COL[k],backgroundColor:COL[k],borderWidth:2,pointRadius:3,tension:0}))},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,
+    scales:{x:{type:'logarithmic',min:0.5,max:20,...AX,title:{display:true,text:'Deceleration at reversal, m/s²',font:TTL},ticks:{...AX.ticks,callback:v=>[0.5,1,2,5,10,20].includes(+v)?v:''}},
+            y:{type:'logarithmic',min:0.01,max:3,...AX,title:{display:true,text:'Reverse velocity at closure V_R, m/s',font:TTL},ticks:{...AX.ticks,callback:v=>[0.01,0.02,0.05,0.1,0.2,0.5,1,2].includes(+v)?v:''}}},
+    plugins:{legend:{labels:{font:LEGF}},annotation:{annotations:{
+      b1:band(1.1,1.3,'power failure','rgba(100,116,139,0.10)'),
+      b2:band(4.9,6.5,'one pump of three','rgba(194,65,12,0.10)'),
+      b3:band(7.7,11.7,'with vessel','rgba(15,118,110,0.10)'),
+      cur:{type:'line',xMin:6,xMax:6,borderColor:'#0f172a',borderWidth:1.4,borderDash:[5,4]}}}}}});
+const sDec=document.getElementById('sDec');
+function upd1(){const d=Math.pow(10,+sDec.value);document.getElementById('vDec').textContent=d.toFixed(d<2?2:1)+' m/s²';
+  dyn.options.plugins.annotation.annotations.cur.xMin=d;dyn.options.plugins.annotation.annotations.cur.xMax=d;dyn.update('none');
+  const cell=k=>{const v=interp(CV[k],d);return v.toFixed(2)+' <small>m/s</small> &middot; '+(1000*v/9.81).toFixed(0)+' <small>m</small> &middot; '+(v*JPM).toFixed(1)+' <small>m</small>';};
+  document.getElementById('rSw').innerHTML=cell('swing');document.getElementById('rTd').innerHTML=cell('tilting');document.getElementById('rNz').innerHTML=cell('nozzle');}
+sDec.addEventListener('input',upd1);upd1();
+/* ---------- chart 2: histories ---------- */
+const his=new Chart(document.getElementById('hisChart'),{type:'line',
+  data:{datasets:[{label:'Velocity in the valve bore',data:[],borderColor:'#1d4ed8',borderWidth:2,pointRadius:0,yAxisID:'y'},
+                  {label:'Header pressure head',data:[],borderColor:'#c2410c',borderWidth:1.8,pointRadius:0,yAxisID:'y2'}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,
+    scales:{x:{type:'linear',...AX,title:{display:true,text:'Time, s',font:TTL}},
+            y:{...AX,position:'left',title:{display:true,text:'Velocity, m/s',font:TTL}},
+            y2:{...AX,position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'Pressure head, m',font:TTL}}},
+    plugins:{legend:{labels:{font:LEGF}},annotation:{annotations:{z:{type:'line',yMin:0,yMax:0,yScaleID:'y',borderColor:'#94a3b8',borderWidth:1}}}}}});
+const sEv=document.getElementById('sEv'), sVa=document.getElementById('sVa');
+function upd2(){const c=D.cases[sEv.value+':'+sVa.value];
+  his.data.datasets[0].data=c.t.map((t,k)=>({x:t,y:c.v[k]}));his.data.datasets[1].data=c.t.map((t,k)=>({x:t,y:c.ps[k]}));
+  his.options.scales.x.min=sEv.value==='all'?0:0.5;his.options.scales.x.max=sEv.value==='all'?40:2.5;his.update('none');
+  document.getElementById('rRev').innerHTML=(c.t_rev-1).toFixed(2)+' <small>s after the trip</small>';
+  document.getElementById('rVr').innerHTML=sVa.value==='ideal'?'0 <small>(ideal)</small>':c.vr.toFixed(2)+' <small>m/s</small>';
+  document.getElementById('rSp').innerHTML=(1000*c.vr/9.81).toFixed(0)+' <small>m</small>';
+  document.getElementById('rLm').innerHTML=(c.line_min<0?'−':'+')+Math.abs(c.line_min).toFixed(1)+' <small>m</small>';}
+[sEv,sVa].forEach(s=>s.addEventListener('input',upd2));upd2();
+window.addEventListener('load',function(){try{[dyn,his].forEach(c=>c.resize());}catch(e){}});
+
+</script>
 
 <!-- WhatsApp Button -->
 <a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
@@ -317,41 +500,7 @@ function mcSubmit(e) {
 </a>
 
 <!-- End WhatsApp Button -->
-<style>
-/* === Unified FAB Buttons === */
-.fab-glass, .fab-consult {
-  position:fixed; bottom:2rem; z-index:9999;
-  display:flex; align-items:center; gap:.6rem;
-  background:var(--sheet-2);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  color:var(--text-primary); padding:.85rem 1.6rem;
-  border-radius:3px; font-weight:600;
-  font-size:.9rem; cursor:pointer;
-  border:1px solid rgba(255,255,255,0.3);
-  box-shadow:0 8px 32px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.4);
-  text-decoration:none;
-  
-  transition:transform .2s, box-shadow .2s;
-}
-.fab-glass:hover, .fab-consult:hover {
-  transform:translateY(-5px);
-  box-shadow:0 12px 40px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.4);
-}
-.fab-wa { left:2rem; }
-.fab-consult { right:2rem; }
-@media(max-width:600px){
-  .fab-glass-text, .fab-text { display:none; }
-  .fab-glass, .fab-consult {
-    width:52px; height:52px;
-    padding:0; border-radius:50%;
-    justify-content:center;
-  }
-}
-</style>
-<style>
-#mc-email:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
-</style>
+
 <script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>

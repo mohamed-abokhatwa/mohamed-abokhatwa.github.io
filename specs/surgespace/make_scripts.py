@@ -560,38 +560,56 @@ table(n.filter((x) => !['SUMP', 'TANK'].includes(x.id)).map((x) => ({ node: x.id
   max_m: x.max_pressure_m, min_m: x.min_pressure_m, high_alarm_m: +(x.max_pressure_m * 1.05).toFixed(1), low_alarm_m: +Math.min(x.steady_pressure_m, x.min_pressure_m + 2).toFixed(1) })));
 """
 
-S['air-plan'] = """// SurgeSpace's rising main without protection: plan the air valves by AWWA M51 practice, then test with a surge run.
+S['air-plan'] = """// SurgeSpace's built-in rising main without protection: 5 km DN600, 500 L/s, a high point at 2.6 km, pumps trip.
 await ss.load_example({ id: 'rising-bare' });
 const rows = [];
+const avs = () => ss.get_model().then((m) => m.nodes.filter((n) => (n.devices ?? []).includes('airValve')).map((n) => n.id));
 const go = async (label) => { const r = await ss.run_analysis({});
   rows.push({ case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, cavity_l: r.vapour_cavity === 'none' ? 0 : r.vapour_cavity.litres,
-    air_valves: r.air_valves.length, air_in_litres: +r.air_valves.reduce((t, a) => t + a.max_air_litres, 0).toFixed(1) }); };
-await go('As built, no air valves');
-const plan = await ss.plan_air_valves({ apply: true });                 // free plan: placement and sizing
+    air_valves: r.air_valves.length, air_in_litres: +r.air_valves.reduce((t, a) => t + a.max_air_litres, 0).toFixed(0) }); };
+await go('As built: one valve at the high point, DN100 in, DN25 out');
+await ss.remove_device({ node: 'HP2600', device: 'airValve' });
+await go('No air valves');
+const plan = await ss.plan_air_valves({ apply: true });                 // AWWA M51 placement and sizing (free plan)
 table(plan.valves);
-await go('With the planned air valves (double)');
-// Make every air valve a three-stage (anti-slam) valve and run again.
-const avs = (await ss.get_model()).nodes.filter((n) => (n.devices ?? []).includes('airValve')).map((n) => n.id);
-for (const id of avs) await ss.set_device({ node: id, device: 'airValve', values: { type: 'threeStage' } });
-await go('The same valves, three-stage anti-slam');
-// SurgeSpace's protected version of the same main: a 30 m³ vessel at the pump and the one air valve.
-await ss.load_example({ id: 'rising' });
-await go('Vessel 30 m³ at the pump, one air valve');
+await go('M51 plan, double air valves');
+for (const id of await avs()) await ss.set_device({ node: id, device: 'airValve', values: { type: 'threeStage' } });
+await go('M51 plan, three-stage anti-slam');
+for (const id of await avs()) await ss.set_device({ node: id, device: 'airValve', values: { type: 'double', outflow_mm: 25 } });
+await go('M51 plan, every valve releasing through DN25');
+for (const id of await avs()) if (id !== 'HP2600') await ss.remove_device({ node: id, device: 'airValve' });
+await go('High point only, DN150 in, DN25 out');
+await ss.load_example({ id: 'rising' });                                // the same main with a 30 m3 vessel at the pump
+await go('Vessel 30 m³ at the pump, the high-point valve');
 table(rows);
 """
 
-S['check-valve'] = REF + """
-await ss.set_operations({ operations: TRIP });
+S['check-valve'] = """// Three pumps of 233.3 L/s in parallel, each with a DN400 discharge and a check valve, on the 12 km DN800 reference main.
+await ss.new_model({ name: 'Three-pump station, check valve slam' });
+await ss.add_node({ id: 'SUMP', kind: 'reservoir', x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.add_node({ id: 'PS', kind: 'junction', x: -40, y: 0, elevation_m: 0 });
+// A 30 m header pipe is split off the main so the time step can follow a reversal that comes 0.3 s after a trip.
+await ss.build_line({ points: [{ id: 'M0', chainage_m: 0, elevation_m: 0 }, { id: 'H30', chainage_m: 30, elevation_m: 0 }, { id: 'END', chainage_m: 12000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 44.8, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: 'SUMP', discharge: 'PS', count: 3, duty_flow_lps: 233.3, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: 'lineValve', from: 'PS', to: 'M0', diameter_mm: 800 });
+await ss.set_properties({ type: 'valve', ids: [dv.id], values: { k_open: 0.2 } });
+// A 0.1 s stroke on the open station valve moves nothing but makes SurgeSpace take 5 ms steps.
+const fine = { kind: 'valve_open', targets: [dv.id], start_s: 0.5, duration_s: 0.1 };
 const rows = [];
-const go = async (label) => { const r = await ss.run_analysis({}); const p = r.pumps[0];
-  rows.push({ case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, reverse_flow: p.reverse_flow, lowest_speed_pct: p.lowest_speed_pct }); };
-await go('Ideal non-return valve (shuts as the flow reverses)');
-// No non-return valve: the pump passes reverse flow and runs backwards as a turbine (four-quadrant data).
-await ss.set_properties({ type: 'pump', ids: ps.pumps, values: { check_valve: false, four_quadrant: 'generic' } });
-await go('No non-return valve, four-quadrant pump');
+const go = async (label, tripped, T) => {
+  await ss.set_run_settings({ duration_s: T, min_pressure_m: 3, max_pressure_m: 136 });
+  await ss.set_operations({ operations: [{ kind: 'pump_trip', targets: tripped, start_s: 1 }, fine] });
+  const r = await ss.run_analysis({});
+  rows.push({ event: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, slams: r.slams.length, time_step_s: r.run.time_step_s });
+};
+await go('One pump trips, two run on', [ps.pumps[0]], 30);
+await go('Power failure, no protection', ps.pumps, 150);
+await ss.add_device({ node: 'M0', device: 'vessel', values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
+await go('Power failure with the vessel', ps.pumps, 60);
 table(rows);
-// For a real valve's slam: select the pump -> Properties -> non-return valve -> 'dynamic', and enter the
-// manufacturer's reverse velocity against deceleration curve. The run then reports every slam in Design checks.
+// Now select PU-1 -> Properties -> non-return valve -> dynamic, paste a curve (deceleration m/s2, reverse velocity m/s),
+// for example the swing valve of the article: 0.5 0.15, 1 0.25, 2 0.45, 5 0.9, 10 1.5, 20 2.4 - and run again.
 """
 
 S['risk'] = REF + """
@@ -604,6 +622,42 @@ await ss.set_operations({ operations: TRIP });
 rows.push(await run('Real pump trip, no protection'));
 await ss.set_operations({ operations: INSTANT });
 """ + VESSEL + """rows.push(await run('Station stop with the series vessel'));
+table(rows);
+"""
+
+S['prv-zone'] = """// A PRV feeding a low-pressure zone: reservoir 150 m, 5 km DN600 main, PRV set at 50 m, 2 km DN500 zone (class 100 m),
+// zone valve into a 43 m reservoir. The zone valve closes and the PRV keeps controlling (SurgeSpace's default: 3 s response).
+await ss.new_model({ name: 'PRV zone' });
+await ss.add_node({ id: 'R1', kind: 'reservoir', x: 0, y: 0, elevation_m: 0, water_level_m: 150 });
+await ss.add_node({ id: 'U', kind: 'junction', x: 5000, y: 0, elevation_m: 0 });
+await ss.add_node({ id: 'D', kind: 'junction', x: 5010, y: 0, elevation_m: 0 });
+await ss.add_node({ id: 'Z', kind: 'junction', x: 7010, y: 0, elevation_m: 0 });
+await ss.add_node({ id: 'Z2', kind: 'junction', x: 7020, y: 0, elevation_m: 0 });
+await ss.add_node({ id: 'R2', kind: 'reservoir', x: 7040, y: 0, elevation_m: 0, water_level_m: 43 });
+await ss.add_pipe({ id: 'MAIN', from: 'R1', to: 'U', diameter_mm: 600, length_m: 5000, wavespeed_mps: 1100, roughness: 0.1, pressure_class_m: 250 });
+await ss.add_pipe({ id: 'ZONE', from: 'D', to: 'Z', diameter_mm: 500, length_m: 2000, wavespeed_mps: 1100, roughness: 0.1, pressure_class_m: 100 });
+await ss.add_pipe({ id: 'TAIL', from: 'Z2', to: 'R2', diameter_mm: 500, length_m: 20, wavespeed_mps: 1100, roughness: 0.1, pressure_class_m: 100 });
+const prv = await ss.add_link({ kind: 'prv', from: 'U', to: 'D', diameter_mm: 500 });
+await ss.set_properties({ type: 'valve', ids: [prv.id], values: { set_point: 50 } });
+const zv = await ss.add_link({ kind: 'lineValve', from: 'Z', to: 'Z2', diameter_mm: 500 });
+await ss.set_properties({ type: 'valve', ids: [zv.id], values: { k_open: 0.2, characteristic: 'area' } });
+await ss.set_run_settings({ duration_s: 150, min_pressure_m: 0, max_pressure_m: 100 });
+const rows = [];
+const go = async (label, closure_s) => {
+  await ss.set_operations({ operations: [{ kind: 'valve_close', targets: [zv.id], start_s: 1, duration_s: closure_s }] });
+  await ss.run_analysis({});
+  const n = await ss.get_results({ what: 'nodes', ids: ['U', 'D', 'Z'] });
+  const h = Object.fromEntries(n.map((x) => [x.id, x.max_pressure_m]));
+  rows.push({ case: label, main_max_m: h.U, zone_max_m: Math.max(h.D, h.Z) });
+};
+await go('Zone valve closes in 5 s', 5);
+await go('Zone valve closes in 60 s', 60);
+// A relief valve where the flow stops, set above the PRV set point and below the zone class
+for (const dn of [100, 150]) {
+  await ss.add_device({ node: 'Z', device: 'relief', values: { set_head_m: 70, diameter_mm: dn } });
+  await go(`60 s, relief valve DN${dn} at the zone valve, 70 m`, 60);
+  await ss.remove_device({ node: 'Z', device: 'relief' });
+}
 table(rows);
 """
 

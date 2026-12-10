@@ -396,17 +396,18 @@ BOXES.update({
 
 # ---------------- April posts ----------------
 'control-valve-transients-hammer': dict(
-    script='control-valve',
-    lead=('The script opens SurgeSpace&rsquo;s built-in gravity main (a reservoir feeding 1.24 km of DN600 through a line valve) and closes the valve in 10 s and in 30 s with four valve characteristics.'),
+    script='prv-zone',
+    lead=('The script builds the PRV zone of section 3 (5 km of DN600 from a 150 m reservoir, a PRV set at 50 m, 2 km of DN500 to the zone valve), '
+          'closes the zone valve in 5 s and in 60 s, then adds a relief valve at the zone valve.'),
     steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
-           'SurgeSpace models the control valves themselves too: add a <strong>prv</strong>, <strong>psv</strong> or <strong>fcv</strong> link with its set point; for a closing transient, use a line valve with the valve&rsquo;s characteristic, the TCV approach of section 2.',
-           'Tutorial 2 of the SurgeSpace manual walks through the same model.'],
-    cols=[('characteristic', 'Characteristic', 0), ('closure_s', 'Closure (s)', 0), MAX, MIN],
-    note=('At 10 s every characteristic separates the column on this fast gravity main, with peaks of 340&ndash;450 m. At 30 s the gate valve gives 90.5 m and the butterfly 144.1 m: '
-          'the same stroke time, a 54 m difference, from the characteristic alone.'),
-    hammer='A TCV with a closure curve for the valve type, or a <em>Valve (with Linear Area Change)</em>.',
-    calcs=[('michaud-slow-closure-surge', 'Michaud slow closure'), ('pipeline-critical-time', 'Critical time 2L/a')],
-    docs=[DOC_ELEM, TUT2],
+           'A new PRV keeps controlling during the transient with a 3 s response. Select it and set <strong>During the transient</strong> to <em>Locked at its steady opening</em>, or change the response time, and run again.',
+           'For the FCV case of section 2, open the reference main, add an <strong>fcv</strong> link at the reservoir inlet with a 600 L/s set point and the 20 m&sup3; vessel at the pump, and trip the pumps.'],
+    cols=[CASE, ('main_max_m', 'Main, highest (m)', 1), ('zone_max_m', 'Zone, highest (m)', 1)],
+    note=('The 60 s closure is barely better than the 5 s one: behind the PRV&rsquo;s throttle the zone valve only cuts the flow in the last 2 s of its stroke. '
+          'The relief valve at the point where the flow stops keeps the zone inside its 100 m class.'),
+    hammer='A TCV with a discharge coefficient curve against time, or a PRV with its transient setting; a surge relief valve at the zone valve.',
+    calcs=[('michaud-slow-closure-surge', 'Michaud slow closure'), ('pipeline-critical-time', 'Critical time 2L/a'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_ELEM],
 ),
 
 'boundary-conditions-reservoir-tank': dict(
@@ -434,29 +435,32 @@ BOXES.update({
 ),
 
 'air-admission-networks': dict(
-    script='air-valve-slam',
-    lead=('The script builds the reference main on an undulating profile with high points at 2.5 km and 7.2 km, stops the station at once, and runs it with no air valves, double air valves and three-stage anti-slam valves at the high points.'),
-    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
-           'Select an air valve: inflow and outflow orifices, the small pressurised orifice and the type. <strong>Graphs</strong> on the valve show the air volume against time.',
-           'The <strong>Checks</strong> tab lists each air valve slam.'],
-    cols=[CASE, MAX, MIN, ('air_valve_slams', 'Air valve slams', 0), ('worst_slam_m', 'Worst slam (m)', 1), ('air_in_litres', 'Air drawn in (L)', 0)],
-    note=('The air valves admit about 10 m&sup3; of air and the pockets close ten times, each with a slam of about 50 m. The peak along the line hardly changes. '
-          'Admitted air protects the high point against vacuum; it does not protect the main.'),
-    hammer='<em>Air Valve</em> nodes (double acting or triple acting) and the air volume graph of each.',
+    script='air-plan',
+    lead=('The script opens SurgeSpace&rsquo;s built-in rising main without protection, has SurgeSpace draw the AWWA M51 air valve plan, '
+          'and runs the pump trip with each arrangement of this article, then with the vessel.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it. Built-in examples run on the free plan at any size.',
+           'The first table is the plan: where, why and what size. The second is the surge test.',
+           'Select any air valve to change its type or orifices, and use the valve&rsquo;s graph to see the air it holds during the trip.'],
+    cols=[CASE, MAX, MIN, CAV, ('air_valves', 'Air valves', 0), ('air_in_litres', 'Air admitted (L)', 0)],
+    note=('These are the default-model values of the table above; the article quotes collapse-governed peaks as ranges over two more model variants. '
+          'The ranking does not change: one high-point valve that releases slowly beats eight valves that release fast, and only the vessel keeps the line out of vapour.'),
+    hammer='Air valve nodes with their orifices and the triple-acting option; compare runs with and without the valves and plot the air volume at each.',
     calcs=[('air-valve-sizing', 'Air valve sizing')],
     docs=[DOC_ELEM],
 ),
 
 'check-valve-hammer': dict(
     script='check-valve',
-    lead=REF_LEAD + ' It trips the pump with an ideal non-return valve and with none, so the pump runs backwards.',
+    lead=('The script builds the station of this article: three pumps of 233.3 L/s in parallel on the 12 km DN800 reference main, with a 30 m header pipe and 5 ms steps. '
+          'It runs the three events of section 3 with ideal check valves; the dynamic characteristic is then entered by hand.'),
     steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
-           'For a real valve&rsquo;s slam, select the pump, open <strong>Properties</strong> and set the non-return valve to <em>dynamic</em>, with the manufacturer&rsquo;s curve of reverse velocity against deceleration. The run then reports every slam in the checks.',
-           'The <em>delay</em> and <em>velocity</em> modes cover valves without a published curve.'],
-    cols=[CASE, MAX, MIN, ('reverse_flow', 'Reverse flow', 0), ('lowest_speed_pct', 'Lowest speed (%)', 0)],
-    note=('Without a non-return valve the pump turns backwards at 61 % of its speed: the duty the valve exists to stop. '
-          'An ideal valve never slams; what the procurement specification must fix is how close to ideal the real valve is.'),
-    hammer='A <em>Check Valve</em> on the pump with its closure model, or the pump&rsquo;s own check valve and the four-quadrant characteristic.',
+           'Select pump PU-1, open <strong>Properties</strong>, set the non-return valve to <em>dynamic</em> and paste the swing curve given at the end of the script. Do the same for PU-2 and PU-3.',
+           'Run each event again. The <strong>Checks</strong> tab lists every slam with its time and the reverse velocity stopped; the pump graphs show the flow reversing.'],
+    cols=[('event', 'Event', 0), MAX, MIN, ('slams', 'Slams', 0), ('time_step_s', 'Time step (s)', 4)],
+    note=('With ideal valves there is no slam. With the swing curve SurgeSpace reports V<sub>R</sub> = 1.03 m/s for one pump of three, 0.15 m/s for the power failure '
+          'and 1.62 m/s with the vessel, as in the charts above; with the vessel the line minimum falls from +5.0 m to +2.3 m.'),
+    hammer='Each pump&rsquo;s check valve with its closing time; convert the curve to a delay of V<sub>R</sub>/(dV/dt) at the design deceleration where only a delay can be entered.',
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge')],
     docs=[DOC_ELEM],
 ),
 

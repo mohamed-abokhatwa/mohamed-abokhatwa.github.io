@@ -36,7 +36,7 @@
   <title>Surge Vessel Sizing for Pumping Stations: A Worked DN800 Example | Mohamed Abokhatwa</title>
   <meta name="description" content="How to size a surge vessel at a pumping station, worked on a 12 km DN800 main: gas law in absolute pressure, a first estimate, transient checks with column separation, and the Bentley HAMMER set-up. Result: 20 m³ with 3.5 m³ of air.">
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -398,6 +398,79 @@
 </ol>
 
 <hr class="article-divider">
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-surge-vessel">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-surge-vessel">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 1 pipe &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the reference main of this series (12 km of DN800 ductile iron, 700 L/s, HGL 85.0 m at the pump and 44.8 m at delivery, 136 m allowable) with a station outlet valve, so the load case of the articles, a station that stops at once and passes nothing, can be run beside a real pump trip. It then fits the 20 m&sup3; vessel on a DN400 connection with K 2 out and 10 in, and runs four gas volumes.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Select the vessel and open <strong>Graphs</strong> for its gas volume against time: the largest value is the shell you need, plus a reserve of water.</span></div>
+    <div class="ss-step"><span>With the 14-day evaluation or a licence, <strong>Analysis &rarr; Size protection (vessel, air valves)&hellip;</strong> searches for the smallest vessel that meets the limits; the last line of the script does the same from the console.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Reference main of the abokhatwa.com surge series: 12 km of DN800 ductile iron, 700 L/s, one pump.
+await ss.new_model({ name: &#x27;Reference main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.add_node({ id: &#x27;PS&#x27;, kind: &#x27;junction&#x27;, x: -40, y: 0, elevation_m: 0 });
+await ss.build_line({ points: [{ id: &#x27;M0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;END&#x27;, chainage_m: 12000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 44.8, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1,
+  duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });   // station outlet valve
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [dv.id], values: { k_open: 0.2 } });
+await ss.set_run_settings({ duration_s: 150, min_pressure_m: 3, max_pressure_m: 136 });
+// Two load cases. INSTANT: the station stops at once and nothing passes it (the series&#x27; design case).
+// TRIP: a real power failure; the pump runs down on its inertia and the flooded sump can feed the line through it.
+const INSTANT = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }, { kind: &#x27;valve_close&#x27;, targets: [dv.id], start_s: 1, duration_s: 0.5 }];
+const TRIP = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }];
+await ss.set_operations({ operations: INSTANT });
+// Chainage of each pipe&#x27;s start, walking out from the first node of the line (M0).
+const chain = async () =&gt; { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
+  while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined &amp;&amp; d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
+  return Object.fromEntries(m.pipes.map((p) =&gt; [p.id, d[p.from] ?? 0])); };
+const run = async (label) =&gt; {
+  const r = await ss.run_analysis({}); const off = await chain();
+  return { case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value,
+    at_km: +(((off[r.lowest_pressure_m.pipe] ?? 0) + r.lowest_pressure_m.chainage_m) / 1000).toFixed(2), cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres };
+};
+const rows = [];
+
+rows.push({ ...(await run(&#x27;No protection&#x27;)), gas_max_m3: &#x27;-&#x27;, emptied: &#x27;-&#x27; });
+await ss.add_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
+for (const gas of [2.0, 3.0, 3.5, 5.0]) {
+  await ss.set_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { gas_volume_m3: gas } });
+  const r = await run(`20 m³ vessel, ${gas.toFixed(1)} m³ gas`);
+  const v = (await ss.get_results({ what: &#x27;summary&#x27; })).vessels[0];
+  rows.push({ ...r, gas_max_m3: v.gas_max_m3, emptied: v.emptied });
+}
+table(rows);
+// With the 14-day evaluation or a licence, let SurgeSpace find the smallest vessel itself:
+// log(await ss.size_air_vessel({ node: &#x27;M0&#x27; }));</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Gas at most (m&sup3;)</th><th class="n">Emptied</th></tr></thead>
+    <tbody>
+    <tr><td>No protection</td><td class="n">153.9</td><td class="n">&minus;10.1</td><td class="n">&ndash;</td><td class="n">&ndash;</td></tr>
+    <tr><td>20 m³ vessel, 2.0 m³ gas</td><td class="n">124.5</td><td class="n">&minus;2.0</td><td class="n">12.76</td><td class="n">no</td></tr>
+    <tr><td>20 m³ vessel, 3.0 m³ gas</td><td class="n">122.0</td><td class="n">3.2</td><td class="n">15.19</td><td class="n">no</td></tr>
+    <tr><td>20 m³ vessel, 3.5 m³ gas</td><td class="n">116.9</td><td class="n">4.9</td><td class="n">16.38</td><td class="n">no</td></tr>
+    <tr><td>20 m³ vessel, 5.0 m³ gas</td><td class="n">99.4</td><td class="n">7.6</td><td class="n">19.58</td><td class="n">no</td></tr>
+    </tbody>
+  </table>
+    <p>With 3.5 m&sup3; of gas SurgeSpace gives +4.9 m and 116.9 m, against +4.3 m and 119.2 m in this article. 3.0 m&sup3; still meets +3.0 m (+3.2 m) and 2.0 m&sup3; does not. The gas expands to 16.38 m&sup3;, inside the 20 m&sup3; shell.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>A <em>Hydropneumatic Tank</em> at the pump discharge with its initial gas volume, the polytropic exponent and the inflow and outflow loss coefficients.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="surge-vessel-sizing-calculator.html">Surge vessel sizing &rarr;</a> <a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a>, <a href="https://surgespace.engspace.app/docs/tutorials.html#1-pump-trip-on-a-rising-main-and-its-protection">Tutorial 1: pump trip and its protection</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <h2>10. Final Vessel Specification</h2>
 <div class="sim-box">
   <div class="sim-header"><span class="sim-dot"></span>Surge vessel: final design specification</div>
@@ -646,7 +719,7 @@ function mcSubmit(e) {
 <style>
 #mc-email:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
 </style>
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

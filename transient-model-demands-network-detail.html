@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Demands, Branches and Dead Ends in a Transient Model: What Skeletonisation Must Keep | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -325,6 +325,88 @@
   <li><strong>Bracket the demand model</strong>: run fixed and pressure-dependent demands and report both if the verdict depends on it.</li>
 </ol>
 
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-transient-model-demands-network-detail">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-transient-model-demands-network-detail">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 4 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the reference main of this series (12 km of DN800 ductile iron, 700 L/s, HGL 85.0 m at the pump and 44.8 m at delivery, 136 m allowable) with a station outlet valve, so the load case of the articles, a station that stops at once and passes nothing, can be run beside a real pump trip. With the series vessel, it adds an offtake at 6 km three ways, then replaces it with a closed branch.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>For demands that follow pressure during the surge, switch on pressure-dependent demands in <strong>Analysis &rarr; Run Setup&hellip;</strong>.</span></div>
+    <div class="ss-step"><span>The dead end shows best on the profile of the branch: set the profile route from the tee to DEAD.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Reference main of the abokhatwa.com surge series: 12 km of DN800 ductile iron, 700 L/s, one pump.
+await ss.new_model({ name: &#x27;Reference main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.add_node({ id: &#x27;PS&#x27;, kind: &#x27;junction&#x27;, x: -40, y: 0, elevation_m: 0 });
+await ss.build_line({ points: [{ id: &#x27;M0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;END&#x27;, chainage_m: 12000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 44.8, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1,
+  duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });   // station outlet valve
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [dv.id], values: { k_open: 0.2 } });
+await ss.set_run_settings({ duration_s: 150, min_pressure_m: 3, max_pressure_m: 136 });
+// Two load cases. INSTANT: the station stops at once and nothing passes it (the series&#x27; design case).
+// TRIP: a real power failure; the pump runs down on its inertia and the flooded sump can feed the line through it.
+const INSTANT = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }, { kind: &#x27;valve_close&#x27;, targets: [dv.id], start_s: 1, duration_s: 0.5 }];
+const TRIP = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }];
+await ss.set_operations({ operations: INSTANT });
+await ss.add_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
+// Chainage of each pipe&#x27;s start, walking out from the first node of the line (M0).
+const chain = async () =&gt; { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
+  while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined &amp;&amp; d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
+  return Object.fromEntries(m.pipes.map((p) =&gt; [p.id, d[p.from] ?? 0])); };
+const run = async (label) =&gt; {
+  const r = await ss.run_analysis({}); const off = await chain();
+  return { case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value,
+    at_km: +(((off[r.lowest_pressure_m.pipe] ?? 0) + r.lowest_pressure_m.chainage_m) / 1000).toFixed(2), cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres };
+};
+const rows = [];
+
+rows.push(await run(&#x27;Offtake left out&#x27;));
+// The offtake at 6 km: split the main there and take 150 L/s as a fixed demand.
+const mid = await ss.insert_on_pipe({ pipe: &#x27;P-1&#x27;, kind: &#x27;junction&#x27;, fraction: 0.5 });
+await ss.set_properties({ type: &#x27;node&#x27;, ids: [mid.id], values: { demand_lps: 150 } });
+rows.push(await run(&#x27;Offtake as a fixed demand, 150 L/s&#x27;));
+// The same offtake drawn as a 2 km DN400 branch to a tank.
+await ss.set_properties({ type: &#x27;node&#x27;, ids: [mid.id], values: { demand_lps: 0 } });
+await ss.add_node({ id: &#x27;TANK&#x27;, kind: &#x27;reservoir&#x27;, x: 6000, y: -2000, elevation_m: 0, water_level_m: 52.3 });
+await ss.add_pipe({ id: &#x27;BR&#x27;, from: mid.id, to: &#x27;TANK&#x27;, diameter_mm: 400, length_m: 2000, wavespeed_mps: 1100, roughness: 0.1, pressure_class_m: 136 });
+const br = await run(&#x27;Offtake as a 2 km DN400 branch to a tank&#x27;);
+const q = (await ss.get_results({ what: &#x27;pipes&#x27;, ids: [&#x27;BR&#x27;] }))[0];
+rows.push({ ...br, case: br.case + ` (${Math.round(q.steady_flow_lps ?? q.flow_lps ?? 0)} L/s)` });
+await ss.delete_elements({ refs: [{ type: &#x27;node&#x27;, id: &#x27;TANK&#x27; }] });
+// No offtake, but a closed 1.5 km DN300 branch teed in at 3 km.
+const tee = await ss.insert_on_pipe({ pipe: &#x27;P-1&#x27;, kind: &#x27;junction&#x27;, fraction: 0.5 });
+await ss.add_node({ id: &#x27;DEAD&#x27;, kind: &#x27;junction&#x27;, x: 3000, y: -1500, elevation_m: 0 });
+await ss.add_pipe({ id: &#x27;DE&#x27;, from: tee.id, to: &#x27;DEAD&#x27;, diameter_mm: 300, length_m: 1500, wavespeed_mps: 1100, roughness: 0.1, pressure_class_m: 136 });
+const de = await run(&#x27;Closed 1.5 km DN300 branch at 3 km&#x27;);
+const d = (await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;DEAD&#x27;] }))[0];
+rows.push({ ...de, at_km: de.min_m === d.min_pressure_m ? &#x27;branch end&#x27; : de.at_km, case: de.case + ` (dead end ${d.min_pressure_m} to ${d.max_pressure_m} m)` });
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Lowest at (km)</th></tr></thead>
+    <tbody>
+    <tr><td>Offtake left out</td><td class="n">116.9</td><td class="n">4.9</td><td class="n">0.45</td></tr>
+    <tr><td>Offtake as a fixed demand, 150 L/s</td><td class="n">100.5</td><td class="n">3.4</td><td class="n">0.00</td></tr>
+    <tr><td>Offtake as a 2 km DN400 branch to a tank (162 L/s)</td><td class="n">114.3</td><td class="n">5.3</td><td class="n">1.60</td></tr>
+    <tr><td>Closed 1.5 km DN300 branch at 3 km (dead end -6.7 to 107.5 m)</td><td class="n">116.7</td><td class="n">&minus;6.7</td><td class="n">branch end</td></tr>
+    </tbody>
+  </table>
+    <p>Every way of drawing the offtake changes the answer, as the article found. As a fixed demand it costs 1.5 m of margin (+3.4 m; the article +2.11 m), as a branch to a tank it helps a little. The closed branch is the trap: its dead end falls to &minus;6.7 m in SurgeSpace (vapour in the article) while the main looks healthy.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>Keep branches with storage or closed ends; replace small demands by <em>Pressure Dependent Demand</em> or emitters rather than fixed demands.</span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#2-building-a-model">Building a model</a>, <a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <h2 id="checklist">6 &middot; Checklist</h2>
 <ul class="clean">
   <li><strong>Every large offtake</strong> modelled as a pipe to its tank, or as a pressure-dependent demand.</li>
@@ -525,7 +607,7 @@ window.addEventListener('load',function(){try{[envChart,jChart,barChart].forEach
 
 <!-- End WhatsApp Button -->
 
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

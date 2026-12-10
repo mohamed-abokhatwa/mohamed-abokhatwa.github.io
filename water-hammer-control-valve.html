@@ -36,7 +36,7 @@
   <title>Control Valve Closure Time &amp; Water Hammer | Mohamed Abokhatwa</title>
   <meta name="description" content="How control valve closure time directly drives water hammer pressure surges: engineering analysis, Joukowsky equation, and closure time optimization for…">
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -690,6 +690,68 @@ While the analytical formulas provide invaluable first-pass design estimates, fi
 </div>
 
 <hr class="article-divider">
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-water-hammer-control-valve">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-water-hammer-control-valve">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 2 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the example of section 7: 2 km of DN900 steel, a = 1,000 m/s, 1.5 m/s and 8 bar at a butterfly valve, and closes the valve at a steady stroke rate over 4 to 80 s, then in two stages.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>The valve&rsquo;s <strong>Characteristic</strong> (area, gate, globe, ball, butterfly, needle) sets how flow area follows the stroke. That, more than the stroke time, sets the surge.</span></div>
+    <div class="ss-step"><span>A stroke curve <em>[[t, stroke], &hellip;]</em> in the operation gives any closure, such as the two-stage closure of an actuator with two speeds.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// The article&#x27;s example: 2 km of DN900 steel, a = 1,000 m/s, 1.5 m/s, 8 bar at the valve; 2L/a = 4 s.
+await ss.new_model({ name: &#x27;Valve closure, 2 km DN900&#x27; });
+await ss.add_node({ id: &#x27;R1&#x27;, kind: &#x27;reservoir&#x27;, x: 0, y: 0, elevation_m: 0, water_level_m: 85 });
+await ss.add_node({ id: &#x27;VU&#x27;, kind: &#x27;junction&#x27;, x: 2000, y: 0, elevation_m: 0 });
+await ss.add_node({ id: &#x27;VD&#x27;, kind: &#x27;junction&#x27;, x: 2010, y: 0, elevation_m: 0 });
+await ss.add_node({ id: &#x27;R2&#x27;, kind: &#x27;reservoir&#x27;, x: 2030, y: 0, elevation_m: 0, water_level_m: 81.8 });
+await ss.add_pipe({ id: &#x27;MAIN&#x27;, from: &#x27;R1&#x27;, to: &#x27;VU&#x27;, diameter_mm: 900, length_m: 2000, wavespeed_mps: 1000, roughness: 0.05, pressure_class_m: 163 });
+await ss.add_pipe({ id: &#x27;OUT&#x27;, from: &#x27;VD&#x27;, to: &#x27;R2&#x27;, diameter_mm: 900, length_m: 20, wavespeed_mps: 1000, roughness: 0.05, pressure_class_m: 163 });
+const v = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;VU&#x27;, to: &#x27;VD&#x27;, diameter_mm: 900 });
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [v.id], values: { k_open: 0.2, characteristic: &#x27;butterfly&#x27; } });
+await ss.set_run_settings({ duration_s: 250, min_pressure_m: 0, max_pressure_m: 163 });
+const rows = [];
+const go = async (label, op) =&gt; {
+  await ss.set_operations({ operations: [{ kind: &#x27;valve_close&#x27;, targets: [v.id], start_s: 1, ...op }] });
+  const r = await ss.run_analysis({});
+  const n = (await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;VU&#x27;] }))[0];
+  const p = (await ss.get_results({ what: &#x27;pipes&#x27;, ids: [&#x27;MAIN&#x27;] }))[0];
+  rows.push({ closure: label, velocity_mps: p.velocity_mps, steady_bar: +(n.steady_pressure_m * 0.0979).toFixed(2),
+    max_bar: +(n.max_pressure_m * 0.0979).toFixed(2), line_min_m: r.lowest_pressure_m.value });
+};
+// A butterfly valve closed at a constant stroke rate: it hardly throttles until the last part of its travel.
+for (const tc of [4, 20, 40, 80]) await go(`Butterfly, steady stroke, ${tc} s`, { duration_s: tc });
+// Two-stage closure: 80 % of the stroke in 10 s, then the last 20 % over 70 s.
+await go(&#x27;Butterfly, two-stage, 10 s + 70 s&#x27;, { curve: [[0, 1], [10, 0.2], [80, 0]] });
+await go(&#x27;Butterfly, two-stage, 5 s + 115 s&#x27;, { curve: [[0, 1], [5, 0.2], [120, 0]] });
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Closure</th><th class="n">Steady (bar)</th><th class="n">Highest at the valve (bar)</th><th class="n">Line lowest (m)</th></tr></thead>
+    <tbody>
+    <tr><td>Butterfly, steady stroke, 4 s</td><td class="n">8.02</td><td class="n">30.23</td><td class="n">&minus;10.1</td></tr>
+    <tr><td>Butterfly, steady stroke, 20 s</td><td class="n">8.02</td><td class="n">23.10</td><td class="n">&minus;10.1</td></tr>
+    <tr><td>Butterfly, steady stroke, 40 s</td><td class="n">8.02</td><td class="n">14.01</td><td class="n">50.6</td></tr>
+    <tr><td>Butterfly, steady stroke, 80 s</td><td class="n">8.02</td><td class="n">11.20</td><td class="n">76.6</td></tr>
+    <tr><td>Butterfly, two-stage, 10 s + 70 s</td><td class="n">8.02</td><td class="n">9.25</td><td class="n">81.2</td></tr>
+    <tr><td>Butterfly, two-stage, 5 s + 115 s</td><td class="n">8.02</td><td class="n">9.25</td><td class="n">80.7</td></tr>
+    </tbody>
+  </table>
+    <p>This table corrects the table of section 7 for a real valve. Michaud&rsquo;s formula assumes the velocity falls in step with time; a butterfly valve closed at a steady rate hardly throttles until the last part of its travel. In SurgeSpace a 40 s steady closure still reaches 14.0 bar (the formula gives 9.5), and 20 s separates the column; at 4 s the collapse of the cavity takes the valve to 30.2 bar, above the 23.0 bar of Joukowsky. A two-stage closure, most of the stroke fast and the last 20 % slow, holds 9.25 bar.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>A <em>Valve (with Linear Area Change)</em> or a TCV with a closure curve for the actual valve type; check the effective closure time, not the stroke time.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="michaud-slow-closure-surge-calculator.html">Michaud slow closure &rarr;</a> <a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a> <a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a>, <a href="https://surgespace.engspace.app/docs/tutorials.html#2-valve-closure-on-a-gravity-main">Tutorial 2: valve closure on a gravity main</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <div class="refs">
   <h2>References</h2>
   <ol>
@@ -984,7 +1046,7 @@ function mcSubmit(e) {
 <style>
 #mc-email:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
 </style>
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

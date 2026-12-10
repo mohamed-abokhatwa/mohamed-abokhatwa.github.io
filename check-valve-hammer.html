@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>From Modeling to Procurement: A Guide to Check Valve Analysis in Bentley HAMMER | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -146,6 +146,65 @@
 <div class="article-body">
 <h2>Introduction</h2>
 <p>Check valves are among the most frequently overlooked components in surge analysis, yet they can function as both <strong>protective devices and failure points</strong>. How you model a check valve in Bentley HAMMER directly translates into procurement specifications and installation requirements. The decision made in the model is worth thousands in cost implications.</p>
+
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-check-valve-hammer">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-check-valve-hammer">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 1 pipe &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the reference main of this series (12 km of DN800 ductile iron, 700 L/s, HGL 85.0 m at the pump and 44.8 m at delivery, 136 m allowable) with a station outlet valve, so the load case of the articles, a station that stops at once and passes nothing, can be run beside a real pump trip. It trips the pump with an ideal non-return valve and with none, so the pump runs backwards.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>For a real valve&rsquo;s slam, select the pump, open <strong>Properties</strong> and set the non-return valve to <em>dynamic</em>, with the manufacturer&rsquo;s curve of reverse velocity against deceleration. The run then reports every slam in the checks.</span></div>
+    <div class="ss-step"><span>The <em>delay</em> and <em>velocity</em> modes cover valves without a published curve.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Reference main of the abokhatwa.com surge series: 12 km of DN800 ductile iron, 700 L/s, one pump.
+await ss.new_model({ name: &#x27;Reference main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.add_node({ id: &#x27;PS&#x27;, kind: &#x27;junction&#x27;, x: -40, y: 0, elevation_m: 0 });
+await ss.build_line({ points: [{ id: &#x27;M0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;END&#x27;, chainage_m: 12000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 44.8, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1,
+  duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });   // station outlet valve
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [dv.id], values: { k_open: 0.2 } });
+await ss.set_run_settings({ duration_s: 150, min_pressure_m: 3, max_pressure_m: 136 });
+// Two load cases. INSTANT: the station stops at once and nothing passes it (the series&#x27; design case).
+// TRIP: a real power failure; the pump runs down on its inertia and the flooded sump can feed the line through it.
+const INSTANT = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }, { kind: &#x27;valve_close&#x27;, targets: [dv.id], start_s: 1, duration_s: 0.5 }];
+const TRIP = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }];
+await ss.set_operations({ operations: INSTANT });
+
+await ss.set_operations({ operations: TRIP });
+const rows = [];
+const go = async (label) =&gt; { const r = await ss.run_analysis({}); const p = r.pumps[0];
+  rows.push({ case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, reverse_flow: p.reverse_flow, lowest_speed_pct: p.lowest_speed_pct }); };
+await go(&#x27;Ideal non-return valve (shuts as the flow reverses)&#x27;);
+// No non-return valve: the pump passes reverse flow and runs backwards as a turbine (four-quadrant data).
+await ss.set_properties({ type: &#x27;pump&#x27;, ids: ps.pumps, values: { check_valve: false, four_quadrant: &#x27;generic&#x27; } });
+await go(&#x27;No non-return valve, four-quadrant pump&#x27;);
+table(rows);
+// For a real valve&#x27;s slam: select the pump -&gt; Properties -&gt; non-return valve -&gt; &#x27;dynamic&#x27;, and enter the
+// manufacturer&#x27;s reverse velocity against deceleration curve. The run then reports every slam in Design checks.</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Reverse flow</th><th class="n">Lowest speed (%)</th></tr></thead>
+    <tbody>
+    <tr><td>Ideal non-return valve (shuts as the flow reverses)</td><td class="n">85.0</td><td class="n">&minus;10.1</td><td class="n">no</td><td class="n">0</td></tr>
+    <tr><td>No non-return valve, four-quadrant pump</td><td class="n">85.0</td><td class="n">&minus;10.1</td><td class="n">yes</td><td class="n">&minus;61</td></tr>
+    </tbody>
+  </table>
+    <p>Without a non-return valve the pump turns backwards at 61 % of its speed: the duty the valve exists to stop. An ideal valve never slams; what the procurement specification must fix is how close to ideal the real valve is.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>A <em>Check Valve</em> on the pump with its closure model, or the pump&rsquo;s own check valve and the four-quadrant characteristic.</span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
 
 <hr class="article-divider">
 
@@ -293,7 +352,7 @@ function mcSubmit(e) {
 <style>
 #mc-email:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
 </style>
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

@@ -793,3 +793,40 @@ mjx-container[jax="SVG"] > svg { max-width: none; }
   }
 }
 
+
+/* ─── RUN IT IN SURGESPACE: a title block for the exercise ── */
+.ss-run { border: 1px solid var(--border); border-top: 3px solid var(--water); border-radius: 0 0 var(--radius) var(--radius); background: var(--sheet); margin: 2.6rem 0; }
+.ss-run .ss-bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; padding: 12px 20px 10px; border-bottom: 1px solid var(--border); background: var(--sheet-2); }
+.ss-run .ss-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--water); font-weight: 600; }
+.ss-run .ss-plan { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--text-tertiary); }
+.ss-run .ss-in { padding: 18px 20px 6px; }
+.ss-run .ss-in > p { font-size: 15px; line-height: 1.7; color: var(--text-secondary); margin: 0 0 14px; }
+.ss-run .ss-steps { display: grid; gap: 6px; margin: 0 0 16px; counter-reset: ss; }
+.ss-run .ss-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; font-size: 14.5px; line-height: 1.6; color: var(--text-secondary); }
+.ss-run .ss-step::before { counter-increment: ss; content: counter(ss); font-family: var(--font-mono); font-size: 11px; color: var(--water); border: 1px solid var(--border); border-radius: var(--radius-sm); height: 22px; display: grid; place-items: center; margin-top: 1px; }
+.ss-run .ss-code { border: 1px solid var(--border); border-radius: var(--radius); margin: 0 0 16px; background: var(--sheet-2); }
+.ss-run .ss-code-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 11px; color: var(--text-tertiary); }
+.ss-run .ss-copy { font: 600 11.5px var(--font-body); color: var(--water); background: var(--sheet); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 10px; cursor: pointer; }
+.ss-run .ss-copy:hover, .ss-run .ss-copy:focus-visible { border-color: var(--water); outline: none; }
+.ss-run pre { margin: 0; padding: 12px 14px; max-height: 360px; overflow: auto; font: 12.5px/1.6 var(--font-mono); color: var(--text-primary); background: transparent; white-space: pre; tab-size: 2; }
+.ss-run pre code { font: inherit; background: none; padding: 0; color: inherit; }
+.ss-run .ss-exp { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.ss-run .ss-exp caption { caption-side: top; text-align: left; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-tertiary); padding: 0 0 6px; }
+.ss-run .ss-exp th, .ss-run .ss-exp td { border-bottom: 1px solid var(--rule-2); padding: 7px 10px 7px 0; text-align: left; vertical-align: top; }
+.ss-run .ss-exp th { font-weight: 600; color: var(--text-primary); font-size: 12.5px; }
+.ss-run .ss-exp td { color: var(--text-secondary); }
+.ss-run .ss-exp td.n { text-align: right; white-space: nowrap; color: var(--text-primary); }
+.ss-run .ss-exp th.n { text-align: right; }
+.ss-run .ss-meta { display: grid; gap: 0; margin: 0 -20px; border-top: 1px solid var(--border); }
+.ss-run .ss-meta p { display: grid; grid-template-columns: 112px 1fr; gap: 12px; margin: 0; padding: 10px 20px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); border-bottom: 1px solid var(--rule-2); }
+.ss-run .ss-meta p:last-child { border-bottom: 0; }
+.ss-run .ss-meta p > span:first-child { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-tertiary); padding-top: 3px; }
+.ss-run .ss-meta .calc-link { margin: 0 6px 4px 0; }
+@media (max-width: 640px) {
+  .ss-run .ss-in { padding: 16px 14px 4px; }
+  .ss-run .ss-meta { margin: 0 -14px; }
+  .ss-run .ss-meta p { grid-template-columns: 1fr; gap: 2px; padding: 10px 14px; }
+  .ss-run .ss-bar { padding: 10px 14px; }
+}
+.ss-run .calc-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--air); text-decoration: none; border: 1px solid var(--border); border-radius: 3px; padding: 4px 11px; background: var(--sheet); }
+.ss-run .calc-link:hover { border-color: var(--air); background: var(--bg-2); }

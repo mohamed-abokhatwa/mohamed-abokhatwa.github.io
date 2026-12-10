@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mastering Control Valve Transients in Bentley HAMMER: FCV vs. PRV | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -203,6 +203,54 @@
 <p>Coordinate valve timing with Air Release Valve capacity to admit sufficient air, preventing pipe buckling or cavitation at high points.</p>
 
 <hr class="article-divider">
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-control-valve-transients-hammer">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-control-valve-transients-hammer">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 3 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script opens SurgeSpace&rsquo;s built-in gravity main (a reservoir feeding 1.24 km of DN600 through a line valve) and closes the valve in 10 s and in 30 s with four valve characteristics.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>SurgeSpace models the control valves themselves too: add a <strong>prv</strong>, <strong>psv</strong> or <strong>fcv</strong> link with its set point; for a closing transient, use a line valve with the valve&rsquo;s characteristic, the TCV approach of section 2.</span></div>
+    <div class="ss-step"><span>Tutorial 2 of the SurgeSpace manual walks through the same model.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// SurgeSpace&#x27;s built-in gravity example: a reservoir feeds 1.24 km of DN600 through a line valve to a tank.
+await ss.load_example({ id: &#x27;gravity&#x27; });
+const rows = [];
+for (const law of [&#x27;area&#x27;, &#x27;gate&#x27;, &#x27;butterfly&#x27;, &#x27;globe&#x27;]) for (const tc of [10, 30]) {
+  await ss.set_properties({ type: &#x27;valve&#x27;, ids: [&#x27;LV&#x27;], values: { characteristic: law } });
+  await ss.set_operations({ operations: [{ kind: &#x27;valve_close&#x27;, targets: [&#x27;LV&#x27;], start_s: 1, duration_s: tc }] });
+  const r = await ss.run_analysis({});
+  rows.push({ characteristic: law, closure_s: tc, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value });
+}
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Characteristic</th><th class="n">Closure (s)</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th></tr></thead>
+    <tbody>
+    <tr><td>area</td><td class="n">10</td><td class="n">451.1</td><td class="n">&minus;10.1</td></tr>
+    <tr><td>area</td><td class="n">30</td><td class="n">121.4</td><td class="n">4.0</td></tr>
+    <tr><td>gate</td><td class="n">10</td><td class="n">404.6</td><td class="n">&minus;10.1</td></tr>
+    <tr><td>gate</td><td class="n">30</td><td class="n">90.5</td><td class="n">4.0</td></tr>
+    <tr><td>butterfly</td><td class="n">10</td><td class="n">342.2</td><td class="n">&minus;10.1</td></tr>
+    <tr><td>butterfly</td><td class="n">30</td><td class="n">144.1</td><td class="n">4.0</td></tr>
+    <tr><td>globe</td><td class="n">10</td><td class="n">452.2</td><td class="n">&minus;10.1</td></tr>
+    <tr><td>globe</td><td class="n">30</td><td class="n">106.1</td><td class="n">4.0</td></tr>
+    </tbody>
+  </table>
+    <p>At 10 s every characteristic separates the column on this fast gravity main, with peaks of 340&ndash;450 m. At 30 s the gate valve gives 90.5 m and the butterfly 144.1 m: the same stroke time, a 54 m difference, from the characteristic alone.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>A TCV with a closure curve for the valve type, or a <em>Valve (with Linear Area Change)</em>.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="michaud-slow-closure-surge-calculator.html">Michaud slow closure &rarr;</a> <a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a>, <a href="https://surgespace.engspace.app/docs/tutorials.html#2-valve-closure-on-a-gravity-main">Tutorial 2: valve closure on a gravity main</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <div class="refs">
   <h2>References</h2>
   <ol>
@@ -324,7 +372,7 @@ function mcSubmit(e) {
 <style>
 #mc-email:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
 </style>
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

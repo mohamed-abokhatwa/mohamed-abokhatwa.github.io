@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Beyond Static Design: Integrating Transient Analysis with SCADA for Smart Pipelines | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -196,6 +196,47 @@
 </table>
 
 <hr class="article-divider">
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-transient-analysis-scada">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-transient-analysis-scada">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 5 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script opens SurgeSpace&rsquo;s built-in rising main, runs the pump trip and turns the envelope at each node into a first alarm list for the SCADA: a high alarm just above the surge peak, a low alarm near the surge minimum.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span><strong>Analysis &rarr; Live data and field data&hellip;</strong> connects SurgeSpace to the SCADA through MQTT, OPC UA or Modbus, and shows the live pressures on the model.</span></div>
+    <div class="ss-step"><span>A historian CSV of a real trip can be loaded in the same panel to calibrate the model.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// SurgeSpace&#x27;s built-in rising main (with its vessel and air valve): the numbers a SCADA alarm list is built from.
+await ss.load_example({ id: &#x27;rising&#x27; });
+const r = await ss.run_analysis({});
+log(&#x27;Highest&#x27;, r.highest_pressure_m.value, &#x27;m; lowest&#x27;, r.lowest_pressure_m.value, &#x27;m; vessel gas&#x27;,
+  r.vessels.map((v) =&gt; v.gas_min_m3 + &#x27;–&#x27; + v.gas_max_m3 + &#x27; m³&#x27;).join(&#x27;, &#x27;));
+const n = await ss.get_results({ what: &#x27;nodes&#x27; });
+table(n.filter((x) =&gt; ![&#x27;SUMP&#x27;, &#x27;TANK&#x27;].includes(x.id)).map((x) =&gt; ({ node: x.id, steady_m: x.steady_pressure_m,
+  max_m: x.max_pressure_m, min_m: x.min_pressure_m, high_alarm_m: +(x.max_pressure_m * 1.05).toFixed(1), low_alarm_m: +Math.min(x.steady_pressure_m, x.min_pressure_m + 2).toFixed(1) })));</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Node</th><th class="n">Steady (m)</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">High alarm (m)</th><th class="n">Low alarm (m)</th></tr></thead>
+    <tbody>
+    <tr><td>PS-S</td><td class="n">5.0</td><td class="n">13.3</td><td class="n">5.0</td><td class="n">14.0</td><td class="n">5.0</td></tr>
+    <tr><td>PS-D</td><td class="n">75.5</td><td class="n">75.5</td><td class="n">32.0</td><td class="n">79.3</td><td class="n">34.0</td></tr>
+    <tr><td>CH1200</td><td class="n">45.3</td><td class="n">45.3</td><td class="n">14.4</td><td class="n">47.6</td><td class="n">16.4</td></tr>
+    <tr><td>HP2600</td><td class="n">14.3</td><td class="n">14.3</td><td class="n">&minus;0.4</td><td class="n">15.0</td><td class="n">1.6</td></tr>
+    <tr><td>CH3800</td><td class="n">17.2</td><td class="n">17.2</td><td class="n">7.8</td><td class="n">18.1</td><td class="n">9.8</td></tr>
+    </tbody>
+  </table>
+    <p>The alarm rule in the script is a starting point only; set the final values with the operator, and log fast enough to see the event.</p>
+  <div class="ss-meta">
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#6-live-and-field-data">Live and field data</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <div class="refs">
   <h2>References</h2>
   <ol>
@@ -318,7 +359,7 @@ function mcSubmit(e) {
 <style>
 #mc-email:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
 </style>
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

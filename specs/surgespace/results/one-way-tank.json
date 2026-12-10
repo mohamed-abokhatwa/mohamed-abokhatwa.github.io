@@ -1,0 +1,513 @@
+{
+ "script": "one-way-tank.js",
+ "model": {
+  "nodes": 5,
+  "pipes": 2,
+  "pumps": 1,
+  "valves": 1
+ },
+ "error": null,
+ "seconds": 0.8,
+ "output": [
+  "case\tmax_m\tmin_m\tat_km\tcavity_l\tknee_min_m\nNo protection\t142.2\t-10.1\t0.3\t11874\t-10.1\nOne-way tank at the knee\t184.6\t-10.1\t0\t71\t6.7\nTank + vessel 15.9 m³ gas\t85\t3.2\t4.15\t0\t8.4\nSame vessel, no tank\t85\t-10.1\t0.3\t1109\t-10.1"
+ ],
+ "tables": [
+  [
+   {
+    "case": "No protection",
+    "max_m": 142.2,
+    "min_m": -10.1,
+    "at_km": 0.3,
+    "cavity_l": 11874,
+    "knee_min_m": -10.1
+   },
+   {
+    "case": "One-way tank at the knee",
+    "max_m": 184.6,
+    "min_m": -10.1,
+    "at_km": 0,
+    "cavity_l": 71,
+    "knee_min_m": 6.7
+   },
+   {
+    "case": "Tank + vessel 15.9 m³ gas",
+    "max_m": 85,
+    "min_m": 3.2,
+    "at_km": 4.15,
+    "cavity_l": 0,
+    "knee_min_m": 8.4
+   },
+   {
+    "case": "Same vessel, no tank",
+    "max_m": 85,
+    "min_m": -10.1,
+    "at_km": 0.3,
+    "cavity_l": 1109,
+    "knee_min_m": -10.1
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "SUMP"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "PS"
+   }
+  },
+  {
+   "cmd": "build_line",
+   "ok": true,
+   "out": {
+    "nodes": [
+     "M0",
+     "KNEE",
+     "END"
+    ],
+    "pipes": [
+     "P-1",
+     "P-2"
+    ]
+   }
+  },
+  {
+   "cmd": "add_pump_station",
+   "ok": true,
+   "out": {
+    "pumps": [
+     "PU-1"
+    ],
+    "inertia_kgm2_each": 44.02,
+    "curve": "0:100, 700:80, 980:60.8"
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 2
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 142.2,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 116.43
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-1",
+     "chainage_m": 300,
+     "time_s": 39.12
+    },
+    "vapour_cavity": {
+     "litres": 11874,
+     "pipe": "P-1",
+     "chainage_m": 300
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "142.2 m in P-1 at 0.0 m, class 136.0 m (105 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-1 at 300.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 11874 L in P-1 at 300.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02381,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_model",
+   "ok": true,
+   "out": "(model)"
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "KNEE",
+     "elevation_m": 30,
+     "steady_pressure_m": 54,
+     "max_pressure_m": 111.9,
+     "min_pressure_m": -10.1
+    }
+   ]
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "KNEE",
+    "device": "feedTank",
+    "values": {
+     "diameter_m": 14,
+     "bottom_m": 34,
+     "top_m": 40,
+     "connection_mm": 400
+    }
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 184.6,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 3.14
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 2
+    },
+    "vapour_cavity": {
+     "litres": 71,
+     "pipe": "P-1",
+     "chainage_m": 0
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "184.6 m in P-1 at 0.0 m, class 136.0 m (136 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-1 at 0.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 71 L in P-1 at 0.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "One-way tank KNEE",
+      "detail": "Water level 38.82–39.00 m (bottom 34 m, top 40 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02381,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_model",
+   "ok": true,
+   "out": "(model)"
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "KNEE",
+     "elevation_m": 30,
+     "steady_pressure_m": 54,
+     "max_pressure_m": 54,
+     "min_pressure_m": 6.7
+    }
+   ]
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "M0",
+    "device": "vessel",
+    "values": {
+     "volume_m3": 37.8,
+     "gas_volume_m3": 15.9,
+     "connection_mm": 400,
+     "k_in": 10,
+     "k_out": 2,
+     "polytropic_n": 1.2,
+     "shape": "vertical",
+     "bladder": false
+    }
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 85,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": 3.2,
+     "pipe": "P-2",
+     "chainage_m": 3850,
+     "time_s": 19.93
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 85.0 m in P-1 (63 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 3.2 m in P-2 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 15.90–29.65 m³ of 37.8 m³ (start 15.90 m³); lowest water volume 8.15 m³."
+     },
+     {
+      "level": "pass",
+      "title": "One-way tank KNEE",
+      "detail": "Water level 38.85–39.00 m (bottom 34 m, top 40 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 15.9,
+      "gas_max_m3": 29.65,
+      "volume_m3": 37.8,
+      "emptied": false
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02381,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_model",
+   "ok": true,
+   "out": "(model)"
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "KNEE",
+     "elevation_m": 30,
+     "steady_pressure_m": 54,
+     "max_pressure_m": 54,
+     "min_pressure_m": 8.4
+    }
+   ]
+  },
+  {
+   "cmd": "remove_device",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 85,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-1",
+     "chainage_m": 300,
+     "time_s": 70.38
+    },
+    "vapour_cavity": {
+     "litres": 1109,
+     "pipe": "P-1",
+     "chainage_m": 300
+    },
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 85.0 m in P-1 (63 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-1 at 300.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 1109 L in P-1 at 300.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "fail",
+      "title": "Air vessel M0 empties",
+      "detail": "The usable water ran out. Increase its volume or its initial water volume (less gas or a lower pre-charge)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     },
+     {
+      "level": "warn",
+      "title": "Note",
+      "detail": "Surge vessel at M0 emptied (air could enter the pipe): it is too small or its initial water volume too low."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 15.9,
+      "gas_max_m3": 37.8,
+      "volume_m3": 37.8,
+      "emptied": true
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02381,
+     "warnings": [
+      "Surge vessel at M0 emptied (air could enter the pipe): it is too small or its initial water volume too low."
+     ]
+    }
+   }
+  },
+  {
+   "cmd": "get_model",
+   "ok": true,
+   "out": "(model)"
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "KNEE",
+     "elevation_m": 30,
+     "steady_pressure_m": 54,
+     "max_pressure_m": 54,
+     "min_pressure_m": -10.1
+    }
+   ]
+  }
+ ]
+}

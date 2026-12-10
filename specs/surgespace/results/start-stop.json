@@ -1,0 +1,649 @@
+{
+ "script": "start-stop.js",
+ "model": {
+  "nodes": 4,
+  "pipes": 1,
+  "pumps": 1,
+  "valves": 1
+ },
+ "error": null,
+ "seconds": 0.2,
+ "output": [
+  "case\tramp_over_2L_a\tmax_m\tmin_m\tat_km\nStop, 10 s ramp\t0.44\t85\t-10.1\t5.4\nStop, 20 s ramp\t0.88\t85\t-4.9\t1.47\nStop, 25 s ramp\t1.09\t85\t-0.1\t0\nStop, 30 s ramp\t1.31\t85\t2.6\t0\nStop, 35 s ramp\t1.53\t85\t3.8\t0\nStop, 40 s ramp\t1.75\t85\t4.3\t0\nStart, 5 s ramp\t0.22\t102.7\t44.8\t11.89\nStart, 60 s ramp\t2.63\t102.4\t44.8\t0.21"
+ ],
+ "tables": [
+  [
+   {
+    "case": "Stop, 10 s ramp",
+    "ramp_over_2L_a": 0.44,
+    "max_m": 85,
+    "min_m": -10.1,
+    "at_km": 5.4
+   },
+   {
+    "case": "Stop, 20 s ramp",
+    "ramp_over_2L_a": 0.88,
+    "max_m": 85,
+    "min_m": -4.9,
+    "at_km": 1.47
+   },
+   {
+    "case": "Stop, 25 s ramp",
+    "ramp_over_2L_a": 1.09,
+    "max_m": 85,
+    "min_m": -0.1,
+    "at_km": 0
+   },
+   {
+    "case": "Stop, 30 s ramp",
+    "ramp_over_2L_a": 1.31,
+    "max_m": 85,
+    "min_m": 2.6,
+    "at_km": 0
+   },
+   {
+    "case": "Stop, 35 s ramp",
+    "ramp_over_2L_a": 1.53,
+    "max_m": 85,
+    "min_m": 3.8,
+    "at_km": 0
+   },
+   {
+    "case": "Stop, 40 s ramp",
+    "ramp_over_2L_a": 1.75,
+    "max_m": 85,
+    "min_m": 4.3,
+    "at_km": 0
+   },
+   {
+    "case": "Start, 5 s ramp",
+    "ramp_over_2L_a": 0.22,
+    "max_m": 102.7,
+    "min_m": 44.8,
+    "at_km": 11.89
+   },
+   {
+    "case": "Start, 60 s ramp",
+    "ramp_over_2L_a": 2.63,
+    "max_m": 102.4,
+    "min_m": 44.8,
+    "at_km": 0.21
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "SUMP"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "PS"
+   }
+  },
+  {
+   "cmd": "build_line",
+   "ok": true,
+   "out": {
+    "nodes": [
+     "M0",
+     "END"
+    ],
+    "pipes": [
+     "P-1"
+    ]
+   }
+  },
+  {
+   "cmd": "add_pump_station",
+   "ok": true,
+   "out": {
+    "pumps": [
+     "PU-1"
+    ],
+    "inertia_kgm2_each": 44.02,
+    "curve": "0:100, 700:80, 980:60.8"
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 2
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 85,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-1",
+     "chainage_m": 5397,
+     "time_s": 19.76
+    },
+    "vapour_cavity": {
+     "litres": 3,
+     "pipe": "P-1",
+     "chainage_m": 5397
+    },
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 85.0 m in P-1 (63 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-1 at 5397.4 m (limit 3.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 3 L in P-1 at 5397.4 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04991,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 85,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -4.9,
+     "pipe": "P-1",
+     "chainage_m": 1467,
+     "time_s": 22.46
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 85.0 m in P-1 (63 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-4.9 m in P-1 at 1467.2 m (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04991,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 85,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -0.1,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 26
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 85.0 m in P-1 (63 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-0.1 m in P-1 at 0.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04991,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 85,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": 2.6,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 31.04
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 85.0 m in P-1 (63 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "2.6 m in P-1 at 0.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04991,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 85,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": 3.8,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 36.03
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 85.0 m in P-1 (63 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 3.8 m in P-1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04991,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 85,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": 4.3,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 41.02
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 85.0 m in P-1 (63 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 4.3 m in P-1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04991,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 102.7,
+     "pipe": "P-1",
+     "chainage_m": 157,
+     "time_s": 6.44
+    },
+    "lowest_pressure_m": {
+     "value": 44.8,
+     "pipe": "P-1",
+     "chainage_m": 11895,
+     "time_s": 18.76
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 102.7 m in P-1 (75 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 44.8 m in P-1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     },
+     {
+      "level": "warn",
+      "title": "Note",
+      "detail": "Steady state did not fully converge in 200 iterations; check pump curves and closed valves."
+     },
+     {
+      "level": "warn",
+      "title": "Note",
+      "detail": "Pump PU-1 is set to trip but is not running."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04991,
+     "warnings": [
+      "Steady state did not fully converge in 200 iterations; check pump curves and closed valves.",
+      "Pump PU-1 is set to trip but is not running."
+     ]
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 102.4,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 61.93
+    },
+    "lowest_pressure_m": {
+     "value": 44.8,
+     "pipe": "P-1",
+     "chainage_m": 210,
+     "time_s": 39.03
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 102.4 m in P-1 (75 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 44.8 m in P-1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     },
+     {
+      "level": "warn",
+      "title": "Note",
+      "detail": "Steady state did not fully converge in 200 iterations; check pump curves and closed valves."
+     },
+     {
+      "level": "warn",
+      "title": "Note",
+      "detail": "Pump PU-1 is set to trip but is not running."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04991,
+     "warnings": [
+      "Steady state did not fully converge in 200 iterations; check pump curves and closed valves.",
+      "Pump PU-1 is set to trip but is not running."
+     ]
+    }
+   }
+  }
+ ]
+}

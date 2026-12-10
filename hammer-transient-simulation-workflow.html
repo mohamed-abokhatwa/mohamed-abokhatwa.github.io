@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bentley HAMMER Tutorial: Transient Simulation Step by Step | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -313,6 +313,77 @@
 </ul>
 
 <hr class="article-divider">
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-hammer-transient-simulation-workflow">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-hammer-transient-simulation-workflow">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 1 pipe &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the reference main of this series (12 km of DN800 ductile iron, 700 L/s, HGL 85.0 m at the pump and 44.8 m at delivery, 136 m allowable) with a station outlet valve, so the load case of the articles, a station that stops at once and passes nothing, can be run beside a real pump trip. It then walks through this article&rsquo;s workflow in SurgeSpace: health check, run duration from 2L/a, the base run, protection, and the result kept as a case.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>The same steps by hand: <strong>Analysis &rarr; Model Health Check&hellip;</strong>, <strong>Run Setup&hellip;</strong>, <strong>Model &rarr; Operations&hellip;</strong>, <strong>Analysis &rarr; Run surge</strong>.</span></div>
+    <div class="ss-step"><span>Animate the run (<strong>Results &rarr; Surge animation</strong>) and the waterfall view to see the wave that the envelope summarises.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Reference main of the abokhatwa.com surge series: 12 km of DN800 ductile iron, 700 L/s, one pump.
+await ss.new_model({ name: &#x27;Reference main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.add_node({ id: &#x27;PS&#x27;, kind: &#x27;junction&#x27;, x: -40, y: 0, elevation_m: 0 });
+await ss.build_line({ points: [{ id: &#x27;M0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;END&#x27;, chainage_m: 12000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 44.8, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1,
+  duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });   // station outlet valve
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [dv.id], values: { k_open: 0.2 } });
+await ss.set_run_settings({ duration_s: 150, min_pressure_m: 3, max_pressure_m: 136 });
+// Two load cases. INSTANT: the station stops at once and nothing passes it (the series&#x27; design case).
+// TRIP: a real power failure; the pump runs down on its inertia and the flooded sump can feed the line through it.
+const INSTANT = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }, { kind: &#x27;valve_close&#x27;, targets: [dv.id], start_s: 1, duration_s: 0.5 }];
+const TRIP = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }];
+await ss.set_operations({ operations: INSTANT });
+
+// 1 · Check the model before running: SurgeSpace&#x27;s Model Health Check.
+log((await ss.health_check({})).map((i) =&gt; i.level + &#x27;: &#x27; + i.title).join(&#x27;; &#x27;));
+// 2 · Run long enough: at least 2L/a times a few round trips, and past the last peak.
+const tla = 2 * 12000 / 1050;
+log(&#x27;2L/a =&#x27;, tla.toFixed(1), &#x27;s; run 150 s =&#x27;, (150 / tla).toFixed(1), &#x27;times 2L/a&#x27;);
+// Chainage of each pipe&#x27;s start, walking out from the first node of the line (M0).
+const chain = async () =&gt; { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
+  while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined &amp;&amp; d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
+  return Object.fromEntries(m.pipes.map((p) =&gt; [p.id, d[p.from] ?? 0])); };
+const run = async (label) =&gt; {
+  const r = await ss.run_analysis({}); const off = await chain();
+  return { case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value,
+    at_km: +(((off[r.lowest_pressure_m.pipe] ?? 0) + r.lowest_pressure_m.chainage_m) / 1000).toFixed(2), cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres };
+};
+const rows = [];
+
+rows.push(await run(&#x27;Base: station stops at once, no protection&#x27;));
+await ss.add_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
+rows.push(await run(&#x27;Protected: vessel 20 m³, 3.5 m³ gas&#x27;));
+// 3 · Keep the protected model as a case, so the base stays available to compare.
+await ss.create_case({ name: &#x27;Vessel 20 m3&#x27;, notes: &#x27;Pump trip with the series vessel&#x27; });
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Lowest at (km)</th><th class="n">Cavity (L)</th></tr></thead>
+    <tbody>
+    <tr><td>Base: station stops at once, no protection</td><td class="n">153.9</td><td class="n">&minus;10.1</td><td class="n">0.00</td><td class="n">6,368</td></tr>
+    <tr><td>Protected: vessel 20 m³, 3.5 m³ gas</td><td class="n">116.9</td><td class="n">4.9</td><td class="n">0.45</td><td class="n">0</td></tr>
+    </tbody>
+  </table>
+    <p>Step for step the workflow maps across: the HAMMER pump shutdown is an operation, the transient options are the run setup, and the scenario is a case.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>This article is the HAMMER version; the table above is the same study in SurgeSpace.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a> <a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a>, <a href="https://surgespace.engspace.app/docs/tutorials.html#1-pump-trip-on-a-rising-main-and-its-protection">Tutorial 1: pump trip and its protection</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <div class="refs">
   <h2>References</h2>
   <ol>
@@ -433,7 +504,7 @@ function mcSubmit(e) {
 <style>
 #mc-email:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
 </style>
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

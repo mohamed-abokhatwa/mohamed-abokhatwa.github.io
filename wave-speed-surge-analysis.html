@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Wave Speed in Surge Analysis: The Number That Sets the Surge but Barely Moves the Surge Vessel | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -505,6 +505,74 @@
 </ol>
 <p>Field names differ slightly between HAMMER versions; follow the intent of each step. The wider sequence is in <a href="hammer-transient-simulation-workflow.html">the HAMMER transient workflow</a> and <a href="hammer-transient-tips.html">HAMMER transient tips</a>.</p>
 
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-wave-speed-surge-analysis">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-wave-speed-surge-analysis">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 1 pipe &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the reference main of this series (12 km of DN800 ductile iron, 700 L/s, HGL 85.0 m at the pump and 44.8 m at delivery, 136 m allowable) with a station outlet valve, so the load case of the articles, a station that stops at once and passes nothing, can be run beside a real pump trip. It runs the station stop at four wave speeds and prints the Joukowsky head and 2L/a beside each.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>For a wave speed from the pipe itself use <strong>Tools &rarr; Catalogues &amp; wave speed calculator&hellip;</strong>: material, wall thickness and restraint give the Korteweg value, with the thick-wall correction.</span></div>
+    <div class="ss-step"><span>The <strong>Checks</strong> tab reports how far SurgeSpace adjusted each wave speed to fit the time step; here it is exact.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Reference main of the abokhatwa.com surge series: 12 km of DN800 ductile iron, 700 L/s, one pump.
+await ss.new_model({ name: &#x27;Reference main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.add_node({ id: &#x27;PS&#x27;, kind: &#x27;junction&#x27;, x: -40, y: 0, elevation_m: 0 });
+await ss.build_line({ points: [{ id: &#x27;M0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;END&#x27;, chainage_m: 12000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 44.8, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1,
+  duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });   // station outlet valve
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [dv.id], values: { k_open: 0.2 } });
+await ss.set_run_settings({ duration_s: 150, min_pressure_m: 3, max_pressure_m: 136 });
+// Two load cases. INSTANT: the station stops at once and nothing passes it (the series&#x27; design case).
+// TRIP: a real power failure; the pump runs down on its inertia and the flooded sump can feed the line through it.
+const INSTANT = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }, { kind: &#x27;valve_close&#x27;, targets: [dv.id], start_s: 1, duration_s: 0.5 }];
+const TRIP = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }];
+await ss.set_operations({ operations: INSTANT });
+// Chainage of each pipe&#x27;s start, walking out from the first node of the line (M0).
+const chain = async () =&gt; { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
+  while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined &amp;&amp; d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
+  return Object.fromEntries(m.pipes.map((p) =&gt; [p.id, d[p.from] ?? 0])); };
+const run = async (label) =&gt; {
+  const r = await ss.run_analysis({}); const off = await chain();
+  return { case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value,
+    at_km: +(((off[r.lowest_pressure_m.pipe] ?? 0) + r.lowest_pressure_m.chainage_m) / 1000).toFixed(2), cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres };
+};
+const rows = [];
+
+const v0 = 0.70 / (Math.PI * 0.8 * 0.8 / 4);                      // 1.39 m/s
+for (const a of [700, 850, 1050, 1200]) {
+  await ss.set_properties({ type: &#x27;pipe&#x27;, ids: [&#x27;P-1&#x27;], values: { wavespeed_mps: a } });
+  const r = await run(`a = ${a} m/s`);
+  rows.push({ ...r, joukowsky_m: +(a * v0 / 9.81).toFixed(1), two_L_over_a_s: +(2 * 12000 / a).toFixed(1) });
+}
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">a&middot;v/g (m)</th><th class="n">2L/a (s)</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th></tr></thead>
+    <tbody>
+    <tr><td>a = 700 m/s</td><td class="n">99.4</td><td class="n">34.3</td><td class="n">137.8</td><td class="n">&minus;10.1</td></tr>
+    <tr><td>a = 850 m/s</td><td class="n">120.7</td><td class="n">28.2</td><td class="n">147.8</td><td class="n">&minus;10.1</td></tr>
+    <tr><td>a = 1050 m/s</td><td class="n">149.1</td><td class="n">22.9</td><td class="n">153.9</td><td class="n">&minus;10.1</td></tr>
+    <tr><td>a = 1200 m/s</td><td class="n">170.3</td><td class="n">20.0</td><td class="n">202.1</td><td class="n">&minus;10.1</td></tr>
+    </tbody>
+  </table>
+    <p>The Joukowsky heads are the article&rsquo;s: 99.4 m at 700 m/s, 149.1 m at 1,050 m/s. The unprotected peak falls with the wave speed in both models, to 137.8 m at 700 m/s in SurgeSpace against 140&ndash;150 m in the article. At 1,200 m/s the collapse peak reaches 202.1 m, which is why the article tests both sides of the wave speed.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span><em>Wave Speed</em> on every pipe, or the Wave Speed Calculator on the pipe&rsquo;s material, diameter and wall; HAMMER then adjusts it to the time step and reports the change.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="wave-speed-calculator.html">Wave speed &rarr;</a> <a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a> <a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#2-building-a-model">Building a model</a>, <a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <h2 id="checklist">13 &middot; Design checklist</h2>
 <ul class="clean">
   <li><strong>Calculate a for every material</strong> with Korteweg: actual wall class or SDR, the right modulus, a stated restraint condition.</li>
@@ -855,7 +923,7 @@ window.addEventListener('load',function(){try{waveChart.resize();airChart.resize
 
 <!-- End WhatsApp Button -->
 
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

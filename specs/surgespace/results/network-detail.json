@@ -1,0 +1,510 @@
+{
+ "script": "network-detail.js",
+ "model": {
+  "nodes": 7,
+  "pipes": 4,
+  "pumps": 1,
+  "valves": 1
+ },
+ "error": null,
+ "seconds": 0.9,
+ "output": [
+  "case\tmax_m\tmin_m\tat_km\tcavity_l\nOfftake left out\t116.9\t4.9\t0.45\t0\nOfftake as a fixed demand, 150 L/s\t100.5\t3.4\t0\t0\nOfftake as a 2 km DN400 branch to a tank (162 L/s)\t114.3\t5.3\t1.6\t0\nClosed 1.5 km DN300 branch at 3 km (dead end -6.7 to 107.5 m)\t116.7\t-6.7\tbranch end\t0"
+ ],
+ "tables": [
+  [
+   {
+    "case": "Offtake left out",
+    "max_m": 116.9,
+    "min_m": 4.9,
+    "at_km": 0.45,
+    "cavity_l": 0
+   },
+   {
+    "case": "Offtake as a fixed demand, 150 L/s",
+    "max_m": 100.5,
+    "min_m": 3.4,
+    "at_km": 0,
+    "cavity_l": 0
+   },
+   {
+    "case": "Offtake as a 2 km DN400 branch to a tank (162 L/s)",
+    "max_m": 114.3,
+    "min_m": 5.3,
+    "at_km": 1.6,
+    "cavity_l": 0
+   },
+   {
+    "case": "Closed 1.5 km DN300 branch at 3 km (dead end -6.7 to 107.5 m)",
+    "max_m": 116.7,
+    "min_m": -6.7,
+    "at_km": "branch end",
+    "cavity_l": 0
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "SUMP"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "PS"
+   }
+  },
+  {
+   "cmd": "build_line",
+   "ok": true,
+   "out": {
+    "nodes": [
+     "M0",
+     "END"
+    ],
+    "pipes": [
+     "P-1"
+    ]
+   }
+  },
+  {
+   "cmd": "add_pump_station",
+   "ok": true,
+   "out": {
+    "pumps": [
+     "PU-1"
+    ],
+    "inertia_kgm2_each": 44.02,
+    "curve": "0:100, 700:80, 980:60.8"
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 2
+   }
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "M0",
+    "device": "vessel",
+    "values": {
+     "volume_m3": 20,
+     "gas_volume_m3": 3.5,
+     "connection_mm": 400,
+     "k_in": 10,
+     "k_out": 2,
+     "polytropic_n": 1.2,
+     "shape": "vertical",
+     "bladder": false
+    }
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 116.9,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 103.41
+    },
+    "lowest_pressure_m": {
+     "value": 4.9,
+     "pipe": "P-1",
+     "chainage_m": 445,
+     "time_s": 46.31
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 116.9 m in P-1 (86 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 4.9 m in P-1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 2.73–16.38 m³ of 20 m³ (start 3.50 m³); lowest water volume 3.62 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 2.73,
+      "gas_max_m3": 16.38,
+      "volume_m3": 20,
+      "emptied": false
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02495,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_model",
+   "ok": true,
+   "out": "(model)"
+  },
+  {
+   "cmd": "insert_on_pipe",
+   "ok": true,
+   "out": {
+    "id": "J-1",
+    "type": "node"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 100.5,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 107.02
+    },
+    "lowest_pressure_m": {
+     "value": 3.4,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 42.92
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 100.5 m in P-1 (74 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 3.4 m in P-1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 3.00–17.22 m³ of 20 m³ (start 3.50 m³); lowest water volume 2.78 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 3,
+      "gas_max_m3": 17.22,
+      "volume_m3": 20,
+      "emptied": false
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02495,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_model",
+   "ok": true,
+   "out": "(model)"
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "TANK"
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "BR",
+    "length_m": 2000
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 114.3,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 89.14
+    },
+    "lowest_pressure_m": {
+     "value": 5.3,
+     "pipe": "P-1",
+     "chainage_m": 1598,
+     "time_s": 32.8
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 114.3 m in P-1 (84 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 5.3 m in P-1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 2.71–15.13 m³ of 20 m³ (start 3.50 m³); lowest water volume 4.87 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.19 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 2.71,
+      "gas_max_m3": 15.13,
+      "volume_m3": 20,
+      "emptied": false
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02491,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_model",
+   "ok": true,
+   "out": "(model)"
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "BR",
+     "steady_flow_lps": 161.6,
+     "velocity_mps": 1.29,
+     "max_pressure_m": 79.8,
+     "min_pressure_m": 15.1,
+     "pressure_class_m": 136
+    }
+   ]
+  },
+  {
+   "cmd": "delete_elements",
+   "ok": true,
+   "out": {
+    "deleted": 1
+   }
+  },
+  {
+   "cmd": "insert_on_pipe",
+   "ok": true,
+   "out": {
+    "id": "J-2",
+    "type": "node"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "DEAD"
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "DE",
+    "length_m": 1500
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 116.7,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 103.46
+    },
+    "lowest_pressure_m": {
+     "value": -6.7,
+     "pipe": "DE",
+     "chainage_m": 1500,
+     "time_s": 19.17
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 116.7 m in P-1 (86 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-6.7 m in DE at 1500.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 2.74–16.33 m³ of 20 m³ (start 3.50 m³); lowest water volume 3.67 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.21 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 2.74,
+      "gas_max_m3": 16.33,
+      "volume_m3": 20,
+      "emptied": false
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02479,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_model",
+   "ok": true,
+   "out": "(model)"
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "DEAD",
+     "elevation_m": 0,
+     "steady_pressure_m": 75,
+     "max_pressure_m": 107.5,
+     "min_pressure_m": -6.7
+    }
+   ]
+  }
+ ]
+}

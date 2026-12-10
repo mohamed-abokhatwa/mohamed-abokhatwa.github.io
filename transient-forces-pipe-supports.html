@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Transient Forces on Pipe Supports and Bends: From HAMMER Heads to Loads the Structure Can Take | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -368,6 +368,77 @@
   <li><strong>Upstream fixes considered first</strong>: closure times, protection, layout.</li>
 </ul>
 
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-transient-forces-pipe-supports">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-transient-forces-pipe-supports">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 8 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script splits the reference main into 50 m legs at both ends, puts a valve 1 m of loss at the far end, and runs a fast and a slow closure of that valve and the station stop with the vessel. For each case it reads the largest unbalanced axial force on the leg.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span><strong>get_results({ what: &apos;forces&apos; })</strong> lists, for every pipe, the largest unbalanced axial force, when it acts and how much of it is surge. Split the pipe at each bend and support so every straight leg is its own pipe.</span></div>
+    <div class="ss-step"><span>SurgeSpace computes the force from the saved animation frames. Keep the run just long enough for the front to cross the leg, as the script does, or a 48 ms pulse can fall between two frames.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Unbalanced axial force on short legs at each end of the reference main.
+const legsAt = (L, at) =&gt; at.map((s) =&gt; ({ chainage_m: s, elevation_m: 0 }));
+await ss.new_model({ name: &#x27;Forces&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.add_node({ id: &#x27;PS&#x27;, kind: &#x27;junction&#x27;, x: -40, y: 0, elevation_m: 0 });
+const pts = legsAt(12000, [0, 50, 100, 200, 11800, 11900, 11950, 12000]);
+pts[0].id = &#x27;M0&#x27;; pts[pts.length - 1].id = &#x27;VU&#x27;;
+const line = await ss.build_line({ points: pts, diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, x0: 0, y0: 0 });
+await ss.add_node({ id: &#x27;VD&#x27;, kind: &#x27;junction&#x27;, x: 12010, y: 0, elevation_m: 0 });
+await ss.add_node({ id: &#x27;END&#x27;, kind: &#x27;reservoir&#x27;, x: 12060, y: 0, elevation_m: 0, water_level_m: 43.8 });
+const end = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;VU&#x27;, to: &#x27;VD&#x27;, diameter_mm: 800 });
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [end.id], values: { k_open: 10.1 } });          // 1.0 m loss at 1.39 m/s
+await ss.add_pipe({ id: &#x27;OUT&#x27;, from: &#x27;VD&#x27;, to: &#x27;END&#x27;, diameter_mm: 800, length_m: 20, wavespeed_mps: 1050, roughness: 2.7 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1, duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [dv.id], values: { k_open: 0.2 } });
+await ss.set_run_settings({ duration_s: 60, min_pressure_m: 3, max_pressure_m: 136 });
+const legs = { [line.pipes[0]]: &#x27;50 m leg at the pump&#x27;, [line.pipes[line.pipes.length - 1]]: &#x27;50 m leg at the valve&#x27; };
+// SurgeSpace takes forces from the saved animation frames, so keep each run just long enough for the front to cross the
+// leg: the frames are then milliseconds apart and catch a pulse that lasts 48 ms.
+const rows = [];
+const forces = async (label, leg) =&gt; {
+  await ss.run_analysis({});
+  const f = (await ss.get_results({ what: &#x27;forces&#x27;, ids: [leg] }))[0];
+  rows.push({ case: label, leg: legs[leg], max_force_kn: f.max_force_kn, at_s: f.at_s, surge_part_kn: f.surge_part_kn });
+};
+const atValve = line.pipes[line.pipes.length - 1], atPump = line.pipes[0];
+await ss.set_run_settings({ duration_s: 2 });
+await ss.set_operations({ operations: [{ kind: &#x27;valve_close&#x27;, targets: [end.id], start_s: 1, duration_s: 0.05 }] });
+await forces(&#x27;Far-end valve shut in 0.05 s&#x27;, atValve);
+await ss.set_run_settings({ duration_s: 7 });
+await ss.set_operations({ operations: [{ kind: &#x27;valve_close&#x27;, targets: [end.id], start_s: 1, duration_s: 5 }] });
+await forces(&#x27;Far-end valve shut in 5 s&#x27;, atValve);
+await ss.add_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
+await ss.set_run_settings({ duration_s: 4 });
+await ss.set_operations({ operations: [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }, { kind: &#x27;valve_close&#x27;, targets: [dv.id], start_s: 1, duration_s: 0.5 }] });
+await forces(&#x27;Station stop with the vessel&#x27;, atPump);
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Leg</th><th class="n">Largest force (kN)</th><th class="n">At (s)</th></tr></thead>
+    <tbody>
+    <tr><td>Far-end valve shut in 0.05 s</td><td class="n">50 m leg at the valve</td><td class="n">&minus;729.9</td><td class="n">1.05</td></tr>
+    <tr><td>Far-end valve shut in 5 s</td><td class="n">50 m leg at the valve</td><td class="n">&minus;147.3</td><td class="n">6.00</td></tr>
+    <tr><td>Station stop with the vessel</td><td class="n">50 m leg at the pump</td><td class="n">&minus;8.1</td><td class="n">1.29</td></tr>
+    </tbody>
+  </table>
+    <p>A valve shut in 0.05 s loads the 50 m leg with 730 kN in SurgeSpace, against 733 kN in the article: the full Joukowsky head on the bore, &rho;gA&middot;a&middot;v/g. The slow closure and the protected trip depend on the valve law and the vessel model: 147 kN and 8 kN here, 81 kN and 17 kN in the article. Both models say the same thing: the support design case is the fast closure.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>Export the pressure history at both ends of each leg and compute &Delta;p&middot;A yourself; HAMMER does not report pipe forces directly.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="thrust-block-calculator.html">Thrust block &rarr;</a> <a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <div class="callout green">
   <span class="lbl">Surge analysis practice series</span>
   <ol>
@@ -561,7 +632,7 @@ window.addEventListener('load',function(){try{[bendChart,legChart,dlfChart].forE
 
 <!-- End WhatsApp Button -->
 
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

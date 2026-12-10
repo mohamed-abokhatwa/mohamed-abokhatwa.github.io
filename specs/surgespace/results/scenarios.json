@@ -1,0 +1,641 @@
+{
+ "script": "scenarios.js",
+ "model": {
+  "nodes": 5,
+  "pipes": 3,
+  "pumps": 1,
+  "valves": 0
+ },
+ "error": null,
+ "seconds": 0.1,
+ "output": [
+  "scenario\tmax_m\tmin_m\tridge_min_m\tcavity_l\nPower failure (pump trip)\t169.6\t-10.1\t-10.1\t2750\nControlled stop, 30 s ramp\t117.8\t-10.1\t-10.1\t367\nPump start, 10 s ramp\t106.4\t4\t12\t0\nPower failure with a 30 m³ vessel\t104.5\t-10.1\t-10.1\t2\nVessel + anti-slam air valve at the ridge\t134.8\t-10.1\t0\t370"
+ ],
+ "tables": [
+  [
+   {
+    "scenario": "Power failure (pump trip)",
+    "max_m": 169.6,
+    "min_m": -10.1,
+    "ridge_min_m": -10.1,
+    "cavity_l": 2750
+   },
+   {
+    "scenario": "Controlled stop, 30 s ramp",
+    "max_m": 117.8,
+    "min_m": -10.1,
+    "ridge_min_m": -10.1,
+    "cavity_l": 367
+   },
+   {
+    "scenario": "Pump start, 10 s ramp",
+    "max_m": 106.4,
+    "min_m": 4,
+    "ridge_min_m": 12,
+    "cavity_l": 0
+   },
+   {
+    "scenario": "Power failure with a 30 m³ vessel",
+    "max_m": 104.5,
+    "min_m": -10.1,
+    "ridge_min_m": -10.1,
+    "cavity_l": 2
+   },
+   {
+    "scenario": "Vessel + anti-slam air valve at the ridge",
+    "max_m": 134.8,
+    "min_m": -10.1,
+    "ridge_min_m": 0,
+    "cavity_l": 370
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "SUMP"
+   }
+  },
+  {
+   "cmd": "build_line",
+   "ok": true,
+   "out": {
+    "nodes": [
+     "PS",
+     "RIDGE",
+     "CH3500",
+     "RES"
+    ],
+    "pipes": [
+     "P-1",
+     "P-2",
+     "P-3"
+    ]
+   }
+  },
+  {
+   "cmd": "add_pump_station",
+   "ok": true,
+   "out": {
+    "pumps": [
+     "PU-1"
+    ],
+    "inertia_kgm2_each": 29.43,
+    "curve": "0:109.2, 500:84, 700:59.8"
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 169.6,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 35.95
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-1",
+     "chainage_m": 2000,
+     "time_s": 16.65
+    },
+    "vapour_cavity": {
+     "litres": 2750,
+     "pipe": "P-1",
+     "chainage_m": 2000
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "169.6 m in P-1 at 0.0 m, class 163.0 m (104 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-1 at 2000.0 m (limit 0.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 2750 L in P-1 at 2000.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.05,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "RIDGE",
+     "elevation_m": 58,
+     "steady_pressure_m": 20.4,
+     "max_pressure_m": 100.2,
+     "min_pressure_m": -10.1
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 117.8,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 31.4
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-1",
+     "chainage_m": 2000,
+     "time_s": 20.65
+    },
+    "vapour_cavity": {
+     "litres": 367,
+     "pipe": "P-1",
+     "chainage_m": 2000
+    },
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 117.8 m in P-1 (72 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-1 at 2000.0 m (limit 0.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 367 L in P-1 at 2000.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.05,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "RIDGE",
+     "elevation_m": 58,
+     "steady_pressure_m": 20.4,
+     "max_pressure_m": 57.7,
+     "min_pressure_m": -10.1
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 106.4,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 18.55
+    },
+    "lowest_pressure_m": {
+     "value": 4,
+     "pipe": "P-3",
+     "chainage_m": 1500,
+     "time_s": 0
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 106.4 m in P-1 (65 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 4.0 m in P-3 (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     },
+     {
+      "level": "warn",
+      "title": "Note",
+      "detail": "Pump PU-1 is set to trip but is not running."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.05,
+     "warnings": [
+      "Pump PU-1 is set to trip but is not running."
+     ]
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "RIDGE",
+     "elevation_m": 58,
+     "steady_pressure_m": 12,
+     "max_pressure_m": 48,
+     "min_pressure_m": 12
+    }
+   ]
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "PS",
+    "device": "vessel",
+    "values": {
+     "volume_m3": 30,
+     "gas_volume_m3": 8,
+     "connection_mm": 400,
+     "k_in": 5,
+     "k_out": 1,
+     "polytropic_n": 1.2,
+     "shape": "vertical",
+     "bladder": false
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 104.5,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 56.8
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-1",
+     "chainage_m": 2000,
+     "time_s": 19.15
+    },
+    "vapour_cavity": {
+     "litres": 2,
+     "pipe": "P-1",
+     "chainage_m": 2000
+    },
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 104.5 m in P-1 (64 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-1 at 2000.0 m (limit 0.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 2 L in P-1 at 2000.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel PS",
+      "detail": "Gas volume 6.76–13.73 m³ of 30 m³ (start 8.00 m³); lowest water volume 16.27 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "PS",
+      "gas_min_m3": 6.76,
+      "gas_max_m3": 13.73,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.05,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "RIDGE",
+     "elevation_m": 58,
+     "steady_pressure_m": 20.4,
+     "max_pressure_m": 33.8,
+     "min_pressure_m": -10.1
+    }
+   ]
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "RIDGE",
+    "device": "airValve",
+    "values": {
+     "type": "threeStage",
+     "inflow_mm": 200,
+     "outflow_mm": 200,
+     "small_mm": 0
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 134.8,
+     "pipe": "P-1",
+     "chainage_m": 350,
+     "time_s": 66.45
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-2",
+     "chainage_m": 1000,
+     "time_s": 58.95
+    },
+    "vapour_cavity": {
+     "litres": 370,
+     "pipe": "P-2",
+     "chainage_m": 1000
+    },
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 134.8 m in P-1 (83 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-2 at 1000.0 m (limit 0.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 370 L in P-2 at 1000.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel PS",
+      "detail": "Gas volume 7.61–13.32 m³ of 30 m³ (start 8.00 m³); lowest water volume 16.68 m³."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: RIDGE",
+      "detail": "The air pocket closed with the water arriving at 0.45 m/s (17 closures; the largest at 64.30 s): slam surge a·v/g = 46.3 m; peak pressure just after: 77.0 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [
+     {
+      "kind": "airValve",
+      "id": "RIDGE",
+      "time_s": 49.85,
+      "surge_m": 33.9,
+      "peak_pressure_m": 66.5
+     },
+     {
+      "kind": "airValve",
+      "id": "RIDGE",
+      "time_s": 64.3,
+      "surge_m": 46.3,
+      "peak_pressure_m": 77
+     },
+     {
+      "kind": "airValve",
+      "id": "RIDGE",
+      "time_s": 69.95,
+      "surge_m": 36.4,
+      "peak_pressure_m": 58.4
+     },
+     {
+      "kind": "airValve",
+      "id": "RIDGE",
+      "time_s": 77,
+      "surge_m": 36,
+      "peak_pressure_m": 39.5
+     },
+     {
+      "kind": "airValve",
+      "id": "RIDGE",
+      "time_s": 81.25,
+      "surge_m": 1.7,
+      "peak_pressure_m": 39.3
+     },
+     {
+      "kind": "airValve",
+      "id": "RIDGE",
+      "time_s": 82,
+      "surge_m": 5.5,
+      "peak_pressure_m": 45.9
+     },
+     {
+      "kind": "airValve",
+      "id": "RIDGE",
+      "time_s": 85.25,
+      "surge_m": 1.2,
+      "peak_pressure_m": 9.6
+     },
+     {
+      "kind": "airValve",
+      "id": "RIDGE",
+      "time_s": 92.65,
+      "surge_m": 23.8,
+      "peak_pressure_m": 23.6
+     },
+     {
+      "kind": "airValve",
+      "id": "RIDGE",
+      "time_s": 95.4,
+      "surge_m": 9.7,
+      "peak_pressure_m": 48.5
+     },
+     {
+      "kind": "airValve",
+      "id": "RIDGE",
+      "time_s": 106.9,
+      "surge_m": 21,
+      "peak_pressure_m": 31.4
+     }
+    ],
+    "vessels": [
+     {
+      "node": "PS",
+      "gas_min_m3": 7.61,
+      "gas_max_m3": 13.32,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [
+     {
+      "node": "RIDGE",
+      "max_air_litres": 3740.5
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.05,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "RIDGE",
+     "elevation_m": 58,
+     "steady_pressure_m": 20.4,
+     "max_pressure_m": 77,
+     "min_pressure_m": 0
+    }
+   ]
+  }
+ ]
+}

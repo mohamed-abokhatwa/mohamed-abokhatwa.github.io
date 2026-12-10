@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Booster Stations in Series: When One Trip Becomes a Surge at Both Stations | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -335,6 +335,62 @@
   <li><strong>Check every combination</strong> of the final devices against all trips, and the restart order.</li>
 </ol>
 
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-booster-stations-series-surge">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-booster-stations-series-surge">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 2 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the two-station carrier of this article: station 1 lifts 700 L/s 8 km into the suction of an in-line booster, which lifts it 10 km to a reservoir at 45.0 m. SurgeSpace estimates both inertias from the duties, then runs the three power failures.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Each operation lists the pumps it trips; one operation per station, or one for both, gives the three cases. Keep them as cases and use <strong>Analysis &rarr; Run all cases and compare</strong>.</span></div>
+    <div class="ss-step"><span>To try the break tank, replace node S with a fixed-level source at 33.2 m and run again.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Station 1 pumps 8 km into the suction of an in-line booster, which lifts the flow 10 km to a reservoir.
+await ss.new_model({ name: &#x27;Booster in series&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -60, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.build_line({ points: [{ id: &#x27;A0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;S&#x27;, chainage_m: 8000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, x0: 0, y0: 0 });
+await ss.build_line({ points: [{ id: &#x27;B0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;R&#x27;, chainage_m: 10000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 45.0, x0: 8100, y0: 0 });
+const st1 = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;A0&#x27;, count: 1, duty_flow_lps: 700, duty_head_m: 55, shutoff_head_m: 70, efficiency_pct: 80 });
+const st2 = await ss.add_pump_station({ suction: &#x27;S&#x27;, discharge: &#x27;B0&#x27;, count: 1, duty_flow_lps: 700, duty_head_m: 45.3, shutoff_head_m: 60, efficiency_pct: 80 });
+log(&#x27;Inertia estimates, kg·m²:&#x27;, st1.inertia_kgm2_each, st2.inertia_kgm2_each);
+await ss.set_run_settings({ duration_s: 120, min_pressure_m: 3, max_pressure_m: 136 });
+const rows = [];
+const go = async (label, targets) =&gt; {
+  await ss.set_operations({ operations: [{ kind: &#x27;pump_trip&#x27;, targets, start_s: 1 }] });
+  await ss.run_analysis({});
+  const p = await ss.get_results({ what: &#x27;pipes&#x27;, ids: [&#x27;P-1&#x27;, &#x27;P-2&#x27;] });
+  const s = (await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;S&#x27;] }))[0];
+  rows.push({ case: label, main1_min_m: p[0].min_pressure_m, main1_max_m: p[0].max_pressure_m, suction_min_m: s.min_pressure_m,
+    suction_max_m: s.max_pressure_m, main2_min_m: p[1].min_pressure_m });
+};
+await go(&#x27;Booster trips, station 1 runs on&#x27;, st2.pumps);
+await go(&#x27;Station 1 trips, booster runs on&#x27;, st1.pumps);
+await go(&#x27;Power failure at both&#x27;, [...st1.pumps, ...st2.pumps]);
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Main 1 lowest (m)</th><th class="n">Main 1 highest (m)</th><th class="n">Booster suction lowest (m)</th><th class="n">Main 2 lowest (m)</th></tr></thead>
+    <tbody>
+    <tr><td>Booster trips, station 1 runs on</td><td class="n">33.2</td><td class="n">76.9</td><td class="n">33.2</td><td class="n">29.0</td></tr>
+    <tr><td>Station 1 trips, booster runs on</td><td class="n">&minus;10.1</td><td class="n">60.0</td><td class="n">&minus;10.1</td><td class="n">16.9</td></tr>
+    <tr><td>Power failure at both</td><td class="n">&minus;9.9</td><td class="n">65.2</td><td class="n">&minus;6.0</td><td class="n">&minus;10.1</td></tr>
+    </tbody>
+  </table>
+    <p>SurgeSpace estimates 26.07 and 19.91 kg&middot;m&sup2;, the article&rsquo;s 26.1 and 19.9. A booster trip lifts the suction main to 76.9 m (the article: 75.7 m); a station 1 trip with the booster running drains the suction main to vapour; a failure at both separates both mains. Same three outcomes in both models.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>Two pumps in one model, each with its own <em>Pump (shut down)</em> in the scenario; the in-line booster as a pump between two pipes.</span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a>, <a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <h2 id="checklist">7 &middot; Checklist</h2>
 <ul class="clean">
   <li><strong>Every station trip modelled alone and together</strong>, with the interlocks.</li>
@@ -548,7 +604,7 @@ window.addEventListener('load',function(){try{[trChart,envChart,intChart,cmpChar
 
 <!-- End WhatsApp Button -->
 
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

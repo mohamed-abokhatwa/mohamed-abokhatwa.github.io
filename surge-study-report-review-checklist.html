@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Surge Study Report: What to Deliver and What a Reviewer Checks | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -465,6 +465,76 @@
   <li><strong>Model files</strong> archived with the report.</li>
 </ul>
 
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-surge-study-report-review-checklist">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-surge-study-report-review-checklist">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 7 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the reference main on this article&rsquo;s undulating profile, with high points at 2.5 km and 7.2 km, and runs the station stop with the flat-line vessel and with the design vessel.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Open the profile: the envelope along the line is what the report must show, the pump-end history is not enough.</span></div>
+    <div class="ss-step"><span><strong>Results &rarr; Detailed report&hellip;</strong> writes the report in English or Arabic, with the model basis, the profile, the envelopes, the device settings and the checks.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Reference main of the abokhatwa.com surge series: 12 km of DN800 ductile iron, 700 L/s, one pump.
+await ss.new_model({ name: &#x27;Reference main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.add_node({ id: &#x27;PS&#x27;, kind: &#x27;junction&#x27;, x: -40, y: 0, elevation_m: 0 });
+// This article&#x27;s profile: two high points, at 2.5 km and 7.2 km.
+await ss.build_line({ points: [{ id: &#x27;M0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;CH600&#x27;, chainage_m: 600, elevation_m: 4 },
+    { id: &#x27;HP2500&#x27;, chainage_m: 2500, elevation_m: 10 }, { id: &#x27;LP4500&#x27;, chainage_m: 4500, elevation_m: 3 },
+    { id: &#x27;HP7200&#x27;, chainage_m: 7200, elevation_m: 12 }, { id: &#x27;LP9000&#x27;, chainage_m: 9000, elevation_m: 6 },
+    { id: &#x27;CH10800&#x27;, chainage_m: 10800, elevation_m: 9 }, { id: &#x27;END&#x27;, chainage_m: 12000, elevation_m: 5 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 44.8, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1,
+  duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });   // station outlet valve
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [dv.id], values: { k_open: 0.2 } });
+await ss.set_run_settings({ duration_s: 150, min_pressure_m: 3, max_pressure_m: 136 });
+// Two load cases. INSTANT: the station stops at once and nothing passes it (the series&#x27; design case).
+// TRIP: a real power failure; the pump runs down on its inertia and the flooded sump can feed the line through it.
+const INSTANT = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }, { kind: &#x27;valve_close&#x27;, targets: [dv.id], start_s: 1, duration_s: 0.5 }];
+const TRIP = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }];
+await ss.set_operations({ operations: INSTANT });
+// Chainage of each pipe&#x27;s start, walking out from the first node of the line (M0).
+const chain = async () =&gt; { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
+  while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined &amp;&amp; d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
+  return Object.fromEntries(m.pipes.map((p) =&gt; [p.id, d[p.from] ?? 0])); };
+const run = async (label) =&gt; {
+  const r = await ss.run_analysis({}); const off = await chain();
+  return { case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value,
+    at_km: +(((off[r.lowest_pressure_m.pipe] ?? 0) + r.lowest_pressure_m.chainage_m) / 1000).toFixed(2), cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres };
+};
+const rows = [];
+await ss.add_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
+
+const at = async (label) =&gt; { const r = await run(label); const n = (await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;M0&#x27;] }))[0];
+  const hp = await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;HP2500&#x27;, &#x27;HP7200&#x27;] });
+  rows.push({ case: label, pump_end_min_m: n.min_pressure_m, line_min_m: r.min_m, at_km: r.at_km, hp2500_min_m: hp[0].min_pressure_m, hp7200_min_m: hp[1].min_pressure_m, max_m: r.max_m }); };
+await at(&#x27;Flat-line vessel: 3.5 m³ gas, 20 m³ shell&#x27;);
+await ss.set_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 30, gas_volume_m3: 7.0 } });
+await at(&#x27;Design vessel: 7.0 m³ gas, 30 m³ shell&#x27;);
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Pump end lowest (m)</th><th class="n">At 2.5 km (m)</th><th class="n">At 7.2 km (m)</th><th class="n">Highest (m)</th></tr></thead>
+    <tbody>
+    <tr><td>Flat-line vessel: 3.5 m³ gas, 20 m³ shell</td><td class="n">4.9</td><td class="n">&minus;4.9</td><td class="n">&minus;4.6</td><td class="n">116.7</td></tr>
+    <tr><td>Design vessel: 7.0 m³ gas, 30 m³ shell</td><td class="n">11.9</td><td class="n">3.4</td><td class="n">7.9</td><td class="n">88.1</td></tr>
+    </tbody>
+  </table>
+    <p>The pump end stays at +4.9 m with the flat-line vessel (the article: +4.85 m), while both high points fall below atmospheric, to &minus;4.9 and &minus;4.6 m. The article&rsquo;s model puts the worst at 7.2 km (&minus;5.8 m); SurgeSpace at 2.5 km. The design vessel holds the line at +3.4 m (the article: +3.17 m).</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span><em>Report Builder</em> plus profile graphs of the envelopes; tabulate the device settings yourself.</span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#7-reports-and-exchange">Reports and exchange</a>, <a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <div class="callout green">
   <span class="lbl">Surge analysis practice series</span>
   <ol>
@@ -683,7 +753,7 @@ window.addEventListener('load',function(){try{[profChart,histChart,revChart].for
 
 <!-- End WhatsApp Button -->
 
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

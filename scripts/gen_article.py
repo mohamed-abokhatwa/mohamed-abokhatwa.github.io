@@ -60,7 +60,7 @@ def build_html(s):
         T('HEAD_TOP')
         + f"  <title>{s['title']} | Mohamed Abokhatwa</title>\n"
         + '    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">\n'
-        + '  <link rel="stylesheet" href="style.css?v=21">\n'
+        + '  <link rel="stylesheet" href="style.css?v=22">\n'
         + '  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">\n'
         + '  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">\n'
         + '  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">\n'
@@ -196,7 +196,14 @@ def main():
     mod = importlib.util.module_from_spec(sp); sp.loader.exec_module(mod)
     s = mod.SPEC
     out = f"{s['slug']}.html"
-    io.open(out, 'w', encoding='utf-8').write(build_html(s))
+    html = build_html(s)
+    # keep the "Run it in SurgeSpace" box (specs/surgespace/boxes.py) when a spec is rebuilt
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import surgespace_boxes as ssb
+    B = ssb.boxes()
+    if s['slug'] in B:
+        html = ssb.place(html, ssb.render(s['slug'], B))
+    io.open(out, 'w', encoding='utf-8').write(html)
     wire_site(s)
     print(f"✓ {out}  ({os.path.getsize(out)//1024} KB, cat={s['cat']}, {s['mins']} min)")
 

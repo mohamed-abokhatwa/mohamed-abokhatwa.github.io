@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Surge Scenarios in Pumping Stations: Which One Governs the Design | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -416,6 +416,62 @@
 
 <hr class="article-divider">
 
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-surge-scenarios-pump-stations">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-surge-scenarios-pump-stations">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 3 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The figures in this article are schematic. Here is the worked example computed: the 5 km DN800 main at 500 L/s, static lift 70 m and TDH 84 m, crossing a ridge at 2 km, with every scenario of the catalogue that applies to it.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Keep each scenario as a case (<strong>Model &rarr; Cases&hellip;</strong>) and use <strong>Analysis &rarr; Run all cases and compare</strong>: the governing case is the envelope of all of them.</span></div>
+    <div class="ss-step"><span>The ridge is a separate problem from the pump: look at its node in every case.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// The article&#x27;s 5 km DN800 main: 500 L/s, static lift 70 m, TDH 84 m, crossing a ridge at 2 km.
+await ss.new_model({ name: &#x27;5 km pumping main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -60, y: 0, elevation_m: 0, water_level_m: 0 });
+await ss.build_line({ points: [{ id: &#x27;PS&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;RIDGE&#x27;, chainage_m: 2000, elevation_m: 58 },
+    { id: &#x27;CH3500&#x27;, chainage_m: 3500, elevation_m: 50 }, { id: &#x27;RES&#x27;, chainage_m: 5000, elevation_m: 66 }],
+  diameter_mm: 800, wavespeed_mps: 1000, roughness: 12.5, pressure_class_m: 163, end_water_level_m: 70, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1, duty_flow_lps: 500, duty_head_m: 84, efficiency_pct: 80 });
+await ss.set_run_settings({ duration_s: 120, min_pressure_m: 0, max_pressure_m: 163 });
+const rows = [];
+const go = async (label, ops) =&gt; { await ss.set_operations({ operations: ops }); const r = await ss.run_analysis({});
+  const ridge = (await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;RIDGE&#x27;] }))[0];
+  rows.push({ scenario: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, ridge_min_m: ridge.min_pressure_m,
+    cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres }); };
+await go(&#x27;Power failure (pump trip)&#x27;, [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }]);
+await go(&#x27;Controlled stop, 30 s ramp&#x27;, [{ kind: &#x27;pump_stop_ramp&#x27;, targets: ps.pumps, start_s: 1, duration_s: 30 }]);
+await go(&#x27;Pump start, 10 s ramp&#x27;, [{ kind: &#x27;pump_start&#x27;, targets: ps.pumps, start_s: 1, duration_s: 10 }]);
+const ref = await ss.add_device({ node: &#x27;PS&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 30, gas_volume_m3: 8, connection_mm: 400, k_out: 1, k_in: 5 } });
+await go(&#x27;Power failure with a 30 m³ vessel&#x27;, [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }]);
+await ss.add_device({ node: &#x27;RIDGE&#x27;, device: &#x27;airValve&#x27;, values: { type: &#x27;threeStage&#x27;, inflow_mm: 200, outflow_mm: 200 } });
+await go(&#x27;Vessel + anti-slam air valve at the ridge&#x27;, [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }]);
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Scenario</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Ridge lowest (m)</th><th class="n">Cavity (L)</th></tr></thead>
+    <tbody>
+    <tr><td>Power failure (pump trip)</td><td class="n">169.6</td><td class="n">&minus;10.1</td><td class="n">&minus;10.1</td><td class="n">2,750</td></tr>
+    <tr><td>Controlled stop, 30 s ramp</td><td class="n">117.8</td><td class="n">&minus;10.1</td><td class="n">&minus;10.1</td><td class="n">367</td></tr>
+    <tr><td>Pump start, 10 s ramp</td><td class="n">106.4</td><td class="n">4.0</td><td class="n">12.0</td><td class="n">0</td></tr>
+    <tr><td>Power failure with a 30 m³ vessel</td><td class="n">104.5</td><td class="n">&minus;10.1</td><td class="n">&minus;10.1</td><td class="n">2</td></tr>
+    <tr><td>Vessel + anti-slam air valve at the ridge</td><td class="n">134.8</td><td class="n">&minus;10.1</td><td class="n">0.0</td><td class="n">370</td></tr>
+    </tbody>
+  </table>
+    <p>Power failure governs, as the article argues: 169.6 m with the ridge at vapour. A 30 s controlled stop, three times 2L/a, still separates the column at the ridge. The vessel removes the upsurge but not the ridge cavity, and an air valve there holds the ridge at atmospheric at the cost of a higher peak, 134.8 m. The ridge needs its own design.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>One scenario per event, each with its own transient pump and valve settings, compared in <em>Scenario Comparison</em>.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a> <a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a>, <a href="https://surgespace.engspace.app/docs/tutorials.html#1-pump-trip-on-a-rising-main-and-its-protection">Tutorial 1: pump trip and its protection</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <h2 id="references">References &amp; further reading</h2>
 <p class="ref-intro">Standards and texts that underpin the scenario set, acceptance criteria, and protection methods discussed above. Practitioners should always work to the latest published edition and to the governing project specification.</p>
 <ol class="refs">
@@ -619,7 +675,7 @@ window.addEventListener('load',function(){
   });
 });
 </script>
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

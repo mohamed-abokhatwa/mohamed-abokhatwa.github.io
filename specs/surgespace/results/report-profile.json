@@ -1,0 +1,363 @@
+{
+ "script": "report-profile.js",
+ "model": {
+  "nodes": 10,
+  "pipes": 7,
+  "pumps": 1,
+  "valves": 1
+ },
+ "error": null,
+ "seconds": 0.4,
+ "output": [
+  "case\tpump_end_min_m\tline_min_m\tat_km\thp2500_min_m\thp7200_min_m\tmax_m\nFlat-line vessel: 3.5 m³ gas, 20 m³ shell\t4.9\t-4.9\t2.5\t-4.9\t-4.6\t116.7\nDesign vessel: 7.0 m³ gas, 30 m³ shell\t11.9\t3.4\t2.5\t3.4\t7.9\t88.1"
+ ],
+ "tables": [
+  [
+   {
+    "case": "Flat-line vessel: 3.5 m³ gas, 20 m³ shell",
+    "pump_end_min_m": 4.9,
+    "line_min_m": -4.9,
+    "at_km": 2.5,
+    "hp2500_min_m": -4.9,
+    "hp7200_min_m": -4.6,
+    "max_m": 116.7
+   },
+   {
+    "case": "Design vessel: 7.0 m³ gas, 30 m³ shell",
+    "pump_end_min_m": 11.9,
+    "line_min_m": 3.4,
+    "at_km": 2.5,
+    "hp2500_min_m": 3.4,
+    "hp7200_min_m": 7.9,
+    "max_m": 88.1
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "SUMP"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "PS"
+   }
+  },
+  {
+   "cmd": "build_line",
+   "ok": true,
+   "out": {
+    "nodes": [
+     "M0",
+     "CH600",
+     "HP2500",
+     "LP4500",
+     "HP7200",
+     "LP9000",
+     "CH10800",
+     "END"
+    ],
+    "pipes": [
+     "P-1",
+     "P-2",
+     "P-3",
+     "P-4",
+     "P-5",
+     "P-6",
+     "P-7"
+    ]
+   }
+  },
+  {
+   "cmd": "add_pump_station",
+   "ok": true,
+   "out": {
+    "pumps": [
+     "PU-1"
+    ],
+    "inertia_kgm2_each": 44.02,
+    "curve": "0:100, 700:80, 980:60.8"
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 2
+   }
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "M0",
+    "device": "vessel",
+    "values": {
+     "volume_m3": 20,
+     "gas_volume_m3": 3.5,
+     "connection_mm": 400,
+     "k_in": 10,
+     "k_out": 2,
+     "polytropic_n": 1.2,
+     "shape": "vertical",
+     "bladder": false
+    }
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 116.7,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 103.53
+    },
+    "lowest_pressure_m": {
+     "value": -4.9,
+     "pipe": "P-2",
+     "chainage_m": 1900,
+     "time_s": 44.47
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 116.7 m in P-1 (86 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-4.9 m in P-2 at 1900.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 2.74–16.36 m³ of 20 m³ (start 3.50 m³); lowest water volume 3.64 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.48 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 2.74,
+      "gas_max_m3": 16.36,
+      "volume_m3": 20,
+      "emptied": false
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02484,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_model",
+   "ok": true,
+   "out": "(model)"
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "M0",
+     "elevation_m": 0,
+     "steady_pressure_m": 85,
+     "max_pressure_m": 116.7,
+     "min_pressure_m": 4.9
+    }
+   ]
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "HP2500",
+     "elevation_m": 10,
+     "steady_pressure_m": 66.7,
+     "max_pressure_m": 97,
+     "min_pressure_m": -4.9
+    },
+    {
+     "id": "HP7200",
+     "elevation_m": 12,
+     "steady_pressure_m": 48.9,
+     "max_pressure_m": 65.6,
+     "min_pressure_m": -4.6
+    }
+   ]
+  },
+  {
+   "cmd": "set_device",
+   "ok": true,
+   "out": {
+    "node": "M0",
+    "values": {
+     "volume_m3": 30,
+     "gas_volume_m3": 7,
+     "connection_mm": 400,
+     "k_in": 10,
+     "k_out": 2,
+     "polytropic_n": 1.2,
+     "shape": "vertical",
+     "bladder": false
+    }
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 88.1,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 129.89
+    },
+    "lowest_pressure_m": {
+     "value": 3.4,
+     "pipe": "P-2",
+     "chainage_m": 1900,
+     "time_s": 44.47
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 88.1 m in P-1 (65 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 3.4 m in P-2 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 6.81–23.68 m³ of 30 m³ (start 7.00 m³); lowest water volume 6.32 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.48 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 6.81,
+      "gas_max_m3": 23.68,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02484,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_model",
+   "ok": true,
+   "out": "(model)"
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "M0",
+     "elevation_m": 0,
+     "steady_pressure_m": 85,
+     "max_pressure_m": 88.1,
+     "min_pressure_m": 11.9
+    }
+   ]
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "HP2500",
+     "elevation_m": 10,
+     "steady_pressure_m": 66.7,
+     "max_pressure_m": 69.4,
+     "min_pressure_m": 3.4
+    },
+    {
+     "id": "HP7200",
+     "elevation_m": 12,
+     "steady_pressure_m": 48.9,
+     "max_pressure_m": 52.1,
+     "min_pressure_m": 7.9
+    }
+   ]
+  }
+ ]
+}

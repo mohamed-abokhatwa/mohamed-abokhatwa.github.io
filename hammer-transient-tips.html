@@ -27,7 +27,7 @@
   <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
   <title>Tips for Using HAMMER to Understand Interesting Transient Results | Mohamed Abokhatwa</title>
   <meta name="description" content="A practitioner's guide to interpreting transient results in Bentley OpenFlows HAMMER: profile animation setup, Extended Node Data, and the five most common…">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -430,6 +430,58 @@
 
 <hr class="article-divider">
 
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-hammer-transient-tips">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-hammer-transient-tips">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 5 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>Question 1 of this article, reproduced: the script opens SurgeSpace&rsquo;s built-in rising main without protection, lets SurgeSpace plan its air valves by AWWA M51 practice, and runs the trip before and after; then with the protected version of the same main.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it. Built-in examples run on the free plan at any size.</span></div>
+    <div class="ss-step"><span>The first table is the air valve plan: where, why and what size. The second is the surge test.</span></div>
+    <div class="ss-step"><span>With the evaluation or a licence, <strong>plan_air_valves({ test: true })</strong> runs the test for you and turns the valves that slam into anti-slam valves.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// SurgeSpace&#x27;s rising main without protection: plan the air valves by AWWA M51 practice, then test with a surge run.
+await ss.load_example({ id: &#x27;rising-bare&#x27; });
+const rows = [];
+const go = async (label) =&gt; { const r = await ss.run_analysis({});
+  rows.push({ case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres,
+    air_valves: r.air_valves.length, air_in_litres: +r.air_valves.reduce((t, a) =&gt; t + a.max_air_litres, 0).toFixed(1) }); };
+await go(&#x27;As built, no air valves&#x27;);
+const plan = await ss.plan_air_valves({ apply: true });                 // free plan: placement and sizing
+table(plan.valves);
+await go(&#x27;With the planned air valves (double)&#x27;);
+// Make every air valve a three-stage (anti-slam) valve and run again.
+const avs = (await ss.get_model()).nodes.filter((n) =&gt; (n.devices ?? []).includes(&#x27;airValve&#x27;)).map((n) =&gt; n.id);
+for (const id of avs) await ss.set_device({ node: id, device: &#x27;airValve&#x27;, values: { type: &#x27;threeStage&#x27; } });
+await go(&#x27;The same valves, three-stage anti-slam&#x27;);
+// SurgeSpace&#x27;s protected version of the same main: a 30 m³ vessel at the pump and the one air valve.
+await ss.load_example({ id: &#x27;rising&#x27; });
+await go(&#x27;Vessel 30 m³ at the pump, one air valve&#x27;);
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Cavity (L)</th><th class="n">Air valves</th></tr></thead>
+    <tbody>
+    <tr><td>As built, no air valves</td><td class="n">99.1</td><td class="n">&minus;10.1</td><td class="n">49</td><td class="n">1</td></tr>
+    <tr><td>With the planned air valves (double)</td><td class="n">206.3</td><td class="n">&minus;10.1</td><td class="n">42</td><td class="n">8</td></tr>
+    <tr><td>The same valves, three-stage anti-slam</td><td class="n">204.4</td><td class="n">&minus;10.1</td><td class="n">35</td><td class="n">8</td></tr>
+    <tr><td>Vessel 30 m³ at the pump, one air valve</td><td class="n">75.5</td><td class="n">&minus;0.4</td><td class="n">0</td><td class="n">1</td></tr>
+    </tbody>
+  </table>
+    <p>Exactly the surprise of question 1: eight air valves placed by the book raise the peak from 99.1 m to over 200 m, because the pockets they admit close again. Anti-slam valves barely help here. SurgeSpace&rsquo;s protected version of the same main, a 30 m&sup3; vessel at the pump with one air valve, holds 75.5 m and &minus;0.4 m.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>The same check in HAMMER: run with and without the air valves and compare the envelopes, then look at the air volume graph of each valve.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="air-valve-sizing-calculator.html">Air valve sizing &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <h2 id="source">Source</h2>
 <p>This article is based on the Bentley Systems webinar <em>"Take Control of Hydraulic Surges: Tips for Transient Analysis with OpenFlows HAMMER"</em> by Jesse Dringoli (Principal Technical Support Engineer, Bentley Systems) and Julio Issao Kuwajima. Recorded March 25, 2026. All screenshots are taken directly from the webinar demonstration.</p>
 
@@ -609,7 +661,7 @@ function showScenario(s, btn) {
 }
 buildChart('both');
 </script>
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

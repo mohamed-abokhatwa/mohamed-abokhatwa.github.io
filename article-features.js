@@ -963,6 +963,21 @@
      keep a readable minimum width instead of being squeezed into tall
      strips, and a hint appears when there are columns off-screen.
      ───────────────────────────────────────────────────────────── */
+
+  /* Run it in SurgeSpace: copy the exercise script */
+  function initSurgeSpaceBoxes() {
+    document.querySelectorAll('.ss-run .ss-copy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var code = b.closest('.ss-code').querySelector('code');
+        if (!code || !navigator.clipboard) return;
+        navigator.clipboard.writeText(code.textContent).then(function () {
+          var t = b.textContent; b.textContent = 'Copied';
+          setTimeout(function () { b.textContent = t; }, 1800);
+        }).catch(function () {});
+      });
+    });
+  }
+
   function initTables() {
     var tables = document.querySelectorAll('.article-body table, .hb-body table');
     if (!tables.length) return;
@@ -1370,6 +1385,7 @@
     initBackToTop();
     initSectionRail();
     initTables();
+    initSurgeSpaceBoxes();
     injectAppStrip();
     injectCalcLinks();
     injectNextInTopic();

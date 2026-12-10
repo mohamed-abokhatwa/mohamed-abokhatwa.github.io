@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>One-Way Surge Tanks at the Knee: Cutting the Surge Vessel by Nearly Two-Thirds | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -442,6 +442,79 @@
 </ol>
 <p>Where the unprotected or tank-only runs separate, report their maxima as ranges and never let a design depend on them (see <a href="surge-analysis-risk.html">surge analysis and risk</a>).</p>
 
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-one-way-surge-tank-design">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-one-way-surge-tank-design">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 2 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds this article&rsquo;s main: the reference pipe, the pump at level 0, climbing 30 m in its first 300 m to the knee and then level for 11.7 km to delivery at 44.8 m. The station stops at once. It runs the line bare, with a one-way tank at the knee, with the tank and the 15.9 m&sup3; vessel, and with the vessel alone.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>SurgeSpace starts a feed tank 9 m above the pipe; the article&rsquo;s tank is at 8 m. Change <strong>Initial level</strong> in the tank&rsquo;s <strong>Properties</strong> to try other levels.</span></div>
+    <div class="ss-step"><span>Open <strong>Graphs</strong> on the tank for its outflow and level: the volume it gives up is what you size the tank for.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// The one-way tank article&#x27;s main: it climbs 30 m in the first 300 m (the knee), then runs level for 11.7 km.
+await ss.new_model({ name: &#x27;Knee main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.add_node({ id: &#x27;PS&#x27;, kind: &#x27;junction&#x27;, x: -40, y: 0, elevation_m: 0 });
+await ss.build_line({ points: [{ id: &#x27;M0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;KNEE&#x27;, chainage_m: 300, elevation_m: 30 },
+                               { id: &#x27;END&#x27;, chainage_m: 12000, elevation_m: 30 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 44.8, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1,
+  duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [dv.id], values: { k_open: 0.2 } });
+await ss.set_run_settings({ duration_s: 150, min_pressure_m: 3, max_pressure_m: 136 });
+await ss.set_operations({ operations: [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 },
+  { kind: &#x27;valve_close&#x27;, targets: [dv.id], start_s: 1, duration_s: 0.5 }] });     // the station stops at once
+// Chainage of each pipe&#x27;s start, walking out from the first node of the line (M0).
+const chain = async () =&gt; { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
+  while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined &amp;&amp; d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
+  return Object.fromEntries(m.pipes.map((p) =&gt; [p.id, d[p.from] ?? 0])); };
+const run = async (label) =&gt; {
+  const r = await ss.run_analysis({}); const off = await chain();
+  return { case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value,
+    at_km: +(((off[r.lowest_pressure_m.pipe] ?? 0) + r.lowest_pressure_m.chainage_m) / 1000).toFixed(2), cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres };
+};
+const rows = [];
+
+const knee = async (label) =&gt; {
+  const r = await run(label);
+  const n = (await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;KNEE&#x27;] }))[0];
+  return { ...r, knee_min_m: n.min_pressure_m };
+};
+rows.push(await knee(&#x27;No protection&#x27;));
+// One-way tank at the knee: 14 m across, water 9 m above the pipe (SurgeSpace&#x27;s default feed tank level).
+await ss.add_device({ node: &#x27;KNEE&#x27;, device: &#x27;feedTank&#x27;, values: { diameter_m: 14, bottom_m: 34, top_m: 40, connection_mm: 400 } });
+rows.push(await knee(&#x27;One-way tank at the knee&#x27;));
+await ss.add_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 37.8, gas_volume_m3: 15.9, connection_mm: 400, k_out: 2, k_in: 10 } });
+rows.push(await knee(&#x27;Tank + vessel 15.9 m³ gas&#x27;));
+await ss.remove_device({ node: &#x27;KNEE&#x27;, device: &#x27;feedTank&#x27; });
+rows.push(await knee(&#x27;Same vessel, no tank&#x27;));
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Lowest at (km)</th><th class="n">Knee lowest (m)</th></tr></thead>
+    <tbody>
+    <tr><td>No protection</td><td class="n">142.2</td><td class="n">&minus;10.1</td><td class="n">0.30</td><td class="n">&minus;10.1</td></tr>
+    <tr><td>One-way tank at the knee</td><td class="n">184.6</td><td class="n">&minus;10.1</td><td class="n">0.00</td><td class="n">6.7</td></tr>
+    <tr><td>Tank + vessel 15.9 m³ gas</td><td class="n">85.0</td><td class="n">3.2</td><td class="n">4.15</td><td class="n">8.4</td></tr>
+    <tr><td>Same vessel, no tank</td><td class="n">85.0</td><td class="n">&minus;10.1</td><td class="n">0.30</td><td class="n">&minus;10.1</td></tr>
+    </tbody>
+  </table>
+    <p>With the tank and vessel together the line stays at +3.2 m or above, and the knee at +8.4 m, against the article&rsquo;s +3.0 m design minimum and its 8 m tank. The tank alone holds the knee but leaves the climb from the pump at vapour, and the collapse there makes the worst peak of all, 184.6 m in SurgeSpace (161.9 m in the article&rsquo;s model). The vessel alone, at this size, loses the knee. The pair is the design.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>A <em>One-Way Surge Tank</em> node at the knee with its initial level and the check valve on its outlet; size the tank volume from its outflow graph.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="surge-vessel-sizing-calculator.html">Surge vessel sizing &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <h2 id="checklist">12 &middot; Design checklist</h2>
 <ul class="clean">
   <li><strong>Plot pressure, not only HGL,</strong> and read the steady margin to +3.0&nbsp;m wherever a climb turns flat.</li>
@@ -789,7 +862,7 @@ window.addEventListener('load',function(){try{c1.resize();c2.resize();c3.resize(
 
 <!-- End WhatsApp Button -->
 
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

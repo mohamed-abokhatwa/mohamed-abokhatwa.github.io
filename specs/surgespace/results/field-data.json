@@ -1,0 +1,198 @@
+{
+ "script": "field-data.js",
+ "model": {
+  "nodes": 7,
+  "pipes": 5,
+  "pumps": 2,
+  "valves": 0
+ },
+ "error": null,
+ "seconds": 0.1,
+ "output": [
+  "Highest 75.5 m; lowest -0.4 m; vessel gas 15–26.61 m³",
+  "node\tsteady_m\tmax_m\tmin_m\thigh_alarm_m\tlow_alarm_m\nPS-S\t5\t13.3\t5\t14\t5\nPS-D\t75.5\t75.5\t32\t79.3\t34\nCH1200\t45.3\t45.3\t14.4\t47.6\t16.4\nHP2600\t14.3\t14.3\t-0.4\t15\t1.6\nCH3800\t17.2\t17.2\t7.8\t18.1\t9.8"
+ ],
+ "tables": [
+  [
+   {
+    "node": "PS-S",
+    "steady_m": 5,
+    "max_m": 13.3,
+    "min_m": 5,
+    "high_alarm_m": 14,
+    "low_alarm_m": 5
+   },
+   {
+    "node": "PS-D",
+    "steady_m": 75.5,
+    "max_m": 75.5,
+    "min_m": 32,
+    "high_alarm_m": 79.3,
+    "low_alarm_m": 34
+   },
+   {
+    "node": "CH1200",
+    "steady_m": 45.3,
+    "max_m": 45.3,
+    "min_m": 14.4,
+    "high_alarm_m": 47.6,
+    "low_alarm_m": 16.4
+   },
+   {
+    "node": "HP2600",
+    "steady_m": 14.3,
+    "max_m": 14.3,
+    "min_m": -0.4,
+    "high_alarm_m": 15,
+    "low_alarm_m": 1.6
+   },
+   {
+    "node": "CH3800",
+    "steady_m": 17.2,
+    "max_m": 17.2,
+    "min_m": 7.8,
+    "high_alarm_m": 18.1,
+    "low_alarm_m": 9.8
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "load_example",
+   "ok": true,
+   "out": {
+    "ok": true,
+    "name": "Rising main · pump trip"
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 75.5,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -0.4,
+     "pipe": "M2",
+     "chainage_m": 1400,
+     "time_s": 60.05
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 75.5 m in M1 (47 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest -0.4 m in M2 (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel PS-D",
+      "detail": "Gas volume 15.00–26.61 m³ of 30 m³ (start 15.00 m³); lowest water volume 3.39 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "PS-D",
+      "gas_min_m3": 15,
+      "gas_max_m3": 26.61,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 9160.2
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "SUMP",
+     "elevation_m": 95,
+     "steady_pressure_m": 5,
+     "max_pressure_m": 5,
+     "min_pressure_m": 5
+    },
+    {
+     "id": "PS-S",
+     "elevation_m": 95,
+     "steady_pressure_m": 5,
+     "max_pressure_m": 13.3,
+     "min_pressure_m": 5
+    },
+    {
+     "id": "PS-D",
+     "elevation_m": 96,
+     "steady_pressure_m": 75.5,
+     "max_pressure_m": 75.5,
+     "min_pressure_m": 32
+    },
+    {
+     "id": "CH1200",
+     "elevation_m": 121,
+     "steady_pressure_m": 45.3,
+     "max_pressure_m": 45.3,
+     "min_pressure_m": 14.4
+    },
+    {
+     "id": "HP2600",
+     "elevation_m": 146,
+     "steady_pressure_m": 14.3,
+     "max_pressure_m": 14.3,
+     "min_pressure_m": -0.4
+    },
+    {
+     "id": "CH3800",
+     "elevation_m": 138,
+     "steady_pressure_m": 17.2,
+     "max_pressure_m": 17.2,
+     "min_pressure_m": 7.8
+    },
+    {
+     "id": "TANK",
+     "elevation_m": 147,
+     "steady_pressure_m": 3,
+     "max_pressure_m": 3,
+     "min_pressure_m": 3
+    }
+   ]
+  }
+ ]
+}

@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Validating a Surge Model with a Field Pump-Trip Test: Loggers, Wave Speed and Calibration | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -379,6 +379,63 @@
   <li><strong>Calibrated values reported</strong>, with their effect on the design envelope.</li>
 </ul>
 
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-surge-model-field-validation">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-surge-model-field-validation">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 2 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the 4 km test main of this article (DN800, a = 1,000 m/s, one pump of 50 kg&middot;m&sup2; that really trips) with loggers at the pump and at 2 km, and runs the calibration grid: three wave speeds by three inertias.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>To compare with a logged trip, open <strong>Analysis &rarr; Live data and field data&hellip;</strong> and load the historian CSV: SurgeSpace overlays the record on the model and reports the fit.</span></div>
+    <div class="ss-step"><span>The period of the record gives the wave speed directly: 4L/a, as the last column shows.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// The test main: 4 km of DN800, a = 1,000 m/s, one pump with 50 kg·m², a real trip. Loggers at the pump and at 2 km.
+await ss.new_model({ name: &#x27;Field test main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -60, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.build_line({ points: [{ id: &#x27;PS&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;MID&#x27;, chainage_m: 2000, elevation_m: 0 }, { id: &#x27;END&#x27;, chainage_m: 4000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1000, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 71.6, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1, duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80, inertia_kgm2: 50 });
+await ss.set_run_settings({ duration_s: 40, min_pressure_m: 3, max_pressure_m: 136 });
+await ss.set_operations({ operations: [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }] });
+// Calibration grid: the two inputs a test pins down, wave speed and inertia.
+const rows = [];
+for (const a of [950, 1000, 1050]) for (const I of [44, 50, 55]) {
+  await ss.set_properties({ type: &#x27;pipe&#x27;, ids: [&#x27;P-1&#x27;, &#x27;P-2&#x27;], values: { wavespeed_mps: a } });
+  await ss.set_properties({ type: &#x27;pump&#x27;, ids: ps.pumps, values: { inertia_kgm2: I } });
+  const r = await ss.run_analysis({});
+  const n = await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;PS&#x27;, &#x27;MID&#x27;] });
+  rows.push({ wave_speed: a, inertia: I, pump_min_m: n[0].min_pressure_m, mid_min_m: n[1].min_pressure_m, line_min_m: r.lowest_pressure_m.value,
+    line_max_m: r.highest_pressure_m.value, four_L_over_a_s: +(16000 / a).toFixed(1) });
+}
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>a (m/s)</th><th class="n">I (kg&middot;m&sup2;)</th><th class="n">Pump lowest (m)</th><th class="n">2 km lowest (m)</th><th class="n">Line lowest (m)</th><th class="n">Line highest (m)</th><th class="n">4L/a (s)</th></tr></thead>
+    <tbody>
+    <tr><td>950</td><td class="n">44</td><td class="n">3.8</td><td class="n">2.8</td><td class="n">2.0</td><td class="n">133.9</td><td class="n">16.8</td></tr>
+    <tr><td>950</td><td class="n">50</td><td class="n">3.8</td><td class="n">4.1</td><td class="n">2.7</td><td class="n">133.2</td><td class="n">16.8</td></tr>
+    <tr><td>950</td><td class="n">55</td><td class="n">3.9</td><td class="n">5.2</td><td class="n">3.2</td><td class="n">133.8</td><td class="n">16.8</td></tr>
+    <tr><td>1,000</td><td class="n">44</td><td class="n">3.7</td><td class="n">2.7</td><td class="n">1.8</td><td class="n">134.8</td><td class="n">16.0</td></tr>
+    <tr><td>1,000</td><td class="n">50</td><td class="n">3.7</td><td class="n">4.0</td><td class="n">2.5</td><td class="n">134.5</td><td class="n">16.0</td></tr>
+    <tr><td>1,000</td><td class="n">55</td><td class="n">3.7</td><td class="n">5.1</td><td class="n">3.0</td><td class="n">133.7</td><td class="n">16.0</td></tr>
+    <tr><td>1,050</td><td class="n">44</td><td class="n">3.6</td><td class="n">2.5</td><td class="n">1.7</td><td class="n">134.6</td><td class="n">15.2</td></tr>
+    <tr><td>1,050</td><td class="n">50</td><td class="n">3.5</td><td class="n">3.9</td><td class="n">2.3</td><td class="n">134.0</td><td class="n">15.2</td></tr>
+    <tr><td>1,050</td><td class="n">55</td><td class="n">3.6</td><td class="n">5.1</td><td class="n">2.9</td><td class="n">133.6</td><td class="n">15.2</td></tr>
+    </tbody>
+  </table>
+    <p>At the test&rsquo;s true values, 1,000 m/s and 50 kg&middot;m&sup2;, SurgeSpace gives +2.5 m and 134.5 m along the line against +2.65 m and 134.2 m in the article. The grid shows why the mid-line logger matters: the pump-end minimum barely moves with inertia (3.5&ndash;3.9 m), the 2 km minimum moves 2.6 m.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>Import the logger record as a <em>Transient Pressure Observed</em> data set and overlay it on the node history.</span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#6-live-and-field-data">Live and field data</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <div class="callout green">
   <span class="lbl">Surge analysis practice series</span>
   <ol>
@@ -586,7 +643,7 @@ window.addEventListener('load',function(){try{[sampChart,arrChart,calChart].forE
 
 <!-- End WhatsApp Button -->
 
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

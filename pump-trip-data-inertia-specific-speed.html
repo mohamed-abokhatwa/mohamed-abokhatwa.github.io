@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pump Data for a Pump Trip: Inertia, Specific Speed and Four-Quadrant Curves When the Vendor Gives You Nothing | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -474,6 +474,60 @@
   <li><strong>Replace estimates with vendor data</strong> as soon as they arrive, rerun, and keep both runs in the report.</li>
 </ol>
 
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-pump-trip-data-inertia-specific-speed">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-pump-trip-data-inertia-specific-speed">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 1 pipe &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the 4 km main from this article: the reference station, 700 L/s, HGL 85.0 m at the pump and 71.6 m at the end. It lets SurgeSpace estimate the inertia from the duty, then runs the trip at 25, 44 and 88 kg&middot;m&sup2;, with and without four-quadrant pump data.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>The first line of output is SurgeSpace&rsquo;s inertia estimate for the 685 kW, 1,480 rpm set.</span></div>
+    <div class="ss-step"><span>For a published Suter characteristic, select the pump and set <strong>Four-quadrant behaviour</strong> to <em>suter</em> in <strong>Properties</strong>, then paste the curve.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// A 4 km main from the reference station: 700 L/s, HGL 85.0 m at the pump and 71.6 m at the end.
+await ss.new_model({ name: &#x27;4 km main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -60, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.build_line({ points: [{ id: &#x27;PS&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;END&#x27;, chainage_m: 4000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 71.6, x0: 0, y0: 0 });
+// Leave the inertia out and SurgeSpace estimates it from the duty (Thorley): the first line of output.
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1, duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+log(&#x27;Estimated inertia, kg·m²:&#x27;, ps.inertia_kgm2_each);
+await ss.set_run_settings({ duration_s: 60, min_pressure_m: 3, max_pressure_m: 136 });
+await ss.set_operations({ operations: [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }] });
+const rows = [];
+for (const quad of [&#x27;off&#x27;, &#x27;generic&#x27;]) for (const I of [25, 44, 88]) {
+  await ss.set_properties({ type: &#x27;pump&#x27;, ids: ps.pumps, values: { inertia_kgm2: I, four_quadrant: quad } });
+  const r = await ss.run_analysis({});
+  rows.push({ inertia_kgm2: I, four_quadrant: quad, min_m: r.lowest_pressure_m.value, at_km: +(r.lowest_pressure_m.chainage_m / 1000).toFixed(2),
+    max_m: r.highest_pressure_m.value, reverse_flow: r.pumps[0].reverse_flow });
+}
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Inertia (kg&middot;m&sup2;)</th><th class="n">Four-quadrant</th><th class="n">Lowest (m)</th><th class="n">Lowest at (km)</th><th class="n">Highest (m)</th></tr></thead>
+    <tbody>
+    <tr><td>25</td><td class="n">off</td><td class="n">&minus;2.3</td><td class="n">0.88</td><td class="n">133.0</td></tr>
+    <tr><td>44</td><td class="n">off</td><td class="n">1.7</td><td class="n">1.35</td><td class="n">135.0</td></tr>
+    <tr><td>88</td><td class="n">off</td><td class="n">6.1</td><td class="n">0.00</td><td class="n">131.5</td></tr>
+    <tr><td>25</td><td class="n">generic</td><td class="n">&minus;0.1</td><td class="n">1.87</td><td class="n">132.7</td></tr>
+    <tr><td>44</td><td class="n">generic</td><td class="n">2.5</td><td class="n">0.99</td><td class="n">132.8</td></tr>
+    <tr><td>88</td><td class="n">generic</td><td class="n">7.5</td><td class="n">0.00</td><td class="n">129.8</td></tr>
+    </tbody>
+  </table>
+    <p>SurgeSpace estimates 44.02 kg&middot;m&sup2;, the 44.0 of HAMMER&rsquo;s calculator. With it the lowest head is +1.7 m without four-quadrant data and +2.5 m with them, inside the &minus;0.3 to +3.2 m spread this article found across torque characteristics. 25 kg&middot;m&sup2; fails both ways and 88 passes both, as in the article.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span>Pump <em>Inertia (Pump and Motor)</em>, <em>Specific Speed</em> and <em>Pump (shut down)</em>; HAMMER&rsquo;s inertia calculator gives the same 44.0 kg&middot;m&sup2;.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="pump-specific-speed-calculator.html">Specific speed &rarr;</a> <a class="calc-link" href="pump-power-calculator.html">Pump power &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
 <h2 id="checklist">11 &middot; Checklist</h2>
 <ul class="clean">
   <li><strong>Inertia source recorded</strong>: vendor (with the document) or correlation (with the inputs).</li>
@@ -760,7 +814,7 @@ window.addEventListener('load',function(){try{[inChart,nsChart,tripChart,sensCha
 
 <!-- End WhatsApp Button -->
 
-<script src="article-features.js?v=21"></script>
+<script src="article-features.js?v=22"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

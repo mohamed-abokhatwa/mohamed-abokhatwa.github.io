@@ -1,0 +1,627 @@
+{
+ "script": "valve-closure.js",
+ "model": {
+  "nodes": 4,
+  "pipes": 2,
+  "pumps": 0,
+  "valves": 1
+ },
+ "error": null,
+ "seconds": 0.3,
+ "output": [
+  "closure\tvelocity_mps\tsteady_bar\tmax_bar\tline_min_m\nButterfly, steady stroke, 4 s\t1.5\t8.02\t30.23\t-10.1\nButterfly, steady stroke, 20 s\t1.5\t8.02\t23.1\t-10.1\nButterfly, steady stroke, 40 s\t1.5\t8.02\t14.01\t50.6\nButterfly, steady stroke, 80 s\t1.5\t8.02\t11.2\t76.6\nButterfly, two-stage, 10 s + 70 s\t1.5\t8.02\t9.25\t81.2\nButterfly, two-stage, 5 s + 115 s\t1.5\t8.02\t9.25\t80.7"
+ ],
+ "tables": [
+  [
+   {
+    "closure": "Butterfly, steady stroke, 4 s",
+    "velocity_mps": 1.5,
+    "steady_bar": 8.02,
+    "max_bar": 30.23,
+    "line_min_m": -10.1
+   },
+   {
+    "closure": "Butterfly, steady stroke, 20 s",
+    "velocity_mps": 1.5,
+    "steady_bar": 8.02,
+    "max_bar": 23.1,
+    "line_min_m": -10.1
+   },
+   {
+    "closure": "Butterfly, steady stroke, 40 s",
+    "velocity_mps": 1.5,
+    "steady_bar": 8.02,
+    "max_bar": 14.01,
+    "line_min_m": 50.6
+   },
+   {
+    "closure": "Butterfly, steady stroke, 80 s",
+    "velocity_mps": 1.5,
+    "steady_bar": 8.02,
+    "max_bar": 11.2,
+    "line_min_m": 76.6
+   },
+   {
+    "closure": "Butterfly, two-stage, 10 s + 70 s",
+    "velocity_mps": 1.5,
+    "steady_bar": 8.02,
+    "max_bar": 9.25,
+    "line_min_m": 81.2
+   },
+   {
+    "closure": "Butterfly, two-stage, 5 s + 115 s",
+    "velocity_mps": 1.5,
+    "steady_bar": 8.02,
+    "max_bar": 9.25,
+    "line_min_m": 80.7
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "R1"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "VU"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "VD"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "R2"
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "MAIN",
+    "length_m": 2000
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "OUT",
+    "length_m": 20
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 308.8,
+     "pipe": "MAIN",
+     "chainage_m": 2000,
+     "time_s": 17.32
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "MAIN",
+     "chainage_m": 1980,
+     "time_s": 13.42
+    },
+    "vapour_cavity": {
+     "litres": 260,
+     "pipe": "MAIN",
+     "chainage_m": 1980
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "308.8 m in MAIN at 2000.0 m, class 163.0 m (189 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in MAIN at 1980.0 m (limit 0.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 260 L in MAIN at 1980.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "VU",
+     "elevation_m": 0,
+     "steady_pressure_m": 81.9,
+     "max_pressure_m": 308.8,
+     "min_pressure_m": -10.1
+    }
+   ]
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "MAIN",
+     "steady_flow_lps": 951.3,
+     "velocity_mps": 1.5,
+     "max_pressure_m": 308.8,
+     "min_pressure_m": -10.1,
+     "pressure_class_m": 163
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 236,
+     "pipe": "MAIN",
+     "chainage_m": 2000,
+     "time_s": 30.92
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "MAIN",
+     "chainage_m": 1980,
+     "time_s": 26.88
+    },
+    "vapour_cavity": {
+     "litres": 23,
+     "pipe": "MAIN",
+     "chainage_m": 1980
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "236.0 m in MAIN at 2000.0 m, class 163.0 m (145 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in MAIN at 1980.0 m (limit 0.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 23 L in MAIN at 1980.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "VU",
+     "elevation_m": 0,
+     "steady_pressure_m": 81.9,
+     "max_pressure_m": 236,
+     "min_pressure_m": -10.1
+    }
+   ]
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "MAIN",
+     "steady_flow_lps": 951.3,
+     "velocity_mps": 1.5,
+     "max_pressure_m": 236,
+     "min_pressure_m": -10.1,
+     "pressure_class_m": 163
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 143.1,
+     "pipe": "MAIN",
+     "chainage_m": 2000,
+     "time_s": 39
+    },
+    "lowest_pressure_m": {
+     "value": 50.6,
+     "pipe": "MAIN",
+     "chainage_m": 2000,
+     "time_s": 44.3
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 143.1 m in MAIN (88 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 50.6 m in MAIN (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "VU",
+     "elevation_m": 0,
+     "steady_pressure_m": 81.9,
+     "max_pressure_m": 143.1,
+     "min_pressure_m": 50.6
+    }
+   ]
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "MAIN",
+     "steady_flow_lps": 951.3,
+     "velocity_mps": 1.5,
+     "max_pressure_m": 143.1,
+     "min_pressure_m": 50.6,
+     "pressure_class_m": 163
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 114.4,
+     "pipe": "MAIN",
+     "chainage_m": 2000,
+     "time_s": 73.04
+    },
+    "lowest_pressure_m": {
+     "value": 76.6,
+     "pipe": "MAIN",
+     "chainage_m": 2000,
+     "time_s": 85
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 114.4 m in MAIN (70 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 76.6 m in MAIN (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "VU",
+     "elevation_m": 0,
+     "steady_pressure_m": 81.9,
+     "max_pressure_m": 114.4,
+     "min_pressure_m": 76.6
+    }
+   ]
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "MAIN",
+     "steady_flow_lps": 951.3,
+     "velocity_mps": 1.5,
+     "max_pressure_m": 114.4,
+     "min_pressure_m": 76.6,
+     "pressure_class_m": 163
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 94.5,
+     "pipe": "MAIN",
+     "chainage_m": 2000,
+     "time_s": 13.24
+    },
+    "lowest_pressure_m": {
+     "value": 81.2,
+     "pipe": "OUT",
+     "chainage_m": 0,
+     "time_s": 15
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 94.5 m in MAIN (58 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 81.2 m in OUT (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "VU",
+     "elevation_m": 0,
+     "steady_pressure_m": 81.9,
+     "max_pressure_m": 94.5,
+     "min_pressure_m": 81.9
+    }
+   ]
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "MAIN",
+     "steady_flow_lps": 951.3,
+     "velocity_mps": 1.5,
+     "max_pressure_m": 94.5,
+     "min_pressure_m": 81.9,
+     "pressure_class_m": 163
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 95.3,
+     "pipe": "MAIN",
+     "chainage_m": 800,
+     "time_s": 7.24
+    },
+    "lowest_pressure_m": {
+     "value": 80.7,
+     "pipe": "OUT",
+     "chainage_m": 0,
+     "time_s": 10
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 95.3 m in MAIN (58 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 80.7 m in OUT (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "VU",
+     "elevation_m": 0,
+     "steady_pressure_m": 81.9,
+     "max_pressure_m": 94.5,
+     "min_pressure_m": 81.9
+    }
+   ]
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "MAIN",
+     "steady_flow_lps": 951.3,
+     "velocity_mps": 1.5,
+     "max_pressure_m": 95.3,
+     "min_pressure_m": 81.9,
+     "pressure_class_m": 163
+    }
+   ]
+  }
+ ]
+}

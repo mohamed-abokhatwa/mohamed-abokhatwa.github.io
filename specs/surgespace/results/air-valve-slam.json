@@ -1,0 +1,545 @@
+{
+ "script": "air-valve-slam.js",
+ "model": {
+  "nodes": 10,
+  "pipes": 7,
+  "pumps": 1,
+  "valves": 1
+ },
+ "error": null,
+ "seconds": 0.9,
+ "output": [
+  "Fill at 0.3 m/s: 32.1 m; at 2.0 m/s: 214.1 m",
+  "case\tmax_m\tmin_m\tair_valve_slams\tworst_slam_m\tair_in_litres\nNo air valves\t183.8\t-10.1\t0\t0\t0\nDouble air valves, DN200 out\t183.4\t-10.1\t10\t51.6\t9989.4\nThree-stage anti-slam air valves\t183.7\t-10.1\t10\t50.4\t9989.4"
+ ],
+ "tables": [
+  [
+   {
+    "case": "No air valves",
+    "max_m": 183.8,
+    "min_m": -10.1,
+    "air_valve_slams": 0,
+    "worst_slam_m": 0,
+    "air_in_litres": 0
+   },
+   {
+    "case": "Double air valves, DN200 out",
+    "max_m": 183.4,
+    "min_m": -10.1,
+    "air_valve_slams": 10,
+    "worst_slam_m": 51.6,
+    "air_in_litres": 9989.4
+   },
+   {
+    "case": "Three-stage anti-slam air valves",
+    "max_m": 183.7,
+    "min_m": -10.1,
+    "air_valve_slams": 10,
+    "worst_slam_m": 50.4,
+    "air_in_litres": 9989.4
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "SUMP"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "PS"
+   }
+  },
+  {
+   "cmd": "build_line",
+   "ok": true,
+   "out": {
+    "nodes": [
+     "M0",
+     "CH600",
+     "HP2500",
+     "LP4500",
+     "HP7200",
+     "LP9000",
+     "CH10800",
+     "END"
+    ],
+    "pipes": [
+     "P-1",
+     "P-2",
+     "P-3",
+     "P-4",
+     "P-5",
+     "P-6",
+     "P-7"
+    ]
+   }
+  },
+  {
+   "cmd": "add_pump_station",
+   "ok": true,
+   "out": {
+    "pumps": [
+     "PU-1"
+    ],
+    "inertia_kgm2_each": 44.02,
+    "curve": "0:100, 700:80, 980:60.8"
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 2
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 183.8,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 74.61
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-2",
+     "chainage_m": 1900,
+     "time_s": 31.58
+    },
+    "vapour_cavity": {
+     "litres": 3905,
+     "pipe": "P-2",
+     "chainage_m": 1900
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "183.8 m in P-1 at 0.0 m, class 136.0 m (135 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-2 at 1900.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 3905 L in P-2 at 1900.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.48 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02484,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "HP2500",
+    "device": "airValve",
+    "values": {
+     "type": "double",
+     "inflow_mm": 200,
+     "outflow_mm": 200,
+     "small_mm": 0
+    }
+   }
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "HP7200",
+    "device": "airValve",
+    "values": {
+     "type": "double",
+     "inflow_mm": 200,
+     "outflow_mm": 200,
+     "small_mm": 0
+    }
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 183.4,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 81.39
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 8.89
+    },
+    "vapour_cavity": {
+     "litres": 911,
+     "pipe": "P-1",
+     "chainage_m": 0
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "183.4 m in P-1 at 0.0 m, class 136.0 m (135 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-1 at 0.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 911 L in P-1 at 0.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP7200",
+      "detail": "The air pocket closed with the water arriving at 0.31 m/s (17 closures; the largest at 46.01 s): slam surge a·v/g = 32.7 m; peak pressure just after: 41.3 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP2500",
+      "detail": "The air pocket closed with the water arriving at 0.48 m/s (4 closures; the largest at 67.01 s): slam surge a·v/g = 51.6 m; peak pressure just after: 58.3 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.48 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 23.01,
+      "surge_m": 18.4,
+      "peak_pressure_m": 18.3
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 46.01,
+      "surge_m": 32.7,
+      "peak_pressure_m": 41.3
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 55.48,
+      "surge_m": 0.5,
+      "peak_pressure_m": 18.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 56.22,
+      "surge_m": 11.3,
+      "peak_pressure_m": 20.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 66.78,
+      "surge_m": 19.7,
+      "peak_pressure_m": 24.8
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2500",
+      "time_s": 67.01,
+      "surge_m": 51.6,
+      "peak_pressure_m": 58.3
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 67.58,
+      "surge_m": 0.9,
+      "peak_pressure_m": 25.6
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 67.7,
+      "surge_m": 1.6,
+      "peak_pressure_m": 25.6
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2500",
+      "time_s": 71.48,
+      "surge_m": 24.1,
+      "peak_pressure_m": 117.7
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2500",
+      "time_s": 72.35,
+      "surge_m": 7.1,
+      "peak_pressure_m": 118.6
+     }
+    ],
+    "vessels": [],
+    "air_valves": [
+     {
+      "node": "HP2500",
+      "max_air_litres": 9002.8
+     },
+     {
+      "node": "HP7200",
+      "max_air_litres": 986.6
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02484,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_device",
+   "ok": true,
+   "out": {
+    "node": "HP2500",
+    "values": {
+     "type": "threeStage",
+     "inflow_mm": 200,
+     "outflow_mm": 200,
+     "small_mm": 0
+    }
+   }
+  },
+  {
+   "cmd": "set_device",
+   "ok": true,
+   "out": {
+    "node": "HP7200",
+    "values": {
+     "type": "threeStage",
+     "inflow_mm": 200,
+     "outflow_mm": 200,
+     "small_mm": 0
+    }
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 183.7,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 81.39
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 8.89
+    },
+    "vapour_cavity": {
+     "litres": 911,
+     "pipe": "P-1",
+     "chainage_m": 0
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "183.7 m in P-1 at 0.0 m, class 136.0 m (135 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P-1 at 0.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 911 L in P-1 at 0.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP7200",
+      "detail": "The air pocket closed with the water arriving at 0.18 m/s (16 closures; the largest at 46.06 s): slam surge a·v/g = 19.7 m; peak pressure just after: 41.2 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP2500",
+      "detail": "The air pocket closed with the water arriving at 0.47 m/s (3 closures; the largest at 67.01 s): slam surge a·v/g = 50.4 m; peak pressure just after: 58.2 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.48 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 23.01,
+      "surge_m": 18.4,
+      "peak_pressure_m": 18.3
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 46.06,
+      "surge_m": 19.7,
+      "peak_pressure_m": 41.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 55.48,
+      "surge_m": 0.5,
+      "peak_pressure_m": 18.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 56.25,
+      "surge_m": 9.6,
+      "peak_pressure_m": 20.4
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 66.81,
+      "surge_m": 16,
+      "peak_pressure_m": 25.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2500",
+      "time_s": 67.01,
+      "surge_m": 50.4,
+      "peak_pressure_m": 58.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 67.63,
+      "surge_m": 1.9,
+      "peak_pressure_m": 25.6
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 67.73,
+      "surge_m": 6.1,
+      "peak_pressure_m": 26.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2500",
+      "time_s": 71.53,
+      "surge_m": 19.9,
+      "peak_pressure_m": 117.9
+     },
+     {
+      "kind": "airValve",
+      "id": "HP7200",
+      "time_s": 98.71,
+      "surge_m": 15.9,
+      "peak_pressure_m": 33.6
+     }
+    ],
+    "vessels": [],
+    "air_valves": [
+     {
+      "node": "HP2500",
+      "max_air_litres": 9002.8
+     },
+     {
+      "node": "HP7200",
+      "max_air_litres": 986.6
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02484,
+     "warnings": []
+    }
+   }
+  }
+ ]
+}

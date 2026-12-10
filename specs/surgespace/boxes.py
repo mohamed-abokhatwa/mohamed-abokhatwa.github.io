@@ -1,0 +1,475 @@
+# -*- coding: utf-8 -*-
+# The words around each "Run it in SurgeSpace" box. Numbers never go here: the table is read from
+# specs/surgespace/results/<script>.json, which SurgeSpace itself printed (scripts/surgespace_run.ts).
+# cols: (key in the script's table, column heading, decimals).
+
+M = 'docs/manual.html'
+T = 'docs/tutorials.html'
+DOC_SURGE = (M + '#4-surge-analysis', 'Surge analysis')
+DOC_ELEM = (M + '#3-elements', 'Elements and protection devices')
+DOC_BUILD = (M + '#2-building-a-model', 'Building a model')
+DOC_LIVE = (M + '#6-live-and-field-data', 'Live and field data')
+DOC_REPORT = (M + '#7-reports-and-exchange', 'Reports and exchange')
+DOC_API = ('docs/api.html', 'Script commands')
+TUT1 = (T + '#1-pump-trip-on-a-rising-main-and-its-protection', 'Tutorial 1: pump trip and its protection')
+TUT2 = (T + '#2-valve-closure-on-a-gravity-main', 'Tutorial 2: valve closure on a gravity main')
+TUT3 = (T + '#3-daily-operation-and-a-surge-run-from-the-worst-hour', 'Tutorial 3: daily operation and the worst hour')
+TUT4 = (T + '#4-gis-to-report-with-the-copilot', 'Tutorial 4: GIS to report')
+
+CASE = ('case', 'Case', 0)
+MAX = ('max_m', 'Highest (m)', 1)
+MIN = ('min_m', 'Lowest (m)', 1)
+AT = ('at_km', 'Lowest at (km)', 2)
+CAV = ('cavity_l', 'Cavity (L)', 0)
+
+REF_LEAD = ('The script builds the reference main of this series (12 km of DN800 ductile iron, 700 L/s, '
+            'HGL 85.0 m at the pump and 44.8 m at delivery, 136 m allowable) with a station outlet valve, so the '
+            'load case of the articles, a station that stops at once and passes nothing, can be run beside a real pump trip.')
+
+BOXES = {
+
+'choosing-surge-protection': dict(
+    script='choosing-protection',
+    lead=REF_LEAD + ' It then runs the four options of this article on the same pipe, one after the other.',
+    steps=['Open SurgeSpace, then <strong>Tools &rarr; Script console&hellip;</strong>, paste the script and press <strong>Run</strong>. It takes a few seconds.',
+           'The last run is left on screen. Open <strong>Results &rarr; Maximum pressure</strong> and <strong>Minimum pressure</strong> to see the envelopes on the drawing, and the <strong>Checks</strong> tab for the verdict against the 136 m class and the +3.0 m minimum.',
+           'To keep every option as its own case, use <strong>Model &rarr; Cases&hellip;</strong>, then <strong>Analysis &rarr; Run all cases and compare</strong>.'],
+    cols=[CASE, MAX, MIN, CAV],
+    note=('The vessel and flywheel rows agree with the article: 116.9 m and +4.9 m against 119.2 m and +4.3 m for the vessel, +8.8 m against +9.3 m for the flywheel. '
+          'The unprotected and relief-valve peaks come from cavity collapse, and SurgeSpace puts them at 153.9 m and 124.3 m, a little below the '
+          '165&ndash;190 m and 127&ndash;143 m ranges of the article&rsquo;s two cavity models. The verdict does not change: only the vessel and the flywheel keep the line out of vapour.'),
+    hammer='The same four runs are four scenarios on one base model: a hydropneumatic tank, a surge valve and the pump inertia are edited in alternatives, the pump in each scenario set to <em>Pump (shut down)</em>.',
+    calcs=[('surge-vessel-sizing', 'Surge vessel sizing'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_SURGE, DOC_ELEM, TUT1],
+),
+
+'surge-vessel-type-selection': dict(
+    script='vessel-types',
+    lead=REF_LEAD + ' It gives the same gas duty, 3.08 m&sup3; at the steady head, to an air-over-water vessel and to bladder vessels, and then sets one bladder with too high a pre-charge.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Select the vessel at M0 and read its <strong>Properties</strong>: the bladder option, the shell volume and the gas volume the script computed from the pre-charge.',
+           'Open <strong>Graphs</strong> on the vessel for gas volume and water level against time; a bladder vessel that empties shows the gas reaching the shell volume.'],
+    cols=[CASE, MAX, MIN, ('gas_max_m3', 'Gas at most (m&sup3;)', 2), ('emptied', 'Emptied', 0)],
+    note=('The first three rows carry the same gas and give the same protection: the bladder only costs shell volume. '
+          'The gas expands to 15.35&ndash;15.64 m&sup3;, against 15.30 m&sup3; in the article. The last row is pre-charged at 20 m, above the minimum pressure: '
+          'the bladder reaches the shell before the pressure falls that far and the line goes to vapour.'),
+    hammer='A hydropneumatic tank with <em>Has Bladder?</em> set to true and its pre-charge entered as a pressure. Check whether the field asks for absolute or gauge pressure before you type it.',
+    calcs=[('surge-vessel-sizing', 'Surge vessel sizing')],
+    docs=[DOC_ELEM, DOC_SURGE],
+),
+
+'surge-vessel-differential-orifice': dict(
+    script='vessel-connection',
+    lead=REF_LEAD + ' It then puts the 20 m&sup3; vessel with 3.5 m&sup3; of gas on a DN400 connection and runs the six connections of this article.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Select the vessel: <strong>k_out</strong> is the loss coefficient for flow leaving the vessel, <strong>k_in</strong> for flow returning, both on the DN400 connection velocity.',
+           'For a non-return valve with a small bypass instead of an orifice, set the vessel inlet to <em>check valve with bypass</em> in <strong>Properties</strong>.'],
+    cols=[CASE, MAX, MIN, ('gas_max_m3', 'Gas at most (m&sup3;)', 2)],
+    note=('Every row matches the article within 2.3 m. SurgeSpace keeps the same order the article draws from it: the outflow loss sets the minimum (+4.9 m for every '
+          'differential case, &minus;3.3 m for the symmetric orifice) and the inflow loss sets the maximum, from 125.2 m with a free connection down to 85.0 m when over-throttled.'),
+    hammer='The hydropneumatic tank&rsquo;s <em>Minor loss coefficient (inflow)</em> and <em>(outflow)</em>, with the connection diameter as the reference area.',
+    calcs=[('surge-vessel-sizing', 'Surge vessel sizing'), ('minor-losses-k-factor', 'Minor losses (K)')],
+    docs=[DOC_ELEM],
+),
+
+'one-way-surge-tank-design': dict(
+    script='one-way-tank',
+    lead=('The script builds this article&rsquo;s main: the reference pipe, the pump at level 0, climbing 30 m in its first 300 m to the knee and then level for 11.7 km to delivery at 44.8 m. '
+          'The station stops at once. It runs the line bare, with a one-way tank at the knee, with the tank and the 15.9 m&sup3; vessel, and with the vessel alone.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'SurgeSpace starts a feed tank 9 m above the pipe; the article&rsquo;s tank is at 8 m. Change <strong>Initial level</strong> in the tank&rsquo;s <strong>Properties</strong> to try other levels.',
+           'Open <strong>Graphs</strong> on the tank for its outflow and level: the volume it gives up is what you size the tank for.'],
+    cols=[CASE, MAX, MIN, AT, ('knee_min_m', 'Knee lowest (m)', 1)],
+    note=('With the tank and vessel together the line stays at +3.2 m or above, and the knee at +8.4 m, against the article&rsquo;s +3.0 m design minimum and its 8 m tank. '
+          'The tank alone holds the knee but leaves the climb from the pump at vapour, and the collapse there makes the worst peak of all, 184.6 m in SurgeSpace (161.9 m in the article&rsquo;s model). '
+          'The vessel alone, at this size, loses the knee. The pair is the design.'),
+    hammer='A <em>One-Way Surge Tank</em> node at the knee with its initial level and the check valve on its outlet; size the tank volume from its outflow graph.',
+    calcs=[('surge-vessel-sizing', 'Surge vessel sizing')],
+    docs=[DOC_ELEM],
+),
+
+'surge-relief-valve-sizing': dict(
+    script='relief-valve',
+    lead=REF_LEAD + ' It then fits relief valves of three sizes at the pump end, all set at 95 m.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Select the relief valve at M0: <strong>set_head_m</strong> is where it starts to open, <strong>diameter_mm</strong> sets its capacity at full lift.',
+           'Look at the <strong>Minimum pressure</strong> view: whatever the size, the line still reaches vapour.'],
+    cols=[CASE, ('pump_end_max_m', 'Pump end highest (m)', 1), MAX, MIN],
+    note=('At the pump end SurgeSpace gives 96.6 m with DN250 and 99.2 m with DN150, against 96.3 m and 98.5 m in the article. Along the line the collapse peak stays at 124.3 m whatever the size, '
+          'a little below the article&rsquo;s 127&ndash;143 m range, and the whole line still reaches vapour. A relief valve caps its own node and nothing else.'),
+    hammer='A <em>Surge Valve</em> (pressure relief) node with its set pressure and a flow&ndash;pressure curve from the manufacturer.',
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_ELEM],
+),
+
+'pump-inertia-flywheel-surge': dict(
+    script='flywheel',
+    lead=REF_LEAD + ' Here the pump really trips and runs down on its inertia; the script steps the inertia from 25 to 400 kg&middot;m&sup2;.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'The pump&rsquo;s <strong>inertia_kgm2</strong> is pump plus motor plus flywheel. SurgeSpace estimates it from the duty when you leave it out: 44 kg&middot;m&sup2; for this 685 kW pump, the same Thorley value as the pump data article.',
+           'Open <strong>Graphs</strong> on the pump for its speed against time: the rundown is the protection.'],
+    cols=[CASE, MAX, MIN, AT, ('pump_speed_low_pct', 'Pump speed at end (%)', 0)],
+    note=('With 400 kg&middot;m&sup2; SurgeSpace keeps the line at +8.8 m, against +9.3 m in the article (+7.3 m under its least favourable torque law). '
+          'At 200 kg&middot;m&sup2; it gives &minus;2.4 m, inside the article&rsquo;s &minus;1.5 to &minus;4.0 m range. The trend is the same in both: below about 300 kg&middot;m&sup2; the flywheel does not do the job.'),
+    hammer='The pump&rsquo;s <em>Inertia (Pump and Motor)</em> field with the transient type <em>Pump (shut down)</em>; HAMMER needs the specific speed too.',
+    calcs=[('pump-power', 'Pump power'), ('pump-specific-speed', 'Specific speed')],
+    docs=[DOC_ELEM, DOC_SURGE],
+),
+
+'wave-speed-surge-analysis': dict(
+    script='wave-speed',
+    lead=REF_LEAD + ' It runs the station stop at four wave speeds and prints the Joukowsky head and 2L/a beside each.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'For a wave speed from the pipe itself use <strong>Tools &rarr; Catalogues &amp; wave speed calculator&hellip;</strong>: material, wall thickness and restraint give the Korteweg value, with the thick-wall correction.',
+           'The <strong>Checks</strong> tab reports how far SurgeSpace adjusted each wave speed to fit the time step; here it is exact.'],
+    cols=[CASE, ('joukowsky_m', 'a&middot;v/g (m)', 1), ('two_L_over_a_s', '2L/a (s)', 1), MAX, MIN],
+    note=('The Joukowsky heads are the article&rsquo;s: 99.4 m at 700 m/s, 149.1 m at 1,050 m/s. The unprotected peak falls with the wave speed in both models, '
+          'to 137.8 m at 700 m/s in SurgeSpace against 140&ndash;150 m in the article. At 1,200 m/s the collapse peak reaches 202.1 m, which is why the article tests both sides of the wave speed.'),
+    hammer='<em>Wave Speed</em> on every pipe, or the Wave Speed Calculator on the pipe&rsquo;s material, diameter and wall; HAMMER then adjusts it to the time step and reports the change.',
+    calcs=[('wave-speed', 'Wave speed'), ('water-hammer-joukowsky', 'Joukowsky surge'), ('pipeline-critical-time', 'Critical time 2L/a')],
+    docs=[DOC_BUILD, DOC_SURGE],
+),
+
+'surge-vessel': dict(
+    script='surge-vessel',
+    lead=REF_LEAD + ' It then fits the 20 m&sup3; vessel on a DN400 connection with K 2 out and 10 in, and runs four gas volumes.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Select the vessel and open <strong>Graphs</strong> for its gas volume against time: the largest value is the shell you need, plus a reserve of water.',
+           'With the 14-day evaluation or a licence, <strong>Analysis &rarr; Size protection (vessel, air valves)&hellip;</strong> searches for the smallest vessel that meets the limits; the last line of the script does the same from the console.'],
+    cols=[CASE, MAX, MIN, ('gas_max_m3', 'Gas at most (m&sup3;)', 2), ('emptied', 'Emptied', 0)],
+    note=('With 3.5 m&sup3; of gas SurgeSpace gives +4.9 m and 116.9 m, against +4.3 m and 119.2 m in this article. 3.0 m&sup3; still meets +3.0 m (+3.2 m) and 2.0 m&sup3; does not. '
+          'The gas expands to 16.38 m&sup3;, inside the 20 m&sup3; shell.'),
+    hammer='A <em>Hydropneumatic Tank</em> at the pump discharge with its initial gas volume, the polytropic exponent and the inflow and outflow loss coefficients.',
+    calcs=[('surge-vessel-sizing', 'Surge vessel sizing'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_ELEM, TUT1],
+),
+
+'pre-charge-pressure': dict(
+    script='pre-charge',
+    lead=REF_LEAD + ' It then reproduces worked example A: a bladder vessel with a fixed 25 m&sup3; shell on a free DN400 connection, at seven pre-charges.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'The script turns each pre-charge into the gas in service with Boyle&rsquo;s law on absolute heads, as section 2 explains. In <strong>Properties</strong> you can instead enter the pre-charge head of the bladder directly.',
+           'Look at <strong>Emptied</strong>: at f = 2.5 the bladder reaches the shell and the line drops to vapour.'],
+    cols=[CASE, ('pre_charge_bar_g', 'Pre-charge (bar g)', 2), ('gas_in_service_m3', 'Gas in service (m&sup3;)', 2), MAX, MIN, ('emptied', 'Emptied', 0)],
+    note=('The gas volumes are the article&rsquo;s. SurgeSpace gives slightly better minima for the small cushions (+2.9 m at f = 0.775 against +1.1 m) and the same verdicts: '
+          'below about f = 0.8 the shell misses +3.0 m, from 0.9 to 2.0 it meets both limits, and at 2.5 it empties.'),
+    hammer='A hydropneumatic tank with a bladder: HAMMER takes the pre-charge as a pressure, and whether it is gauge or absolute is the first thing to check.',
+    calcs=[('surge-vessel-sizing', 'Surge vessel sizing')],
+    docs=[DOC_ELEM],
+),
+
+}
+
+# ---------------- practice series ----------------
+BOXES.update({
+
+'surge-model-time-step-convergence': dict(
+    script='model-check',
+    lead=('The script builds the reference main the way it arrives from a GIS import: 17 pipes, among them a 2.4 m flowmeter spool, a 3.2 m washout spool and a 41 m steel road crossing. '
+          'It puts the series vessel at the pump, stops the station at once and runs the model for 90 s and for 150 s.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it. This one takes about a minute: the short pipes force a time step near 1 ms.',
+           'Open the <strong>Checks</strong> tab. <em>Exact geometry</em> reports the largest wave-speed adjustment and how many very short pipes SurgeSpace turned into rigid columns, which is how it avoids the trap of section 2.',
+           'Compare the two runs: the 90 s run stops before the peak.'],
+    cols=[('run_s', 'Run (s)', 0), ('time_step_s', 'Time step (s)', 5), MAX, ('max_at_s', 'Peak at (s)', 1), MIN, ('geometry', 'Geometry check', 0)],
+    note=('SurgeSpace chooses its own time step and keeps the adjustment to 0.44 %, so the 0.1 s and 0.05 s traps of this article do not arise. The run duration trap does: '
+          'the 150 s run peaks at 117.1 m at 103 s, and a 90 s run reports no upsurge at all. The converged answer in this article is 119.3 m and +4.3 m; SurgeSpace gives 117.1 m and +4.8 m.'),
+    hammer='<em>Transient Calculation Options</em>: leave the time step to HAMMER, read the wave speed adjustment report, and set the run duration from 2L/a and the time of the last peak.',
+    calcs=[('pipeline-critical-time', 'Critical time 2L/a'), ('wave-speed', 'Wave speed')],
+    docs=[DOC_SURGE, DOC_BUILD],
+),
+
+'pump-trip-data-inertia-specific-speed': dict(
+    script='pump-data',
+    lead=('The script builds the 4 km main from this article: the reference station, 700 L/s, HGL 85.0 m at the pump and 71.6 m at the end. '
+          'It lets SurgeSpace estimate the inertia from the duty, then runs the trip at 25, 44 and 88 kg&middot;m&sup2;, with and without four-quadrant pump data.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'The first line of output is SurgeSpace&rsquo;s inertia estimate for the 685 kW, 1,480 rpm set.',
+           'For a published Suter characteristic, select the pump and set <strong>Four-quadrant behaviour</strong> to <em>suter</em> in <strong>Properties</strong>, then paste the curve.'],
+    cols=[('inertia_kgm2', 'Inertia (kg&middot;m&sup2;)', 0), ('four_quadrant', 'Four-quadrant', 0), MIN, AT, MAX],
+    note=('SurgeSpace estimates 44.02 kg&middot;m&sup2;, the 44.0 of HAMMER&rsquo;s calculator. With it the lowest head is +1.7 m without four-quadrant data and +2.5 m with them, inside the '
+          '&minus;0.3 to +3.2 m spread this article found across torque characteristics. 25 kg&middot;m&sup2; fails both ways and 88 passes both, as in the article.'),
+    hammer='Pump <em>Inertia (Pump and Motor)</em>, <em>Specific Speed</em> and <em>Pump (shut down)</em>; HAMMER&rsquo;s inertia calculator gives the same 44.0 kg&middot;m&sup2;.',
+    calcs=[('pump-specific-speed', 'Specific speed'), ('pump-power', 'Pump power')],
+    docs=[DOC_ELEM],
+),
+
+'surge-envelope-pipe-pressure-limits': dict(
+    script='pressure-limits',
+    lead=REF_LEAD + ' It runs the station stop without protection and with the series vessel, converts the extremes to bar and checks them against the limits of section 2.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Set your own limits in <strong>Analysis &rarr; Run Setup&hellip;</strong>: the highest allowed pressure for the design checks, and the lowest. Each pipe also carries its own pressure class.',
+           'The <strong>Maximum pressure</strong> and <strong>Minimum pressure</strong> views colour the drawing against those limits; the profile shows the envelope against the pipe.'],
+    cols=[CASE, MAX, ('max_bar', 'Highest (bar)', 2), ('vs_PMA_20', 'PMA 20 bar', 0), MIN, ('min_bar', 'Lowest (bar)', 2), ('vs_minus_0_8', '&minus;0.8 bar', 0)],
+    note=('The unprotected peak is 15.07 bar in SurgeSpace (the article&rsquo;s cavity models give 16.1&ndash;18.6 bar). Either way it sits under the 20 bar PMA. '
+          'The verdict comes from the other side, as the article argues: &minus;0.99 bar, full vacuum, beyond the &minus;0.8 bar limit. The vessel clears both.'),
+    hammer='The pressure envelope against the pipe&rsquo;s <em>Pressure (Maximum Allowable)</em> and <em>Pressure (Minimum Allowable)</em> set on each pipe.',
+    calcs=[('pipe-pressure-class-check', 'Pipe pressure class check'), ('barlow-formula-pipe-pressure', 'Barlow pipe pressure')],
+    docs=[DOC_SURGE],
+),
+
+'surge-study-report-review-checklist': dict(
+    script='report-profile',
+    lead=('The script builds the reference main on this article&rsquo;s undulating profile, with high points at 2.5 km and 7.2 km, and runs the station stop with the flat-line vessel and with the design vessel.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Open the profile: the envelope along the line is what the report must show, the pump-end history is not enough.',
+           '<strong>Results &rarr; Detailed report&hellip;</strong> writes the report in English or Arabic, with the model basis, the profile, the envelopes, the device settings and the checks.'],
+    cols=[CASE, ('pump_end_min_m', 'Pump end lowest (m)', 1), ('hp2500_min_m', 'At 2.5 km (m)', 1), ('hp7200_min_m', 'At 7.2 km (m)', 1), MAX],
+    note=('The pump end stays at +4.9 m with the flat-line vessel (the article: +4.85 m), while both high points fall below atmospheric, to &minus;4.9 and &minus;4.6 m. '
+          'The article&rsquo;s model puts the worst at 7.2 km (&minus;5.8 m); SurgeSpace at 2.5 km. The design vessel holds the line at +3.4 m (the article: +3.17 m).'),
+    hammer='<em>Report Builder</em> plus profile graphs of the envelopes; tabulate the device settings yourself.',
+    docs=[DOC_REPORT, DOC_SURGE],
+),
+
+'surge-model-field-validation': dict(
+    script='field-test',
+    lead=('The script builds the 4 km test main of this article (DN800, a = 1,000 m/s, one pump of 50 kg&middot;m&sup2; that really trips) with loggers at the pump and at 2 km, '
+          'and runs the calibration grid: three wave speeds by three inertias.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'To compare with a logged trip, open <strong>Analysis &rarr; Live data and field data&hellip;</strong> and load the historian CSV: SurgeSpace overlays the record on the model and reports the fit.',
+           'The period of the record gives the wave speed directly: 4L/a, as the last column shows.'],
+    cols=[('wave_speed', 'a (m/s)', 0), ('inertia', 'I (kg&middot;m&sup2;)', 0), ('pump_min_m', 'Pump lowest (m)', 1), ('mid_min_m', '2 km lowest (m)', 1),
+          ('line_min_m', 'Line lowest (m)', 1), ('line_max_m', 'Line highest (m)', 1), ('four_L_over_a_s', '4L/a (s)', 1)],
+    note=('At the test&rsquo;s true values, 1,000 m/s and 50 kg&middot;m&sup2;, SurgeSpace gives +2.5 m and 134.5 m along the line against +2.65 m and 134.2 m in the article. '
+          'The grid shows why the mid-line logger matters: the pump-end minimum barely moves with inertia (3.5&ndash;3.9 m), the 2 km minimum moves 2.6 m.'),
+    hammer='Import the logger record as a <em>Transient Pressure Observed</em> data set and overlay it on the node history.',
+    docs=[DOC_LIVE],
+),
+
+'surge-sensitivity-uncertainty': dict(
+    script='sensitivity',
+    lead=REF_LEAD + ' It runs the series vessel design, then moves one input at a time: wave speed, gas volume, gas law and friction.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'With the 14-day evaluation or a licence, <strong>Analysis &rarr; Uncertainty (worst case)</strong> varies wave speed &plusmn;10 %, valve stroke &plusmn;20 % and inertia &plusmn;15 % together and draws the spread of envelopes.',
+           'Keep each variation as a case (<strong>Model &rarr; Cases&hellip;</strong>) to overlay them on the profile.'],
+    cols=[CASE, MAX, MIN, AT],
+    note=('The ranking matches the article: the gas law moves the minimum most (+8.1 m at n = 1.0, +1.6 m at n = 1.4, against +8.45 and +0.29 m in the article), '
+          'then gas volume and friction; wave speed &plusmn;10 % moves the minimum by less than 0.5 m. A design with 1.9 m of margin at the base case fails +3.0 m on the gas law alone.'),
+    hammer='Copy the scenario for each input and use <em>Scenario Comparison</em>; HAMMER has no built-in uncertainty run.',
+    docs=[DOC_SURGE],
+),
+
+'transient-forces-pipe-supports': dict(
+    script='forces',
+    lead=('The script splits the reference main into 50 m legs at both ends, puts a valve 1 m of loss at the far end, and runs a fast and a slow closure of that valve and the station stop with the vessel. '
+          'For each case it reads the largest unbalanced axial force on the leg.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           '<strong>get_results({ what: &apos;forces&apos; })</strong> lists, for every pipe, the largest unbalanced axial force, when it acts and how much of it is surge. Split the pipe at each bend and support so every straight leg is its own pipe.',
+           'SurgeSpace computes the force from the saved animation frames. Keep the run just long enough for the front to cross the leg, as the script does, or a 48 ms pulse can fall between two frames.'],
+    cols=[CASE, ('leg', 'Leg', 0), ('max_force_kn', 'Largest force (kN)', 1), ('at_s', 'At (s)', 2)],
+    note=('A valve shut in 0.05 s loads the 50 m leg with 730 kN in SurgeSpace, against 733 kN in the article: the full Joukowsky head on the bore, &rho;gA&middot;a&middot;v/g. '
+          'The slow closure and the protected trip depend on the valve law and the vessel model: 147 kN and 8 kN here, 81 kN and 17 kN in the article. Both models say the same thing: the support design case is the fast closure.'),
+    hammer='Export the pressure history at both ends of each leg and compute &Delta;p&middot;A yourself; HAMMER does not report pipe forces directly.',
+    calcs=[('thrust-block', 'Thrust block'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_SURGE],
+),
+
+'booster-stations-series-surge': dict(
+    script='boosters',
+    lead=('The script builds the two-station carrier of this article: station 1 lifts 700 L/s 8 km into the suction of an in-line booster, which lifts it 10 km to a reservoir at 45.0 m. '
+          'SurgeSpace estimates both inertias from the duties, then runs the three power failures.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Each operation lists the pumps it trips; one operation per station, or one for both, gives the three cases. Keep them as cases and use <strong>Analysis &rarr; Run all cases and compare</strong>.',
+           'To try the break tank, replace node S with a fixed-level source at 33.2 m and run again.'],
+    cols=[CASE, ('main1_min_m', 'Main 1 lowest (m)', 1), ('main1_max_m', 'Main 1 highest (m)', 1), ('suction_min_m', 'Booster suction lowest (m)', 1), ('main2_min_m', 'Main 2 lowest (m)', 1)],
+    note=('SurgeSpace estimates 26.07 and 19.91 kg&middot;m&sup2;, the article&rsquo;s 26.1 and 19.9. A booster trip lifts the suction main to 76.9 m (the article: 75.7 m); a station 1 trip with the booster running '
+          'drains the suction main to vapour; a failure at both separates both mains. Same three outcomes in both models.'),
+    hammer='Two pumps in one model, each with its own <em>Pump (shut down)</em> in the scenario; the in-line booster as a pump between two pipes.',
+    docs=[DOC_ELEM, DOC_SURGE],
+),
+
+'transient-model-demands-network-detail': dict(
+    script='network-detail',
+    lead=REF_LEAD + ' With the series vessel, it adds an offtake at 6 km three ways, then replaces it with a closed branch.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'For demands that follow pressure during the surge, switch on pressure-dependent demands in <strong>Analysis &rarr; Run Setup&hellip;</strong>.',
+           'The dead end shows best on the profile of the branch: set the profile route from the tee to DEAD.'],
+    cols=[CASE, MAX, MIN, AT],
+    note=('Every way of drawing the offtake changes the answer, as the article found. As a fixed demand it costs 1.5 m of margin (+3.4 m; the article +2.11 m), as a branch to a tank it helps a little. '
+          'The closed branch is the trap: its dead end falls to &minus;6.7 m in SurgeSpace (vapour in the article) while the main looks healthy.'),
+    hammer='Keep branches with storage or closed ends; replace small demands by <em>Pressure Dependent Demand</em> or emitters rather than fixed demands.',
+    docs=[DOC_BUILD, DOC_SURGE],
+),
+
+'pipeline-filling-draining-restart-surge': dict(
+    script='air-valve-slam',
+    lead=('The script prints the Joukowsky rise for a column stopped by a closing air valve at two fill velocities, then builds the reference main on the undulating profile, '
+          'stops the station at once and runs it with no air valves, with double air valves and with three-stage anti-slam valves at the two high points.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'The <strong>Checks</strong> tab lists every air valve slam with its time and the velocity stopped: the same closure that ends a fast fill.',
+           'For the filling plan itself, <strong>plan_air_valves</strong> sizes each valve so the outflow at 14 kPa passes the filling flow.'],
+    cols=[CASE, MAX, MIN, ('air_valve_slams', 'Air valve slams', 0), ('worst_slam_m', 'Worst slam (m)', 1), ('air_in_litres', 'Air drawn in (L)', 0)],
+    note=('The fill numbers are the article&rsquo;s: 32.1 m at 0.3 m/s and 214.1 m at 2.0 m/s. In the trip, the valves admit about 10 m&sup3; of air and slam ten times as the pockets close; '
+          'the three-stage valves only trim the worst slam. A filling rate is the control you have; the valve type is the second line of defence.'),
+    hammer='<em>Air Valve</em> nodes with <em>Treat as Triple Acting?</em> and the transition volume; the fill itself is best checked with a rigid-column calculation.',
+    calcs=[('air-valve-sizing', 'Air valve sizing'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_ELEM],
+),
+
+'pump-start-stop-vfd-ramp-surge': dict(
+    script='start-stop',
+    lead=REF_LEAD + ' Without protection, it stops the pump on drive ramps from 10 to 40 s and starts it on a 5 s and a 60 s ramp.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'A <em>pump_stop_ramp</em> takes the speed to zero over the ramp; <em>pump_start</em> starts from rest. For a real motor start, set the pump&rsquo;s <strong>Motor starter</strong> to DOL, star&ndash;delta or soft starter.',
+           'For a drive holding a pressure, set <strong>Variable-speed drive</strong> on the pump: SurgeSpace finds the steady speed and keeps the controller running in the surge run.'],
+    cols=[CASE, ('ramp_over_2L_a', 'Ramp / 2L/a', 2), MAX, MIN, AT],
+    note=('The same thresholds as the article: a 10 s ramp still reaches vapour, 20 s gives &minus;4.9 m (&minus;5.0 m in the article), and the +3.0 m line is crossed between 30 and 35 s, '
+          'where the article finds 31.2 s, about 1.4 times 2L/a. Starts stay near 102.5 m whatever the ramp.'),
+    hammer='Pump transient type <em>Variable Speed/Pump Stop</em> with a speed pattern, or <em>Pump Start</em> with its ramp time.',
+    calcs=[('pipeline-critical-time', 'Critical time 2L/a')],
+    docs=[DOC_ELEM, DOC_SURGE],
+),
+
+'wastewater-force-main-surge': dict(
+    script='force-main',
+    lead=('The script builds this article&rsquo;s force main: 3 km of PE100 SDR17 DN400 (353 mm bore), a = 270 m/s, 180 L/s from a wet well to a manhole at 17.0 m, '
+          'with the high point at 1.8 km, and runs the four cases of the article.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'For the creep of the PE wall, set <strong>Viscoelastic creep</strong> on the pipe in <strong>Properties</strong> (with the wall thickness): it damps the surge after the first wave.',
+           'Sewage air valves are double or three-stage valves on the high point; try one at HP1800.'],
+    cols=[CASE, MAX, MIN, AT, CAV],
+    note=('As in the article: a stop at once peaks at 53.6 m (54.5 m), the real 2.9 kg&middot;m&sup2; rundown changes nothing at the high point, ten times the inertia shrinks the cavity to a few litres but '
+          'does not prevent it, and a vessel with 4.26 m&sup3; of gas holds the high point at atmospheric.'),
+    hammer='Pipe wave speed from the PE wave speed calculator, the <em>Pump (shut down)</em> with the low inertia, and a hydropneumatic tank at the discharge.',
+    calcs=[('wave-speed', 'Wave speed'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_ELEM],
+),
+
+# ---------------- HAMMER articles ----------------
+'hammer-transient-simulation-workflow': dict(
+    script='workflow',
+    lead=REF_LEAD + ' It then walks through this article&rsquo;s workflow in SurgeSpace: health check, run duration from 2L/a, the base run, protection, and the result kept as a case.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'The same steps by hand: <strong>Analysis &rarr; Model Health Check&hellip;</strong>, <strong>Run Setup&hellip;</strong>, <strong>Model &rarr; Operations&hellip;</strong>, <strong>Analysis &rarr; Run surge</strong>.',
+           'Animate the run (<strong>Results &rarr; Surge animation</strong>) and the waterfall view to see the wave that the envelope summarises.'],
+    cols=[CASE, MAX, MIN, AT, CAV],
+    note='Step for step the workflow maps across: the HAMMER pump shutdown is an operation, the transient options are the run setup, and the scenario is a case.',
+    hammer='This article is the HAMMER version; the table above is the same study in SurgeSpace.',
+    calcs=[('pipeline-critical-time', 'Critical time 2L/a'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_SURGE, TUT1],
+),
+
+'hammer-transient-tips': dict(
+    script='air-plan',
+    lead=('Question 1 of this article, reproduced: the script opens SurgeSpace&rsquo;s built-in rising main without protection, lets SurgeSpace plan its air valves by AWWA M51 practice, '
+          'and runs the trip before and after; then with the protected version of the same main.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it. Built-in examples run on the free plan at any size.',
+           'The first table is the air valve plan: where, why and what size. The second is the surge test.',
+           'With the evaluation or a licence, <strong>plan_air_valves({ test: true })</strong> runs the test for you and turns the valves that slam into anti-slam valves.'],
+    cols=[CASE, MAX, MIN, CAV, ('air_valves', 'Air valves', 0)],
+    note=('Exactly the surprise of question 1: eight air valves placed by the book raise the peak from 99.1 m to over 200 m, because the pockets they admit close again. '
+          'Anti-slam valves barely help here. SurgeSpace&rsquo;s protected version of the same main, a 30 m&sup3; vessel at the pump with one air valve, holds 75.5 m and &minus;0.4 m.'),
+    hammer='The same check in HAMMER: run with and without the air valves and compare the envelopes, then look at the air volume graph of each valve.',
+    calcs=[('air-valve-sizing', 'Air valve sizing')],
+    docs=[DOC_ELEM],
+),
+
+'water-hammer-control-valve': dict(
+    script='valve-closure',
+    lead=('The script builds the example of section 7: 2 km of DN900 steel, a = 1,000 m/s, 1.5 m/s and 8 bar at a butterfly valve, and closes the valve at a steady stroke rate over 4 to 80 s, '
+          'then in two stages.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'The valve&rsquo;s <strong>Characteristic</strong> (area, gate, globe, ball, butterfly, needle) sets how flow area follows the stroke. That, more than the stroke time, sets the surge.',
+           'A stroke curve <em>[[t, stroke], &hellip;]</em> in the operation gives any closure, such as the two-stage closure of an actuator with two speeds.'],
+    cols=[('closure', 'Closure', 0), ('steady_bar', 'Steady (bar)', 2), ('max_bar', 'Highest at the valve (bar)', 2), ('line_min_m', 'Line lowest (m)', 1)],
+    note=('This table corrects the table of section 7 for a real valve. Michaud&rsquo;s formula assumes the velocity falls in step with time; a butterfly valve closed at a steady rate hardly throttles '
+          'until the last part of its travel. In SurgeSpace a 40 s steady closure still reaches 14.0 bar (the formula gives 9.5), and 20 s separates the column; at 4 s the collapse of the cavity takes the valve to 30.2 bar, above the 23.0 bar of Joukowsky. '
+          'A two-stage closure, most of the stroke fast and the last 20 % slow, holds 9.25 bar.'),
+    hammer='A <em>Valve (with Linear Area Change)</em> or a TCV with a closure curve for the actual valve type; check the effective closure time, not the stroke time.',
+    calcs=[('michaud-slow-closure-surge', 'Michaud slow closure'), ('pipeline-critical-time', 'Critical time 2L/a'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_ELEM, TUT2],
+),
+
+'surge-scenarios-pump-stations': dict(
+    script='scenarios',
+    lead=('The figures in this article are schematic. Here is the worked example computed: the 5 km DN800 main at 500 L/s, static lift 70 m and TDH 84 m, crossing a ridge at 2 km, '
+          'with every scenario of the catalogue that applies to it.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Keep each scenario as a case (<strong>Model &rarr; Cases&hellip;</strong>) and use <strong>Analysis &rarr; Run all cases and compare</strong>: the governing case is the envelope of all of them.',
+           'The ridge is a separate problem from the pump: look at its node in every case.'],
+    cols=[('scenario', 'Scenario', 0), MAX, MIN, ('ridge_min_m', 'Ridge lowest (m)', 1), CAV],
+    note=('Power failure governs, as the article argues: 169.6 m with the ridge at vapour. A 30 s controlled stop, three times 2L/a, still separates the column at the ridge. '
+          'The vessel removes the upsurge but not the ridge cavity, and an air valve there holds the ridge at atmospheric at the cost of a higher peak, 134.8 m. The ridge needs its own design.'),
+    hammer='One scenario per event, each with its own transient pump and valve settings, compared in <em>Scenario Comparison</em>.',
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge'), ('pipeline-critical-time', 'Critical time 2L/a')],
+    docs=[DOC_SURGE, TUT1],
+),
+
+# ---------------- April posts ----------------
+'control-valve-transients-hammer': dict(
+    script='control-valve',
+    lead=('The script opens SurgeSpace&rsquo;s built-in gravity main (a reservoir feeding 1.24 km of DN600 through a line valve) and closes the valve in 10 s and in 30 s with four valve characteristics.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'SurgeSpace models the control valves themselves too: add a <strong>prv</strong>, <strong>psv</strong> or <strong>fcv</strong> link with its set point; for a closing transient, use a line valve with the valve&rsquo;s characteristic, the TCV approach of section 2.',
+           'Tutorial 2 of the SurgeSpace manual walks through the same model.'],
+    cols=[('characteristic', 'Characteristic', 0), ('closure_s', 'Closure (s)', 0), MAX, MIN],
+    note=('At 10 s every characteristic separates the column on this fast gravity main, with peaks of 340&ndash;450 m. At 30 s the gate valve gives 90.5 m and the butterfly 144.1 m: '
+          'the same stroke time, a 54 m difference, from the characteristic alone.'),
+    hammer='A TCV with a closure curve for the valve type, or a <em>Valve (with Linear Area Change)</em>.',
+    calcs=[('michaud-slow-closure-surge', 'Michaud slow closure'), ('pipeline-critical-time', 'Critical time 2L/a')],
+    docs=[DOC_ELEM, TUT2],
+),
+
+'boundary-conditions-reservoir-tank': dict(
+    script='boundaries',
+    lead=REF_LEAD + ' It trips the pump and changes only the downstream end: a fixed-level reservoir, a junction drawing a fixed demand, and a reservoir behind a 50 m pipe.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'A storage tank with a level that changes belongs to the daily-operation run; in the surge run SurgeSpace holds each tank at the level it has at the chosen hour.',
+           'For a tank that does move during the surge, use an open standpipe device with its diameter and levels.'],
+    cols=[('downstream_end', 'Downstream end', 0), MAX, MIN, ('end_min_m', 'End lowest (m)', 1), ('end_max_m', 'End highest (m)', 1)],
+    note=('A reservoir holds the end at 44.8 m and reflects the wave. A fixed demand in its place keeps pulling 700 L/s whatever the pressure, and drags the end down to +2.1 m: '
+          'a boundary that no real outlet behaves like.'),
+    hammer='A <em>Reservoir</em> for a large free surface, a <em>Tank</em> with its section for a small one, and pressure-dependent demands rather than fixed ones at the ends of the model.',
+    docs=[DOC_ELEM, TUT3],
+),
+
+'transient-analysis-scada': dict(
+    script='field-data',
+    lead=('The script opens SurgeSpace&rsquo;s built-in rising main, runs the pump trip and turns the envelope at each node into a first alarm list for the SCADA: a high alarm just above the surge peak, a low alarm near the surge minimum.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           '<strong>Analysis &rarr; Live data and field data&hellip;</strong> connects SurgeSpace to the SCADA through MQTT, OPC UA or Modbus, and shows the live pressures on the model.',
+           'A historian CSV of a real trip can be loaded in the same panel to calibrate the model.'],
+    cols=[('node', 'Node', 0), ('steady_m', 'Steady (m)', 1), ('max_m', 'Highest (m)', 1), ('min_m', 'Lowest (m)', 1), ('high_alarm_m', 'High alarm (m)', 1), ('low_alarm_m', 'Low alarm (m)', 1)],
+    note='The alarm rule in the script is a starting point only; set the final values with the operator, and log fast enough to see the event.',
+    docs=[DOC_LIVE],
+),
+
+'air-admission-networks': dict(
+    script='air-valve-slam',
+    lead=('The script builds the reference main on an undulating profile with high points at 2.5 km and 7.2 km, stops the station at once, and runs it with no air valves, double air valves and three-stage anti-slam valves at the high points.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Select an air valve: inflow and outflow orifices, the small pressurised orifice and the type. <strong>Graphs</strong> on the valve show the air volume against time.',
+           'The <strong>Checks</strong> tab lists each air valve slam.'],
+    cols=[CASE, MAX, MIN, ('air_valve_slams', 'Air valve slams', 0), ('worst_slam_m', 'Worst slam (m)', 1), ('air_in_litres', 'Air drawn in (L)', 0)],
+    note=('The air valves admit about 10 m&sup3; of air and the pockets close ten times, each with a slam of about 50 m. The peak along the line hardly changes. '
+          'Admitted air protects the high point against vacuum; it does not protect the main.'),
+    hammer='<em>Air Valve</em> nodes (double acting or triple acting) and the air volume graph of each.',
+    calcs=[('air-valve-sizing', 'Air valve sizing')],
+    docs=[DOC_ELEM],
+),
+
+'check-valve-hammer': dict(
+    script='check-valve',
+    lead=REF_LEAD + ' It trips the pump with an ideal non-return valve and with none, so the pump runs backwards.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'For a real valve&rsquo;s slam, select the pump, open <strong>Properties</strong> and set the non-return valve to <em>dynamic</em>, with the manufacturer&rsquo;s curve of reverse velocity against deceleration. The run then reports every slam in the checks.',
+           'The <em>delay</em> and <em>velocity</em> modes cover valves without a published curve.'],
+    cols=[CASE, MAX, MIN, ('reverse_flow', 'Reverse flow', 0), ('lowest_speed_pct', 'Lowest speed (%)', 0)],
+    note=('Without a non-return valve the pump turns backwards at 61 % of its speed: the duty the valve exists to stop. '
+          'An ideal valve never slams; what the procurement specification must fix is how close to ideal the real valve is.'),
+    hammer='A <em>Check Valve</em> on the pump with its closure model, or the pump&rsquo;s own check valve and the four-quadrant characteristic.',
+    docs=[DOC_ELEM],
+),
+
+'surge-analysis-risk': dict(
+    script='risk',
+    lead=REF_LEAD + ' It prints the concept-stage numbers (velocity, Joukowsky head, 2L/a), then runs the unprotected stop, the real trip and the protected design.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it. The whole study takes seconds.',
+           'At concept stage, the <strong>New model wizard</strong> builds the line from a long section; the <strong>Autopilot</strong> runs a full first study from a description.',
+           'Keep each step as a case so the risk register can point to it.'],
+    cols=[CASE, MAX, MIN, AT, CAV],
+    note=('A Joukowsky head of 149.1 m on a line that runs at 85.0 m says, before any model, that the downsurge reaches vapour. That alone is enough to put surge on the risk register on day one.'),
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge'), ('pipeline-critical-time', 'Critical time 2L/a'), ('surge-vessel-sizing', 'Surge vessel sizing')],
+    docs=[DOC_SURGE, DOC_BUILD],
+),
+
+})

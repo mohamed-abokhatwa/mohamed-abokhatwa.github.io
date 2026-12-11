@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Column Separation and Cavity Collapse: Why the Surge Peak Is a Range | Mohamed Abokhatwa</title>
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+  <style>
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;}
+    .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
+    .article-hero .back:hover{color:var(--text-primary);}
+    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:880px;}
+    .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
+    .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
+    .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;scroll-margin-top:90px;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;scroll-margin-top:90px;}
+    .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
+    .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
+    .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
+    .article-body strong{color:var(--text-primary);font-weight:500;}
+    .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+    .lead{font-size:21px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:400;margin-bottom:1.6rem !important;}
+    sup.cite{font-size:11px;color:var(--accent);font-weight:600;vertical-align:super;}
+
+    .article-body .eq{background:var(--bg-3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:6px 20px;margin:22px 0;overflow-x:auto;color:var(--text-primary);}
+
+    .callout{border-radius:3px;padding:20px 24px;margin:28px 0;font-size:16px;line-height:1.7;border:1px solid var(--border);background:var(--bg-3);color:var(--text-secondary);border-left:3px solid var(--accent);}
+    .callout .lbl{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--accent);}
+    .callout strong{color:var(--text-primary);}
+    .callout.warn{border-left-color:var(--danger);} .callout.warn .lbl{color:var(--danger);}
+    .callout.key{border-left-color:var(--warning);} .callout.key .lbl{color:var(--warning);}
+    .callout.green{border-left-color:var(--success);} .callout.green .lbl{color:var(--success);}
+
+    .tbl-wrap{overflow-x:auto;margin:24px 0;}
+    .article-body table{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg-3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+    .article-body caption{caption-side:top;text-align:start;font-size:13px;color:var(--text-tertiary);margin-bottom:10px;}
+    .article-body th{background:var(--bg-4);color:var(--text-primary);text-align:start;padding:11px 14px;font-weight:600;font-size:13px;}
+    .article-body td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text-secondary);line-height:1.6;}
+    .article-body td.num,.article-body th.num{text-align:end;font-variant-numeric:tabular-nums;}
+
+    ul.clean li{margin-bottom:9px;}
+
+    .schematic{margin:30px 0;border:1px solid var(--border);border-radius:3px;background:var(--bg-3);padding:22px 20px 10px;box-shadow:var(--shadow-glass);}
+    .schematic svg{width:100%;height:auto;display:block;}
+    .schematic .cap{font-size:13px;color:var(--text-tertiary);margin-top:12px;text-align:center;line-height:1.5;}
+
+    .fig{margin:30px 0;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-glass);}
+    .fig-head{padding:18px 22px 6px;}
+    .fig-head .ftitle{font-weight:700;font-size:15px;color:var(--air);}
+    .fig-head .fsub{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;}
+    .chart-box{position:relative;height:430px;padding:8px 14px 18px;}
+    @media(max-width:640px){.chart-box{height:340px;}}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 22px 22px;border-top:1px solid var(--border);background:var(--bg-2);}
+    .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+    .ctrl label span{color:var(--air);font-variant-numeric:tabular-nums;}
+    .ctrl input[type=range]{width:100%;accent-color:var(--danger);}
+    .ctrl .hint{font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
+    .ctrl select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:3px;font-size:13px;font-family:inherit;background:var(--sheet);color:var(--text-primary);}
+    .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);}
+    .readout .cell{padding:14px 16px;border-right:1px solid var(--border);}
+    .readout .cell:last-child{border-right:none;}
+    .readout .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+    .readout .v{font-size:22px;font-weight:700;color:var(--air);font-variant-numeric:tabular-nums;margin-top:2px;}
+    .readout .v small{font-size:13px;font-weight:500;color:var(--text-secondary);}
+    .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600;}
+    .badge.good{background:var(--success-w);color:var(--success);}
+    .badge.warn{background:var(--warning-w);color:var(--warning);}
+    .badge.bad{background:var(--danger-w);color:var(--danger);}
+    .fig-note{font-size:15px;color:var(--text-tertiary);margin-top:-8px;}
+
+    .article-body ol.refs{counter-reset:ref;list-style:none;padding:0;font-size:14px;}
+    .article-body ol.refs li{counter-increment:ref;padding:10px 0 10px 38px;position:relative;border-bottom:1px solid var(--border);color:var(--text-secondary);line-height:1.55;margin-bottom:0;}
+    .article-body ol.refs li::before{content:"["counter(ref)"]";position:absolute;left:0;top:10px;color:var(--accent);font-weight:700;}
+    .article-body ol.refs em{color:var(--text-tertiary);}
+    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+    .breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+    .breadcrumb a:hover{color:var(--text-primary);}
+    .breadcrumb-sep{opacity:.4;}
+    .breadcrumb-current{color:var(--text-secondary);}
+
+    .fig-head{position:relative;}
+    .calc-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;font-weight:600;color:var(--air);text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:4px 11px;background:var(--sheet);transition:.18s;}
+    .calc-link:hover{border-color:var(--air);background:var(--bg-2);}
+  </style>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <meta name="description" content="Column separation on a 12 km DN800 main: how the cavity forms and collapses, how to read it on the drawing, and why the collapse peak ranges from 154 to 190 m between gas and vapour cavity models, friction models, gas fractions and time steps.">
+  <meta property="og:title" content="Column Separation and Cavity Collapse: Why the Surge Peak Is a Range | Mohamed Abokhatwa">
+  <meta property="og:description" content="Stop a 12 km DN800 main at once and the pump end boils: a 6.4 m3 cavity forms, closes after about 50 s, and sends a peak of 154-190 m along the line, depending on the cavity model. Where the spread comes from, and how to design around it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abokhatwa.com/column-separation-cavity-collapse.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-column-separation-cavity-collapse.jpg">
+  <meta property="og:image:alt" content="Long section of a pipeline with the maximum and minimum pressure envelopes after a pump stop">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Column Separation and Cavity Collapse: Why the Surge Peak Is a Range | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="Stop a 12 km DN800 main at once and the pump end boils: a 6.4 m3 cavity forms, closes after about 50 s, and sends a peak of 154-190 m along the line, depending on the cavity model. Where the spread comes from, and how to design around it.">
+  <link rel="canonical" href="https://abokhatwa.com/column-separation-cavity-collapse.html">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Column Separation and Cavity Collapse: Why the Surge Peak Is a Range",
+  "description": "Column separation and cavity collapse in a water transmission main: timeline, cavities along the line, and the sensitivity of the collapse peak to the cavity model, friction, gas fraction and time step.",
+  "image": "https://abokhatwa.com/og-column-separation-cavity-collapse.jpg",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": { "@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html" },
+  "publisher": { "@type": "Person", "name": "Mohamed Abokhatwa" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://abokhatwa.com/column-separation-cavity-collapse.html" }
+}
+  </script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Column Separation and Cavity Collapse: Why the Surge Peak Is a Range", "item": "https://abokhatwa.com/column-separation-cavity-collapse.html"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="article-hero">
+  <a href="/" class="back">&#8592; All articles</a>
+  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Surge &amp; Transient Analysis</span></div>
+  <span class="tag">Surge Analysis &middot; Column Separation &middot; Cavity Models</span>
+  <h1>Column Separation and Cavity Collapse: Why the Surge Peak Is a Range</h1>
+  <div class="byline">
+    <span>Mohamed Abokhatwa</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>Mechanical Manager &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>December 2026</span>
+    <span style="color:var(--border-light)">|</span>
+    <span data-mins-fixed>11 min read</span>
+  </div>
+</div>
+
+<div class="hero-img-wrap">
+  <img fetchpriority="high" width="1376" height="768" src="column-separation-cavity-collapse.webp" alt="Long section of a pipeline with the maximum and minimum pressure envelopes after a pump stop">
+</div>
+
+<div class="article-body">
+
+<p class="lead">Stop the pumps of the series reference main at once and the head at the pump tries to fall by a&middot;v/g = <strong>149.1&nbsp;m</strong>, from 85.0&nbsp;m to &minus;64&nbsp;m. Water cannot hold that: at about &minus;10&nbsp;m it boils, and the column leaves a cavity behind it. The cavity grows for close to a minute, closes, and the collapse sends the highest head of the whole event along the main: <strong>153.9&nbsp;m</strong> in SurgeSpace, <strong>190&nbsp;m</strong> with a vapour cavity model, against a 136&nbsp;m pipe class. That spread is the subject of this article: where it comes from, and why a design should not depend on which end of it is right.</p>
+
+<h2 id="timeline">1 &middot; What the line does after the stop</h2>
+<p>The load case is the one of the series: the pump stops and the station outlet valve closes in 0.5&nbsp;s, so nothing passes the station. The chart follows the pressure head at the pump end.</p>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Pressure head at the pump end after the station stops</div>
+    <div class="fsub">SurgeSpace (gas cavity model, free gas 1e-7, unsteady friction), the same run with free gas 1e-5, the same run with column separation turned off, and the clean-room vapour cavity model of the series (quasi-steady friction). Time from the stop.</div>
+  </div>
+  <div class="chart-box" style="height:360px;"><canvas id="hChart"></canvas></div>
+</div>
+<ol>
+  <li><strong>Within a second</strong> the head reaches vapour pressure (&minus;10.1&nbsp;m) and the water separates from the closed valve.</li>
+  <li><strong>For about 50 seconds</strong> the column keeps moving away from the pump, slowed by friction and the 44.8&nbsp;m delivery level, and the cavity grows to <strong>6.4&nbsp;m&sup3;</strong> (5.7&nbsp;m&sup3; in the clean-room model).</li>
+  <li><strong>The column comes back</strong> and the cavity closes about 52&nbsp;s after the stop (47&nbsp;s in the clean-room model).</li>
+  <li><strong>One wave return later</strong> (2L/a = 22.9&nbsp;s) the highest head arrives: 153.9&nbsp;m at 75&nbsp;s. A second, smaller cavity follows.</li>
+</ol>
+<p>The dashed line is what a model without column separation says: a minimum of <strong>&minus;102.9&nbsp;m</strong>, which water cannot carry, and a maximum of 165.9&nbsp;m half a minute earlier. The clean-room code gives &minus;103.7 and 167.0&nbsp;m for the same case. A model with no cavity model can be useful as a check of the grid and the boundaries, but none of its numbers below vapour, and none after the first one, describe the pipe.</p>
+
+<h2 id="drawing">2 &middot; Reading cavities on the drawing</h2>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Along the main: envelopes and the largest cavity at each point</div>
+    <div class="fsub">SurgeSpace, default settings. Pressure heads (the main is level at 0&nbsp;m). Bars, right axis (log scale): the largest gas or vapour pocket seen at each computing point during the run.</div>
+  </div>
+  <div class="chart-box" style="height:340px;"><canvas id="pChart"></canvas></div>
+</div>
+<ul class="clean">
+  <li><strong>The minimum line sits on vapour</strong> for 453 of the 459 computing points: the downsurge reaches every part of the main except the last 131&nbsp;m at the reservoir.</li>
+  <li><strong>The large cavity is at the pump</strong> (6.4&nbsp;m&sup3;). Pockets of 10&nbsp;litres or more form in the first 2.4&nbsp;km, and smaller ones along almost the whole line. On the SurgeSpace drawing they are the bubbles that appear during <strong>Play</strong>.</li>
+  <li><strong>The maximum line is above the 136&nbsp;m class for the first 11.2&nbsp;km.</strong> The collapse peak is a line-wide event, not a local one at the pump.</li>
+</ul>
+<p>A cavity at a high point or a knee is the usual case in practice; on this level main it is the pump end, where the downsurge starts. The reading is the same in both: where the minimum line meets vapour, a cavity forms, and its collapse decides the maximum line.</p>
+
+<h2 id="range">3 &middot; Why the collapse peak is a range</h2>
+<p>Before the collapse, every model agrees closely: the time the head reaches vapour, the length of the vapour line, the size of the cavity within about 12&nbsp;%. The peak after the collapse depends on three choices that are modelling assumptions, not data [1][2][3]:</p>
+<div class="tbl-wrap"><table>
+  <caption>Highest pressure head on the main after the station stops, by model</caption>
+  <thead><tr><th>Model</th><th>Cavity</th><th>Friction</th><th>Highest (m)</th></tr></thead>
+  <tbody>
+    <tr><td>SurgeSpace, default</td><td>Gas, free gas 1e-7</td><td>Unsteady</td><td>153.9</td></tr>
+    <tr><td>SurgeSpace, time step 0.025&ndash;0.4&nbsp;s</td><td>Gas, 1e-7</td><td>Unsteady</td><td>154.9&ndash;161.2</td></tr>
+    <tr><td>SurgeSpace, time step 0.025&ndash;0.4&nbsp;s</td><td>Gas, 1e-7</td><td>Quasi-steady</td><td>162.3&ndash;165.7</td></tr>
+    <tr><td>SurgeSpace, free gas 1e-8 to 1e-4</td><td>Gas</td><td>Unsteady</td><td>153.9&ndash;166.5</td></tr>
+    <tr><td>Clean-room code, 30&ndash;480 reaches</td><td>Gas, 1e-7</td><td>Quasi-steady</td><td>161.1&ndash;168.1</td></tr>
+    <tr><td>Clean-room code, 30&ndash;480 reaches</td><td>Vapour</td><td>Quasi-steady</td><td>189.1&ndash;190.0</td></tr>
+    <tr><td>No column separation (for reference)</td><td>None</td><td>Unsteady</td><td>165.9 (minimum &minus;102.9)</td></tr>
+  </tbody>
+</table></div>
+<ul class="clean">
+  <li><strong>The cavity model.</strong> A vapour cavity model holds all the vapour in one pocket per computing point and closes it in one instant; the head rise at that instant is large. A gas cavity model keeps a trace of free gas in every pocket, so the closure is cushioned, and the peak is lower. Here that is the difference between about 190&nbsp;m and 154&ndash;168&nbsp;m.</li>
+  <li><strong>Friction during the transient.</strong> Unsteady friction takes more energy out of the fast waves that follow a collapse than steady friction does. SurgeSpace&rsquo;s default puts the peak about 9&nbsp;m lower than the same run with quasi-steady friction.</li>
+  <li><strong>Gas fraction and time step.</strong> More free gas, or a coarser grid, shifts the timing of the pockets that close together, and the peak moves by several metres in no fixed direction.</li>
+</ul>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">The collapse peak against the time step</div>
+    <div class="fsub">Highest pressure head on the main. SurgeSpace with a fixed time step (unsteady and quasi-steady friction), and the clean-room code with 30 to 480 reaches (gas and vapour cavity models, quasi-steady friction).</div>
+  </div>
+  <div class="chart-box" style="height:320px;"><canvas id="dtChart"></canvas></div>
+</div>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">The collapse peak against the free gas fraction</div>
+    <div class="fsub">Volume of free gas per volume of liquid at atmospheric pressure. SurgeSpace (unsteady friction) and the clean-room gas cavity model (quasi-steady friction, 120 reaches).</div>
+  </div>
+  <div class="chart-box" style="height:300px;"><canvas id="gChart"></canvas></div>
+</div>
+<p>The vapour cavity model is the one the series quoted since its first article (165&ndash;190&nbsp;m with the gas model beside it), and SurgeSpace sits at the lower end. Neither is wrong: laboratory tests show collapse peaks that both families of models can match with a suitable choice of gas content and friction, and neither predicts the timing of later pulses well [1][4]. For design, that is a reason to quote a range and not to choose a model.</p>
+
+<h2 id="design">4 &middot; What to do with the range</h2>
+<ol>
+  <li><strong>Quote the peak as a range</strong> whenever the line reaches vapour: here 154&ndash;190&nbsp;m. Report the minimum and the cavity size beside it.</li>
+  <li><strong>Do not use the low end to pass the pipe class.</strong> If the design passes only with one cavity model, it fails.</li>
+  <li><strong>Prefer protection that prevents the cavity.</strong> With the series vessel the minimum is +4.9&nbsp;m and the maximum 116.9&nbsp;m; with no cavity, the cavity model and the gas fraction no longer matter. In SurgeSpace the vessel case gives 116.8&ndash;117.0&nbsp;m over the friction and gas settings above, and the series code 119.1&nbsp;m: a spread of about 2&nbsp;m in place of 36&nbsp;m.</li>
+  <li><strong>If a cavity is accepted</strong> (a small one at a high point, behind an air valve), show that the peak with the vapour cavity model and quasi-steady friction is below the class, and that the pipe and joints can take the sub-atmospheric pressure.</li>
+</ol>
+
+<h2 id="programs">5 &middot; When two programs disagree</h2>
+<p>When SurgeSpace, HAMMER or any other program give different collapse peaks for the same model, compare these settings first: the cavity model (vapour or gas, and the gas fraction), the transient friction model (steady, quasi-steady or unsteady), the time step and how the pipes were rounded to it, and the vapour pressure with the site elevation. In SurgeSpace the gas fraction and friction are in <strong>Analysis &rarr; Run Setup</strong>; in HAMMER the friction method is in the transient calculation options. Agreement before the collapse and disagreement after it is the expected pattern, not a sign that one model is broken (see <a href="hammer-transient-tips.html">HAMMER transient tips</a> and <a href="surge-model-time-step-convergence.html">time step and convergence</a>).</p>
+
+<div class="callout green">
+  <span class="lbl">Related</span>
+  <ul class="clean">
+    <li><a href="surge-sensitivity-uncertainty.html">Sensitivity and uncertainty</a>: bounding a surge result.</li>
+    <li><a href="surge-vessel.html">Sizing the surge vessel</a>: the vessel that keeps this main out of vapour.</li>
+    <li><a href="air-admission-networks.html">Air valves on a rising main</a>: admitting air instead of vapour, and its own slam.</li>
+    <li><a href="surge-envelope-pipe-pressure-limits.html">Pressure limits</a>: what to compare the envelope with.</li>
+    <li><a href="surge-course.html">Surge analysis course</a>: the full reading order.</li>
+  </ul>
+</div>
+
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-column-separation-cavity-collapse">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-column-separation-cavity-collapse">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 1 pipe &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the reference main of this series (12 km of DN800 ductile iron, 700 L/s, HGL 85.0 m at the pump and 44.8 m at delivery, 136 m allowable) with a station outlet valve, so the load case of the articles, a station that stops at once and passes nothing, can be run beside a real pump trip. It runs the station stop three times: with SurgeSpace&rsquo;s default unsteady friction, with quasi-steady friction, and with the series vessel, which keeps the line out of vapour.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Press <strong>Play</strong> on the first run: the cavity shows as a bubble at the pump end, grows for about 50 s and closes. <strong>Results &rarr; Minimum pressure</strong> shows the vapour line along the main.</span></div>
+    <div class="ss-step"><span>To try the gas fraction, open <strong>Analysis &rarr; Run Setup</strong>, change <strong>Free gas fraction (cavity model)</strong> from 1e-7 to 1e-5 and run again: the peak moves to about 165 m.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Reference main of the abokhatwa.com surge series: 12 km of DN800 ductile iron, 700 L/s, one pump.
+await ss.new_model({ name: &#x27;Reference main&#x27; });
+await ss.add_node({ id: &#x27;SUMP&#x27;, kind: &#x27;reservoir&#x27;, x: -80, y: 0, elevation_m: 0, water_level_m: 5 });
+await ss.add_node({ id: &#x27;PS&#x27;, kind: &#x27;junction&#x27;, x: -40, y: 0, elevation_m: 0 });
+await ss.build_line({ points: [{ id: &#x27;M0&#x27;, chainage_m: 0, elevation_m: 0 }, { id: &#x27;END&#x27;, chainage_m: 12000, elevation_m: 0 }],
+  diameter_mm: 800, wavespeed_mps: 1050, roughness: 2.7, pressure_class_m: 136, end_water_level_m: 44.8, x0: 0, y0: 0 });
+const ps = await ss.add_pump_station({ suction: &#x27;SUMP&#x27;, discharge: &#x27;PS&#x27;, count: 1,
+  duty_flow_lps: 700, duty_head_m: 80, shutoff_head_m: 100, efficiency_pct: 80 });
+const dv = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PS&#x27;, to: &#x27;M0&#x27;, diameter_mm: 800 });   // station outlet valve
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [dv.id], values: { k_open: 0.2 } });
+await ss.set_run_settings({ duration_s: 150, min_pressure_m: 3, max_pressure_m: 136 });
+// Two load cases. INSTANT: the station stops at once and nothing passes it (the series&#x27; design case).
+// TRIP: a real power failure; the pump runs down on its inertia and the flooded sump can feed the line through it.
+const INSTANT = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }, { kind: &#x27;valve_close&#x27;, targets: [dv.id], start_s: 1, duration_s: 0.5 }];
+const TRIP = [{ kind: &#x27;pump_trip&#x27;, targets: ps.pumps, start_s: 1 }];
+await ss.set_operations({ operations: INSTANT });
+// Chainage of each pipe&#x27;s start, walking out from the first node of the line (M0).
+const chain = async () =&gt; { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
+  while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined &amp;&amp; d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
+  return Object.fromEntries(m.pipes.map((p) =&gt; [p.id, d[p.from] ?? 0])); };
+const run = async (label) =&gt; {
+  const r = await ss.run_analysis({}); const off = await chain();
+  return { case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value,
+    at_km: +(((off[r.lowest_pressure_m.pipe] ?? 0) + r.lowest_pressure_m.chainage_m) / 1000).toFixed(2), cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres };
+};
+const rows = [];
+
+// Column separation: the station stops at once and the head at the pump falls to vapour. The collapse peak depends on the
+// cavity model; here, on the friction model (Run Setup also holds the free gas fraction, 1e-7 by default).
+rows.push(await run(&#x27;Unsteady friction (default)&#x27;));
+await ss.set_run_settings({ unsteady_friction: false });
+rows.push(await run(&#x27;Quasi-steady friction&#x27;));
+await ss.set_run_settings({ unsteady_friction: true });
+await ss.add_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
+rows.push(await run(&#x27;With the series vessel: no cavity&#x27;));
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Cavity (L)</th></tr></thead>
+    <tbody>
+    <tr><td>Unsteady friction (default)</td><td class="n">153.9</td><td class="n">&minus;10.1</td><td class="n">6,368</td></tr>
+    <tr><td>Quasi-steady friction</td><td class="n">163.0</td><td class="n">&minus;10.1</td><td class="n">6,438</td></tr>
+    <tr><td>With the series vessel: no cavity</td><td class="n">116.9</td><td class="n">4.9</td><td class="n">0</td></tr>
+    </tbody>
+  </table>
+    <p>The two unprotected rows differ by 9 m only through the friction model. The article&rsquo;s range of 154&ndash;190 m adds the gas fraction, the time step and a vapour cavity model; the vessel row does not move with any of them, because no cavity forms.</p>
+  <div class="ss-meta">
+    <p><span>Hand check</span><span><a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a> <a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a> <a class="calc-link" href="surge-vessel-sizing-calculator.html">Surge vessel sizing &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a>, <a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
+<h2 id="refs">References &amp; standards</h2>
+<ol class="refs">
+  <li>Bergant, A., Simpson, A.R. &amp; Tijsseling, A.S. &ldquo;Water hammer with column separation: a historical review.&rdquo; <em>Journal of Fluids and Structures</em>, 22(2), 2006.</li>
+  <li>Wylie, E.B. &amp; Streeter, V.L. <em>Fluid Transients in Systems</em>. Prentice Hall, 1993.</li>
+  <li>Wylie, E.B. &ldquo;Simulation of vaporous and gaseous cavitation.&rdquo; <em>Journal of Fluids Engineering</em>, 106(3), 1984.</li>
+  <li>Simpson, A.R. &amp; Bergant, A. &ldquo;Numerical comparison of pipe-column-separation models.&rdquo; <em>Journal of Hydraulic Engineering</em>, 120(3), 1994.</li>
+  <li>Brunone, B., Golia, U.M. &amp; Greco, M. &ldquo;Some remarks on the momentum equation for fast transients.&rdquo; <em>Proc. International Meeting on Hydraulic Transients with Column Separation</em>, IAHR, Valencia, 1991.</li>
+  <li>Thorley, A.R.D. <em>Fluid Transients in Pipeline Systems</em>, 2nd ed. Professional Engineering Publishing, 2004.</li>
+</ol>
+
+<div class="tags">#ColumnSeparation #CavityCollapse #WaterHammer #VapourCavity #DGCM #DVCM #UnsteadyFriction #SurgeAnalysis #SurgeSpace #HAMMER #TransmissionMain</div>
+
+</div>
+
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:-0.035em; margin-bottom:14px; color:var(--text-primary);">Engineering Insights</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">Get expert articles on water, infrastructure and MEP engineering, delivered to your inbox.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="Email address" placeholder="Your email address" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">Subscribe</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">No spam. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+  var parts = email.split('@');
+  var valid = parts.length === 2 && parts[0].length >= 2 && parts[1].includes('.') && parts[1].split('.')[0].length >= 2 && parts[1].split('.').pop().length >= 2;
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
+    return false;
+  }
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'Subscribing...';
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = '✓ Thank you for subscribing!';
+  }, 1200);
+  return true;
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="chart-theme.js?v=14"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<script>
+
+const D={"h":{"t":[0,0.6,1.2,1.8,2.4,2.99,3.59,4.19,4.79,5.39,5.99,6.59,7.19,7.79,8.38,8.98,9.58,10.18,10.78,11.38,11.98,12.58,13.18,13.77,14.37,14.97,15.57,16.17,16.77,17.37,17.97,18.57,19.16,19.76,20.36,20.96,21.56,22.16,22.76,23.36,23.96,24.55,25.15,25.75,26.35,26.95,27.55,28.15,28.75,29.34,29.94,30.54,31.14,31.74,32.34,32.94,33.54,34.14,34.73,35.33,35.93,36.53,37.13,37.73,38.33,38.93,39.53,40.12,40.72,41.32,41.92,42.52,43.12,43.72,44.32,44.92,45.51,46.11,46.71,47.31,47.91,48.51,49.11,49.71,50.31,50.9,51.5,52.1,52.7,53.3,53.9,54.5,55.1,55.7,56.29,56.89,57.49,58.09,58.69,59.29,59.89,60.49,61.09,61.68,62.28,62.88,63.48,64.08,64.68,65.28,65.88,66.48,67.07,67.67,68.27,68.87,69.47,70.07,70.67,71.27,71.87,72.46,73.06,73.66,74.26,74.86,75.46,76.06,76.66,77.26,77.85,78.45,79.05,79.65,80.25,80.85,81.45,82.05,82.65,83.24,83.84,84.44,85.04,85.64,86.24,86.84,87.44,88.03,88.63,89.23,89.83,90.43,91.03,91.63,92.23,92.83,93.42,94.02,94.62,95.22,95.82,96.42,97.02,97.62,98.22,98.81,99.41,100.01,100.61,101.21,101.81,102.41,103.01,103.61,104.2,104.8,105.4,106,106.6,107.2,107.8,108.4,109,109.59,110.19,110.79,111.39,111.99,112.59,113.19,113.79,114.39,114.98,115.58,116.18,116.78,117.38,117.98,118.58,119.18,119.78,120.37,120.97,121.57,122.17,122.77,123.37,123.97,124.57,125.17,125.76,126.36,126.96,127.56,128.16,128.76,129.36,129.96,130.56,131.15,131.75,132.35,132.95,133.55,134.15,134.75,135.35,135.95,136.54,137.14,137.74,138.34,138.94,139.54,140.14,140.74,141.33,141.93,142.53,143.13,143.73,144.33,144.93,145.53,146.13,146.72,147.32,147.92,148.52,149.12,149.72],"d":[85.05,85.05,67.54,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,76.16,113.83,116.82,117.97,119.38,120.94,122.37,123.94,125.43,126.86,128.22,129.64,130.9,132.22,133.37,134.5,135.54,136.66,137.64,138.54,139.43,140.41,141.24,142.06,142.8,143.65,144.37,145.13,145.7,146.62,147.09,147.71,148.07,149.05,149.97,150.41,151.21,152.3,20.76,17.34,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,62.46,63.04,63.43,65.16,68.74,68.55,74.76,73.76,70.62,74.07,77.2,79.45,79.25,82.54,81.12,86.99,84.93,87.1,82.96,85.98,83.42,95.43,94.03,84.62,87.52,90.62,95.46,97.08,99.56,96.5,103.9,101.88,94.75,97.14,106.34,102,145.09,150.5,106.26,24.64,23.43,22.71,23.34,21.45,21.7,19.47,19.16,15.67,16.14,13.49,13.3,11.12,10.08,9.81,9.01,7.78,6.83,4.98,3.54,4.26,3.92,2.05,2.09,2.25,-2.5,-3.01,0.25,-2.65,-2.71,-1.9,-6.07,-5.36,-7.32,-6.18],"g5":[85.05,85.05,67.54,-10.08,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,62.55,79.28,86.33,90.74,94.2,100.29,103.32,110.08,114.41,118.73,120.75,125.87,128.62,129.76,130.26,133.94,132.21,136.79,139.5,137.55,140.6,142.7,144.64,146.29,147.71,149.02,150.26,151.45,152.6,153.75,154.89,156.04,157.22,158.44,159.71,161.06,162.52,164.1,67.96,15.34,11.21,8.17,4.1,0.84,-3.07,-5.87,-7.79,-8.43,-9.11,-9.3,-9.51,-9.61,-9.65,-9.7,-9.75,-9.79,-9.82,-9.82,-9.83,-9.85,-9.87,-9.88,-9.9,-9.91,-9.92,-9.93,-9.93,-9.94,-9.94,-9.94,-9.94,-9.95,-9.96,-9.96,-9.97,-9.97,-9.98,-9.98,-9.98,-9.99,-9.99,-9.99,-10,-10,-10,-10,-10.01,-10.01,-10.01,-10.01,72.02,71.52,73.18,74.82,75.22,78.29,79.89,81.77,83.13,83.96,86.26,87.14,87.57,89.58,92.36,91.55,92.9,95.21,96.98,98.19,98.65,102.09,103.29,104.64,105.82,106.36,108.79,110.47,112.44,112.36,115.59,115.96,118.57,119.03,118.25,121.53,121.35,123.16,25.52,21.83,19.89,17.93,16.57,14.76,13.43,12.22,10.64,9.46,8.26,6.96,5.97,4.73,3.38,2.61,1.64,0.6,-1.38,-1.41,-2.44,-3.63,-5.75,-6.49,-6.93,-7.49,-7.91,-8.1,-8.44,-8.62,-8.79,-8.92,-9.03,-9.17,-9.27,-9.35,-9.4],"nc":[85.05,85.05,67.54,-64.39,-65.45,-66.5,-67.56,-68.61,-69.67,-70.72,-71.78,-72.83,-73.88,-74.93,-75.99,-77.04,-78.09,-79.14,-80.19,-81.24,-82.29,-83.34,-84.39,-85.43,-86.48,-87.53,-88.57,-89.62,-90.66,-91.7,-92.75,-93.79,-94.83,-95.87,-96.91,-97.95,-98.99,-100.02,-101.06,-102.09,-90.89,130.6,131.65,132.6,133.55,134.51,135.46,136.42,137.37,138.33,139.29,140.25,141.2,142.16,143.12,144.08,145.04,146,146.96,147.91,148.87,149.83,150.79,151.75,152.71,153.66,154.62,155.58,156.53,157.49,158.44,159.4,160.35,161.3,162.25,163.2,164.15,165.1,164.63,28.99,-26.64,-27.49,-28.35,-29.21,-30.06,-30.92,-31.78,-32.64,-33.51,-34.37,-35.24,-36.1,-36.96,-37.83,-38.69,-39.56,-40.43,-41.29,-42.16,-43.03,-43.89,-44.76,-45.62,-46.49,-47.35,-48.22,-49.08,-49.94,-50.81,-51.66,-52.53,-53.39,-54.25,-55.1,-55.96,-56.81,-57.67,-27.08,105.4,106.19,106.93,107.72,108.49,109.26,110.03,110.81,111.59,112.36,113.14,113.92,114.7,115.48,116.26,117.04,117.82,118.61,119.39,120.17,120.95,121.73,122.52,123.3,124.08,124.86,125.64,126.42,127.2,127.98,128.75,129.53,130.3,131.07,131.84,132.61,133.38,114.36,-7.77,-8.47,-9.09,-9.85,-10.55,-11.25,-11.95,-12.65,-13.35,-14.05,-14.76,-15.47,-16.17,-16.88,-17.59,-18.29,-19,-19.71,-20.42,-21.13,-21.84,-22.55,-23.26,-23.97,-24.67,-25.32,-26.09,-26.79,-27.5,-28.2,-28.91,-29.61,-30.31,-31.01,-31.71,-32.4,-33.1,-21.72,90.16,91.79,92.39,93.05,93.68,94.27,94.96,95.59,96.24,96.88,97.52,98.16,98.81,99.45,100.1,100.74,101.39,102.04,102.68,103.33,103.98,104.62,105.27,105.92,106.56,107.19,107.85,108.49,109.13,109.78,110.42,111.05,111.69,112.33,112.96,113.59,114.23,108.37,27.15,2.8,2.24,1.65,1.07,0.55,-0.1,-0.68,-1.27,-1.86,-2.45,-3.04,-3.62,-4.22,-4.81,-5.4,-5.99,-6.59,-7.18],"dv":[85.0,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,98.4,102.28,108.62,110.3,111.93,113.51,115.05,116.55,118.01,119.43,120.81,122.16,123.48,124.78,126.04,127.27,128.48,129.67,130.83,131.98,133.1,134.2,135.28,136.34,137.54,138.87,140.17,141.47,142.74,189.47,-1.22,-4.61,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,-9.8,66.59,67.27,68.44,69.61,70.78,71.95,72.89,73.83,74.78,75.73,76.7,77.66,78.64,79.63,80.64,81.66,82.69,83.74,84.81,85.91,86.75,87.34,130.74,88.81,89.7,90.61,91.54,92.33,93.48,94.83,-9.8,24.07,22.98,21.88,20.79,19.7,18.82,17.94,17.05,16.16,15.26,14.36,13.44,12.52,11.58,10.64,9.67,8.7,7.7,6.69,5.91,5.11,-9.8,4.01,3.18,2.34,1.48,0.6,-0.3,-1.53,73.32,64.29,65.32,66.35,67.38,68.41,69.24,70.07,70.91,71.75,72.59,73.45,74.31,75.14],"dvdt":0.7619},"p":{"s":[0,26,52,79,105,131,157,183,210,236,262,288,314,341,367,393,419,445,472,498,524,550,576,603,629,655,681,707,734,760,786,812,838,865,891,917,943,969,996,1022,1048,1074,1100,1127,1153,1179,1205,1231,1258,1284,1310,1336,1362,1389,1415,1441,1467,1493,1520,1546,1572,1598,1624,1651,1677,1703,1729,1755,1782,1808,1834,1860,1886,1913,1939,1965,1991,2017,2044,2070,2096,2122,2148,2175,2201,2227,2253,2279,2306,2332,2358,2384,2410,2437,2463,2489,2515,2541,2568,2594,2620,2646,2672,2699,2725,2751,2777,2803,2830,2856,2882,2908,2934,2961,2987,3013,3039,3066,3092,3118,3144,3170,3197,3223,3249,3275,3301,3328,3354,3380,3406,3432,3459,3485,3511,3537,3563,3590,3616,3642,3668,3694,3721,3747,3773,3799,3825,3852,3878,3904,3930,3956,3983,4009,4035,4061,4087,4114,4140,4166,4192,4218,4245,4271,4297,4323,4349,4376,4402,4428,4454,4480,4507,4533,4559,4585,4611,4638,4664,4690,4716,4742,4769,4795,4821,4847,4873,4900,4926,4952,4978,5004,5031,5057,5083,5109,5135,5162,5188,5214,5240,5266,5293,5319,5345,5371,5397,5424,5450,5476,5502,5528,5555,5581,5607,5633,5659,5686,5712,5738,5764,5790,5817,5843,5869,5895,5921,5948,5974,6000,6026,6052,6079,6105,6131,6157,6183,6210,6236,6262,6288,6314,6341,6367,6393,6419,6445,6472,6498,6524,6550,6576,6603,6629,6655,6681,6707,6734,6760,6786,6812,6838,6865,6891,6917,6943,6969,6996,7022,7048,7074,7100,7127,7153,7179,7205,7231,7258,7284,7310,7336,7362,7389,7415,7441,7467,7493,7520,7546,7572,7598,7624,7651,7677,7703,7729,7755,7782,7808,7834,7860,7886,7913,7939,7965,7991,8017,8044,8070,8096,8122,8148,8175,8201,8227,8253,8279,8306,8332,8358,8384,8410,8437,8463,8489,8515,8541,8568,8594,8620,8646,8672,8699,8725,8751,8777,8803,8830,8856,8882,8908,8934,8961,8987,9013,9039,9066,9092,9118,9144,9170,9197,9223,9249,9275,9301,9328,9354,9380,9406,9432,9459,9485,9511,9537,9563,9590,9616,9642,9668,9694,9721,9747,9773,9799,9825,9852,9878,9904,9930,9956,9983,10009,10035,10061,10087,10114,10140,10166,10192,10218,10245,10271,10297,10323,10349,10376,10402,10428,10454,10480,10507,10533,10559,10585,10611,10638,10664,10690,10716,10742,10769,10795,10821,10847,10873,10900,10926,10952,10978,11004,11031,11057,11083,11109,11135,11162,11188,11214,11240,11266,11293,11319,11345,11371,11397,11424,11450,11476,11502,11528,11555,11581,11607,11633,11659,11686,11712,11738,11764,11790,11817,11843,11869,11895,11921,11948,11974,12000],"hmax":[153.86,153.48,153.22,153.3,153.4,153.2,153.08,153.2,153.11,152.82,152.75,152.85,152.69,152.47,152.62,152.7,152.64,152.65,152.51,152.52,152.26,151.98,152.13,152.17,152.13,152.22,152.24,152.22,152.16,152.18,152.19,152.17,152.1,152.08,152.02,152.04,152.09,152.12,152.11,152.04,152.01,151.98,151.96,151.94,151.83,151.78,151.74,151.67,151.63,151.65,151.55,151.53,151.53,151.52,151.44,151.41,151.36,151.36,151.36,151.33,151.29,151.22,151.15,151.12,151.07,151.04,151.03,151.01,150.98,150.96,150.94,150.94,150.94,150.93,150.91,150.89,150.88,150.87,150.86,150.84,150.81,150.78,150.76,150.74,150.72,150.69,150.66,150.63,150.6,150.57,150.53,150.51,150.5,150.49,150.47,150.45,150.42,150.39,150.37,150.35,150.35,150.35,150.3,150.25,150.22,150.19,150.16,150.13,150.09,150.06,150.01,149.97,149.93,149.9,149.89,149.88,149.86,149.85,149.84,149.84,149.82,149.79,149.76,149.72,149.67,149.63,149.6,149.56,149.52,149.48,149.46,149.44,149.43,149.4,149.36,149.33,149.3,149.26,149.23,149.2,149.16,149.13,149.11,149.08,149.05,149.01,148.98,148.96,148.94,148.92,148.88,148.84,148.81,148.78,148.77,148.75,148.72,148.67,148.62,148.58,148.54,148.51,148.49,148.46,148.43,148.4,148.37,148.34,148.31,148.28,148.25,148.22,148.19,148.16,148.13,148.11,148.07,148.04,148.01,147.98,147.95,147.92,147.88,147.84,147.8,147.76,147.74,147.71,147.69,147.66,147.61,147.57,147.53,147.49,147.45,147.41,147.38,147.36,147.34,147.31,147.27,147.23,147.19,147.15,147.1,147.06,147.01,146.97,146.93,146.89,146.85,146.81,146.78,146.75,146.72,146.68,146.64,146.59,146.55,146.52,146.49,146.46,146.43,146.4,146.36,146.33,146.3,146.25,146.22,146.18,146.15,146.12,146.07,146.03,145.99,145.95,145.91,145.86,145.81,145.76,145.72,145.68,145.65,145.63,145.6,145.56,145.51,145.46,145.42,145.37,145.33,145.28,145.22,145.17,145.12,145.08,145.05,145.02,144.99,144.95,144.9,144.86,144.81,144.76,144.72,144.7,144.67,144.62,144.57,144.52,144.46,144.4,144.33,144.28,144.24,144.2,144.16,144.12,144.08,144.05,144.02,143.98,143.93,143.87,143.8,143.74,143.68,143.63,143.6,143.59,143.57,143.54,143.48,143.42,143.36,143.3,143.25,143.2,143.14,143.08,143.01,142.95,142.9,142.86,142.82,142.78,142.74,142.69,142.64,142.59,142.53,142.48,142.43,142.38,142.33,142.28,142.23,142.18,142.13,142.09,142.03,141.98,141.93,141.87,141.82,141.76,141.69,141.63,141.56,141.5,141.43,141.37,141.31,141.25,141.2,141.15,141.1,141.05,141,140.95,140.9,140.85,140.8,140.74,140.69,140.63,140.58,140.53,140.47,140.4,140.33,140.26,140.21,140.16,140.12,140.06,139.99,139.92,139.85,139.78,139.71,139.65,139.6,139.56,139.51,139.45,139.39,139.33,139.26,139.19,139.13,139.08,139.03,138.98,138.9,138.82,138.76,138.7,138.65,138.58,138.52,138.46,138.41,138.37,138.32,138.25,138.19,138.13,138.07,138.02,137.95,137.88,137.81,137.76,137.71,137.66,137.6,137.54,137.49,137.43,137.36,137.28,137.21,137.14,137.05,136.96,136.86,136.78,136.76,136.82,136.84,136.78,136.7,136.62,136.53,136.45,136.4,136.41,136.43,136.39,136.32,136.24,136.17,136.13,136.12,136.07,135.98,135.9,135.86,135.81,135.72,135.64,135.57,135.48,135.37,135.24,135.04,134.82,134.62,134.03,131.3,130.6,131.17,130.01,130.75,127.78,124.49,123.32,124.06,120.88,120.01,120.48,118.28,117.1,117.87,115.32,108.1,89.5,44.8],"hmin":[-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.09,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.08,-10.07,-10.07,-10.07,-10.07,-10.07,-10.07,-10.07,-10.07,-10.07,-10.07,-10.07,-10.07,-10.06,-10.06,-10.07,-10.07,-10.06,-10.05,-10.05,-10.05,-10.08,-10.08,-10.07,-10.06,-10.06,-10.08,-10.06,-10.09,-10.07,-10.07,-10.07,-10.05,-9.98,-9.61,-9.09,-8.04,-4.63,3.8,20.71,44.8],"cav":[6368,124,108,101,78,59,45,36,28,24,22,20,18,17,15,15,14,14,13,13,13,13,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,0,0,0,0,1,1,1,0,0,2,0,3,1,1,1,0,0,0,0,0,0,0,0,0]},"dt":{"uf":[[0.4,161.22],[0.2,158.89],[0.1,156.7],[0.05,155.94],[0.025,154.91]],"qs":[[0.4,163.78],[0.2,165.68],[0.1,163.43],[0.05,162.31],[0.025,163.75]],"dg":[[0.381,168.14],[0.1905,161.13],[0.0952,164.55],[0.0476,161.19],[0.0238,162.53]],"dv":[[0.381,189.06],[0.1905,189.26],[0.0952,189.92],[0.0476,190.0],[0.0238,190.03]]},"gas":{"ss":[[1e-08,155.3],[1e-07,153.86],[1e-06,158.16],[1e-05,165.38],[0.0001,166.51]],"dg":[[1e-08,164.61],[1e-07,164.55],[1e-06,163.26],[1e-05,167.48],[0.0001,170.02]]}};
+const FF="'IBM Plex Sans', system-ui, sans-serif";
+const AX={grid:{color:'#eef2f5'},ticks:{font:{family:FF,size:11}}};
+const TTL={family:FF,size:12,weight:'600'};
+const LEG={labels:{font:{family:FF,size:11.5},boxWidth:14}};
+const hl=(lines)=>({id:'hl',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{y}}=ch;ctx.save();
+  lines.forEach(([v,c,l])=>{const py=y.getPixelForValue(v);if(py<a.top||py>a.bottom)return;ctx.strokeStyle=c;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=c;ctx.font="11px "+FF;ctx.fillText(l,a.right-ctx.measureText(l).width-4,py-4);});ctx.restore();}});
+const XY=(t,h,t0)=>t.map((x,i)=>({x:+(x-t0).toFixed(2),y:h[i]}));
+new Chart(document.getElementById('hChart'),{type:'line',plugins:[hl([[136,'#b91c1c','Class 136 m'],[-10.1,'#64748b','Vapour']])],
+  data:{datasets:[
+    {label:'SurgeSpace, default',data:XY(D.h.t,D.h.d,1),borderColor:'#0f766e',borderWidth:2,pointRadius:0},
+    {label:'SurgeSpace, free gas 1e-5',data:XY(D.h.t,D.h.g5,1),borderColor:'#5eead4',borderWidth:1.3,pointRadius:0},
+    {label:'Clean-room, vapour cavity',data:D.h.dv.map((y,i)=>({x:+(i*D.h.dvdt).toFixed(2),y})),borderColor:'#c2410c',borderWidth:1.3,pointRadius:0},
+    {label:'No column separation',data:XY(D.h.t,D.h.nc,1),borderColor:'#94a3b8',borderDash:[5,4],borderWidth:1.3,pointRadius:0}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',intersect:false},
+    scales:{x:{...AX,type:'linear',min:0,max:148,title:{display:true,text:'Time after the stop, s',font:TTL}},y:{...AX,min:-110,max:200,title:{display:true,text:'Pressure head at the pump, m',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m at ${i.parsed.x.toFixed(1)} s`}}}}});
+const P=D.p;
+new Chart(document.getElementById('pChart'),{plugins:[hl([[136,'#b91c1c','Class 136 m'],[-10.1,'#64748b','Vapour']])],
+  data:{labels:P.s.map(s=>(s/1000).toFixed(2)),datasets:[
+    {type:'line',label:'Highest',data:P.hmax,borderColor:'#c2410c',borderWidth:2,pointRadius:0,yAxisID:'y'},
+    {type:'line',label:'Steady',data:P.s.map(s=>+(85-(85-44.8)*s/12000).toFixed(2)),borderColor:'#64748b',borderWidth:1,pointRadius:0,yAxisID:'y'},
+    {type:'line',label:'Lowest',data:P.hmin,borderColor:'#0f766e',borderWidth:2,pointRadius:0,yAxisID:'y'},
+    {type:'bar',label:'Largest cavity, L',data:P.cav.map(v=>v>0?v:null),backgroundColor:'rgba(29,78,216,0.45)',barPercentage:1,categoryPercentage:1,yAxisID:'y2'}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+    scales:{x:{...AX,ticks:{...AX.ticks,maxTicksLimit:13,callback:function(v){const s=P.s[v];return s%1000<27?Math.round(s/1000):null;}},title:{display:true,text:'Chainage, km',font:TTL}},
+      y:{...AX,min:-20,max:180,title:{display:true,text:'Pressure head, m',font:TTL}},
+      y2:{type:'logarithmic',position:'right',min:1,max:10000,grid:{display:false},ticks:{font:{family:FF,size:11},callback:v=>[1,10,100,1000,10000].includes(v)?v:null},title:{display:true,text:'Cavity, L',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{title:(it)=>`${it[0].label} km`,label:(i)=>i.raw==null?null:`${i.dataset.label}: ${i.raw}`+(i.dataset.yAxisID==='y'?' m':'')}}}}});
+const dsDt=[['SurgeSpace, unsteady friction',D.dt.uf,'#0f766e',[]],['SurgeSpace, quasi-steady friction',D.dt.qs,'#5eead4',[]],['Clean-room, gas cavity',D.dt.dg,'#64748b',[4,3]],['Clean-room, vapour cavity',D.dt.dv,'#c2410c',[4,3]]];
+new Chart(document.getElementById('dtChart'),{type:'line',
+  data:{datasets:dsDt.map(([l,d,c,b])=>({label:l,data:d.map(([x,y])=>({x,y})),borderColor:c,backgroundColor:c,borderDash:b,borderWidth:2,pointRadius:3.5}))},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,
+    scales:{x:{...AX,type:'logarithmic',min:0.02,max:0.5,title:{display:true,text:'Time step, s (log scale)',font:TTL},ticks:{...AX.ticks,callback:v=>[0.025,0.05,0.1,0.2,0.4].some(q=>Math.abs(q-v)<1e-9)?v:null}},
+      y:{...AX,min:140,max:200,title:{display:true,text:'Highest pressure head, m',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m at ${i.parsed.x} s`}}}}});
+new Chart(document.getElementById('gChart'),{type:'line',
+  data:{datasets:[['SurgeSpace, unsteady friction',D.gas.ss,'#0f766e',[]],['Clean-room, gas cavity, quasi-steady',D.gas.dg,'#64748b',[4,3]]].map(([l,d,c,b])=>({label:l,data:d.map(([x,y])=>({x,y})),borderColor:c,backgroundColor:c,borderDash:b,borderWidth:2,pointRadius:3.5}))},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,
+    scales:{x:{...AX,type:'logarithmic',min:5e-9,max:2e-4,title:{display:true,text:'Free gas fraction (log scale)',font:TTL},ticks:{...AX.ticks,callback:v=>[1e-8,1e-7,1e-6,1e-5,1e-4].some(q=>Math.abs(q-v)/q<1e-6)?v.toExponential(0):null}},
+      y:{...AX,min:140,max:180,title:{display:true,text:'Highest pressure head, m',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m`}}}}});
+
+</script>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+
+<!-- End WhatsApp Button -->
+
+<script src="article-features.js?v=22"></script>
+<script src="theme.js?v=14"></script>
+</body>
+</html>

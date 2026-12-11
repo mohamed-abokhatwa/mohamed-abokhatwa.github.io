@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'column-separation-cavity-collapse.html', title:'Column Separation and Cavity Collapse: Why the Surge Peak Is a Range', cat:'surge', thumb:'column-separation-cavity-collapse.webp', mins:11, tag:'Surge Analysis · Column Separation' },
     { url:'wastewater-force-main-surge.html', title:'Surge in Wastewater Force Mains: Plastic Pipe, Low Heads, Sewage Air Valves and Thousands of Cycles', cat:'surge', thumb:'wastewater-force-main-surge.webp', mins:14, tag:'Surge Analysis · Wastewater · Force Mains' },
     { url:'pump-start-stop-vfd-ramp-surge.html', title:'Pump Starts, Controlled Stops and Drive Ramps: Sizing Normal Operations from the Surge Model', cat:'surge', thumb:'pump-start-stop-vfd-ramp-surge.webp', mins:14, tag:'Surge Analysis · Normal Operations · VFD' },
     { url:'pipeline-filling-draining-restart-surge.html', title:'Filling, Draining and Restarting a Transmission Main: Air Valve Slam, Trapped Air and Safe Rates', cat:'surge', thumb:'pipeline-filling-draining-restart-surge.webp', mins:18, tag:'Surge Analysis · Filling · Air Valves' },
@@ -1143,6 +1144,7 @@
     "chiller-plant-design.html":"تصميم محطة التبريد (الشيلر): التكوينات ومشكلات التصميم ومشكلات التركيب والتنفيذ",
     "chlorine-swro-disinfection.html":"رحلة الكلور: علم التعقيم في محطات SWRO",
     "choosing-surge-protection.html":"اختيار الحماية من المطرقة المائية: خزان الضغط الهوائي أم الخزان أحادي الاتجاه أم صمام تخفيف الضغط أم الحدافة على خط الأنابيب نفسه",
+    "column-separation-cavity-collapse.html":"انفصال العمود المائي وانهيار التجويف: لماذا تكون ذروة الطرق المائي مدى",
     "combination-air-valves.html":"معايير تصميم صمامات الهواء المركبة في خطوط النقل الطويلة",
     "control-valve-transients-hammer.html":"صمامات التحكم في التدفق وخفض الضغط في تحليل الطرق المائي: مثبتة أم فاعلة أم مغلقة",
     "cooling-load-modelling-tall-buildings.html":"حساب أحمال التبريد والنمذجة للمباني فائقة الارتفاع: نسبة الواجهة والإشعاع مع الارتفاع والتزامن",

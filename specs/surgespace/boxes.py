@@ -479,4 +479,16 @@ BOXES.update({
     docs=[DOC_SURGE, DOC_BUILD],
 ),
 
+'column-separation-cavity-collapse': dict(
+    script='colsep',
+    lead=REF_LEAD + ' It runs the station stop three times: with SurgeSpace&rsquo;s default unsteady friction, with quasi-steady friction, and with the series vessel, which keeps the line out of vapour.',
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Press <strong>Play</strong> on the first run: the cavity shows as a bubble at the pump end, grows for about 50 s and closes. <strong>Results &rarr; Minimum pressure</strong> shows the vapour line along the main.',
+           'To try the gas fraction, open <strong>Analysis &rarr; Run Setup</strong>, change <strong>Free gas fraction (cavity model)</strong> from 1e-7 to 1e-5 and run again: the peak moves to about 165 m.'],
+    cols=[CASE, MAX, MIN, CAV],
+    note=('The two unprotected rows differ by 9 m only through the friction model. The article&rsquo;s range of 154&ndash;190 m adds the gas fraction, the time step and a vapour cavity model; the vessel row does not move with any of them, because no cavity forms.'),
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge'), ('pipeline-critical-time', 'Critical time 2L/a'), ('surge-vessel-sizing', 'Surge vessel sizing')],
+    docs=[DOC_SURGE, DOC_ELEM],
+),
+
 })

@@ -680,6 +680,17 @@ for (const g of [4.5, 3.5, 3.0, 2.5, 1.75]) {
 table(rows);
 """
 
+S['colsep'] = REF + RUN + """
+// Column separation: the station stops at once and the head at the pump falls to vapour. The collapse peak depends on the
+// cavity model; here, on the friction model (Run Setup also holds the free gas fraction, 1e-7 by default).
+rows.push(await run('Unsteady friction (default)'));
+await ss.set_run_settings({ unsteady_friction: false });
+rows.push(await run('Quasi-steady friction'));
+await ss.set_run_settings({ unsteady_friction: true });
+""" + VESSEL + """rows.push(await run('With the series vessel: no cavity'));
+table(rows);
+"""
+
 if __name__ == '__main__':
     import sys
     only = sys.argv[1:]

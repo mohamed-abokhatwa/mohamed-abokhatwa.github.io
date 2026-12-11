@@ -119,6 +119,22 @@ def wire_site(s):
         t = t.replace(anchor, anchor + entry, 1)
         io.open(p, 'w', encoding='utf-8').write(t)
 
+    # 1b · category page: card at the top of the grid, count +1 (pages that already list an article of this category)
+    reg = io.open('article-features.js', encoding='utf-8').read()
+    peers = set(re.findall(r"url:'([a-z0-9-]+)\.html'[^}]*cat:'%s'" % re.escape(cat), reg)) - {slug}
+    for cp in glob.glob('*.html'):
+        t = io.open(cp, encoding='utf-8').read()
+        if '<div class="cat-grid">' not in t or f'href="{slug}.html" class="card"' in t: continue
+        if not any(f'href="{q}.html" class="card"' in t for q in peers): continue
+        card = ('\n      <a href="%s.html" class="card">\n        <div class="card-thumb">\n'
+                '          <img width="1376" height="768" src="%s.webp" alt="%s" loading="lazy">\n        </div>\n'
+                '        <div class="card-body">\n          <div class="card-title">%s</div>\n'
+                '          <div class="card-meta">%d min read &nbsp;&#8594;</div>\n        </div>\n      </a>'
+                % (slug, slug, s['title'], s['title'], s['mins']))
+        t = t.replace('<div class="cat-grid">', '<div class="cat-grid">' + card, 1)
+        t = re.sub(r'(<div class="cat-count">)(\d+)( articles</div>)', lambda q: q.group(1) + str(int(q.group(2)) + 1) + q.group(3), t, count=1)
+        io.open(cp, 'w', encoding='utf-8').write(t)
+
     # 2 · EN + AR index: card at top of grid, chip +1, keep exactly 3 cards visible
     for idx, lang in (('index.html', 'en'), ('index-ar.html', 'ar')):
         t = io.open(idx, encoding='utf-8').read()

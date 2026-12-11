@@ -520,4 +520,18 @@ BOXES.update({
     docs=[DOC_ELEM, DOC_SURGE],
 ),
 
+'surge-tank-differential-surge-tank': dict(
+    script='surge-tank',
+    lead=('The script builds the article&rsquo;s main: a reservoir at 100 m, 4 km of DN1000 to the surge tank site, 500 m of DN1000 down to a throttling valve that burns most of the head, '
+          'and a tail into a tank at 30 m. It closes the valve in 10 s, first with no surge tank, then with plain tanks of two diameters, a differential tank, and the plain tank again on the rigid-column engine.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Select the junction ST and open <strong>Protection devices</strong>: the standpipe has its diameter, bottom, top and connection; the differential tank adds a riser diameter and a port area.',
+           'Plot the standpipe level for 20 minutes: the slow mass oscillation of about 8.5 minutes is the event the tank is sized for.'],
+    cols=[CASE, MAX, MIN, ('level_m', 'Highest tank level (m)', 2)],
+    note=('Without the tank the closure drives the 500 m line to 260 m against a 160 m class, with vapour; with it the line stays below 92 m and the tank level rises 3.6 m above the reservoir. '
+          'An independent rigid-column code gives the same tank levels within 0.05 m.'),
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge'), ('pipeline-critical-time', 'Critical time 2L/a')],
+    docs=[DOC_ELEM, DOC_SURGE],
+),
+
 })

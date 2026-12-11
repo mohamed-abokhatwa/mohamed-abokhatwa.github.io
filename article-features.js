@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'surge-tank-differential-surge-tank.html', title:'Surge Tanks: Plain, Throttled and Differential, Sized on the Mass Oscillation', cat:'surge', thumb:'surge-tank-differential-surge-tank.webp', mins:10, tag:'Surge Protection · Surge Tank · Mass Oscillation' },
     { url:'surge-anticipating-valve-vs-relief.html', title:'Surge Anticipating Valve or Relief Valve: Size, Timing and Where Each One Protects', cat:'surge', thumb:'surge-anticipating-valve-vs-relief.webp', mins:11, tag:'Surge Protection · SAV · Relief Valve' },
     { url:'valve-closure-gravity-main.html', title:'Valve Closure on a Gravity Main: Effective Closure Time and the Two-Stage Stroke', cat:'surge', thumb:'valve-closure-gravity-main.webp', mins:10, tag:'Surge Analysis · Valve Closure' },
     { url:'column-separation-cavity-collapse.html', title:'Column Separation and Cavity Collapse: Why the Surge Peak Is a Range', cat:'surge', thumb:'column-separation-cavity-collapse.webp', mins:11, tag:'Surge Analysis · Column Separation' },
@@ -1208,6 +1209,7 @@
     "surge-scenarios-pump-stations.html":"سيناريوهات المطرقة المائية في محطات الضخ، وأيُّها يحكم التصميم",
     "surge-sensitivity-uncertainty.html":"الحساسية وعدم اليقين في تحليل المطرقة المائية: حصر النتيجة بدلاً من رقم واحد",
     "surge-study-report-review-checklist.html":"تقرير دراسة المطرقة المائية: ما يجب تسليمه وما يراجعه المراجِع",
+    "surge-tank-differential-surge-tank.html":"خزانات التموج: العادي والمخنوق والتفاضلي، وتصميمها على التذبذب الكتلي",
     "surge-vessel-differential-orifice.html":"الفتحة التفاضلية: لماذا ينبغي أن يَفرغ خزان الحماية الهيدروهوائي بحرية ويمتلئ ببطء",
     "surge-vessel-type-selection.html":"مثانة أم غشاء أم هواء فوق الماء: اختيار نوع خزان الحماية من المطرقة المائية",
     "surge-vessel.html":"تحديد حجم خزان الحماية الهيدروهوائي في خطوط نقل المياه",

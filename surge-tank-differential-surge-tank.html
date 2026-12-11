@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surge Tanks: Plain, Throttled and Differential, Sized on the Mass Oscillation | Mohamed Abokhatwa</title>
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+  <style>
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;}
+    .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
+    .article-hero .back:hover{color:var(--text-primary);}
+    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:880px;}
+    .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
+    .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
+    .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;scroll-margin-top:90px;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;scroll-margin-top:90px;}
+    .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
+    .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
+    .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
+    .article-body strong{color:var(--text-primary);font-weight:500;}
+    .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+    .lead{font-size:21px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:400;margin-bottom:1.6rem !important;}
+    sup.cite{font-size:11px;color:var(--accent);font-weight:600;vertical-align:super;}
+
+    .article-body .eq{background:var(--bg-3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:6px 20px;margin:22px 0;overflow-x:auto;color:var(--text-primary);}
+
+    .callout{border-radius:3px;padding:20px 24px;margin:28px 0;font-size:16px;line-height:1.7;border:1px solid var(--border);background:var(--bg-3);color:var(--text-secondary);border-left:3px solid var(--accent);}
+    .callout .lbl{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--accent);}
+    .callout strong{color:var(--text-primary);}
+    .callout.warn{border-left-color:var(--danger);} .callout.warn .lbl{color:var(--danger);}
+    .callout.key{border-left-color:var(--warning);} .callout.key .lbl{color:var(--warning);}
+    .callout.green{border-left-color:var(--success);} .callout.green .lbl{color:var(--success);}
+
+    .tbl-wrap{overflow-x:auto;margin:24px 0;}
+    .article-body table{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg-3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+    .article-body caption{caption-side:top;text-align:start;font-size:13px;color:var(--text-tertiary);margin-bottom:10px;}
+    .article-body th{background:var(--bg-4);color:var(--text-primary);text-align:start;padding:11px 14px;font-weight:600;font-size:13px;}
+    .article-body td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text-secondary);line-height:1.6;}
+    .article-body td.num,.article-body th.num{text-align:end;font-variant-numeric:tabular-nums;}
+
+    ul.clean li{margin-bottom:9px;}
+
+    .schematic{margin:30px 0;border:1px solid var(--border);border-radius:3px;background:var(--bg-3);padding:22px 20px 10px;box-shadow:var(--shadow-glass);}
+    .schematic svg{width:100%;height:auto;display:block;}
+    .schematic .cap{font-size:13px;color:var(--text-tertiary);margin-top:12px;text-align:center;line-height:1.5;}
+
+    .fig{margin:30px 0;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-glass);}
+    .fig-head{padding:18px 22px 6px;}
+    .fig-head .ftitle{font-weight:700;font-size:15px;color:var(--air);}
+    .fig-head .fsub{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;}
+    .chart-box{position:relative;height:430px;padding:8px 14px 18px;}
+    @media(max-width:640px){.chart-box{height:340px;}}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 22px 22px;border-top:1px solid var(--border);background:var(--bg-2);}
+    .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+    .ctrl label span{color:var(--air);font-variant-numeric:tabular-nums;}
+    .ctrl input[type=range]{width:100%;accent-color:var(--danger);}
+    .ctrl .hint{font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
+    .ctrl select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:3px;font-size:13px;font-family:inherit;background:var(--sheet);color:var(--text-primary);}
+    .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);}
+    .readout .cell{padding:14px 16px;border-right:1px solid var(--border);}
+    .readout .cell:last-child{border-right:none;}
+    .readout .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+    .readout .v{font-size:22px;font-weight:700;color:var(--air);font-variant-numeric:tabular-nums;margin-top:2px;}
+    .readout .v small{font-size:13px;font-weight:500;color:var(--text-secondary);}
+    .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600;}
+    .badge.good{background:var(--success-w);color:var(--success);}
+    .badge.warn{background:var(--warning-w);color:var(--warning);}
+    .badge.bad{background:var(--danger-w);color:var(--danger);}
+    .fig-note{font-size:15px;color:var(--text-tertiary);margin-top:-8px;}
+
+    .article-body ol.refs{counter-reset:ref;list-style:none;padding:0;font-size:14px;}
+    .article-body ol.refs li{counter-increment:ref;padding:10px 0 10px 38px;position:relative;border-bottom:1px solid var(--border);color:var(--text-secondary);line-height:1.55;margin-bottom:0;}
+    .article-body ol.refs li::before{content:"["counter(ref)"]";position:absolute;left:0;top:10px;color:var(--accent);font-weight:700;}
+    .article-body ol.refs em{color:var(--text-tertiary);}
+    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+    .breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+    .breadcrumb a:hover{color:var(--text-primary);}
+    .breadcrumb-sep{opacity:.4;}
+    .breadcrumb-current{color:var(--text-secondary);}
+
+    .fig-head{position:relative;}
+    .calc-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;font-weight:600;color:var(--air);text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:4px 11px;background:var(--sheet);transition:.18s;}
+    .calc-link:hover{border-color:var(--air);background:var(--bg-2);}
+  </style>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <meta name="description" content="A surge tank on a 4.5 km DN1000 main: without it a 10 s closure reaches 260 m with vapour; with it the line stays below 92 m. Tank diameter, throttle and differential riser compared on the mass oscillation, SurgeSpace checked with a rigid-column code.">
+  <meta property="og:title" content="Surge Tanks: Plain, Throttled and Differential, Sized on the Mass Oscillation | Mohamed Abokhatwa">
+  <meta property="og:description" content="A 10 s valve closure at the end of 4.5 km of DN1000 reaches 260 m against a 160 m class. A 4 m surge tank brings it to 86 m, and the tank level swings with an 8.5 minute period: diameter, throttle and differential riser compared.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abokhatwa.com/surge-tank-differential-surge-tank.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-surge-tank-differential-surge-tank.jpg">
+  <meta property="og:image:alt" content="A tall concrete surge tank on a hillside above a large steel pipeline running down to a valve house">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Surge Tanks: Plain, Throttled and Differential, Sized on the Mass Oscillation | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="A 10 s valve closure at the end of 4.5 km of DN1000 reaches 260 m against a 160 m class. A 4 m surge tank brings it to 86 m, and the tank level swings with an 8.5 minute period: diameter, throttle and differential riser compared.">
+  <link rel="canonical" href="https://abokhatwa.com/surge-tank-differential-surge-tank.html">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Surge Tanks: Plain, Throttled and Differential, Sized on the Mass Oscillation",
+  "description": "Surge tank design on a long water main: plain, throttled and differential surge tanks, mass oscillation period and amplitude, rigid-column against wave models.",
+  "image": "https://abokhatwa.com/og-surge-tank-differential-surge-tank.jpg",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": { "@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html" },
+  "publisher": { "@type": "Person", "name": "Mohamed Abokhatwa" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://abokhatwa.com/surge-tank-differential-surge-tank.html" }
+}
+  </script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Surge Tanks: Plain, Throttled and Differential, Sized on the Mass Oscillation", "item": "https://abokhatwa.com/surge-tank-differential-surge-tank.html"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="article-hero">
+  <a href="/" class="back">&#8592; All articles</a>
+  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Surge &amp; Transient Analysis</span></div>
+  <span class="tag">Surge Protection &middot; Surge Tank &middot; Mass Oscillation</span>
+  <h1>Surge Tanks: Plain, Throttled and Differential, Sized on the Mass Oscillation</h1>
+  <div class="byline">
+    <span>Mohamed Abokhatwa</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>Mechanical Manager &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>December 2026</span>
+    <span style="color:var(--border-light)">|</span>
+    <span data-mins-fixed>10 min read</span>
+  </div>
+</div>
+
+<div class="hero-img-wrap">
+  <img fetchpriority="high" width="1376" height="768" src="surge-tank-differential-surge-tank.webp" alt="A tall concrete surge tank on a hillside above a large steel pipeline running down to a valve house">
+</div>
+
+<div class="article-body">
+
+<p class="lead">A valve that shuts in 10&nbsp;s at the end of 4.5&nbsp;km of DN1000 drives the last 500&nbsp;m of pipe to <strong>259.8&nbsp;m</strong> against a 160&nbsp;m class, with vapour behind the valve. A 4&nbsp;m surge tank at the top of that 500&nbsp;m brings the line down to <strong>86.2&nbsp;m</strong>. Its own job then starts: the water in the long main swings in and out of it with a period of about <strong>8.5&nbsp;minutes</strong>, and the size, the throttle and the riser of the tank are chosen for that slow swing, not for the pressure wave.</p>
+
+<h2 id="system">1 &middot; The main and the hand numbers</h2>
+<p>A reservoir at 100&nbsp;m feeds 4&nbsp;km of DN1000 steel (a = 1,000&nbsp;m/s, roughness 0.5&nbsp;mm) to a surge tank site at ground level 60&nbsp;m, then 500&nbsp;m of DN1000 down to a throttling valve at 20&nbsp;m that discharges into a tank at 30&nbsp;m. The valve burns most of the head, as a turbine or an energy-dissipating valve would. It runs at 1,540&nbsp;L/s and closes in 10&nbsp;s. The tank is open, 55&nbsp;m tall (bottom 60&nbsp;m, top 115&nbsp;m), and connected through a full-bore DN1000 branch.</p>
+<div class="tbl-wrap"><table>
+  <caption>Hand numbers for the plain 4&nbsp;m tank</caption>
+  <thead><tr><th>Number</th><th>Value</th><th>What it says</th></tr></thead>
+  <tbody>
+    <tr><td>Velocity in the main</td><td>1.96&nbsp;m/s</td><td>High for a long main; it sets both the friction and the swing.</td></tr>
+    <tr><td>Friction loss in the 4&nbsp;km main</td><td>13.4&nbsp;m</td><td>The running level in the tank is 100 &minus; 13.4 = 86.6&nbsp;m.</td></tr>
+    <tr><td>2L/a of the 500&nbsp;m line below the tank</td><td>1.0&nbsp;s</td><td>The 10&nbsp;s closure is slow for this line, so the wave below the tank stays small.</td></tr>
+    <tr><td>2L/a of the whole 4.5&nbsp;km without a tank</td><td>9.0&nbsp;s</td><td>The same closure is almost sudden for the whole main: Joukowsky a&middot;v/g is about 200&nbsp;m.</td></tr>
+    <tr><td>Frictionless swing Z* = Q&middot;&radic;(L/(g&middot;A&middot;A<sub>s</sub>))</td><td>9.9&nbsp;m</td><td>How far the level would rise above the reservoir level with no friction.</td></tr>
+    <tr><td>Period T = 2&pi;&middot;&radic;(L&middot;A<sub>s</sub>/(g&middot;A))</td><td>507&nbsp;s</td><td>About 8.5&nbsp;minutes; the clean-room code gives 517&nbsp;s between the first two peaks.</td></tr>
+  </tbody>
+</table></div>
+<p>The friction loss is larger than Z*, so the swing is heavily damped: the level rises from 86.6&nbsp;m to only 103.55&nbsp;m, 3.5&nbsp;m above the reservoir [1][2].</p>
+
+<h2 id="without">2 &middot; Without the tank and with it</h2>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Highest pressure head along the main after the valve closes</div>
+    <div class="fsub">SurgeSpace. Chainage from the reservoir; the surge tank stands at 4&nbsp;km and the valve at 4.5&nbsp;km.</div>
+  </div>
+  <div class="chart-box" style="height:320px;"><canvas id="pChart"></canvas></div>
+</div>
+<ul class="clean">
+  <li><strong>Without the tank</strong> the closure is almost sudden for the 4.5&nbsp;km main: 259.8&nbsp;m at the valve, and the line reaches vapour pressure (&minus;10.1&nbsp;m) as the wave reflects.</li>
+  <li><strong>With the tank</strong> the free surface reflects the wave after 500&nbsp;m. The valve end reaches 86.2&nbsp;m, which is the tank level of 103.55&nbsp;m over the valve at 20&nbsp;m plus a small wave in the short line. The 4&nbsp;km main above the tank only sees the slow rise of the tank level.</li>
+  <li>The lowest pressure on the line in every run with a tank is 5&nbsp;m: the steady pressure at the intake, which no event lowers.</li>
+</ul>
+
+<h2 id="swing">3 &middot; The mass oscillation</h2>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Water level in the surge tank for 20 minutes after the closure</div>
+    <div class="fsub">Lines: SurgeSpace. Dashed: the clean-room rigid-column code for the plain 4&nbsp;m tank and the differential tank&rsquo;s riser.</div>
+  </div>
+  <div class="chart-box" style="height:340px;"><canvas id="lChart"></canvas></div>
+</div>
+<div class="tbl-wrap"><table>
+  <caption>Plain tank diameter against the swing (SurgeSpace; clean-room code in brackets)</caption>
+  <thead><tr><th>Diameter</th><th>Z* (m)</th><th>Period (s)</th><th>Highest level (m)</th><th>Highest head on the line (m)</th></tr></thead>
+  <tbody>
+    <tr><td>3&nbsp;m</td><td>13.2</td><td>381</td><td>106.09 (106.08)</td><td>90.5</td></tr>
+    <tr><td>4&nbsp;m</td><td>9.9</td><td>507</td><td>103.55 (103.54)</td><td>86.2</td></tr>
+    <tr><td>6&nbsp;m</td><td>6.6</td><td>761</td><td>101.57 (101.57)</td><td>82.2</td></tr>
+    <tr><td>8&nbsp;m</td><td>4.9</td><td>1015</td><td>100.87 (100.87)</td><td>81.0</td></tr>
+  </tbody>
+</table></div>
+<p>A larger tank swings less and more slowly, and the line below it sees less, because the line pressure follows the tank level. A smaller tank needs less concrete but more height, and a slower damping of the swing; at 3&nbsp;m the level still rises 6.1&nbsp;m above the reservoir. The two codes agree within 0.05&nbsp;m on the highest level in every case.</p>
+
+<h2 id="throttle">4 &middot; Throttled and differential tanks</h2>
+<div class="tbl-wrap"><table>
+  <caption>4&nbsp;m tank, throttle and differential arrangements (SurgeSpace; clean-room code in brackets; the chamber level from the clean-room code only)</caption>
+  <thead><tr><th>Arrangement</th><th>Highest level in the tank or riser (m)</th><th>Highest level in the outer chamber (m)</th><th>Highest head on the line (m)</th></tr></thead>
+  <tbody>
+    <tr><td>Plain, DN1000 connection</td><td>103.55 (103.54)</td><td>&nbsp;</td><td>86.2</td></tr>
+    <tr><td>Throttled, DN600 connection</td><td>103.25 (103.24)</td><td>&nbsp;</td><td>83.5</td></tr>
+    <tr><td>Throttled, DN400 connection</td><td>102.30 (102.30)</td><td>&nbsp;</td><td>86.0</td></tr>
+    <tr><td>Differential: riser 1.2&nbsp;m, ports 0.2&nbsp;m&sup2;</td><td>102.41 (102.41)</td><td>(102.41)</td><td>85.5</td></tr>
+    <tr><td>Differential: riser 1.2&nbsp;m, ports 0.1&nbsp;m&sup2;</td><td>102.57 (102.58)</td><td>(101.14)</td><td>91.9</td></tr>
+    <tr><td>Differential: riser 1.2&nbsp;m, ports 0.05&nbsp;m&sup2;</td><td>110.76 (110.80)</td><td>(100.36)</td><td>99.8</td></tr>
+  </tbody>
+</table></div>
+<ul class="clean">
+  <li><strong>A throttle</strong> at the connection adds a loss that brakes the main as water enters the tank. The level rises less (102.30&nbsp;m with DN400). The line below also sees the throttle loss on top of the level: DN600 lowers its peak to 83.5&nbsp;m, but DN400 gives back almost all of that gain (86.0&nbsp;m).</li>
+  <li><strong>A differential tank</strong> puts a narrow riser inside the main tank, with ports between them. The riser fills fast and builds a decelerating head on the main at once; the outer chamber fills slowly through the ports. With 0.1&nbsp;m&sup2; of ports the riser jumps to 102.57&nbsp;m within a minute and falls back, while the chamber rises only to about 101.14&nbsp;m, against 103.55&nbsp;m in the plain tank, and the swing that follows is smaller (chart above). The price is a sharper first peak below the tank: 91.9&nbsp;m against 86.2.</li>
+  <li><strong>The port area is the setting that matters.</strong> Too small (0.05&nbsp;m&sup2;) and the riser overshoots to 110.76&nbsp;m before the chamber can take the water; too large (0.2&nbsp;m&sup2;) and riser and chamber rise together, so the tank swings like a plain one.</li>
+</ul>
+
+<h2 id="engine">5 &middot; Rigid column or full wave model</h2>
+<p>A tank study is often run on a rigid-column (mass oscillation) model, which ignores the elasticity of the water and the pipe. On this main the rigid-column engine of SurgeSpace gives the same tank level, 103.54&nbsp;m against 103.55, but 83.5&nbsp;m below the tank against 86.2&nbsp;m from the wave engine: it cannot see the wave in the 500&nbsp;m line. Size the tank on the swing, and check the lines on each side of it with a wave model.</p>
+<p>When the valve opens again, from 30 to 100&nbsp;% in 10&nbsp;s, the level falls from 98.5 to 86.6&nbsp;m without overshooting: the friction of the main at the new flow, 13.4&nbsp;m, is twice the frictionless swing for this change of flow, 6.6&nbsp;m. A main with less friction would dip below the running level, and that dip, not the upsurge, sets the bottom of the tank and the cover over the connection.</p>
+
+<h2 id="design">6 &middot; Design checks</h2>
+<ol>
+  <li><strong>Top of the tank:</strong> the highest level on full closure, plus freeboard, or an overflow sized for the flow at the moment the level reaches it.</li>
+  <li><strong>Bottom and connection:</strong> the lowest level on opening or on a fast load increase, with enough cover to keep air out of the main.</li>
+  <li><strong>Stability:</strong> on a governed turbine the tank must be larger than the Thoma area, or the governor and the swing feed each other.</li>
+  <li><strong>The lines on each side:</strong> the main above the tank sees the swing; the line below sees the closure wave on top of the tank level. Check both with a wave model.</li>
+  <li><strong>Throttle and ports:</strong> run a range. They change the first peak below the tank and the damping, in opposite directions.</li>
+</ol>
+
+<div class="callout green">
+  <span class="lbl">Related</span>
+  <ul class="clean">
+    <li><a href="choosing-surge-protection.html">Choosing surge protection</a>: where a surge tank fits among vessels, feed tanks and valves.</li>
+    <li><a href="valve-closure-gravity-main.html">Valve closure on a gravity main</a>: the same event on a main with no tank.</li>
+    <li><a href="surge-course.html">Surge analysis course</a>: the full reading order.</li>
+  </ul>
+</div>
+
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-surge-tank-differential-surge-tank">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-surge-tank-differential-surge-tank">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 4 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the article&rsquo;s main: a reservoir at 100 m, 4 km of DN1000 to the surge tank site, 500 m of DN1000 down to a throttling valve that burns most of the head, and a tail into a tank at 30 m. It closes the valve in 10 s, first with no surge tank, then with plain tanks of two diameters, a differential tank, and the plain tank again on the rigid-column engine.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Select the junction ST and open <strong>Protection devices</strong>: the standpipe has its diameter, bottom, top and connection; the differential tank adds a riser diameter and a port area.</span></div>
+    <div class="ss-step"><span>Plot the standpipe level for 20 minutes: the slow mass oscillation of about 8.5 minutes is the event the tank is sized for.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Surge tank article: a reservoir at 100 m feeds 4 km of DN1000 to a surge tank site (ground 60 m), then 500 m of
+// DN1000 down to a throttling valve (ground 20 m) that burns most of the head, like a turbine, into a tank at 30 m.
+// The valve closes in 10 s; flow falls about in step with its opening.
+await ss.new_model({ name: &#x27;Surge tank main&#x27; });
+await ss.add_node({ id: &#x27;RES&#x27;, kind: &#x27;reservoir&#x27;, x: 0, y: 0, elevation_m: 95, water_level_m: 100 });
+await ss.add_node({ id: &#x27;T1&#x27;, kind: &#x27;junction&#x27;, x: 2000, y: 0, elevation_m: 75 });
+await ss.add_node({ id: &#x27;ST&#x27;, kind: &#x27;junction&#x27;, x: 4000, y: 0, elevation_m: 60 });
+await ss.add_node({ id: &#x27;VU&#x27;, kind: &#x27;junction&#x27;, x: 4500, y: 0, elevation_m: 20 });
+await ss.add_node({ id: &#x27;VD&#x27;, kind: &#x27;junction&#x27;, x: 4510, y: 0, elevation_m: 20 });
+await ss.add_node({ id: &#x27;OUT&#x27;, kind: &#x27;reservoir&#x27;, x: 4530, y: 0, elevation_m: 20, water_level_m: 30 });
+const P = (id, f, t, L) =&gt; ss.add_pipe({ id, from: f, to: t, diameter_mm: 1000, length_m: L, wavespeed_mps: 1000, roughness: 0.5, pressure_class_m: 160 });
+await P(&#x27;U1&#x27;, &#x27;RES&#x27;, &#x27;T1&#x27;, 2000); await P(&#x27;U2&#x27;, &#x27;T1&#x27;, &#x27;ST&#x27;, 2000); await P(&#x27;PEN&#x27;, &#x27;ST&#x27;, &#x27;VU&#x27;, 500); await P(&#x27;TAIL&#x27;, &#x27;VD&#x27;, &#x27;OUT&#x27;, 20);
+const v = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;VU&#x27;, to: &#x27;VD&#x27;, diameter_mm: 1000 });
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [v.id], values: { k_open: 280, characteristic: &#x27;area&#x27; } });
+await ss.set_run_settings({ duration_s: 1200, min_pressure_m: 3, max_pressure_m: 160 });
+await ss.set_operations({ operations: [{ kind: &#x27;valve_close&#x27;, targets: [v.id], start_s: 1, duration_s: 10, exponent: 1 }] });
+const rows = [];
+const run = async (label) =&gt; { const r = await ss.run_analysis({});
+  const ck = r.checks.find((c) =&gt; c.title.startsWith(&#x27;Standpipe&#x27;)); const lv = ck ? ck.detail.match(/([\d.]+)\D+([\d.]+) m/) : null;
+  const n = (await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;VU&#x27;] }))[0];
+  rows.push({ case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, level_m: lv ? +lv[2] : &#x27;&#x27; }); };
+await run(&#x27;No surge tank&#x27;);
+await ss.add_device({ node: &#x27;ST&#x27;, device: &#x27;standpipe&#x27;, values: { diameter_m: 4, bottom_m: 60, top_m: 115, connection_mm: 1000 } });
+await run(&#x27;Plain tank, 4 m diameter&#x27;);
+await ss.set_device({ node: &#x27;ST&#x27;, device: &#x27;standpipe&#x27;, values: { diameter_m: 6 } });
+await run(&#x27;Plain tank, 6 m diameter&#x27;);
+await ss.set_device({ node: &#x27;ST&#x27;, device: &#x27;standpipe&#x27;, values: { diameter_m: 4, riser_diameter_m: 1.2, port_area_m2: 0.1, riser_top_m: 115 } });
+await run(&#x27;Differential tank, 4 m, riser 1.2 m&#x27;);
+await ss.remove_device({ node: &#x27;ST&#x27;, device: &#x27;standpipe&#x27; });
+await ss.add_device({ node: &#x27;ST&#x27;, device: &#x27;standpipe&#x27;, values: { diameter_m: 4, bottom_m: 60, top_m: 115, connection_mm: 1000 } });
+await ss.set_run_settings({ engine: &#x27;rigid&#x27; });
+await run(&#x27;Plain tank, 4 m, rigid-column engine&#x27;);
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Highest tank level (m)</th></tr></thead>
+    <tbody>
+    <tr><td>No surge tank</td><td class="n">259.8</td><td class="n">&minus;10.1</td><td class="n"></td></tr>
+    <tr><td>Plain tank, 4 m diameter</td><td class="n">86.2</td><td class="n">5.0</td><td class="n">103.55</td></tr>
+    <tr><td>Plain tank, 6 m diameter</td><td class="n">82.2</td><td class="n">5.0</td><td class="n">101.57</td></tr>
+    <tr><td>Differential tank, 4 m, riser 1.2 m</td><td class="n">91.9</td><td class="n">5.0</td><td class="n">102.57</td></tr>
+    <tr><td>Plain tank, 4 m, rigid-column engine</td><td class="n">83.5</td><td class="n">5.0</td><td class="n">103.54</td></tr>
+    </tbody>
+  </table>
+    <p>Without the tank the closure drives the 500 m line to 260 m against a 160 m class, with vapour; with it the line stays below 92 m and the tank level rises 3.6 m above the reservoir. An independent rigid-column code gives the same tank levels within 0.05 m.</p>
+  <div class="ss-meta">
+    <p><span>Hand check</span><span><a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a> <a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a>, <a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
+<h2 id="refs">References &amp; standards</h2>
+<ol class="refs">
+  <li>Chaudhry, M.H. <em>Applied Hydraulic Transients</em>, 3rd ed. Springer, 2014.</li>
+  <li>Jaeger, C. <em>Fluid Transients in Hydro-Electric Engineering Practice</em>. Blackie, 1977.</li>
+  <li>Wylie, E.B. &amp; Streeter, V.L. <em>Fluid Transients in Systems</em>. Prentice Hall, 1993.</li>
+</ol>
+
+<div class="tags">#SurgeTank #DifferentialSurgeTank #MassOscillation #WaterHammer #Hydropower #SurgeProtection #SurgeSpace #TransientAnalysis</div>
+
+</div>
+
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:-0.035em; margin-bottom:14px; color:var(--text-primary);">Engineering Insights</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">Get expert articles on water, infrastructure and MEP engineering, delivered to your inbox.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="Email address" placeholder="Your email address" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">Subscribe</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">No spam. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+  var parts = email.split('@');
+  var valid = parts.length === 2 && parts[0].length >= 2 && parts[1].includes('.') && parts[1].split('.')[0].length >= 2 && parts[1].split('.').pop().length >= 2;
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
+    return false;
+  }
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'Subscribing...';
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = '✓ Thank you for subscribing!';
+  }, 1200);
+  return true;
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="chart-theme.js?v=14"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<script>
+
+const D={"prof":{"none":{"s":[0,20,40,60,80,100,120,140,160,180,200,220,240,260,280,300,320,340,360,380,400,420,440,460,480,500,520,540,560,580,600,620,640,660,680,700,720,740,760,780,800,820,840,860,880,900,920,940,960,980,1000,1020,1040,1060,1080,1100,1120,1140,1160,1180,1200,1220,1240,1260,1280,1300,1320,1340,1360,1380,1400,1420,1440,1460,1480,1500,1520,1540,1560,1580,1600,1620,1640,1660,1680,1700,1720,1740,1760,1780,1800,1820,1840,1860,1880,1900,1920,1940,1960,1980,2000,2020,2040,2060,2080,2100,2120,2140,2160,2180,2200,2220,2240,2260,2280,2300,2320,2340,2360,2380,2400,2420,2440,2460,2480,2500,2520,2540,2560,2580,2600,2620,2640,2660,2680,2700,2720,2740,2760,2780,2800,2820,2840,2860,2880,2900,2920,2940,2960,2980,3000,3020,3040,3060,3080,3100,3120,3140,3160,3180,3200,3220,3240,3260,3280,3300,3320,3340,3360,3380,3400,3420,3440,3460,3480,3500,3520,3540,3560,3580,3600,3620,3640,3660,3680,3700,3720,3740,3760,3780,3800,3820,3840,3860,3880,3900,3920,3940,3960,3980,4000,4020,4040,4060,4080,4100,4120,4140,4160,4180,4200,4220,4240,4260,4280,4300,4320,4340,4360,4380,4400,4420,4440,4460,4480,4500],"hmax":[5,56.01,65.86,65.71,65.56,65.45,65.46,65.15,67.07,67.08,66.99,69.98,70.02,70.27,71.05,71.14,69.73,74.54,72.14,82.49,82.39,82.25,82.15,82.17,81.87,80.28,74.43,81.74,82.58,82.41,82.24,82.12,82.0,81.69,81.98,86.5,86.34,86.17,85.83,85.42,84.97,82.22,89.52,89.46,89.32,89.22,89.23,88.93,87.12,87.11,88.75,89.67,89.5,89.34,89.23,90.07,99.25,122.57,126.58,126.53,128.92,128.87,128.71,128.59,129.13,131.98,132.71,132.78,132.74,132.58,132.45,132.43,135.07,135.82,135.93,135.9,135.75,135.61,135.58,137.23,138.44,138.94,138.93,138.78,138.64,139.97,140.76,141.34,141.99,142.0,141.84,141.71,141.68,143.46,144.08,144.67,145.12,145.14,144.99,144.85,145.85,146.88,147.48,148.07,148.06,148.1,149.02,149.93,150.84,151.74,152.63,153.52,154.4,155.28,156.15,157.01,157.86,158.71,159.56,160.4,161.23,162.06,162.88,163.69,164.5,165.3,166.1,166.89,167.68,168.46,169.23,170.0,170.76,171.52,172.28,173.02,173.77,174.5,175.24,175.97,176.69,177.4,178.12,178.82,179.53,180.22,180.92,181.6,182.29,182.97,183.64,184.31,184.98,185.64,186.29,186.94,187.59,188.23,188.87,189.51,190.13,190.76,191.38,192.0,192.61,193.22,193.83,194.43,195.03,195.62,196.21,196.79,197.37,197.95,198.53,199.1,199.66,200.23,200.79,201.34,201.89,202.44,202.99,203.53,204.07,204.6,205.13,205.66,206.19,206.71,207.23,207.74,208.25,208.76,209.27,209.77,210.27,210.76,211.26,211.75,212.24,214.17,216.1,218.03,219.96,221.88,223.8,225.72,227.63,229.54,231.45,233.36,235.26,237.16,239.06,240.95,242.85,244.74,246.63,248.51,250.39,252.27,254.15,256.03,257.9,259.77]},"plain":{"s":[0,20,40,60,80,100,120,140,160,180,200,220,240,260,280,300,320,340,360,380,400,420,440,460,480,500,520,540,560,580,600,620,640,660,680,700,720,740,760,780,800,820,840,860,880,900,920,940,960,980,1000,1020,1040,1060,1080,1100,1120,1140,1160,1180,1200,1220,1240,1260,1280,1300,1320,1340,1360,1380,1400,1420,1440,1460,1480,1500,1520,1540,1560,1580,1600,1620,1640,1660,1680,1700,1720,1740,1760,1780,1800,1820,1840,1860,1880,1900,1920,1940,1960,1980,2000,2020,2040,2060,2080,2100,2120,2140,2160,2180,2200,2220,2240,2260,2280,2300,2320,2340,2360,2380,2400,2420,2440,2460,2480,2500,2520,2540,2560,2580,2600,2620,2640,2660,2680,2700,2720,2740,2760,2780,2800,2820,2840,2860,2880,2900,2920,2940,2960,2980,3000,3020,3040,3060,3080,3100,3120,3140,3160,3180,3200,3220,3240,3260,3280,3300,3320,3340,3360,3380,3400,3420,3440,3460,3480,3500,3520,3540,3560,3580,3600,3620,3640,3660,3680,3700,3720,3740,3760,3780,3800,3820,3840,3860,3880,3900,3920,3940,3960,3980,4000,4020,4040,4060,4080,4100,4120,4140,4160,4180,4200,4220,4240,4260,4280,4300,4320,4340,4360,4380,4400,4420,4440,4460,4480,4500],"hmax":[5,5.22,5.45,5.67,5.9,6.12,6.35,6.57,6.79,7.02,7.24,7.46,7.69,7.91,8.13,8.36,8.58,8.8,9.03,9.25,9.47,9.69,9.91,10.13,10.35,10.57,10.79,11.0,11.22,11.43,11.65,11.86,12.07,12.29,12.5,12.71,12.92,13.14,13.35,13.56,13.77,13.98,14.2,14.41,14.62,14.83,15.04,15.25,15.47,15.68,15.89,16.11,16.34,16.56,16.79,17.01,17.24,17.46,17.68,17.91,18.13,18.35,18.58,18.8,19.02,19.25,19.47,19.69,19.91,20.14,20.36,20.58,20.8,21.02,21.24,21.46,21.67,21.89,22.11,22.32,22.53,22.75,22.96,23.17,23.39,23.6,23.81,24.02,24.24,24.45,24.66,24.87,25.08,25.29,25.51,25.72,25.93,26.14,26.35,26.56,26.78,26.95,27.13,27.3,27.47,27.65,27.82,28.0,28.17,28.34,28.52,28.69,28.86,29.04,29.21,29.38,29.56,29.73,29.9,30.07,30.25,30.42,30.59,30.76,30.93,31.09,31.26,31.43,31.59,31.76,31.92,32.08,32.25,32.41,32.57,32.74,32.9,33.06,33.22,33.38,33.55,33.71,33.87,34.03,34.19,34.35,34.52,34.68,34.84,35.0,35.16,35.34,35.51,35.69,35.86,36.03,36.21,36.38,36.56,36.73,36.9,37.08,37.25,37.42,37.6,37.77,37.94,38.11,38.29,38.46,38.63,38.8,38.97,39.14,39.31,39.48,39.65,39.81,39.98,40.14,40.31,40.47,40.63,40.8,40.96,41.12,41.28,41.45,41.61,41.77,41.93,42.09,42.26,42.42,42.58,42.74,42.9,43.06,43.22,43.39,43.55,45.27,46.99,48.72,50.44,52.17,53.89,55.62,57.34,59.06,60.79,62.51,64.23,65.95,67.67,69.39,71.1,72.82,74.53,76.24,77.94,79.63,81.31,82.96,84.6,86.21]},"diff":{"s":[0,20,40,60,80,100,120,140,160,180,200,220,240,260,280,300,320,340,360,380,400,420,440,460,480,500,520,540,560,580,600,620,640,660,680,700,720,740,760,780,800,820,840,860,880,900,920,940,960,980,1000,1020,1040,1060,1080,1100,1120,1140,1160,1180,1200,1220,1240,1260,1280,1300,1320,1340,1360,1380,1400,1420,1440,1460,1480,1500,1520,1540,1560,1580,1600,1620,1640,1660,1680,1700,1720,1740,1760,1780,1800,1820,1840,1860,1880,1900,1920,1940,1960,1980,2000,2020,2040,2060,2080,2100,2120,2140,2160,2180,2200,2220,2240,2260,2280,2300,2320,2340,2360,2380,2400,2420,2440,2460,2480,2500,2520,2540,2560,2580,2600,2620,2640,2660,2680,2700,2720,2740,2760,2780,2800,2820,2840,2860,2880,2900,2920,2940,2960,2980,3000,3020,3040,3060,3080,3100,3120,3140,3160,3180,3200,3220,3240,3260,3280,3300,3320,3340,3360,3380,3400,3420,3440,3460,3480,3500,3520,3540,3560,3580,3600,3620,3640,3660,3680,3700,3720,3740,3760,3780,3800,3820,3840,3860,3880,3900,3920,3940,3960,3980,4000,4020,4040,4060,4080,4100,4120,4140,4160,4180,4200,4220,4240,4260,4280,4300,4320,4340,4360,4380,4400,4420,4440,4460,4480,4500],"hmax":[5,5.24,5.47,5.71,5.94,6.17,6.41,6.64,6.87,7.1,7.33,7.56,7.78,8.01,8.23,8.46,8.68,8.9,9.11,9.33,9.54,9.75,9.96,10.16,10.37,10.57,10.77,10.97,11.17,11.36,11.56,11.78,11.99,12.2,12.41,12.62,12.83,13.04,13.24,13.45,13.66,13.87,14.07,14.28,14.49,14.69,14.9,15.1,15.31,15.52,15.73,15.94,16.16,16.38,16.6,16.82,17.04,17.26,17.48,17.7,17.92,18.14,18.36,18.58,18.79,19.01,19.23,19.44,19.66,19.87,20.09,20.3,20.52,20.73,20.95,21.16,21.37,21.58,21.79,22.01,22.22,22.43,22.64,22.85,23.06,23.26,23.47,23.68,23.89,24.1,24.3,24.51,24.71,24.92,25.12,25.33,25.53,25.74,25.95,26.16,26.37,26.54,26.71,26.88,27.05,27.22,27.39,27.56,27.73,27.9,28.07,28.24,28.41,28.57,28.74,28.91,29.07,29.24,29.4,29.57,29.73,29.9,30.06,30.22,30.39,30.55,30.71,30.87,31.03,31.19,31.35,31.51,31.67,31.83,31.99,32.15,32.31,32.46,32.62,32.78,32.93,33.09,33.24,33.4,33.55,33.7,33.86,34.01,34.17,34.32,34.48,34.65,34.81,34.98,35.15,35.32,35.49,35.66,35.83,36.0,36.17,36.34,36.5,36.67,36.84,37.0,37.17,37.34,37.5,37.67,37.83,37.99,38.16,38.32,38.48,38.64,38.81,38.97,39.13,39.29,39.45,39.61,39.77,39.93,40.09,40.24,40.4,40.56,40.71,40.87,41.03,41.18,41.34,41.49,41.65,41.8,41.95,42.11,42.26,42.42,42.57,44.61,46.66,48.7,50.74,52.77,54.8,56.82,58.83,60.84,62.84,64.84,66.83,68.82,70.8,72.77,74.73,76.69,78.64,80.59,82.52,84.46,86.39,88.31,90.19,91.9]}},"lvl":{"t":[0,3.2,6.4,9.6,12.8,16,19.2,22.4,25.6,28.8,32,35.2,38.4,41.6,44.8,48,51.2,54.4,57.6,60.8,64,67.2,70.4,73.6,76.8,80,83.2,86.4,89.6,92.8,96,99.2,102.4,105.6,108.8,112,115.2,118.4,121.6,124.8,128,131.2,134.4,137.6,140.8,144,147.2,150.4,153.6,156.8,160,163.2,166.4,169.6,172.8,176,179.2,182.4,185.6,188.8,192,195.2,198.4,201.6,204.8,208,211.2,214.4,217.6,220.8,224,227.2,230.4,233.6,236.8,240,243.2,246.4,249.6,252.8,256,259.2,262.4,265.6,268.8,272,275.2,278.4,281.6,284.8,288,291.2,294.4,297.6,300.8,304,307.2,310.4,313.6,316.8,320,323.2,326.4,329.6,332.8,336,339.2,342.4,345.6,348.8,352,355.2,358.4,361.6,364.8,368,371.2,374.4,377.6,380.8,384,387.2,390.4,393.6,396.8,400,403.2,406.4,409.6,412.8,416,419.2,422.4,425.6,428.8,432,435.2,438.4,441.6,444.8,448,451.2,454.4,457.6,460.8,464,467.2,470.4,473.6,476.8,480,483.2,486.4,489.6,492.8,496,499.2,502.4,505.6,508.8,512,515.2,518.4,521.6,524.8,528,531.2,534.4,537.6,540.8,544,547.2,550.4,553.6,556.8,560,563.2,566.4,569.6,572.8,576,579.2,582.4,585.6,588.8,592,595.2,598.4,601.6,604.8,608,611.2,614.4,617.6,620.8,624,627.2,630.4,633.6,636.8,640,643.2,646.4,649.6,652.8,656,659.2,662.4,665.6,668.8,672,675.2,678.4,681.6,684.8,688,691.2,694.4,697.6,700.8,704,707.2,710.4,713.6,716.8,720,723.2,726.4,729.6,732.8,736,739.2,742.4,745.6,748.8,752,755.2,758.4,761.6,764.8,768,771.2,774.4,777.6,780.8,784,787.2,790.4,793.6,796.8,800,803.2,806.4,809.6,812.8,816,819.2,822.4,825.6,828.8,832,835.2,838.4,841.6,844.8,848,851.2,854.4,857.6,860.8,864,867.2,870.4,873.6,876.8,880,883.2,886.4,889.6,892.8,896,899.2,902.4,905.6,908.8,912,915.2,918.4,921.6,924.8,928,931.2,934.4,937.6,940.8,944,947.2,950.4,953.6,956.8,960,963.2,966.4,969.6,972.8,976,979.2,982.4,985.6,988.8,992,995.2,998.4,1001.6,1004.8,1008,1011.2,1014.4,1017.6,1020.8,1024,1027.2,1030.4,1033.6,1036.8,1040,1043.2,1046.4,1049.6,1052.8,1056,1059.2,1062.4,1065.6,1068.8,1072,1075.2,1078.4,1081.6,1084.8,1088,1091.2,1094.4,1097.6,1100.8,1104,1107.2,1110.4,1113.6,1116.8,1120,1123.2,1126.4,1129.6,1132.8,1136,1139.2,1142.4,1145.6,1148.8,1152,1155.2,1158.4,1161.6,1164.8,1168,1171.2,1174.4,1177.6,1180.8,1184,1187.2,1190.4,1193.6,1196.8,1200],"plain":[86.64,86.65,86.78,87.04,87.41,87.81,88.19,88.58,88.96,89.34,89.72,90.09,90.46,90.83,91.19,91.55,91.9,92.25,92.59,92.93,93.27,93.6,93.93,94.25,94.56,94.87,95.18,95.48,95.77,96.06,96.35,96.62,96.9,97.17,97.43,97.69,97.94,98.19,98.43,98.66,98.89,99.12,99.34,99.55,99.76,99.96,100.16,100.35,100.54,100.72,100.89,101.06,101.23,101.38,101.54,101.68,101.82,101.96,102.09,102.21,102.33,102.45,102.56,102.66,102.75,102.85,102.93,103.01,103.09,103.15,103.22,103.28,103.33,103.37,103.42,103.45,103.48,103.51,103.52,103.54,103.54,103.55,103.54,103.53,103.52,103.5,103.47,103.44,103.41,103.37,103.32,103.27,103.22,103.16,103.09,103.02,102.95,102.87,102.79,102.71,102.62,102.54,102.44,102.35,102.25,102.15,102.05,101.95,101.84,101.74,101.63,101.52,101.42,101.31,101.2,101.09,100.98,100.87,100.76,100.65,100.54,100.44,100.33,100.23,100.12,100.02,99.92,99.82,99.72,99.63,99.53,99.44,99.35,99.26,99.18,99.09,99.01,98.93,98.86,98.78,98.71,98.64,98.58,98.52,98.46,98.4,98.35,98.3,98.25,98.2,98.16,98.12,98.09,98.06,98.03,98,97.98,97.96,97.94,97.93,97.92,97.92,97.91,97.91,97.92,97.92,97.93,97.95,97.96,97.98,98.01,98.03,98.06,98.09,98.13,98.16,98.2,98.24,98.29,98.34,98.39,98.44,98.49,98.55,98.6,98.66,98.72,98.78,98.85,98.91,98.98,99.04,99.11,99.18,99.25,99.32,99.38,99.45,99.52,99.59,99.66,99.73,99.8,99.87,99.94,100.01,100.07,100.14,100.21,100.27,100.33,100.4,100.46,100.52,100.58,100.63,100.69,100.74,100.8,100.85,100.9,100.94,100.99,101.03,101.07,101.11,101.15,101.19,101.22,101.25,101.28,101.31,101.34,101.36,101.38,101.4,101.42,101.43,101.44,101.45,101.46,101.47,101.47,101.47,101.47,101.46,101.46,101.45,101.44,101.43,101.41,101.39,101.37,101.35,101.33,101.3,101.28,101.25,101.22,101.18,101.15,101.11,101.07,101.04,100.99,100.95,100.91,100.87,100.82,100.77,100.73,100.68,100.63,100.58,100.53,100.48,100.43,100.38,100.33,100.28,100.23,100.18,100.13,100.07,100.02,99.97,99.92,99.87,99.83,99.78,99.73,99.68,99.64,99.59,99.55,99.51,99.46,99.42,99.38,99.34,99.31,99.27,99.24,99.2,99.17,99.14,99.11,99.08,99.06,99.03,99.01,98.99,98.97,98.95,98.94,98.92,98.91,98.9,98.89,98.88,98.88,98.87,98.87,98.87,98.87,98.87,98.88,98.88,98.89,98.9,98.91,98.93,98.94,98.96,98.98,99,99.02,99.04,99.07,99.09,99.12,99.15,99.18,99.21,99.24,99.27,99.3,99.34,99.37,99.41,99.45,99.48,99.52,99.56,99.6,99.64,99.68,99.72,99.76,99.8,99.84,99.88,99.92,99.96,100,100.04,100.08,100.12,100.16,100.19,100.23,100.27,100.31,100.34,100.38,100.41],"thr":[86.64,86.65,86.77,87.02,87.39,87.76,88.12,88.47,88.82,89.15,89.48,89.81,90.13,90.44,90.74,91.04,91.34,91.63,91.92,92.2,92.47,92.75,93.01,93.28,93.54,93.79,94.04,94.29,94.54,94.77,95.01,95.24,95.47,95.69,95.91,96.13,96.34,96.55,96.75,96.95,97.15,97.34,97.53,97.72,97.9,98.08,98.25,98.42,98.59,98.75,98.91,99.07,99.22,99.37,99.51,99.65,99.79,99.92,100.05,100.18,100.3,100.42,100.54,100.65,100.76,100.86,100.96,101.06,101.15,101.24,101.33,101.41,101.49,101.57,101.64,101.7,101.77,101.83,101.89,101.94,101.99,102.04,102.08,102.12,102.15,102.18,102.21,102.24,102.26,102.27,102.29,102.3,102.3,102.3,102.3,102.3,102.29,102.28,102.26,102.25,102.22,102.2,102.17,102.14,102.1,102.06,102.02,101.98,101.93,101.88,101.83,101.78,101.72,101.66,101.6,101.54,101.48,101.41,101.35,101.28,101.21,101.14,101.07,101,100.92,100.85,100.78,100.7,100.63,100.56,100.48,100.41,100.34,100.27,100.19,100.12,100.05,99.98,99.92,99.85,99.78,99.72,99.65,99.59,99.53,99.47,99.41,99.35,99.3,99.24,99.19,99.14,99.09,99.04,99,98.96,98.92,98.88,98.84,98.8,98.77,98.74,98.71,98.69,98.66,98.64,98.62,98.6,98.59,98.58,98.56,98.56,98.55,98.55,98.54,98.54,98.55,98.55,98.56,98.57,98.58,98.6,98.61,98.63,98.65,98.67,98.7,98.72,98.75,98.78,98.81,98.84,98.88,98.92,98.95,98.99,99.03,99.07,99.11,99.16,99.2,99.25,99.29,99.34,99.38,99.43,99.48,99.53,99.57,99.62,99.67,99.72,99.77,99.81,99.86,99.91,99.96,100,100.05,100.1,100.14,100.18,100.23,100.27,100.31,100.35,100.39,100.43,100.47,100.51,100.54,100.58,100.61,100.64,100.68,100.71,100.73,100.76,100.79,100.81,100.84,100.86,100.88,100.9,100.91,100.93,100.94,100.96,100.97,100.98,100.99,100.99,101,101,101,101,101,101,100.99,100.99,100.98,100.97,100.96,100.95,100.94,100.92,100.91,100.89,100.87,100.85,100.83,100.8,100.78,100.76,100.73,100.7,100.68,100.65,100.62,100.59,100.56,100.52,100.49,100.46,100.43,100.39,100.36,100.32,100.29,100.25,100.22,100.18,100.15,100.11,100.08,100.04,100.01,99.97,99.94,99.9,99.87,99.84,99.8,99.77,99.74,99.71,99.68,99.65,99.62,99.59,99.56,99.53,99.51,99.48,99.46,99.44,99.41,99.39,99.37,99.35,99.34,99.32,99.3,99.29,99.28,99.26,99.25,99.24,99.23,99.23,99.22,99.21,99.21,99.21,99.21,99.21,99.21,99.21,99.21,99.22,99.22,99.23,99.24,99.25,99.26,99.27,99.29,99.3,99.31,99.33,99.35,99.37,99.38,99.4,99.42,99.45,99.47,99.49,99.51,99.54,99.56,99.59,99.61,99.64,99.67,99.69,99.72,99.75,99.78,99.8,99.83,99.86,99.89,99.92,99.94,99.97],"diff":[86.64,86.73,87.61,89.46,92.08,94.4,96.29,97.91,99.22,100.25,101.1,101.69,102.14,102.41,102.53,102.57,102.46,102.31,102.08,101.79,101.52,101.17,100.86,100.54,100.21,99.94,99.65,99.43,99.22,99.03,98.91,98.77,98.7,98.65,98.6,98.61,98.6,98.63,98.67,98.71,98.79,98.83,98.91,98.98,99.04,99.13,99.19,99.27,99.34,99.39,99.48,99.53,99.6,99.66,99.7,99.77,99.81,99.86,99.91,99.94,100,100.03,100.08,100.12,100.14,100.19,100.21,100.25,100.29,100.31,100.35,100.37,100.41,100.44,100.45,100.5,100.51,100.54,100.57,100.59,100.63,100.64,100.67,100.69,100.7,100.74,100.75,100.78,100.8,100.81,100.84,100.85,100.87,100.89,100.9,100.93,100.93,100.95,100.97,100.97,101,101,101.02,101.03,101.03,101.06,101.06,101.07,101.08,101.08,101.1,101.1,101.11,101.12,101.11,101.13,101.12,101.13,101.14,101.13,101.14,101.14,101.14,101.14,101.13,101.13,101.12,101.11,101.1,101.08,101.07,101.04,101.02,101,100.96,100.94,100.91,100.88,100.85,100.81,100.78,100.73,100.7,100.66,100.62,100.59,100.54,100.51,100.47,100.42,100.39,100.34,100.31,100.27,100.23,100.2,100.15,100.12,100.08,100.04,100.02,99.98,99.95,99.92,99.88,99.86,99.82,99.8,99.77,99.74,99.72,99.69,99.67,99.65,99.62,99.6,99.58,99.56,99.54,99.52,99.51,99.49,99.48,99.46,99.44,99.44,99.42,99.41,99.4,99.39,99.38,99.37,99.36,99.35,99.34,99.34,99.33,99.33,99.33,99.32,99.32,99.32,99.32,99.32,99.32,99.32,99.32,99.32,99.33,99.34,99.35,99.35,99.37,99.38,99.39,99.41,99.42,99.44,99.45,99.47,99.49,99.51,99.53,99.55,99.57,99.6,99.62,99.64,99.67,99.69,99.71,99.74,99.76,99.79,99.81,99.84,99.86,99.88,99.91,99.93,99.95,99.97,100,100.02,100.04,100.06,100.08,100.11,100.13,100.14,100.16,100.18,100.2,100.22,100.23,100.25,100.27,100.28,100.3,100.31,100.33,100.34,100.35,100.36,100.37,100.39,100.4,100.41,100.42,100.42,100.43,100.44,100.45,100.45,100.46,100.47,100.47,100.47,100.48,100.48,100.48,100.48,100.48,100.49,100.49,100.49,100.48,100.48,100.48,100.47,100.47,100.46,100.45,100.45,100.44,100.43,100.42,100.41,100.4,100.38,100.37,100.36,100.34,100.33,100.31,100.3,100.28,100.27,100.25,100.23,100.22,100.2,100.18,100.17,100.15,100.13,100.11,100.1,100.08,100.06,100.05,100.03,100.01,99.99,99.98,99.96,99.94,99.93,99.91,99.9,99.88,99.87,99.86,99.84,99.83,99.81,99.8,99.79,99.78,99.77,99.76,99.74,99.73,99.72,99.71,99.71,99.7,99.69,99.68,99.67,99.67,99.66,99.66,99.65,99.65,99.64,99.64,99.64,99.63,99.63,99.63,99.63,99.63,99.62,99.62,99.63,99.63,99.63,99.63,99.63,99.64,99.64,99.65,99.65,99.66,99.67]},"chk":{"plain":[[0.0,86.639],[8.0,86.893],[16.0,87.819],[24.0,88.783],[32.0,89.731],[40.0,90.658],[48.0,91.561],[56.0,92.437],[64.0,93.284],[72.0,94.101],[80.0,94.887],[88.0,95.64],[96.0,96.361],[104.0,97.049],[112.0,97.702],[120.0,98.322],[128.0,98.908],[136.0,99.459],[144.0,99.975],[152.0,100.457],[160.0,100.904],[168.0,101.316],[176.0,101.693],[184.0,102.035],[192.0,102.342],[200.0,102.614],[208.0,102.851],[216.0,103.053],[224.0,103.221],[232.0,103.353],[240.0,103.45],[248.0,103.513],[256.0,103.541],[264.0,103.534],[272.0,103.492],[280.0,103.417],[288.0,103.31],[296.0,103.172],[304.0,103.007],[312.0,102.817],[320.0,102.605],[328.0,102.375],[336.0,102.129],[344.0,101.872],[352.0,101.606],[360.0,101.335],[368.0,101.061],[376.0,100.788],[384.0,100.517],[392.0,100.252],[400.0,99.994],[408.0,99.745],[416.0,99.507],[424.0,99.282],[432.0,99.071],[440.0,98.874],[448.0,98.694],[456.0,98.531],[464.0,98.386],[472.0,98.26],[480.0,98.152],[488.0,98.065],[496.0,97.997],[504.0,97.949],[512.0,97.922],[520.0,97.915],[528.0,97.928],[536.0,97.962],[544.0,98.016],[552.0,98.088],[560.0,98.178],[568.0,98.284],[576.0,98.405],[584.0,98.539],[592.0,98.685],[600.0,98.84],[608.0,99.003],[616.0,99.172],[624.0,99.344],[632.0,99.518],[640.0,99.693],[648.0,99.866],[656.0,100.036],[664.0,100.202],[672.0,100.362],[680.0,100.514],[688.0,100.658],[696.0,100.793],[704.0,100.918],[712.0,101.031],[720.0,101.133],[728.0,101.222],[736.0,101.298],[744.0,101.36],[752.0,101.409],[760.0,101.444],[768.0,101.464],[776.0,101.47],[784.0,101.461],[792.0,101.438],[800.0,101.402],[808.0,101.352],[816.0,101.289],[824.0,101.214],[832.0,101.128],[840.0,101.033],[848.0,100.929],[856.0,100.817],[864.0,100.7],[872.0,100.578],[880.0,100.452],[888.0,100.325],[896.0,100.197],[904.0,100.069],[912.0,99.943],[920.0,99.82],[928.0,99.701],[936.0,99.586],[944.0,99.478],[952.0,99.377],[960.0,99.283],[968.0,99.197],[976.0,99.12],[984.0,99.053],[992.0,98.996],[1000.0,98.949],[1008.0,98.912],[1016.0,98.886],[1024.0,98.872],[1032.0,98.868],[1040.0,98.876],[1048.0,98.894],[1056.0,98.923],[1064.0,98.963],[1072.0,99.012],[1080.0,99.071],[1088.0,99.138],[1096.0,99.213],[1104.0,99.294],[1112.0,99.382],[1120.0,99.474],[1128.0,99.57],[1136.0,99.668],[1144.0,99.769],[1152.0,99.87],[1160.0,99.97],[1168.0,100.07],[1176.0,100.167],[1184.0,100.262],[1192.0,100.352]],"diff":[[0.0,86.639],[8.0,88.45],[16.0,94.411],[24.0,98.643],[32.0,101.141],[40.0,102.328],[48.0,102.567],[56.0,102.185],[64.0,101.468],[72.0,100.645],[80.0,99.88],[88.0,99.272],[96.0,98.863],[104.0,98.647],[112.0,98.59],[120.0,98.648],[128.0,98.779],[136.0,98.949],[144.0,99.132],[152.0,99.312],[160.0,99.481],[168.0,99.633],[176.0,99.77],[184.0,99.891],[192.0,100.0],[200.0,100.098],[208.0,100.188],[216.0,100.271],[224.0,100.349],[232.0,100.422],[240.0,100.492],[248.0,100.558],[256.0,100.62],[264.0,100.679],[272.0,100.735],[280.0,100.787],[288.0,100.835],[296.0,100.88],[304.0,100.922],[312.0,100.96],[320.0,100.994],[328.0,101.025],[336.0,101.052],[344.0,101.076],[352.0,101.095],[360.0,101.112],[368.0,101.124],[376.0,101.133],[384.0,101.139],[392.0,101.141],[400.0,101.131],[408.0,101.105],[416.0,101.063],[424.0,101.007],[432.0,100.938],[440.0,100.858],[448.0,100.77],[456.0,100.676],[464.0,100.578],[472.0,100.477],[480.0,100.377],[488.0,100.278],[496.0,100.182],[504.0,100.09],[512.0,100.002],[520.0,99.92],[528.0,99.843],[536.0,99.771],[544.0,99.705],[552.0,99.645],[560.0,99.59],[568.0,99.541],[576.0,99.497],[584.0,99.457],[592.0,99.423],[600.0,99.394],[608.0,99.369],[616.0,99.348],[624.0,99.332],[632.0,99.32],[640.0,99.313],[648.0,99.309],[656.0,99.311],[664.0,99.321],[672.0,99.341],[680.0,99.368],[688.0,99.403],[696.0,99.445],[704.0,99.492],[712.0,99.545],[720.0,99.601],[728.0,99.66],[736.0,99.72],[744.0,99.782],[752.0,99.843],[760.0,99.904],[768.0,99.964],[776.0,100.021],[784.0,100.076],[792.0,100.128],[800.0,100.177],[808.0,100.223],[816.0,100.266],[824.0,100.305],[832.0,100.34],[840.0,100.372],[848.0,100.4],[856.0,100.424],[864.0,100.445],[872.0,100.462],[880.0,100.476],[888.0,100.486],[896.0,100.493],[904.0,100.496],[912.0,100.494],[920.0,100.487],[928.0,100.474],[936.0,100.456],[944.0,100.432],[952.0,100.404],[960.0,100.371],[968.0,100.335],[976.0,100.296],[984.0,100.254],[992.0,100.211],[1000.0,100.167],[1008.0,100.122],[1016.0,100.077],[1024.0,100.033],[1032.0,99.99],[1040.0,99.948],[1048.0,99.908],[1056.0,99.87],[1064.0,99.834],[1072.0,99.8],[1080.0,99.769],[1088.0,99.741],[1096.0,99.715],[1104.0,99.692],[1112.0,99.672],[1120.0,99.655],[1128.0,99.641],[1136.0,99.63],[1144.0,99.622],[1152.0,99.617],[1160.0,99.614],[1168.0,99.616],[1176.0,99.622],[1184.0,99.632],[1192.0,99.646]]}};
+const FF="'IBM Plex Sans', system-ui, sans-serif";
+const AX={grid:{color:'#eef2f5'},ticks:{font:{family:FF,size:11}}};
+const TTL={family:FF,size:12,weight:'600'};
+const LEG={labels:{font:{family:FF,size:11.5},boxWidth:14}};
+const hl=(lines)=>({id:'hl',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{y}}=ch;ctx.save();
+  lines.forEach(([v,c,l])=>{const py=y.getPixelForValue(v);if(py<a.top||py>a.bottom)return;ctx.strokeStyle=c;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=c;ctx.font="11px "+FF;ctx.fillText(l,a.left+6,py-4);});ctx.restore();}});
+const P=(k)=>D.prof[k];
+new Chart(document.getElementById('pChart'),{type:'line',plugins:[hl([[160,'#b91c1c','Class 160 m']])],
+  data:{datasets:[['none','No surge tank','#94a3b8'],['plain','Plain tank, 4 m','#0f766e'],['diff','Differential tank','#c2410c']].map(([k,l,c])=>(
+    {label:l,data:P(k).s.map((s,i)=>({x:s/1000,y:P(k).hmax[i]})),borderColor:c,borderWidth:2,pointRadius:0}))},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
+    scales:{x:{...AX,type:'linear',min:0,max:4.5,title:{display:true,text:'Chainage, km',font:TTL}},y:{...AX,min:0,max:280,title:{display:true,text:'Highest pressure head, m',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m at ${i.parsed.x.toFixed(2)} km`}}}}});
+const XY=(t,v)=>t.map((x,i)=>({x:+(x/60).toFixed(3),y:v[i]}));
+new Chart(document.getElementById('lChart'),{type:'line',plugins:[hl([[100,'#1d4ed8','Reservoir 100 m']])],
+  data:{datasets:[
+    {label:'Plain 4 m',data:XY(D.lvl.t,D.lvl.plain),borderColor:'#0f766e',borderWidth:2,pointRadius:0},
+    {label:'Plain 4 m, clean-room',data:D.chk.plain.map(r=>({x:r[0]/60,y:r[1]})),borderColor:'#0f766e',borderDash:[5,4],borderWidth:1.3,pointRadius:0},
+    {label:'Throttled DN400',data:XY(D.lvl.t,D.lvl.thr),borderColor:'#7c3aed',borderWidth:1.5,pointRadius:0},
+    {label:'Differential, riser',data:XY(D.lvl.t,D.lvl.diff),borderColor:'#c2410c',borderWidth:2,pointRadius:0},
+    {label:'Differential riser, clean-room',data:D.chk.diff.map(r=>({x:r[0]/60,y:r[1]})),borderColor:'#c2410c',borderDash:[5,4],borderWidth:1.3,pointRadius:0}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
+    scales:{x:{...AX,type:'linear',min:0,max:20,title:{display:true,text:'Time after the closure starts, min',font:TTL}},y:{...AX,min:84,max:106,title:{display:true,text:'Water level in the tank, m',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(2)} m at ${i.parsed.x.toFixed(1)} min`}}}}});
+
+</script>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+
+<!-- End WhatsApp Button -->
+
+<script src="article-features.js?v=22"></script>
+<script src="theme.js?v=14"></script>
+</body>
+</html>

@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'surge-anticipating-valve-vs-relief.html', title:'Surge Anticipating Valve or Relief Valve: Size, Timing and Where Each One Protects', cat:'surge', thumb:'surge-anticipating-valve-vs-relief.webp', mins:11, tag:'Surge Protection · SAV · Relief Valve' },
     { url:'valve-closure-gravity-main.html', title:'Valve Closure on a Gravity Main: Effective Closure Time and the Two-Stage Stroke', cat:'surge', thumb:'valve-closure-gravity-main.webp', mins:10, tag:'Surge Analysis · Valve Closure' },
     { url:'column-separation-cavity-collapse.html', title:'Column Separation and Cavity Collapse: Why the Surge Peak Is a Range', cat:'surge', thumb:'column-separation-cavity-collapse.webp', mins:11, tag:'Surge Analysis · Column Separation' },
     { url:'wastewater-force-main-surge.html', title:'Surge in Wastewater Force Mains: Plastic Pipe, Low Heads, Sewage Air Valves and Thousands of Cycles', cat:'surge', thumb:'wastewater-force-main-surge.webp', mins:14, tag:'Surge Analysis · Wastewater · Force Mains' },
@@ -1199,6 +1200,7 @@
     "steady-state-analysis.html":"التحليل الهيدروليكي للحالة المستقرة: الأساس قبل تحليل المطرقة المائية",
     "strategic-water-storage-sizing.html":"خزانات المياه الاستراتيجية: لماذا نخزّن، وكم نخزّن",
     "surge-analysis-risk.html":"مخاطر الطرق المائي في مرحلة الفكرة: أربعة أرقام وثلاثة تحليلات والقرارات التي تحددها",
+    "surge-anticipating-valve-vs-relief.html":"صمام استباق الطرق أم صمام التنفيس: الحجم والتوقيت وأين يحمي كل منهما",
     "surge-envelope-pipe-pressure-limits.html":"قراءة غلاف الضغوط العابرة مقابل الحدود الحقيقية للأنبوب: PFA وPMA والتفريغ والكلال",
     "surge-model-field-validation.html":"التحقق من نموذج المطرقة المائية باختبار توقف مضخة ميدانياً: المسجلات وسرعة الموجة والمعايرة",
     "surge-model-time-step-convergence.html":"هل نتائج HAMMER صحيحة؟ الخطوة الزمنية وتعديل سرعة الموجة والتقارب ومدة التشغيل",

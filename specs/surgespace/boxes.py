@@ -506,4 +506,18 @@ BOXES.update({
     docs=[TUT2, DOC_SURGE],
 ),
 
+'surge-anticipating-valve-vs-relief': dict(
+    script='sav-relief',
+    lead=('The script builds the article&rsquo;s high-lift main (3 km of DN500 ductile iron, 200 L/s, into a reservoir 125 m above the pumps, class 200 m) and stops the station at once: '
+          'first with no protection, then with a relief valve at the pump end, then with surge anticipating valves of three sizes and two closing times.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'On the drawing, select the pump-end junction and open <strong>Protection devices</strong>: the anticipator has its low set, size, and opening, hold and closing times; the relief valve its set head and size.',
+           'Press <strong>Play</strong> on the last run and watch the SAV open on the downsurge and close on its timer; the graph of the junction shows the cycles described in the article.'],
+    cols=[CASE, MAX, ('pump_m', 'At the pump end (m)', 1), MIN],
+    note=('The relief valve holds the pump end near its set head but leaves 200 m along the line; only the SAV brings the whole line down, and only at the right size and closing time. '
+          'The clean-room code agrees within 0.5 m on every SAV row.'),
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge'), ('pipeline-critical-time', 'Critical time 2L/a')],
+    docs=[DOC_ELEM, DOC_SURGE],
+),
+
 })

@@ -73,7 +73,7 @@ def control_valves():
     import prv_check
     pd = R('prv-data'); prv = pd['tables'][-1]
     pk = ['5 s closure, PRV locked at its steady opening', '60 s closure, PRV locked', '60 s closure, PRV acting, 1 s response',
-          'Two-stage 30 s to 5 %, then 270 s, PRV locked', '60 s closure, PRV acting 3 s, relief valve DN150 at the zone valve, 70 m']
+          'Two-stage 30 s to 5 %, then 270 s, PRV locked', 'Two-stage 30 s to 5 %, then 270 s, PRV acting, 3 s', '60 s closure, PRV acting 3 s, relief valve DN150 at the zone valve, 70 m']
     pc = []
     for c in pd['captures']:
         if c['label'] not in pk: continue

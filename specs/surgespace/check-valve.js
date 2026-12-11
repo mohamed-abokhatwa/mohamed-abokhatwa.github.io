@@ -22,5 +22,7 @@ await go('Power failure, no protection', ps.pumps, 150);
 await ss.add_device({ node: 'M0', device: 'vessel', values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
 await go('Power failure with the vessel', ps.pumps, 60);
 table(rows);
-// Now select PU-1 -> Properties -> non-return valve -> dynamic, paste a curve (deceleration m/s2, reverse velocity m/s),
-// for example the swing valve of the article: 0.5 0.15, 1 0.25, 2 0.45, 5 0.9, 10 1.5, 20 2.4 - and run again.
+// The swing valve of the article can be given to all three pumps with
+//   await ss.set_properties({ type: 'pump', ids: ps.pumps, values: { check_valve_dynamic: '0.5:0.15, 1:0.25, 2:0.45, 5:0.9, 10:1.5, 20:2.4' } });
+// The article's runs also take the valve bore as 400 mm; a pump's check valve bore cannot be set here yet
+// (it defaults to 300 mm on this layout), so the slam figures from the console differ from the article's.

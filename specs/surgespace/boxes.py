@@ -455,9 +455,9 @@ BOXES.update({
 'check-valve-hammer': dict(
     script='check-valve',
     lead=('The script builds the station of this article: three pumps of 233.3 L/s in parallel on the 12 km DN800 reference main, with a 30 m header pipe and 5 ms steps. '
-          'It runs the three events of section 3 with ideal check valves; the dynamic characteristic is then entered by hand.'),
+          'It runs the three events of section 3 with ideal check valves; the end of the script shows how to give the pumps the swing valve&rsquo;s dynamic characteristic.'),
     steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
-           'Select pump PU-1, open <strong>Properties</strong>, set the non-return valve to <em>dynamic</em> and paste the swing curve given at the end of the script. Do the same for PU-2 and PU-3.',
+           'Run the <code>set_properties</code> line at the end of the script, or select each pump, open <strong>Properties</strong> and paste the curve as its non-return valve&rsquo;s dynamic characteristic. The article&rsquo;s runs take the valve bore as 400 mm, which cannot be set yet, so the console&rsquo;s reverse velocities differ somewhat from the article&rsquo;s.',
            'Run each event again. The <strong>Checks</strong> tab lists every slam with its time and the reverse velocity stopped; the pump graphs show the flow reversing.'],
     cols=[('event', 'Event', 0), MAX, MIN, ('slams', 'Slams', 0), ('time_step_s', 'Time step (s)', 4)],
     note=('With ideal valves there is no slam. With the swing curve SurgeSpace reports V<sub>R</sub> = 1.03 m/s for one pump of three, 0.15 m/s for the power failure '

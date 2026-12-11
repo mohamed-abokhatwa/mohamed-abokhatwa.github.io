@@ -312,10 +312,10 @@
 <section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-check-valve-hammer">
   <div class="ss-bar"><span class="ss-k" id="ss-h-check-valve-hammer">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 2 pipes &middot; SurgeSpace 3.0</span></div>
   <div class="ss-in">
-    <p>The script builds the station of this article: three pumps of 233.3 L/s in parallel on the 12 km DN800 reference main, with a 30 m header pipe and 5 ms steps. It runs the three events of section 3 with ideal check valves; the dynamic characteristic is then entered by hand.</p>
+    <p>The script builds the station of this article: three pumps of 233.3 L/s in parallel on the 12 km DN800 reference main, with a 30 m header pipe and 5 ms steps. It runs the three events of section 3 with ideal check valves; the end of the script shows how to give the pumps the swing valve&rsquo;s dynamic characteristic.</p>
   <div class="ss-steps">
     <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
-    <div class="ss-step"><span>Select pump PU-1, open <strong>Properties</strong>, set the non-return valve to <em>dynamic</em> and paste the swing curve given at the end of the script. Do the same for PU-2 and PU-3.</span></div>
+    <div class="ss-step"><span>Run the <code>set_properties</code> line at the end of the script, or select each pump, open <strong>Properties</strong> and paste the curve as its non-return valve&rsquo;s dynamic characteristic. The article&rsquo;s runs take the valve bore as 400 mm, which cannot be set yet, so the console&rsquo;s reverse velocities differ somewhat from the article&rsquo;s.</span></div>
     <div class="ss-step"><span>Run each event again. The <strong>Checks</strong> tab lists every slam with its time and the reverse velocity stopped; the pump graphs show the flow reversing.</span></div>
   </div>
   <div class="ss-code">
@@ -344,8 +344,10 @@ await go(&#x27;Power failure, no protection&#x27;, ps.pumps, 150);
 await ss.add_device({ node: &#x27;M0&#x27;, device: &#x27;vessel&#x27;, values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
 await go(&#x27;Power failure with the vessel&#x27;, ps.pumps, 60);
 table(rows);
-// Now select PU-1 -&gt; Properties -&gt; non-return valve -&gt; dynamic, paste a curve (deceleration m/s2, reverse velocity m/s),
-// for example the swing valve of the article: 0.5 0.15, 1 0.25, 2 0.45, 5 0.9, 10 1.5, 20 2.4 - and run again.</code></pre>
+// The swing valve of the article can be given to all three pumps with
+//   await ss.set_properties({ type: &#x27;pump&#x27;, ids: ps.pumps, values: { check_valve_dynamic: &#x27;0.5:0.15, 1:0.25, 2:0.45, 5:0.9, 10:1.5, 20:2.4&#x27; } });
+// The article&#x27;s runs also take the valve bore as 400 mm; a pump&#x27;s check valve bore cannot be set here yet
+// (it defaults to 300 mm on this layout), so the slam figures from the console differ from the article&#x27;s.</code></pre>
   </div>
   <table class="ss-exp">
     <caption>What SurgeSpace prints</caption>

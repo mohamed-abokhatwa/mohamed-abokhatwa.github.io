@@ -614,8 +614,10 @@ await go('Power failure, no protection', ps.pumps, 150);
 await ss.add_device({ node: 'M0', device: 'vessel', values: { volume_m3: 20, gas_volume_m3: 3.5, connection_mm: 400, k_out: 2, k_in: 10 } });
 await go('Power failure with the vessel', ps.pumps, 60);
 table(rows);
-// Now select PU-1 -> Properties -> non-return valve -> dynamic, paste a curve (deceleration m/s2, reverse velocity m/s),
-// for example the swing valve of the article: 0.5 0.15, 1 0.25, 2 0.45, 5 0.9, 10 1.5, 20 2.4 - and run again.
+// The swing valve of the article can be given to all three pumps with
+//   await ss.set_properties({ type: 'pump', ids: ps.pumps, values: { check_valve_dynamic: '0.5:0.15, 1:0.25, 2:0.45, 5:0.9, 10:1.5, 20:2.4' } });
+// The article's runs also take the valve bore as 400 mm; a pump's check valve bore cannot be set here yet
+// (it defaults to 300 mm on this layout), so the slam figures from the console differ from the article's.
 """
 
 S['risk'] = REF + """
@@ -770,7 +772,7 @@ await ss.set_operations({ operations: [{ kind: 'valve_close', targets: [v.id], s
 
 S['surge-tank'] = TANKM + """const rows = [];
 const run = async (label) => { const r = await ss.run_analysis({});
-  const ck = r.checks.find((c) => c.title.startsWith('Standpipe')); const lv = ck ? ck.detail.match(/([\d.]+)\D+([\d.]+) m/) : null;
+  const ck = r.checks.find((c) => c.title.startsWith('Standpipe')); const lv = ck ? ck.detail.match(/([\\d.]+)\\D+([\\d.]+) m/) : null;
   const n = (await ss.get_results({ what: 'nodes', ids: ['VU'] }))[0];
   rows.push({ case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, level_m: lv ? +lv[2] : '' }); };
 await run('No surge tank');

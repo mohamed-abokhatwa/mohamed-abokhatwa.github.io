@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'looped-network-prv-transients.html', title:'Surge in Looped Distribution Networks: PRVs, Dead Ends and Demands', cat:'surge', thumb:'looped-network-prv-transients.webp', mins:10, tag:'Surge Analysis · Distribution Networks · PRV' },
     { url:'daily-operation-governing-hour.html', title:'The Governing Hour: From the Daily Operation Model to the Surge Run', cat:'surge', thumb:'daily-operation-governing-hour.webp', mins:9, tag:'Surge Analysis · Daily Operation · Pump Trip' },
     { url:'tower-pumped-riser-surge.html', title:'Pumped Risers in a 1,006 m Tower: Transfer Pump Trip, Check Valves and Vessels', cat:'surge', thumb:'tower-pumped-riser-surge.webp', mins:9, tag:'Surge Analysis · Tall Buildings · Transfer Riser' },
     { url:'least-cost-surge-protection-ga.html', title:'Least-Cost Surge Protection: the Genetic Algorithm Against the Engineer', cat:'surge', thumb:'least-cost-surge-protection-ga.webp', mins:9, tag:'Surge Protection · Optimisation · Genetic Algorithm' },
@@ -1176,6 +1177,7 @@
     "infrastructure-at-scale.html":"البنية التحتية على نطاق واسع: دروس من إدارة مشاريع أنابيب تجاوزت 400 كم",
     "kitchen-exhaust-grease-risers-tall-buildings.html":"شفط المطابخ ومواسير الشحوم الصاعدة في المباني الشاهقة: سرعة النقل والتخفيض وهواء التعويض",
     "least-cost-surge-protection-ga.html":"أقل تكلفة لحماية الطرق المائي: الخوارزمية الجينية في مواجهة المهندس",
+    "looped-network-prv-transients.html":"الطرق المائي في شبكات التوزيع الحلقية: صمامات تخفيض الضغط والنهايات المغلقة والاستهلاك",
     "mechanical-floors-tall-buildings.html":"الطوابق الميكانيكية في المباني فائقة الارتفاع: التباعد وارتفاعات المناطق واقتصاديات المناور والتخطيط",
     "mega-swro-engineering.html":"هندسة الحجم: لماذا التصميم التقليدي لا يكفي لمحطات SWRO العملاقة",
     "mep-commissioning-tall-buildings.html":"اختبار وتشغيل الأنظمة الميكانيكية في المباني فائقة الارتفاع: التسليم المرحلي والاختبار المتكامل",

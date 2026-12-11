@@ -25,3 +25,34 @@ for (const [at, z, x, y] of [['H', 20, 2900, -1950], ['J', 18, 3300, -1950], ['B
   await ss.set_properties({ type: 'valve', ids: [v.id], values: { characteristic: 'area', k_open: 1 } });
 }
 log('valves', JSON.stringify(hyd), prv.id);
+const setPRV = (c) => raw((n) => { const v = n.valves.find((x) => x.id === prv.id); v.control = { ...v.control, ...c }; });
+const setPDD = (on) => raw((n) => { n.settings.pressureDependentDemand = on; });
+const open = async (at) => { for (const [k, v] of Object.entries(hyd)) await ss.set_properties({ type: 'valve', ids: [v], values: { opening: k === at ? 1 : 0, k_open: 150 } }); };
+await ss.set_run_settings({ duration_s: 60, min_pressure_m: 0, max_pressure_m: 100 });
+const LOCK = { active: false }, ACT = { active: true, responseTime: 3, strokeTime: 20 };
+const NODES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
+const rows = [];
+const go = async (label, at, T, prvc, pdd = true) => {
+  await open(at); setPRV(prvc); setPDD(pdd);
+  await ss.set_operations({ operations: [{ kind: 'valve_close', targets: [hyd[at]], start_s: 1, duration_s: T }] });
+  const k = await capture(label, { nodes: NODES, every: 0.05, devices: true });
+  const mx = (ids) => Math.max(...ids.map((i) => Math.max(...k.nodes[i]))), mn = (ids) => Math.min(...ids.map((i) => Math.min(...k.nodes[i])));
+  const v = k.valves?.[prv.id];
+  if (!prvc.active) { const ns = await ss.get_results({ what: 'nodes' }); const ps = await ss.get_results({ what: 'pipes' });
+    log('steady', label, JSON.stringify({ p: Object.fromEntries(ns.map((q) => [q.id, q.steady_pressure_m ?? null])), q: Object.fromEntries(ps.map((q) => [q.id, q.steady_flow_lps])) })); }
+  rows.push({ case: label, steady_at: k.nodes[at][0], low_max: mx(['E', 'F', 'G', 'H', 'I', 'J']), low_min: mn(['E', 'F', 'G', 'H', 'I', 'J']), high_max: mx(['A', 'B', 'C', 'D']), high_min: mn(['A', 'B', 'C', 'D']),
+    h_max: Math.max(...k.nodes.H), j_max: Math.max(...k.nodes.J), e_max: Math.max(...k.nodes.E), d_max: Math.max(...k.nodes.D), line_max: k.summary.max.value, at_pipe: k.summary.max.pipe,
+    prv_min: v ? Math.min(...v.opening) : null, prv_max: v ? Math.max(...v.opening) : null, prv_0: v ? v.opening[0] : null }); };
+await go('H, 2 s, PRV locked', 'H', 2, LOCK);
+await go('H, 2 s, PRV acting', 'H', 2, ACT);
+await go('H, 2 s, PRV locked, fixed demands', 'H', 2, LOCK, false);
+await go('H, 2 s, PRV acting, fixed demands', 'H', 2, ACT, false);
+await go('H, 10 s, PRV acting', 'H', 10, ACT);
+await go('H, 30 s, PRV acting', 'H', 30, ACT);
+await go('J, 2 s, PRV locked', 'J', 2, LOCK);
+await go('J, 2 s, PRV acting', 'J', 2, ACT);
+await go('J, 10 s, PRV acting', 'J', 10, ACT);
+await go('J, 30 s, PRV acting', 'J', 30, ACT);
+await go('B, 2 s, PRV locked', 'B', 2, LOCK);
+await go('B, 2 s, PRV acting', 'B', 2, ACT);
+table(rows);

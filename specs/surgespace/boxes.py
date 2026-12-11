@@ -588,4 +588,17 @@ BOXES.update({
     docs=[DOC_ELEM, DOC_SURGE],
 ),
 
+'looped-network-prv-transients': dict(
+    script='loop',
+    lead=('The script builds the hillside town of this article: a gravity high zone, a PRV set at 55&nbsp;m into a looped low zone with a DN100 dead end, and three hydrants of about 20&nbsp;L/s. '
+          'It closes them one at a time with the PRV acting, SurgeSpace&rsquo;s default.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Select the PRV and set <strong>During the transient</strong> to <em>Locked at its steady opening</em>, then run the hydrant at B again: the wave now passes into the low zone.',
+           'Untick <strong>Demands follow pressure during the transient</strong> in the run settings and run the hydrant at H again to see the fixed-demand bound.'],
+    cols=[CASE, ('low_max', 'Low zone, highest (m)', 1), ('high_max', 'High zone, highest (m)', 1)],
+    note=('The dead end J is where the class is exceeded: a 2&nbsp;s closure there gives nearly the full Joukowsky rise in DN100.'),
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge'), ('pipeline-critical-time', 'Critical time 2L/a')],
+    docs=[DOC_ELEM],
+),
+
 })

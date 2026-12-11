@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surge in Looped Distribution Networks: PRVs, Dead Ends and Demands | Mohamed Abokhatwa</title>
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+  <style>
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;}
+    .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
+    .article-hero .back:hover{color:var(--text-primary);}
+    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:880px;}
+    .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
+    .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
+    .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;scroll-margin-top:90px;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;scroll-margin-top:90px;}
+    .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
+    .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
+    .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
+    .article-body strong{color:var(--text-primary);font-weight:500;}
+    .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+    .lead{font-size:21px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:400;margin-bottom:1.6rem !important;}
+    sup.cite{font-size:11px;color:var(--accent);font-weight:600;vertical-align:super;}
+
+    .article-body .eq{background:var(--bg-3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:6px 20px;margin:22px 0;overflow-x:auto;color:var(--text-primary);}
+
+    .callout{border-radius:3px;padding:20px 24px;margin:28px 0;font-size:16px;line-height:1.7;border:1px solid var(--border);background:var(--bg-3);color:var(--text-secondary);border-left:3px solid var(--accent);}
+    .callout .lbl{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--accent);}
+    .callout strong{color:var(--text-primary);}
+    .callout.warn{border-left-color:var(--danger);} .callout.warn .lbl{color:var(--danger);}
+    .callout.key{border-left-color:var(--warning);} .callout.key .lbl{color:var(--warning);}
+    .callout.green{border-left-color:var(--success);} .callout.green .lbl{color:var(--success);}
+
+    .tbl-wrap{overflow-x:auto;margin:24px 0;}
+    .article-body table{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg-3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+    .article-body caption{caption-side:top;text-align:start;font-size:13px;color:var(--text-tertiary);margin-bottom:10px;}
+    .article-body th{background:var(--bg-4);color:var(--text-primary);text-align:start;padding:11px 14px;font-weight:600;font-size:13px;}
+    .article-body td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text-secondary);line-height:1.6;}
+    .article-body td.num,.article-body th.num{text-align:end;font-variant-numeric:tabular-nums;}
+
+    ul.clean li{margin-bottom:9px;}
+
+    .schematic{margin:30px 0;border:1px solid var(--border);border-radius:3px;background:var(--bg-3);padding:22px 20px 10px;box-shadow:var(--shadow-glass);}
+    .schematic svg{width:100%;height:auto;display:block;}
+    .schematic .cap{font-size:13px;color:var(--text-tertiary);margin-top:12px;text-align:center;line-height:1.5;}
+
+    .fig{margin:30px 0;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-glass);}
+    .fig-head{padding:18px 22px 6px;}
+    .fig-head .ftitle{font-weight:700;font-size:15px;color:var(--air);}
+    .fig-head .fsub{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;}
+    .chart-box{position:relative;height:430px;padding:8px 14px 18px;}
+    @media(max-width:640px){.chart-box{height:340px;}}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 22px 22px;border-top:1px solid var(--border);background:var(--bg-2);}
+    .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+    .ctrl label span{color:var(--air);font-variant-numeric:tabular-nums;}
+    .ctrl input[type=range]{width:100%;accent-color:var(--danger);}
+    .ctrl .hint{font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
+    .ctrl select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:3px;font-size:13px;font-family:inherit;background:var(--sheet);color:var(--text-primary);}
+    .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);}
+    .readout .cell{padding:14px 16px;border-right:1px solid var(--border);}
+    .readout .cell:last-child{border-right:none;}
+    .readout .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+    .readout .v{font-size:22px;font-weight:700;color:var(--air);font-variant-numeric:tabular-nums;margin-top:2px;}
+    .readout .v small{font-size:13px;font-weight:500;color:var(--text-secondary);}
+    .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600;}
+    .badge.good{background:var(--success-w);color:var(--success);}
+    .badge.warn{background:var(--warning-w);color:var(--warning);}
+    .badge.bad{background:var(--danger-w);color:var(--danger);}
+    .fig-note{font-size:15px;color:var(--text-tertiary);margin-top:-8px;}
+
+    .article-body ol.refs{counter-reset:ref;list-style:none;padding:0;font-size:14px;}
+    .article-body ol.refs li{counter-increment:ref;padding:10px 0 10px 38px;position:relative;border-bottom:1px solid var(--border);color:var(--text-secondary);line-height:1.55;margin-bottom:0;}
+    .article-body ol.refs li::before{content:"["counter(ref)"]";position:absolute;left:0;top:10px;color:var(--accent);font-weight:700;}
+    .article-body ol.refs em{color:var(--text-tertiary);}
+    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+    .breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+    .breadcrumb a:hover{color:var(--text-primary);}
+    .breadcrumb-sep{opacity:.4;}
+    .breadcrumb-current{color:var(--text-secondary);}
+
+    .fig-head{position:relative;}
+    .calc-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;font-weight:600;color:var(--air);text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:4px 11px;background:var(--sheet);transition:.18s;}
+    .calc-link:hover{border-color:var(--air);background:var(--bg-2);}
+  </style>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <meta name="description" content="A hydrant closing in 2 s on a hillside town with a PRV into its low zone: the loop shares the surge, the dead end amplifies it, fixed demands overstate it, a stuck PRV lets the zone fill and an acting one becomes a second valve closure. SurgeSpace checked with a clean-room network code.">
+  <meta property="og:title" content="Surge in Looped Distribution Networks: PRVs, Dead Ends and Demands | Mohamed Abokhatwa">
+  <meta property="og:description" content="A hydrant closing in 2 s: 91 m on the loop, 125 m at a dead end against a 100 m class, 98 m with fixed demands. A stuck PRV lets the zone keep filling; an acting one surges the zone above it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abokhatwa.com/looped-network-prv-transients.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-looped-network-prv-transients.jpg">
+  <meta property="og:image:alt" content="A fire hydrant on a hillside street with a pressure reducing valve chamber cover in the pavement and a town below">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Surge in Looped Distribution Networks: PRVs, Dead Ends and Demands | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="A hydrant closing in 2 s: 91 m on the loop, 125 m at a dead end against a 100 m class, 98 m with fixed demands. A stuck PRV lets the zone keep filling; an acting one surges the zone above it.">
+  <link rel="canonical" href="https://abokhatwa.com/looped-network-prv-transients.html">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Surge in Looped Distribution Networks: PRVs, Dead Ends and Demands",
+  "description": "Transients in looped water distribution networks: hydrant closure, dead ends, pressure reducing valves locked and acting, pressure-dependent demands.",
+  "image": "https://abokhatwa.com/og-looped-network-prv-transients.jpg",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": { "@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html" },
+  "publisher": { "@type": "Person", "name": "Mohamed Abokhatwa" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://abokhatwa.com/looped-network-prv-transients.html" }
+}
+  </script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Surge in Looped Distribution Networks: PRVs, Dead Ends and Demands", "item": "https://abokhatwa.com/looped-network-prv-transients.html"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="article-hero">
+  <a href="/" class="back">&#8592; All articles</a>
+  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Surge &amp; Transient Analysis</span></div>
+  <span class="tag">Surge Analysis &middot; Distribution Networks &middot; PRV</span>
+  <h1>Surge in Looped Distribution Networks: PRVs, Dead Ends and Demands</h1>
+  <div class="byline">
+    <span>Mohamed Abokhatwa</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>Mechanical Manager &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>December 2026</span>
+    <span style="color:var(--border-light)">|</span>
+    <span data-mins-fixed>10 min read</span>
+  </div>
+</div>
+
+<div class="hero-img-wrap">
+  <img fetchpriority="high" width="1376" height="768" src="looped-network-prv-transients.webp" alt="A fire hydrant on a hillside street with a pressure reducing valve chamber cover in the pavement and a town below">
+</div>
+
+<div class="article-body">
+
+<p class="lead">In a looped distribution network a fast closure does not meet one pipe but a web of them, and the web is kind: at a junction of three pipes the surge from stopping a hydrant is shared, and demands that follow pressure soak up part of what is left. Dead ends, PRVs and fixed-demand models undo that kindness. On a hillside town with a PRV into its low zone, a hydrant closing in 2&nbsp;s raises the low zone to 91.3&nbsp;m when it stands on the loop and to 125.3&nbsp;m when it stands at the end of a 420&nbsp;m dead end, against a 100&nbsp;m class. Modelled with fixed demands the loop case gives 97.6&nbsp;m; with the PRV stuck at its opening the zone keeps filling, to 94.5&nbsp;m, and 109.1&nbsp;m with fixed demands.</p>
+
+<h2 id="town">1 &middot; The network</h2>
+<p>The town is my own layout, small enough to check by hand and by a second code. A service reservoir at 125&nbsp;m feeds 2.2&nbsp;km of DN300 ductile iron (a = 1,100&nbsp;m/s) to a high zone: a loop of four 840&nbsp;m DN200 PVC pipes on ground at 60&ndash;68&nbsp;m (a = 420&nbsp;m/s). From its lowest corner a DN150 PRV set at 55&nbsp;m feeds the low zone, about 40&nbsp;m further down the hill: 420&nbsp;m of DN200 to a loop of four 630&nbsp;m DN150 pipes on ground at 20&ndash;25&nbsp;m, and a 420&nbsp;m DN100 dead end to J at 18&nbsp;m. The PVC is PN10, a class of 100&nbsp;m. Demands total 49&nbsp;L/s, 21 of them in the low zone, and follow pressure during the transient unless stated. Steady pressures are 48&ndash;54&nbsp;m in the high zone and 54&ndash;57&nbsp;m in the low zone; without the PRV the low zone would sit at about 95&nbsp;m. A fire hydrant drawing about 20&nbsp;L/s (a DN100 outlet to atmosphere) is opened at H on the low-zone loop, at the dead end J, or at B in the high zone, and closed.</p>
+<div class="tbl-wrap"><table>
+  <caption>Hand numbers for a 2&nbsp;s hydrant closure</caption>
+  <thead><tr><th>Number</th><th>Value</th><th>What it says</th></tr></thead>
+  <tbody>
+    <tr><td>Hydrant at H on the loop: Joukowsky rise shared by three pipes, &Delta;q&middot;a/(g&middot;&Sigma;A)</td><td>21&nbsp;m</td><td>21.1&nbsp;L/s stopped at a junction of two DN150 and one DN100 pipe: a modest first wave.</td></tr>
+    <tr><td>Hydrant at J at the dead end: a&middot;&Delta;v/g in DN100</td><td>94&nbsp;m</td><td>17.2&nbsp;L/s stopped in one small pipe: the full Joukowsky rise, nothing to share it.</td></tr>
+    <tr><td>2L/a of the dead end</td><td>2.0&nbsp;s</td><td>A 2&nbsp;s closure is a rapid closure for the dead end; 10&nbsp;s and 30&nbsp;s are slow.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="loop">2 &middot; A hydrant on the loop</h2>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Hydrant at H closes in 2 s: pressure at the dead end J</div>
+    <div class="fsub">SurgeSpace. The first peak, 3&nbsp;s after the closure starts, is the same with the PRV locked or acting; with the PRV locked the zone then fills through it.</div>
+  </div>
+  <div class="chart-box" style="height:320px;"><canvas id="jChart"></canvas></div>
+</div>
+<p>The first wave leaving H is about 21&nbsp;m. At the closed end of J it builds to 91.3&nbsp;m within 3&nbsp;s, 35&nbsp;m above the steady pressure there: the loop shares the surge and the dead end amplifies it. This first peak is the same whether the PRV is locked or acting, because the PRV has not moved yet.</p>
+<ul class="clean">
+  <li><strong>Demands that follow pressure damp it.</strong> With every demand an orifice (SurgeSpace&rsquo;s default, <em>demands follow pressure during the transient</em>) the first peak is 91.3&nbsp;m. With fixed demands, which do not take more water when the pressure rises, it is 97.6&nbsp;m. Fixed demands are the conservative model only for the maximum; real taps, leaks and tanks behave between the two.</li>
+  <li><strong>A locked PRV is a stuck PRV.</strong> Once the hydrant has shut, the low zone needs 21.1&nbsp;L/s less; a PRV frozen at its steady opening then loses less head, and the zone climbs towards the pressure of the zone above: 94.5&nbsp;m at J about 19&nbsp;s after the closure (109.1&nbsp;m with fixed demands, above the class), and still 86&nbsp;m after a minute. That is the case of a pilot that fails or sticks, worth running as a failure case, not as normal operation.</li>
+  <li><strong>An acting PRV brings the zone back to its set point, at a price.</strong> The rising pressure at its outlet closes it from 5&nbsp;% to 1&nbsp;% open within seconds. That cuts the zone&rsquo;s 42&nbsp;L/s supply quickly: the low zone dips to 43.4&nbsp;m, and the closing PRV sends its own surge up into the high zone, which rises to 81.9&nbsp;m against 68.1&nbsp;m with the PRV locked.</li>
+</ul>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">The acting PRV as a second valve closure</div>
+    <div class="fsub">SurgeSpace. Hydrant at H closes in 2&nbsp;s. Pressure at D, upstream of the PRV, and the PRV opening (right axis).</div>
+  </div>
+  <div class="chart-box" style="height:320px;"><canvas id="prvChart"></canvas></div>
+</div>
+
+<h2 id="dead">3 &middot; A hydrant at the dead end</h2>
+<p>At J the hydrant&rsquo;s flow comes through a single DN100 pipe, and stopping it in 2&nbsp;s gives nearly the full Joukowsky rise: J reaches 125.3&nbsp;m against a steady 36.8&nbsp;m (with the hydrant open), above the 100&nbsp;m class, whatever the PRV does. Closing it over 10&nbsp;s gives 89.5&nbsp;m and over 30&nbsp;s 71.3&nbsp;m. Dead ends are where hydrant and washout valves need slow operation, and where a network&rsquo;s highest transient pressures are found.</p>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Hydrant at J: closure time</div>
+    <div class="fsub">SurgeSpace. Pressure at J, PRV acting.</div>
+  </div>
+  <div class="chart-box" style="height:300px;"><canvas id="tChart"></canvas></div>
+</div>
+
+<h2 id="high">4 &middot; A closure in the high zone</h2>
+<p>A hydrant closing in 2&nbsp;s at B, on the high-zone loop, raises the high zone to 72.6&nbsp;m. With the PRV locked at its steady opening the wave passes through it and the low zone fills behind it, to 74.9&nbsp;m. With the PRV acting it throttles further as its outlet pressure rises and holds the low zone to 64.8&nbsp;m. For waves from upstream an acting PRV is a barrier; for waves from downstream it is a closing valve.</p>
+
+<h2 id="all">5 &middot; All the cases</h2>
+<div class="tbl-wrap"><table>
+  <caption>Hydrant closures over 60&nbsp;s (SurgeSpace; clean-room network MOC in brackets for the locked-PRV cases). With the PRV locked the low zone&rsquo;s highest pressure comes 10&ndash;20&nbsp;s after the closure, as the zone fills through it.</caption>
+  <thead><tr><th>Case</th><th>Low zone, highest (m)</th><th>Low zone, lowest (m)</th><th>High zone, highest (m)</th><th>High zone, lowest (m)</th></tr></thead>
+  <tbody>
+    <tr><td>Hydrant at H, 2&nbsp;s, PRV locked</td><td>94.5 (94.8)</td><td>54.0 (54.0)</td><td>68.1 (68.2)</td><td>48.0 (48.0)</td></tr>
+    <tr><td>Hydrant at H, 2&nbsp;s, PRV acting</td><td>91.3</td><td>43.4</td><td>81.9</td><td>31.9</td></tr>
+    <tr><td>Hydrant at H, 2&nbsp;s, PRV locked, fixed demands</td><td>109.1 (109.5)</td><td>54.0 (54.0)</td><td>75.2 (75.3)</td><td>45.4 (45.7)</td></tr>
+    <tr><td>Hydrant at H, 2&nbsp;s, PRV acting, fixed demands</td><td>97.6</td><td>24.7</td><td>91.0</td><td>18.7</td></tr>
+    <tr><td>Hydrant at H, 10&nbsp;s, PRV acting</td><td>79.4</td><td>52.2</td><td>74.5</td><td>40.4</td></tr>
+    <tr><td>Hydrant at H, 30&nbsp;s, PRV acting</td><td>67.8</td><td>54.0</td><td>62.8</td><td>48.0</td></tr>
+    <tr><td>Hydrant at J, 2&nbsp;s, PRV locked</td><td>125.3 (126.0)</td><td>36.8 (36.8)</td><td>66.6 (66.6)</td><td>48.9 (48.9)</td></tr>
+    <tr><td>Hydrant at J, 2&nbsp;s, PRV acting</td><td>125.3</td><td>36.8</td><td>77.7</td><td>33.1</td></tr>
+    <tr><td>Hydrant at J, 10&nbsp;s, PRV acting</td><td>89.5</td><td>36.8</td><td>72.5</td><td>41.6</td></tr>
+    <tr><td>Hydrant at J, 30&nbsp;s, PRV acting</td><td>71.3</td><td>36.8</td><td>63.4</td><td>48.7</td></tr>
+    <tr><td>Hydrant at B, 2&nbsp;s, PRV locked</td><td>74.9 (74.8)</td><td>55.0 (55.0)</td><td>72.6 (72.5)</td><td>47.2 (47.5)</td></tr>
+    <tr><td>Hydrant at B, 2&nbsp;s, PRV acting</td><td>64.8</td><td>54.8</td><td>75.3</td><td>43.5</td></tr>
+  </tbody>
+</table></div>
+<p>The second code solves the steady state on its own (Darcy&ndash;Weisbach, the PRV holding 55&nbsp;m) and agrees with SurgeSpace&rsquo;s to 0.05&nbsp;m and 0.03&nbsp;L/s; its peaks agree within 0.7&nbsp;m. It models the PRV only as locked; the acting cases are SurgeSpace&rsquo;s alone, with a 3&nbsp;s response and a 20&nbsp;s full stroke.</p>
+
+<h2 id="rules">6 &middot; What to take into a network surge study</h2>
+<ol>
+  <li><strong>Find the dead ends and the closures at them</strong>: hydrants, washouts, customer valves on long single connections. They govern, not the loops.</li>
+  <li><strong>Model the PRVs both ways.</strong> Locked (stuck) shows what passes through from upstream and how far the zone fills if the pilot fails; acting shows the PRV closing on a downstream event and surging the zone above it.</li>
+  <li><strong>Run demands both ways</strong> where the margin is small: pressure-following for the best estimate, fixed for a bound on the maximum.</li>
+  <li><strong>Set operating rules</strong>: hydrants and washouts at dead ends closed over at least five times 2L/a of the branch (10&nbsp;s here, which keeps J inside its class).</li>
+</ol>
+
+<div class="callout green">
+  <span class="lbl">Related</span>
+  <ul class="clean">
+    <li><a href="transient-model-demands-network-detail.html">Demands, branches and dead ends in a transient model</a>: what skeletonisation must keep.</li>
+    <li><a href="control-valve-transients-hammer.html">FCVs and PRVs in a surge run</a>: the PRV on a transmission main.</li>
+    <li><a href="valve-closure-gravity-main.html">Valve closure on a gravity main</a>: effective closure time.</li>
+    <li><a href="surge-course.html">Surge analysis course</a>: the full reading order.</li>
+  </ul>
+</div>
+
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-looped-network-prv-transients">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-looped-network-prv-transients">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 11 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the hillside town of this article: a gravity high zone, a PRV set at 55&nbsp;m into a looped low zone with a DN100 dead end, and three hydrants of about 20&nbsp;L/s. It closes them one at a time with the PRV acting, SurgeSpace&rsquo;s default.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Select the PRV and set <strong>During the transient</strong> to <em>Locked at its steady opening</em>, then run the hydrant at B again: the wave now passes into the low zone.</span></div>
+    <div class="ss-step"><span>Untick <strong>Demands follow pressure during the transient</strong> in the run settings and run the hydrant at H again to see the fixed-demand bound.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// Looped distribution network with a PRV into a low zone (my own layout). High zone: service reservoir at 125 m,
+// 2.2 km DN300 ductile iron trunk to a PVC DN200 loop (ground 60-68 m). PRV (DN150, set 55 m) into a low zone:
+// PVC DN150 loop on ground 20-25 m, a DN100 dead end to J (18 m). Class PN10 PVC = 100 m. A hydrant at H or J
+// (20 L/s) closes; the PRV locked or acting; demands fixed or following pressure.
+await ss.new_model({ name: &#x27;Hillside town, PRV into the low zone&#x27; });
+const N = (id, x, y, z) =&gt; ss.add_node({ id, kind: &#x27;junction&#x27;, x, y, elevation_m: z });
+await ss.add_node({ id: &#x27;R1&#x27;, kind: &#x27;reservoir&#x27;, x: 0, y: 0, elevation_m: 120, water_level_m: 125 });
+await N(&#x27;A&#x27;, 2200, 0, 65); await N(&#x27;B&#x27;, 3040, 0, 68); await N(&#x27;C&#x27;, 3040, -840, 62); await N(&#x27;D&#x27;, 2200, -840, 60);
+await N(&#x27;E&#x27;, 2200, -850, 30); await N(&#x27;F&#x27;, 2200, -1270, 25); await N(&#x27;G&#x27;, 2830, -1270, 22); await N(&#x27;H&#x27;, 2830, -1900, 20); await N(&#x27;I&#x27;, 2200, -1900, 24);
+await N(&#x27;J&#x27;, 3250, -1900, 18);
+const P = (id, from, to, L, d, a, cls) =&gt; ss.add_pipe({ id, from, to, length_m: L, diameter_mm: d, wavespeed_mps: a, roughness: a &gt; 500 ? 0.1 : 0.01, pressure_class_m: cls });
+await P(&#x27;TRUNK&#x27;, &#x27;R1&#x27;, &#x27;A&#x27;, 2200, 300, 1100, 160);
+await P(&#x27;AB&#x27;, &#x27;A&#x27;, &#x27;B&#x27;, 840, 200, 420, 100); await P(&#x27;BC&#x27;, &#x27;B&#x27;, &#x27;C&#x27;, 840, 200, 420, 100); await P(&#x27;CD&#x27;, &#x27;C&#x27;, &#x27;D&#x27;, 840, 200, 420, 100); await P(&#x27;DA&#x27;, &#x27;D&#x27;, &#x27;A&#x27;, 840, 200, 420, 100);
+await P(&#x27;EF&#x27;, &#x27;E&#x27;, &#x27;F&#x27;, 420, 200, 420, 100);
+await P(&#x27;FG&#x27;, &#x27;F&#x27;, &#x27;G&#x27;, 630, 150, 420, 100); await P(&#x27;GH&#x27;, &#x27;G&#x27;, &#x27;H&#x27;, 630, 150, 420, 100); await P(&#x27;HI&#x27;, &#x27;H&#x27;, &#x27;I&#x27;, 630, 150, 420, 100); await P(&#x27;IF&#x27;, &#x27;I&#x27;, &#x27;F&#x27;, 630, 150, 420, 100);
+await P(&#x27;HJ&#x27;, &#x27;H&#x27;, &#x27;J&#x27;, 420, 100, 420, 100);
+for (const [id, q] of [[&#x27;A&#x27;, 6], [&#x27;B&#x27;, 8], [&#x27;C&#x27;, 8], [&#x27;D&#x27;, 6], [&#x27;F&#x27;, 4], [&#x27;G&#x27;, 5], [&#x27;H&#x27;, 5], [&#x27;I&#x27;, 4], [&#x27;J&#x27;, 3]]) await ss.set_properties({ type: &#x27;node&#x27;, ids: [id], values: { demand_lps: q } });
+const prv = await ss.add_link({ kind: &#x27;prv&#x27;, from: &#x27;D&#x27;, to: &#x27;E&#x27;, diameter_mm: 150 });
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [prv.id], values: { set_point: 55 } });
+// hydrants: a valve to the atmosphere (a reservoir at ground level), 20 L/s when open
+const hyd = {};
+for (const [at, z, x, y] of [[&#x27;H&#x27;, 20, 2900, -1950], [&#x27;J&#x27;, 18, 3300, -1950], [&#x27;B&#x27;, 68, 3100, 50]]) {
+  await ss.add_node({ id: &#x27;HY&#x27; + at, kind: &#x27;reservoir&#x27;, x, y, elevation_m: z, water_level_m: z });
+  const v = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: at, to: &#x27;HY&#x27; + at, diameter_mm: 100 }); hyd[at] = v.id;
+  await ss.set_properties({ type: &#x27;valve&#x27;, ids: [v.id], values: { characteristic: &#x27;area&#x27;, k_open: 1 } });
+}
+// A new PRV keeps controlling during the transient (3 s response). One hydrant open at a time, closing linearly.
+const open = async (at) =&gt; { for (const [k, v] of Object.entries(hyd)) await ss.set_properties({ type: &#x27;valve&#x27;, ids: [v], values: { opening: k === at ? 1 : 0, k_open: 150 } }); };
+await ss.set_run_settings({ duration_s: 60, min_pressure_m: 0, max_pressure_m: 100 });
+const rows = [];
+const go = async (label, at, T) =&gt; { await open(at);
+  await ss.set_operations({ operations: [{ kind: &#x27;valve_close&#x27;, targets: [hyd[at]], start_s: 1, duration_s: T }] });
+  await ss.run_analysis({}); const n = Object.fromEntries((await ss.get_results({ what: &#x27;nodes&#x27; })).map((q) =&gt; [q.id, q]));
+  rows.push({ case: label, low_max: Math.max(...&#x27;EFGHIJ&#x27;.split(&#x27;&#x27;).map((i) =&gt; n[i].max_pressure_m)), high_max: Math.max(...&#x27;ABCD&#x27;.split(&#x27;&#x27;).map((i) =&gt; n[i].max_pressure_m)) }); };
+await go(&#x27;Hydrant at H on the low-zone loop closes in 2 s&#x27;, &#x27;H&#x27;, 2);
+await go(&#x27;Hydrant at the dead end J closes in 2 s&#x27;, &#x27;J&#x27;, 2);
+await go(&#x27;Hydrant at J closes in 10 s&#x27;, &#x27;J&#x27;, 10);
+await go(&#x27;Hydrant at B in the high zone closes in 2 s&#x27;, &#x27;B&#x27;, 2);
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Low zone, highest (m)</th><th class="n">High zone, highest (m)</th></tr></thead>
+    <tbody>
+    <tr><td>Hydrant at H on the low-zone loop closes in 2 s</td><td class="n">91.3</td><td class="n">81.9</td></tr>
+    <tr><td>Hydrant at the dead end J closes in 2 s</td><td class="n">125.3</td><td class="n">77.7</td></tr>
+    <tr><td>Hydrant at J closes in 10 s</td><td class="n">89.5</td><td class="n">72.5</td></tr>
+    <tr><td>Hydrant at B in the high zone closes in 2 s</td><td class="n">64.8</td><td class="n">75.3</td></tr>
+    </tbody>
+  </table>
+    <p>The dead end J is where the class is exceeded: a 2&nbsp;s closure there gives nearly the full Joukowsky rise in DN100.</p>
+  <div class="ss-meta">
+    <p><span>Hand check</span><span><a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a> <a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
+<h2 id="refs">References &amp; standards</h2>
+<ol class="refs">
+  <li>Boulos, P.F., Karney, B.W., Wood, D.J. &amp; Lingireddy, S. &ldquo;Hydraulic transient guidelines for protecting water distribution systems.&rdquo; <em>Journal AWWA</em>, 97(5), 2005.</li>
+  <li>Karney, B.W. &amp; McInnis, D. &ldquo;Transient analysis of water distribution systems.&rdquo; <em>Journal AWWA</em>, 82(7), 1990.</li>
+  <li>Wylie, E.B. &amp; Streeter, V.L. <em>Fluid Transients in Systems</em>. Prentice Hall, 1993.</li>
+</ol>
+
+<div class="tags">#SurgeAnalysis #WaterDistribution #PRV #DeadEnd #FireHydrant #WaterHammer #PressureDependentDemand #SurgeSpace #PVC</div>
+
+</div>
+
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:-0.035em; margin-bottom:14px; color:var(--text-primary);">Engineering Insights</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">Get expert articles on water, infrastructure and MEP engineering, delivered to your inbox.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="Email address" placeholder="Your email address" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">Subscribe</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">No spam. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+  var parts = email.split('@');
+  var valid = parts.length === 2 && parts[0].length >= 2 && parts[1].includes('.') && parts[1].split('.')[0].length >= 2 && parts[1].split('.').pop().length >= 2;
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
+    return false;
+  }
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'Subscribing...';
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = '✓ Thank you for subscribing!';
+  }, 1200);
+  return true;
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="chart-theme.js?v=14"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<script>
+
+const D={"hl":{"t":[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6,6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,7,7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,8,8.1,8.2,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9,9.1,9.2,9.3,9.4,9.5,9.6,9.7,9.8,9.9,10,10.1,10.2,10.3,10.4,10.5,10.6,10.7,10.8,10.9,11,11.1,11.2,11.3,11.4,11.5,11.6,11.7,11.8,11.9,12,12.1,12.2,12.3,12.4,12.5,12.6,12.7,12.8,12.9,13,13.1,13.2,13.3,13.4,13.5,13.6,13.7,13.8,13.9,14,14.1,14.2,14.3,14.4,14.5,14.6,14.7,14.8,14.9,15,15.1,15.2,15.3,15.4,15.5,15.6,15.7,15.8,15.9,16,16.1,16.2,16.3,16.4,16.5,16.6,16.7,16.8,16.9,17,17.1,17.2,17.3,17.4,17.5,17.6,17.7,17.8,17.9,18,18.1,18.2,18.3,18.4,18.5,18.6,18.7,18.8,18.9,19,19.1,19.2,19.3,19.4,19.5,19.6,19.7,19.8,19.9,20,20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.8,20.9,21,21.1,21.2,21.3,21.4,21.5,21.6,21.7,21.8,21.9,22,22.1,22.2,22.3,22.4,22.5,22.6,22.7,22.8,22.9,23,23.1,23.2,23.3,23.4,23.5,23.6,23.7,23.8,23.9,24,24.1,24.2,24.3,24.4,24.5,24.6,24.7,24.8,24.9,25,25.1,25.2,25.3,25.4,25.5,25.6,25.7,25.8,25.9,26,26.1,26.2,26.3,26.4,26.5,26.6,26.7,26.8,26.9,27,27.1,27.2,27.3,27.4,27.5,27.6,27.7,27.8,27.9,28,28.1,28.2,28.3,28.4,28.5,28.6,28.7,28.8,28.9,29,29.1,29.2,29.3,29.4,29.5,29.6,29.7,29.8,29.9,30],"J":[56.64,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.62,57.93,59.38,60.87,62.39,63.94,65.52,67.13,68.78,70.46,72.17,73.91,75.69,77.51,79.36,81.25,83.17,85.13,87.13,89.17,91.29,91.07,90.54,89.99,89.42,88.83,88.22,87.59,86.94,86.28,85.6,84.82,84,83.16,82.3,81.42,80.51,79.59,78.64,77.67,76.69,76.67,76.9,77.14,77.39,77.66,77.93,78.21,78.5,78.8,79.1,79.53,80,80.48,80.97,81.46,81.97,82.48,83.01,83.54,84.09,84.29,84.35,84.38,84.42,84.44,84.46,84.49,84.5,84.52,84.53,84.52,84.5,84.47,84.44,84.41,84.38,84.34,84.3,84.25,84.21,84.43,84.81,85.2,85.59,85.99,86.39,86.79,87.19,87.58,87.98,88.36,88.74,89.12,89.5,89.87,90.23,90.59,90.94,91.28,91.61,91.67,91.57,91.46,91.35,91.23,91.11,90.98,90.86,90.74,90.62,90.5,90.38,90.26,90.14,90.03,89.92,89.8,89.7,89.59,89.49,89.43,89.41,89.39,89.37,89.35,89.33,89.31,89.28,89.26,89.22,89.19,89.15,89.11,89.07,89.02,88.96,88.9,88.84,88.77,88.69,88.7,88.72,88.74,88.76,88.79,88.81,88.84,88.86,88.89,88.92,88.95,88.99,89.04,89.08,89.13,89.18,89.23,89.28,89.33,89.38,89.5,89.68,89.89,90.11,90.34,90.57,90.81,91.05,91.3,91.55,91.8,92.06,92.32,92.58,92.85,93.13,93.42,93.71,94.01,94.32,94.5,94.54,94.53,94.52,94.5,94.48,94.45,94.43,94.4,94.37,94.33,94.29,94.25,94.2,94.15,94.1,94.04,93.99,93.93,93.86,93.66,93.39,93.11,92.82,92.52,92.2,91.88,91.55,91.21,90.86,90.5,90.13,89.76,89.37,88.96,88.55,88.12,87.67,87.21,86.8,86.66,86.69,86.74,86.8,86.87,86.95,87.02,87.1,87.18,87.27,87.37,87.48,87.61,87.73,87.86,88,88.14,88.29,88.44,88.58,88.62,88.62,88.62,88.61,88.6,88.59,88.57,88.56,88.54,88.51,88.48,88.43,88.37,88.31,88.24,88.17,88.1,88.02,87.93,87.86,87.84,87.82,87.8,87.77,87.75,87.72,87.69,87.67,87.64,87.61,87.58,87.54,87.49,87.45,87.41,87.37,87.32,87.28,87.24,87.19],"D":[54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.06,54.31,54.58,54.87,55.16,55.47,55.78,56.1,56.43,56.77,57.12,57.48,57.85,58.23,58.63,59.03,59.45,59.88,60.32,60.78,61.23,61.35,61.46,61.57,61.67,61.78,61.89,62,62.12,62.23,62.35,62.46,62.58,62.69,62.81,62.93,63.06,63.18,63.31,63.44,63.57,63.53,63.45,63.37,63.28,63.19,63.09,62.99,62.89,62.78,62.67,62.56,62.45,62.33,62.2,62.08,61.95,61.81,61.67,61.53,61.39,61.37,61.38,61.4,61.42,61.44,61.46,61.48,61.5,61.52,61.54,61.57,61.61,61.64,61.68,61.71,61.75,61.79,61.82,61.86,61.91,62.04,62.22,62.41,62.61,62.81,63.01,63.22,63.44,63.65,63.87,64.1,64.33,64.56,64.8,65.05,65.3,65.55,65.81,66.08,66.35,66.5,66.59,66.67,66.76,66.84,66.93,67.01,67.1,67.19,67.27,67.36,67.44,67.52,67.6,67.68,67.76,67.84,67.93,68.01,68.09,67.98,67.77,67.54,67.31,67.06,66.81,66.54,66.27,65.99,65.7,65.41,65.1,64.79,64.46,64.13,63.78,63.42,63.06,62.68,62.32,62.17,62.1,62.04,61.99,61.94,61.88,61.82,61.77,61.71,61.65,61.6,61.55,61.5,61.45,61.4,61.35,61.29,61.24,61.18,61.12,61.09,61.11,61.13,61.15,61.17,61.2,61.22,61.25,61.27,61.29,61.31,61.33,61.35,61.37,61.39,61.41,61.42,61.44,61.45,61.47,61.5,61.51,61.51,61.52,61.52,61.52,61.52,61.52,61.52,61.52,61.52,61.5,61.49,61.47,61.45,61.43,61.41,61.39,61.37,61.35,61.28,61.15,61.02,60.87,60.72,60.57,60.41,60.25,60.08,59.91,59.74,59.56,59.38,59.19,59,58.8,58.59,58.38,58.17,57.96,57.82,57.72,57.64,57.55,57.47,57.38,57.29,57.2,57.11,57.02,56.92,56.83,56.74,56.65,56.56,56.46,56.37,56.27,56.17,56.07,56.02,56.05,56.1,56.16,56.23,56.3,56.37,56.44,56.51,56.59]},"ha":{"t":[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6,6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,7,7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,8,8.1,8.2,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9,9.1,9.2,9.3,9.4,9.5,9.6,9.7,9.8,9.9,10,10.1,10.2,10.3,10.4,10.5,10.6,10.7,10.8,10.9,11,11.1,11.2,11.3,11.4,11.5,11.6,11.7,11.8,11.9,12,12.1,12.2,12.3,12.4,12.5,12.6,12.7,12.8,12.9,13,13.1,13.2,13.3,13.4,13.5,13.6,13.7,13.8,13.9,14,14.1,14.2,14.3,14.4,14.5,14.6,14.7,14.8,14.9,15,15.1,15.2,15.3,15.4,15.5,15.6,15.7,15.8,15.9,16,16.1,16.2,16.3,16.4,16.5,16.6,16.7,16.8,16.9,17,17.1,17.2,17.3,17.4,17.5,17.6,17.7,17.8,17.9,18,18.1,18.2,18.3,18.4,18.5,18.6,18.7,18.8,18.9,19,19.1,19.2,19.3,19.4,19.5,19.6,19.7,19.8,19.9,20,20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.8,20.9,21,21.1,21.2,21.3,21.4,21.5,21.6,21.7,21.8,21.9,22,22.1,22.2,22.3,22.4,22.5,22.6,22.7,22.8,22.9,23,23.1,23.2,23.3,23.4,23.5,23.6,23.7,23.8,23.9,24,24.1,24.2,24.3,24.4,24.5,24.6,24.7,24.8,24.9,25,25.1,25.2,25.3,25.4,25.5,25.6,25.7,25.8,25.9,26,26.1,26.2,26.3,26.4,26.5,26.6,26.7,26.8,26.9,27,27.1,27.2,27.3,27.4,27.5,27.6,27.7,27.8,27.9,28,28.1,28.2,28.3,28.4,28.5,28.6,28.7,28.8,28.9,29,29.1,29.2,29.3,29.4,29.5,29.6,29.7,29.8,29.9,30],"J":[56.64,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.62,57.93,59.38,60.87,62.39,63.94,65.52,67.13,68.78,70.46,72.17,73.91,75.69,77.51,79.36,81.25,83.17,85.13,87.13,89.17,91.29,91.07,90.54,89.99,89.42,88.83,88.22,87.59,86.94,86.28,85.6,84.82,84,83.16,82.3,81.41,80.51,79.59,78.64,77.67,76.69,76.67,76.9,77.14,77.39,77.66,77.93,78.21,78.5,78.8,79.1,79.53,80,80.48,80.97,81.46,81.97,82.48,83.01,83.54,84.09,84.29,84.35,84.38,84.42,84.44,84.46,84.49,84.5,84.52,84.53,84.52,84.5,84.47,84.44,84.41,84.38,84.34,84.3,84.25,84.21,84.3,83.85,82.93,81.78,80.63,79.5,78.41,77.36,76.34,75.37,74.44,73.56,72.74,71.97,71.27,70.63,70.06,69.55,69.12,68.69,67.59,66.65,65.96,65.42,64.9,64.39,63.88,63.38,62.88,62.39,61.88,61.39,60.91,60.44,59.96,59.48,58.99,58.5,58.01,57.51,57.01,56.34,55.52,54.64,53.74,52.85,51.96,51.08,50.22,49.36,48.54,47.76,47,46.26,45.54,44.83,44.14,43.49,43.52,44.05,44.75,45.2,45.54,45.86,46.18,46.49,46.8,47.09,47.38,47.66,47.95,48.16,48.32,48.46,48.59,48.7,48.81,48.9,48.68,48.3,47.84,47.52,47.5,47.71,48.08,48.5,48.91,49.32,49.7,50.05,50.37,50.71,51.07,51.4,51.73,52.02,52.3,52.55,52.9,53.29,53.64,54.09,54.59,55.16,55.79,56.45,57.11,57.75,58.36,58.98,59.59,60.2,60.77,61.29,61.78,62.24,62.67,63.08,63.44,63.74,63.92,64.2,64.66,65.12,65.53,65.91,66.28,66.65,67.03,67.4,67.77,68.13,68.48,68.82,69.16,69.51,69.86,70.22,70.61,70.9,71.11,71.14,71.09,71.12,71.25,71.41,71.59,71.77,71.95,72.13,72.31,72.48,72.64,72.8,72.97,73.15,73.32,73.49,73.65,73.8,73.84,73.87,73.88,73.8,73.61,73.35,73.06,72.75,72.44,72.14,71.85,71.57,71.31,71.07,70.84,70.63,70.44,70.26,70.15,70.14,70.17,70.17,70.13,70.05,69.94,69.76,69.53,69.28,69.02,68.75,68.49,68.22,67.95,67.68,67.43,67.2,66.98,66.77,66.56,66.3],"D":[54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.04,54.06,54.37,54.85,55.44,56.08,56.73,57.39,58.04,58.69,59.34,59.99,60.64,61.29,61.93,62.58,63.22,63.86,64.49,65.12,65.75,66.36,66.75,67.13,67.51,67.89,68.27,68.65,69.02,69.39,69.75,70.11,70.47,70.82,71.16,71.5,71.84,72.17,72.5,72.82,73.14,73.45,73.64,73.76,73.85,73.91,73.96,74.01,74.05,74.09,74.13,74.16,74.19,74.22,74.24,74.26,74.28,74.3,74.31,74.32,74.16,73.89,73.71,73.66,73.64,73.63,73.62,73.61,73.61,73.61,73.61,73.61,73.62,73.66,73.71,73.76,73.81,73.87,73.93,74,74.06,74.11,74.29,74.54,74.75,74.92,75.07,75.22,75.37,75.53,75.71,75.89,76.08,76.29,76.5,76.73,76.97,77.21,77.46,77.73,78.06,78.43,78.66,78.77,78.75,78.66,78.54,78.41,78.29,78.17,78.04,77.92,77.8,77.68,77.58,77.49,77.41,77.35,77.3,77.25,77.23,77.21,76.95,76.35,75.62,74.86,74.09,73.32,72.55,71.78,71,70.22,69.44,68.66,67.88,67.1,66.32,65.53,64.75,63.96,63.15,62.37,61.82,61.41,61.02,60.63,60.25,59.87,59.5,59.13,58.77,58.41,58.06,57.73,57.4,57.07,56.74,56.41,56.08,55.75,55.46,55.22,55.02,54.85,54.66,54.46,54.25,54.05,53.86,53.67,53.5,53.32,53.15,52.98,52.81,52.64,52.47,52.31,52.15,52,51.94,51.98,52.01,51.92,51.78,51.62,51.48,51.35,51.25,51.15,51.05,50.95,50.84,50.71,50.58,50.45,50.32,50.18,50.04,49.9,49.76,49.63,49.39,49.02,48.65,48.32,48.04,47.78,47.52,47.26,47,46.73,46.45,46.17,45.88,45.58,45.26,44.94,44.61,44.26,43.93,43.65,43.46,43.37,43.35,43.39,43.48,43.59,43.7,43.81,43.92,44.04,44.15,44.25,44.34,44.41,44.46,44.51,44.54,44.57,44.59,44.63,44.71,44.94,45.28,45.69,46.13,46.59,47.05,47.5,47.96,48.41],"prv":[0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.05,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.02,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.04,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.03,0.02,0.02,0.02,0.02]},"hf":{"t":[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6,6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,7,7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,8,8.1,8.2,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9,9.1,9.2,9.3,9.4,9.5,9.6,9.7,9.8,9.9,10,10.1,10.2,10.3,10.4,10.5,10.6,10.7,10.8,10.9,11,11.1,11.2,11.3,11.4,11.5,11.6,11.7,11.8,11.9,12,12.1,12.2,12.3,12.4,12.5,12.6,12.7,12.8,12.9,13,13.1,13.2,13.3,13.4,13.5,13.6,13.7,13.8,13.9,14,14.1,14.2,14.3,14.4,14.5,14.6,14.7,14.8,14.9,15,15.1,15.2,15.3,15.4,15.5,15.6,15.7,15.8,15.9,16,16.1,16.2,16.3,16.4,16.5,16.6,16.7,16.8,16.9,17,17.1,17.2,17.3,17.4,17.5,17.6,17.7,17.8,17.9,18,18.1,18.2,18.3,18.4,18.5,18.6,18.7,18.8,18.9,19,19.1,19.2,19.3,19.4,19.5,19.6,19.7,19.8,19.9,20,20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.8,20.9,21,21.1,21.2,21.3,21.4,21.5,21.6,21.7,21.8,21.9,22,22.1,22.2,22.3,22.4,22.5,22.6,22.7,22.8,22.9,23,23.1,23.2,23.3,23.4,23.5,23.6,23.7,23.8,23.9,24,24.1,24.2,24.3,24.4,24.5,24.6,24.7,24.8,24.9,25,25.1,25.2,25.3,25.4,25.5,25.6,25.7,25.8,25.9,26,26.1,26.2,26.3,26.4,26.5,26.6,26.7,26.8,26.9,27,27.1,27.2,27.3,27.4,27.5,27.6,27.7,27.8,27.9,28,28.1,28.2,28.3,28.4,28.5,28.6,28.7,28.8,28.9,29,29.1,29.2,29.3,29.4,29.5,29.6,29.7,29.8,29.9,30],"J":[56.64,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.65,56.61,58.16,59.89,61.65,63.45,65.29,67.16,69.07,71.02,73,75.03,77.08,79.18,81.33,83.51,85.73,88,90.31,92.67,95.07,97.57,97.16,96.34,95.48,94.6,93.68,92.74,91.77,90.78,89.76,88.7,87.63,86.53,85.39,84.23,83.04,81.82,80.57,79.28,77.97,76.66,76.85,77.45,78.09,78.75,79.43,80.12,80.84,81.57,82.32,83.08,83.86,84.66,85.48,86.31,87.16,88.03,88.91,89.81,90.73,91.68,91.94,91.91,91.84,91.76,91.66,91.56,91.45,91.34,91.22,91.09,90.95,90.81,90.65,90.49,90.32,90.14,89.96,89.77,89.57,89.37,89.68,90.28,90.91,91.56,92.21,92.87,93.53,94.19,94.85,95.51,96.17,96.82,97.48,98.13,98.78,99.42,100.05,100.68,101.3,101.9,102,101.82,101.59,101.35,101.1,100.84,100.58,100.32,100.05,99.78,99.51,99.24,98.97,98.69,98.41,98.13,97.85,97.57,97.3,97.03,96.95,97.01,97.1,97.2,97.3,97.4,97.5,97.6,97.7,97.8,97.89,97.98,98.06,98.15,98.23,98.31,98.38,98.45,98.5,98.56,98.63,98.65,98.66,98.66,98.66,98.65,98.65,98.64,98.63,98.63,98.62,98.61,98.6,98.58,98.57,98.55,98.54,98.52,98.51,98.5,98.66,99.01,99.43,99.86,100.32,100.78,101.26,101.75,102.25,102.77,103.29,103.83,104.39,104.96,105.54,106.14,106.76,107.39,108.04,108.7,109.08,109.14,109.12,109.07,109.01,108.94,108.87,108.79,108.71,108.62,108.52,108.42,108.32,108.2,108.08,107.96,107.83,107.69,107.55,107.4,107.07,106.61,106.13,105.64,105.14,104.61,104.07,103.51,102.93,102.33,101.7,101.06,100.39,99.69,98.97,98.22,97.45,96.64,95.8,95.04,94.8,94.88,95.02,95.18,95.35,95.53,95.71,95.91,96.11,96.33,96.55,96.78,97.02,97.27,97.53,97.8,98.08,98.38,98.68,98.97,99.06,99.03,99,98.97,98.93,98.88,98.82,98.76,98.69,98.6,98.51,98.41,98.29,98.17,98.04,97.89,97.73,97.56,97.37,97.2,97.12,97.02,96.89,96.75,96.6,96.45,96.3,96.14,95.98,95.81,95.65,95.48,95.31,95.14,94.96,94.79,94.6,94.42,94.23,94.03]},"j2":{"t":[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6,6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,7,7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,8,8.1,8.2,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9,9.1,9.2,9.3,9.4,9.5,9.6,9.7,9.8,9.9,10,10.1,10.2,10.3,10.4,10.5,10.6,10.7,10.8,10.9,11,11.1,11.2,11.3,11.4,11.5,11.6,11.7,11.8,11.9,12,12.1,12.2,12.3,12.4,12.5,12.6,12.7,12.8,12.9,13,13.1,13.2,13.3,13.4,13.5,13.6,13.7,13.8,13.9,14,14.1,14.2,14.3,14.4,14.5,14.6,14.7,14.8,14.9,15,15.1,15.2,15.3,15.4,15.5,15.6,15.7,15.8,15.9,16,16.1,16.2,16.3,16.4,16.5,16.6,16.7,16.8,16.9,17,17.1,17.2,17.3,17.4,17.5,17.6,17.7,17.8,17.9,18,18.1,18.2,18.3,18.4,18.5,18.6,18.7,18.8,18.9,19,19.1,19.2,19.3,19.4,19.5,19.6,19.7,19.8,19.9,20,20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.8,20.9,21,21.1,21.2,21.3,21.4,21.5,21.6,21.7,21.8,21.9,22,22.1,22.2,22.3,22.4,22.5,22.6,22.7,22.8,22.9,23,23.1,23.2,23.3,23.4,23.5,23.6,23.7,23.8,23.9,24,24.1,24.2,24.3,24.4,24.5,24.6,24.7,24.8,24.9,25,25.1,25.2,25.3,25.4,25.5,25.6,25.7,25.8,25.9,26,26.1,26.2,26.3,26.4,26.5,26.6,26.7,26.8,26.9,27,27.1,27.2,27.3,27.4,27.5,27.6,27.7,27.8,27.9,28,28.1,28.2,28.3,28.4,28.5,28.6,28.7,28.8,28.9,29,29.1,29.2,29.3,29.4,29.5,29.6,29.7,29.8,29.9,30],"J":[36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,38.7,40.79,43.05,45.48,48.11,50.96,54.02,57.33,60.91,64.79,68.97,73.49,78.39,83.69,89.39,95.54,102.19,109.36,117.06,125.34,124.71,123.82,122.73,121.43,119.93,118.21,116.24,114,111.47,108.6,105.39,101.79,97.77,93.29,88.33,82.82,76.73,70.07,62.84,55.05,54.92,55.38,55.94,56.59,57.35,58.21,59.16,60.22,61.47,62.85,64.31,65.91,67.69,69.64,71.83,74.2,76.78,79.58,82.57,85.81,86.1,85.9,85.62,85.28,84.89,84.44,83.94,83.38,82.73,82.01,81.47,80.9,80.26,79.55,78.75,77.86,76.88,75.8,74.63,73.38,73.36,73.61,73.91,74.25,74.63,75.03,75.47,75.94,76.46,77.04,77.46,77.87,78.31,78.78,79.3,79.87,80.49,81.16,81.9,82.7,82.88,82.45,81.65,80.6,79.37,78.05,76.75,75.5,74.29,73.15,72.19,71.37,70.67,70.1,69.66,69.38,69.27,69.34,69.61,70.06,69.23,68.34,67.56,66.86,66.21,65.56,64.85,64.08,63.22,62.27,61.15,59.89,58.49,56.95,55.24,53.34,51.24,48.97,46.52,44.04,45.45,46.81,47.34,47.67,47.91,48.12,48.31,48.51,48.7,48.88,49.15,49.39,49.6,49.8,50.05,50.44,50.98,51.68,52.52,53.47,52.34,51.01,50.02,49.12,48.57,48.58,48.69,48.82,48.97,49.15,49.27,49.32,49.38,49.46,49.51,49.54,49.52,49.47,49.38,49.26,50.03,50.62,51.03,51.51,51.96,52.26,52.61,52.94,53.24,53.48,53.62,53.89,54.17,54.36,54.47,54.5,54.45,54.32,54.09,53.71,52.76,52.53,52.79,53.21,53.76,54.45,55.18,55.95,56.75,57.57,58.49,59.33,60.15,60.98,61.84,62.71,63.64,64.6,65.61,66.64,68.03,68.3,68.09,67.98,67.93,67.89,67.87,67.86,67.87,67.89,67.92,67.99,68.11,68.25,68.44,68.66,68.89,69.11,69.32,69.52,69.88,70.45,70.87,71.15,71.4,71.6,71.68,71.66,71.58,71.48,71.36,71.21,71.07,70.93,70.79,70.65,70.49,70.3,70.07,69.78,69.53,69.31,69.19,69.23,69.32,69.41,69.44,69.4,69.32,69.23,69.11,69.04,68.98,68.9,68.85,68.84,68.89,69,69.17,69.42,69.74,69.97,69.97,69.79,69.52,69.26,68.98,68.68,68.35,68]},"j10":{"t":[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6,6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,7,7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,8,8.1,8.2,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9,9.1,9.2,9.3,9.4,9.5,9.6,9.7,9.8,9.9,10,10.1,10.2,10.3,10.4,10.5,10.6,10.7,10.8,10.9,11,11.1,11.2,11.3,11.4,11.5,11.6,11.7,11.8,11.9,12,12.1,12.2,12.3,12.4,12.5,12.6,12.7,12.8,12.9,13,13.1,13.2,13.3,13.4,13.5,13.6,13.7,13.8,13.9,14,14.1,14.2,14.3,14.4,14.5,14.6,14.7,14.8,14.9,15,15.1,15.2,15.3,15.4,15.5,15.6,15.7,15.8,15.9,16,16.1,16.2,16.3,16.4,16.5,16.6,16.7,16.8,16.9,17,17.1,17.2,17.3,17.4,17.5,17.6,17.7,17.8,17.9,18,18.1,18.2,18.3,18.4,18.5,18.6,18.7,18.8,18.9,19,19.1,19.2,19.3,19.4,19.5,19.6,19.7,19.8,19.9,20,20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.8,20.9,21,21.1,21.2,21.3,21.4,21.5,21.6,21.7,21.8,21.9,22,22.1,22.2,22.3,22.4,22.5,22.6,22.7,22.8,22.9,23,23.1,23.2,23.3,23.4,23.5,23.6,23.7,23.8,23.9,24,24.1,24.2,24.3,24.4,24.5,24.6,24.7,24.8,24.9,25,25.1,25.2,25.3,25.4,25.5,25.6,25.7,25.8,25.9,26,26.1,26.2,26.3,26.4,26.5,26.6,26.7,26.8,26.9,27,27.1,27.2,27.3,27.4,27.5,27.6,27.7,27.8,27.9,28,28.1,28.2,28.3,28.4,28.5,28.6,28.7,28.8,28.9,29,29.1,29.2,29.3,29.4,29.5,29.6,29.7,29.8,29.9,30],"J":[36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,37.14,37.52,37.92,38.32,38.73,39.15,39.58,40.01,40.46,40.91,41.38,41.85,42.33,42.83,43.33,43.84,44.36,44.89,45.43,45.99,46.4,46.81,47.22,47.64,48.06,48.49,48.92,49.35,49.79,50.24,50.68,51.14,51.59,52.06,52.52,52.99,53.47,53.95,54.43,54.91,55.4,55.89,56.39,56.89,57.39,57.9,58.41,58.93,59.45,59.97,60.49,61.02,61.55,62.08,62.62,63.15,63.7,64.25,64.8,65.35,65.91,66.47,67.04,67.61,68.18,68.76,69.33,69.91,70.5,71.09,71.67,72.27,72.86,73.46,74.06,74.66,75.27,75.87,76.48,77.09,77.71,78.33,78.95,79.57,80.19,80.82,81.44,82.06,82.69,83.31,83.94,84.56,85.19,85.81,86.43,87.05,87.68,88.29,88.91,89.52,88.86,88.11,87.28,86.4,85.48,84.53,83.56,82.57,81.55,80.52,79.47,78.4,77.31,76.21,75.09,73.95,72.8,71.63,70.44,69.26,69.28,69.42,69.58,69.75,69.94,70.14,70.33,70.53,70.73,70.94,71.15,71.37,71.59,71.81,72.04,72.26,72.49,72.72,72.96,73.19,72.93,72.59,72.22,71.84,71.46,71.07,70.67,70.27,69.86,69.44,69.06,68.67,68.28,67.87,67.46,67.05,66.63,66.2,65.76,65.31,65.06,64.85,64.64,64.42,64.21,63.99,63.76,63.53,63.3,63.06,62.79,62.51,62.22,61.93,61.63,61.33,61.03,60.72,60.4,60.08,59.66,59.19,58.73,58.29,57.86,57.43,57,56.57,56.14,55.71,55.28,54.86,54.44,54.01,53.58,53.14,52.7,52.26,51.81,51.36,50.84,50.96,51.35,51.81,52.31,52.81,53.33,53.86,54.4,54.94,55.48,56.03,56.58,57.13,57.68,58.24,58.8,59.37,59.94,60.5,61.18,61.36,61.32,61.23,61.13,61.01,60.9,60.78,60.66,60.54,60.42,60.28,60.13,59.96,59.79,59.63,59.46,59.3,59.13,58.97,58.75,58.82,59.04,59.29,59.55,59.83,60.11,60.39,60.68,60.98,61.27,61.57,61.88,62.22,62.57,62.92,63.29,63.66,64.03,64.4,64.81,65.09,65.3,65.49,65.68,65.86,66.04,66.22,66.4,66.57,66.75,66.94,67.12,67.3,67.47,67.65,67.82,68,68.17,68.35,68.49,68.74,68.93,69,68.98,68.94,68.87,68.79,68.7,68.61]},"j30":{"t":[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3,3.1,3.2,3.3,3.4,3.5,3.6,3.7,3.8,3.9,4,4.1,4.2,4.3,4.4,4.5,4.6,4.7,4.8,4.9,5,5.1,5.2,5.3,5.4,5.5,5.6,5.7,5.8,5.9,6,6.1,6.2,6.3,6.4,6.5,6.6,6.7,6.8,6.9,7,7.1,7.2,7.3,7.4,7.5,7.6,7.7,7.8,7.9,8,8.1,8.2,8.3,8.4,8.5,8.6,8.7,8.8,8.9,9,9.1,9.2,9.3,9.4,9.5,9.6,9.7,9.8,9.9,10,10.1,10.2,10.3,10.4,10.5,10.6,10.7,10.8,10.9,11,11.1,11.2,11.3,11.4,11.5,11.6,11.7,11.8,11.9,12,12.1,12.2,12.3,12.4,12.5,12.6,12.7,12.8,12.9,13,13.1,13.2,13.3,13.4,13.5,13.6,13.7,13.8,13.9,14,14.1,14.2,14.3,14.4,14.5,14.6,14.7,14.8,14.9,15,15.1,15.2,15.3,15.4,15.5,15.6,15.7,15.8,15.9,16,16.1,16.2,16.3,16.4,16.5,16.6,16.7,16.8,16.9,17,17.1,17.2,17.3,17.4,17.5,17.6,17.7,17.8,17.9,18,18.1,18.2,18.3,18.4,18.5,18.6,18.7,18.8,18.9,19,19.1,19.2,19.3,19.4,19.5,19.6,19.7,19.8,19.9,20,20.1,20.2,20.3,20.4,20.5,20.6,20.7,20.8,20.9,21,21.1,21.2,21.3,21.4,21.5,21.6,21.7,21.8,21.9,22,22.1,22.2,22.3,22.4,22.5,22.6,22.7,22.8,22.9,23,23.1,23.2,23.3,23.4,23.5,23.6,23.7,23.8,23.9,24,24.1,24.2,24.3,24.4,24.5,24.6,24.7,24.8,24.9,25,25.1,25.2,25.3,25.4,25.5,25.6,25.7,25.8,25.9,26,26.1,26.2,26.3,26.4,26.5,26.6,26.7,26.8,26.9,27,27.1,27.2,27.3,27.4,27.5,27.6,27.7,27.8,27.9,28,28.1,28.2,28.3,28.4,28.5,28.6,28.7,28.8,28.9,29,29.1,29.2,29.3,29.4,29.5,29.6,29.7,29.8,29.9,30],"J":[36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.76,36.88,37.01,37.14,37.27,37.4,37.53,37.67,37.8,37.94,38.08,38.22,38.36,38.51,38.65,38.8,38.94,39.09,39.24,39.4,39.55,39.66,39.77,39.88,39.99,40.1,40.21,40.32,40.43,40.54,40.66,40.77,40.88,41,41.11,41.23,41.35,41.46,41.58,41.7,41.82,41.94,42.06,42.17,42.29,42.41,42.53,42.65,42.77,42.89,43.01,43.12,43.24,43.36,43.48,43.61,43.73,43.85,43.97,44.09,44.22,44.34,44.46,44.59,44.71,44.84,44.96,45.09,45.21,45.34,45.47,45.6,45.72,45.85,45.98,46.11,46.24,46.37,46.5,46.63,46.76,46.89,47.03,47.16,47.3,47.43,47.57,47.7,47.84,47.97,48.11,48.25,48.38,48.52,48.66,48.8,48.94,49.08,49.22,49.36,49.5,49.65,49.78,49.9,50.02,50.13,50.25,50.36,50.47,50.58,50.7,50.81,50.92,51.03,51.15,51.26,51.38,51.49,51.6,51.72,51.83,51.95,52.07,52.18,52.29,52.41,52.52,52.63,52.74,52.85,52.97,53.08,53.19,53.3,53.42,53.53,53.64,53.76,53.87,53.99,54.1,54.21,54.33,54.44,54.55,54.67,54.78,54.89,55.01,55.12,55.23,55.35,55.46,55.57,55.69,55.8,55.91,56.02,56.14,56.25,56.36,56.47,56.58,56.69,56.8,56.91,57.02,57.13,57.24,57.35,57.46,57.57,57.68,57.79,57.9,58,58.11,58.22,58.33,58.43,58.54,58.65,58.76,58.87,58.98,59.1,59.21,59.33,59.45,59.57,59.69,59.81,59.93,60.05,60.17,60.29,60.41,60.53,60.65,60.77,60.89,61.01,61.13,61.25,61.37,61.49,61.61,61.73,61.85,61.97,62.09,62.21,62.32,62.44,62.56,62.68,62.8,62.92,63.03,63.15,63.27,63.38,63.49,63.6,63.72,63.83,63.95,64.06,64.17,64.29,64.4,64.52,64.63,64.75,64.86,64.97,65.09,65.2,65.31,65.43,65.54,65.65,65.76,65.88,65.99,66.1,66.21,66.32,66.43,66.54,66.66,66.77,66.88,66.99,67.1,67.2,67.31,67.42,67.53,67.64,67.74,67.85,67.96,68.06,68.16,68.27,68.37,68.47,68.57,68.66,68.76,68.86,68.95,69.04,69.14,69.23,69.32,69.41,69.5,69.59,69.68,69.77,69.86,69.95,70.03,70.12,70.21,70.29,70.37,70.46,70.54]}};
+const FF="'IBM Plex Sans', system-ui, sans-serif";
+const AX={grid:{color:'#eef2f5'},ticks:{font:{family:FF,size:11}}};
+const TTL={family:FF,size:12,weight:'600'};
+const LEG={labels:{font:{family:FF,size:11.5},boxWidth:14}};
+const hl=(lines)=>({id:'hl',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{y}}=ch;ctx.save();
+  lines.forEach(([v,c,l])=>{const py=y.getPixelForValue(v);if(py<a.top||py>a.bottom)return;ctx.strokeStyle=c;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=c;ctx.font="11px "+FF;ctx.fillText(l,a.left+6,py-4);});ctx.restore();}});
+const XY=(c,k)=>c.t.map((t,i)=>({x:+(t-1).toFixed(2),y:c[k][i]}));
+const XT={...AX,type:'linear',min:0,max:25,title:{display:true,text:'Time after the hydrant starts to close, s',font:TTL}};
+const opt=(ymin,ymax,yl,extra)=>({responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
+  scales:{x:XT,y:{...AX,min:ymin,max:ymax,title:{display:true,text:yl,font:TTL}},...(extra||{})},plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} at ${i.parsed.x.toFixed(2)} s`}}}});
+new Chart(document.getElementById('jChart'),{type:'line',plugins:[hl([[100,'#b91c1c','PN10 class 100 m']])],
+  data:{datasets:[
+    {label:'Fixed demands, PRV locked',data:XY(D.hf,'J'),borderColor:'#94a3b8',borderWidth:1.3,pointRadius:0},
+    {label:'Demands follow pressure, PRV locked',data:XY(D.hl,'J'),borderColor:'#c2410c',borderWidth:2,pointRadius:0},
+    {label:'Demands follow pressure, PRV acting',data:XY(D.ha,'J'),borderColor:'#0f766e',borderWidth:1.6,pointRadius:0}]},
+  options:opt(20,120,'Pressure head at J, m')});
+new Chart(document.getElementById('prvChart'),{type:'line',
+  data:{datasets:[
+    {label:'D, PRV locked',data:XY(D.hl,'D'),borderColor:'#c2410c',borderWidth:2,pointRadius:0,yAxisID:'y'},
+    {label:'D, PRV acting',data:XY(D.ha,'D'),borderColor:'#0f766e',borderWidth:2,pointRadius:0,yAxisID:'y'},
+    {label:'PRV opening, acting (%)',data:D.ha.t.map((t,i)=>({x:+(t-1).toFixed(2),y:D.ha.prv[i]*100})),borderColor:'#7c3aed',borderDash:[5,4],borderWidth:1.5,pointRadius:0,yAxisID:'y1'}]},
+  options:opt(20,100,'Pressure head at D, m',{y1:{...AX,position:'right',min:0,max:10,grid:{drawOnChartArea:false},title:{display:true,text:'PRV opening, %',font:TTL}}})});
+new Chart(document.getElementById('tChart'),{type:'line',plugins:[hl([[100,'#b91c1c','PN10 class 100 m']])],
+  data:{datasets:[['j2','2 s','#c2410c'],['j10','10 s','#0f766e'],['j30','30 s','#7c3aed']].map(([k,l,c])=>({label:'Closes in '+l,data:XY(D[k],'J'),borderColor:c,borderWidth:2,pointRadius:0}))},
+  options:{...opt(20,140,'Pressure head at J, m'),scales:{x:{...XT,max:30},y:{...AX,min:20,max:140,title:{display:true,text:'Pressure head at J, m',font:TTL}}}}});
+
+</script>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+
+<!-- End WhatsApp Button -->
+
+<script src="article-features.js?v=22"></script>
+<script src="theme.js?v=14"></script>
+</body>
+</html>

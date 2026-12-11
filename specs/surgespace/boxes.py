@@ -562,4 +562,18 @@ BOXES.update({
     docs=[DOC_ELEM, DOC_SURGE],
 ),
 
+'tower-pumped-riser-surge': dict(
+    script='tower-riser',
+    lead=('The script builds one transfer stage of the 1,006 m tower: two pumps of 30 L/s in the basement, 50 m of header and a 250 m vertical riser of DN200 steel (PN40, 408 m) into a transfer tank. '
+          'It cuts the power with ideal check valves and with check valves that close late, adds a 1 m&sup3; vessel, and stops the pumps on a 30 s VFD ramp.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Open the <strong>Checks</strong> tab after the late check valve run: SurgeSpace lists every closure of the check valve, the vapour cavity high in the riser and the reverse flow through the pumps.',
+           'Run <strong>Uncertainty</strong> on that case to see how far the collapse peak moves with the time step, the friction model and the free gas.'],
+    cols=[CASE, ('max_m', 'At the pumps, highest (m)', 1), ('min_m', 'At the pumps, lowest (m)', 1), ('top_min', '25 m below the tank, lowest (m)', 1)],
+    note=('With ideal check valves the power failure stays inside the 408 m class; check valves that let the column reverse first drive the pumps above 1,000 m with vapour in the riser. '
+          'A 1 m&sup3; vessel or a soft stop keeps the stage below 300 m.'),
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge'), ('surge-vessel-sizing', 'Surge vessel sizing')],
+    docs=[DOC_ELEM, DOC_SURGE],
+),
+
 })

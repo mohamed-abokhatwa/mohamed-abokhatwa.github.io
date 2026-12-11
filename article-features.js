@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'tower-pumped-riser-surge.html', title:'Pumped Risers in a 1,006 m Tower: Transfer Pump Trip, Check Valves and Vessels', cat:'surge', thumb:'tower-pumped-riser-surge.webp', mins:9, tag:'Surge Analysis · Tall Buildings · Transfer Riser' },
     { url:'least-cost-surge-protection-ga.html', title:'Least-Cost Surge Protection: the Genetic Algorithm Against the Engineer', cat:'surge', thumb:'least-cost-surge-protection-ga.webp', mins:9, tag:'Surge Protection · Optimisation · Genetic Algorithm' },
     { url:'hdpe-pvc-viscoelastic-surge.html', title:'Surge in HDPE and PVC Pipe: Wave Speed, Creep and Why the Swing Dies Away', cat:'surge', thumb:'hdpe-pvc-viscoelastic-surge.webp', mins:9, tag:'Surge Analysis · HDPE · Viscoelastic Pipe' },
     { url:'surge-tank-differential-surge-tank.html', title:'Surge Tanks: Plain, Throttled and Differential, Sized on the Mass Oscillation', cat:'surge', thumb:'surge-tank-differential-surge-tank.webp', mins:10, tag:'Surge Protection · Surge Tank · Mass Oscillation' },
@@ -1223,6 +1224,7 @@
     "system-head-curve-operating-point.html":"منحنى النظام ونقطة تشغيل المضخة",
     "thermal-energy-storage-tall-buildings.html":"التخزين الحراري للمباني فائقة الارتفاع: الثلج مقابل الماء وتقليص الذروة والتعرفة التي تدفع الثمن",
     "top-hill-challenge.html":"إدارة تحدي النقطة الحرجة في خطوط نقل المياه",
+    "tower-pumped-riser-surge.html":"صواعد الضخ في برج بارتفاع ١٠٠٦ م: توقف مضخات النقل وصمامات عدم الرجوع وأوعية الضغط",
     "transient-analysis-scada.html":"الطرق المائي ونظام سكادا: ماذا يسجل المؤرخ من توقف المضخة، والإنذار الذي يهم",
     "transient-forces-pipe-supports.html":"القوى العابرة على دعامات الأنابيب والأكواع: من نتائج HAMMER إلى أحمال يتحملها المنشأ",
     "transient-model-demands-network-detail.html":"الاستهلاكات والفروع والنهايات المغلقة في نموذج الطرق المائي: ما يجب أن يبقى عند تبسيط الشبكة",

@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'swro-hp-pump-trip-surge.html', title:'SWRO High-Pressure Pump Trip and Start: Membrane Pressure Rates and the Permeate Line', cat:'surge', thumb:'swro-hp-pump-trip-surge.webp', mins:10, tag:'Surge Analysis · Desalination · SWRO' },
     { url:'looped-network-prv-transients.html', title:'Surge in Looped Distribution Networks: PRVs, Dead Ends and Demands', cat:'surge', thumb:'looped-network-prv-transients.webp', mins:10, tag:'Surge Analysis · Distribution Networks · PRV' },
     { url:'daily-operation-governing-hour.html', title:'The Governing Hour: From the Daily Operation Model to the Surge Run', cat:'surge', thumb:'daily-operation-governing-hour.webp', mins:9, tag:'Surge Analysis · Daily Operation · Pump Trip' },
     { url:'tower-pumped-riser-surge.html', title:'Pumped Risers in a 1,006 m Tower: Transfer Pump Trip, Check Valves and Vessels', cat:'surge', thumb:'tower-pumped-riser-surge.webp', mins:9, tag:'Surge Analysis · Tall Buildings · Transfer Riser' },
@@ -1224,6 +1225,7 @@
     "surge-vessel.html":"تحديد حجم خزان الحماية الهيدروهوائي في خطوط نقل المياه",
     "sustainability-in-design.html":"من الاستراتيجية إلى المواصفات: دمج الاستدامة في التصميم الهندسي",
     "sustainable-pump-selection.html":"اختيار المضخة المستدام: ما وراء نقطة التشغيل",
+    "swro-hp-pump-trip-surge.html":"توقف وتشغيل مضخة الضغط العالي في محطات التحلية: معدل تغير الضغط على الأغشية وخط المياه المنتجة",
     "swro-pretreatment-dilemma.html":"مرجع تصميمي: المعضلة الاستراتيجية في المعالجة الأولية لـ SWRO، Lamella+PSF مقابل UF والأغشية الخزفية",
     "system-head-curve-operating-point.html":"منحنى النظام ونقطة تشغيل المضخة",
     "thermal-energy-storage-tall-buildings.html":"التخزين الحراري للمباني فائقة الارتفاع: الثلج مقابل الماء وتقليص الذروة والتعرفة التي تدفع الثمن",

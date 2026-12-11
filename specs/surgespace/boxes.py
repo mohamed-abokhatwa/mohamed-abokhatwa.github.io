@@ -601,4 +601,17 @@ BOXES.update({
     docs=[DOC_ELEM],
 ),
 
+'swro-hp-pump-trip-surge': dict(
+    script='swro',
+    lead=('The script builds the permeate line of section 4: 116&nbsp;L/s leaving the rack at 2&nbsp;m through 250&nbsp;m of DN400 GRP to a product tank, with production falling to zero over 1&nbsp;s. '
+          'It runs the four arrangements and prints the permeate pressures in bar.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Open the <strong>Checks</strong> tab after the first run: SurgeSpace lists the vapour cavity at the permeate port and its collapse.',
+           'For the feed side, build the HP pump and rack of section 1, set the liquid to <em>Sea water 20 &deg;C</em> and add a <strong>pump_start</strong> operation with a ramp; read the pressure at the rack in the graphs.'],
+    cols=[CASE, ('rack_max_bar', 'At the rack, highest (bar)', 2), ('rack_min_bar', 'At the rack, lowest (bar)', 2), ('tank_side_max_bar', 'Tank side, highest (bar)', 2)],
+    note=('Only the check valve with the vacuum breaker on the rack side keeps the permeate side at or below its running pressure.'),
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_ELEM],
+),
+
 })

@@ -1,0 +1,448 @@
+{
+ "script": "swro.js",
+ "model": {
+  "nodes": 4,
+  "pipes": 1,
+  "pumps": 0,
+  "valves": 2
+ },
+ "error": null,
+ "seconds": 0.1,
+ "output": [
+  "case\track_max_bar\track_min_bar\ttank_side_max_bar\nNo protection\t6.4614\t-0.98879\t6.4614\nCheck valve at the rack outlet\t6.4614\t-0.98879\t6.4614\nCheck valve and vacuum breaker on the rack side\t1.6055599999999999\t-0.01958\t3.00553\nVacuum breaker alone\t3.97474\t-0.01958\t3.97474"
+ ],
+ "tables": [
+  [
+   {
+    "case": "No protection",
+    "rack_max_bar": 6.4614,
+    "rack_min_bar": -0.98879,
+    "tank_side_max_bar": 6.4614
+   },
+   {
+    "case": "Check valve at the rack outlet",
+    "rack_max_bar": 6.4614,
+    "rack_min_bar": -0.98879,
+    "tank_side_max_bar": 6.4614
+   },
+   {
+    "case": "Check valve and vacuum breaker on the rack side",
+    "rack_max_bar": 1.6055599999999999,
+    "rack_min_bar": -0.01958,
+    "tank_side_max_bar": 3.00553
+   },
+   {
+    "case": "Vacuum breaker alone",
+    "rack_max_bar": 3.97474,
+    "rack_min_bar": -0.01958,
+    "tank_side_max_bar": 3.97474
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "MEM"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "PP"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "PO"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "PT"
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-2",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "PERM",
+    "length_m": 250
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 66,
+     "pipe": "PERM",
+     "chainage_m": 0,
+     "time_s": 3.8
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "PERM",
+     "chainage_m": 0,
+     "time_s": 2.36
+    },
+    "vapour_cavity": {
+     "litres": 10,
+     "pipe": "PERM",
+     "chainage_m": 0
+    },
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 66.0 m in PERM (66 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in PERM at 0.0 m (limit -5.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 10 L in PERM at 0.0 m. The collapse can cause pressure peaks above the normal surge; their height depends on the grid, the friction model and the free gas assumed, so run Uncertainty for the range (it re-runs at half the time step, with quasi-steady friction and with less free gas)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.0463,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "PP",
+     "elevation_m": 2,
+     "steady_pressure_m": 16.4,
+     "max_pressure_m": 66,
+     "min_pressure_m": -10.1
+    },
+    {
+     "id": "PO",
+     "elevation_m": 2,
+     "steady_pressure_m": 16.4,
+     "max_pressure_m": 66,
+     "min_pressure_m": -10.1
+    }
+   ]
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 66,
+     "pipe": "PERM",
+     "chainage_m": 0,
+     "time_s": 3.8
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "PERM",
+     "chainage_m": 0,
+     "time_s": 2.36
+    },
+    "vapour_cavity": {
+     "litres": 10,
+     "pipe": "PERM",
+     "chainage_m": 0
+    },
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 66.0 m in PERM (66 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in PERM at 0.0 m (limit -5.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 10 L in PERM at 0.0 m. The collapse can cause pressure peaks above the normal surge; their height depends on the grid, the friction model and the free gas assumed, so run Uncertainty for the range (it re-runs at half the time step, with quasi-steady friction and with less free gas)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.0463,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "PP",
+     "elevation_m": 2,
+     "steady_pressure_m": 16.4,
+     "max_pressure_m": 66,
+     "min_pressure_m": -10.1
+    },
+    {
+     "id": "PO",
+     "elevation_m": 2,
+     "steady_pressure_m": 16.4,
+     "max_pressure_m": 66,
+     "min_pressure_m": -10.1
+    }
+   ]
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "PP",
+    "device": "airValve",
+    "values": {
+     "type": "vacuumBreaker",
+     "inflow_mm": 50,
+     "outflow_mm": 20,
+     "small_mm": 0
+    }
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 30.7,
+     "pipe": "PERM",
+     "chainage_m": 0,
+     "time_s": 3.56
+    },
+    "lowest_pressure_m": {
+     "value": -7.2,
+     "pipe": "PERM",
+     "chainage_m": 146,
+     "time_s": 1.76
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 30.7 m in PERM (31 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-7.2 m in PERM at 145.8 m (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [
+     {
+      "node": "PP",
+      "max_air_litres": 40.8
+     }
+    ],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.0463,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "PP",
+     "elevation_m": 2,
+     "steady_pressure_m": 16.4,
+     "max_pressure_m": 16.4,
+     "min_pressure_m": -0.2
+    },
+    {
+     "id": "PO",
+     "elevation_m": 2,
+     "steady_pressure_m": 16.4,
+     "max_pressure_m": 30.7,
+     "min_pressure_m": -0.2
+    }
+   ]
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 40.6,
+     "pipe": "PERM",
+     "chainage_m": 0,
+     "time_s": 7.55
+    },
+    "lowest_pressure_m": {
+     "value": -7.2,
+     "pipe": "PERM",
+     "chainage_m": 146,
+     "time_s": 1.76
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 40.6 m in PERM (41 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-7.2 m in PERM at 145.8 m (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [
+     {
+      "node": "PP",
+      "max_air_litres": 40.8
+     }
+    ],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.0463,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "PP",
+     "elevation_m": 2,
+     "steady_pressure_m": 16.4,
+     "max_pressure_m": 40.6,
+     "min_pressure_m": -0.2
+    },
+    {
+     "id": "PO",
+     "elevation_m": 2,
+     "steady_pressure_m": 16.4,
+     "max_pressure_m": 40.6,
+     "min_pressure_m": -0.2
+    }
+   ]
+  }
+ ],
+ "captures": []
+}

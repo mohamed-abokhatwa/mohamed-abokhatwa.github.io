@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWRO High-Pressure Pump Trip and Start: Membrane Pressure Rates and the Permeate Line | Mohamed Abokhatwa</title>
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+  <style>
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;}
+    .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
+    .article-hero .back:hover{color:var(--text-primary);}
+    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:880px;}
+    .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
+    .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
+    .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;scroll-margin-top:90px;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;scroll-margin-top:90px;}
+    .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
+    .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
+    .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
+    .article-body strong{color:var(--text-primary);font-weight:500;}
+    .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+    .lead{font-size:21px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:400;margin-bottom:1.6rem !important;}
+    sup.cite{font-size:11px;color:var(--accent);font-weight:600;vertical-align:super;}
+
+    .article-body .eq{background:var(--bg-3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:6px 20px;margin:22px 0;overflow-x:auto;color:var(--text-primary);}
+
+    .callout{border-radius:3px;padding:20px 24px;margin:28px 0;font-size:16px;line-height:1.7;border:1px solid var(--border);background:var(--bg-3);color:var(--text-secondary);border-left:3px solid var(--accent);}
+    .callout .lbl{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--accent);}
+    .callout strong{color:var(--text-primary);}
+    .callout.warn{border-left-color:var(--danger);} .callout.warn .lbl{color:var(--danger);}
+    .callout.key{border-left-color:var(--warning);} .callout.key .lbl{color:var(--warning);}
+    .callout.green{border-left-color:var(--success);} .callout.green .lbl{color:var(--success);}
+
+    .tbl-wrap{overflow-x:auto;margin:24px 0;}
+    .article-body table{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg-3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+    .article-body caption{caption-side:top;text-align:start;font-size:13px;color:var(--text-tertiary);margin-bottom:10px;}
+    .article-body th{background:var(--bg-4);color:var(--text-primary);text-align:start;padding:11px 14px;font-weight:600;font-size:13px;}
+    .article-body td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text-secondary);line-height:1.6;}
+    .article-body td.num,.article-body th.num{text-align:end;font-variant-numeric:tabular-nums;}
+
+    ul.clean li{margin-bottom:9px;}
+
+    .schematic{margin:30px 0;border:1px solid var(--border);border-radius:3px;background:var(--bg-3);padding:22px 20px 10px;box-shadow:var(--shadow-glass);}
+    .schematic svg{width:100%;height:auto;display:block;}
+    .schematic .cap{font-size:13px;color:var(--text-tertiary);margin-top:12px;text-align:center;line-height:1.5;}
+
+    .fig{margin:30px 0;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-glass);}
+    .fig-head{padding:18px 22px 6px;}
+    .fig-head .ftitle{font-weight:700;font-size:15px;color:var(--air);}
+    .fig-head .fsub{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;}
+    .chart-box{position:relative;height:430px;padding:8px 14px 18px;}
+    @media(max-width:640px){.chart-box{height:340px;}}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 22px 22px;border-top:1px solid var(--border);background:var(--bg-2);}
+    .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+    .ctrl label span{color:var(--air);font-variant-numeric:tabular-nums;}
+    .ctrl input[type=range]{width:100%;accent-color:var(--danger);}
+    .ctrl .hint{font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
+    .ctrl select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:3px;font-size:13px;font-family:inherit;background:var(--sheet);color:var(--text-primary);}
+    .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);}
+    .readout .cell{padding:14px 16px;border-right:1px solid var(--border);}
+    .readout .cell:last-child{border-right:none;}
+    .readout .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+    .readout .v{font-size:22px;font-weight:700;color:var(--air);font-variant-numeric:tabular-nums;margin-top:2px;}
+    .readout .v small{font-size:13px;font-weight:500;color:var(--text-secondary);}
+    .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600;}
+    .badge.good{background:var(--success-w);color:var(--success);}
+    .badge.warn{background:var(--warning-w);color:var(--warning);}
+    .badge.bad{background:var(--danger-w);color:var(--danger);}
+    .fig-note{font-size:15px;color:var(--text-tertiary);margin-top:-8px;}
+
+    .article-body ol.refs{counter-reset:ref;list-style:none;padding:0;font-size:14px;}
+    .article-body ol.refs li{counter-increment:ref;padding:10px 0 10px 38px;position:relative;border-bottom:1px solid var(--border);color:var(--text-secondary);line-height:1.55;margin-bottom:0;}
+    .article-body ol.refs li::before{content:"["counter(ref)"]";position:absolute;left:0;top:10px;color:var(--accent);font-weight:700;}
+    .article-body ol.refs em{color:var(--text-tertiary);}
+    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+    .breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+    .breadcrumb a:hover{color:var(--text-primary);}
+    .breadcrumb-sep{opacity:.4;}
+    .breadcrumb-current{color:var(--text-secondary);}
+
+    .fig-head{position:relative;}
+    .calc-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;font-weight:600;color:var(--air);text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:4px 11px;background:var(--sheet);transition:.18s;}
+    .calc-link:hover{border-color:var(--air);background:var(--bg-2);}
+  </style>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <meta name="description" content="A generic 10,000 m3/d SWRO train: the HP pump trip drops 65 bar in about a second, a 30 s VFD speed ramp raises the feed at 3.8 bar/s against a 0.7 bar/s limit, and an unprotected permeate line throws a 6.5 bar collapse peak onto the membranes. SurgeSpace with independent checks.">
+  <meta property="og:title" content="SWRO High-Pressure Pump Trip and Start: Membrane Pressure Rates and the Permeate Line | Mohamed Abokhatwa">
+  <meta property="og:description" content="An SWRO HP pump trip drops 65 bar in a second; a linear VFD speed ramp needs about 165 s to keep the membranes under 0.7 bar/s; and an unprotected permeate line puts a 6.5 bar cavity-collapse peak on the permeate side.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abokhatwa.com/swro-hp-pump-trip-surge.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-swro-hp-pump-trip-surge.jpg">
+  <meta property="og:image:alt" content="High-pressure pumps and membrane pressure vessel racks in a seawater reverse osmosis desalination plant">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SWRO High-Pressure Pump Trip and Start: Membrane Pressure Rates and the Permeate Line | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="An SWRO HP pump trip drops 65 bar in a second; a linear VFD speed ramp needs about 165 s to keep the membranes under 0.7 bar/s; and an unprotected permeate line puts a 6.5 bar cavity-collapse peak on the permeate side.">
+  <link rel="canonical" href="https://abokhatwa.com/swro-hp-pump-trip-surge.html">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "SWRO High-Pressure Pump Trip and Start: Membrane Pressure Rates and the Permeate Line",
+  "description": "Transient analysis of a seawater reverse osmosis train: high-pressure pump trip and VFD start, membrane pressure rise rate, permeate line column separation and backpressure protection.",
+  "image": "https://abokhatwa.com/og-swro-hp-pump-trip-surge.jpg",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": { "@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html" },
+  "publisher": { "@type": "Person", "name": "Mohamed Abokhatwa" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://abokhatwa.com/swro-hp-pump-trip-surge.html" }
+}
+  </script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "SWRO High-Pressure Pump Trip and Start: Membrane Pressure Rates and the Permeate Line", "item": "https://abokhatwa.com/swro-hp-pump-trip-surge.html"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="article-hero">
+  <a href="/" class="back">&#8592; All articles</a>
+  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Surge &amp; Transient Analysis</span></div>
+  <span class="tag">Surge Analysis &middot; Desalination &middot; SWRO</span>
+  <h1>SWRO High-Pressure Pump Trip and Start: Membrane Pressure Rates and the Permeate Line</h1>
+  <div class="byline">
+    <span>Mohamed Abokhatwa</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>Mechanical Manager &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>December 2026</span>
+    <span style="color:var(--border-light)">|</span>
+    <span data-mins-fixed>10 min read</span>
+  </div>
+</div>
+
+<div class="hero-img-wrap">
+  <img fetchpriority="high" width="1376" height="768" src="swro-hp-pump-trip-surge.webp" alt="High-pressure pumps and membrane pressure vessel racks in a seawater reverse osmosis desalination plant">
+</div>
+
+<div class="article-body">
+
+<p class="lead">An SWRO train holds 65&nbsp;bar on its membranes. When the high-pressure pump trips, that pressure is gone in about a second, and the surge study of the train is less about the pipe class than about the membranes: how fast the feed pressure may rise at start-up, and what the permeate side does when production stops. A VFD ramp of 30&nbsp;s raises the feed at 3.8&nbsp;bar/s, well above the 0.7&nbsp;bar/s that membrane suppliers commonly allow; a linear speed ramp needs about 165&nbsp;s. And an unprotected permeate line rising to a product tank throws a vapour-collapse peak of 6.5&nbsp;bar back onto the permeate side of the membranes.</p>
+
+<h2 id="train">1 &middot; The train</h2>
+<p>The train is a generic one of my own, 10,000&nbsp;m&sup3;/d of permeate at 45&nbsp;% recovery. The cartridge filters deliver seawater at 3&nbsp;bar to one high-pressure pump (260&nbsp;L/s, 620&nbsp;m of head; the energy recovery device is left out, so the pump carries the whole feed), which feeds the membrane rack through 80&nbsp;m of DN350 super duplex (a = 1,300&nbsp;m/s). The rack runs at 65.0&nbsp;bar. In the model it is represented by two outlets: the concentrate control valve to the brine chamber (144&nbsp;L/s) and the permeate flow (116&nbsp;L/s) as a one-way orifice to a head equal to an average osmotic pressure of about 40&nbsp;bar, so that production stops when the feed pressure falls through it. Membranes pass water in proportion to the net driving pressure and an orifice in proportion to its square root, so the model is right about when production stops and approximate about how it tails off. SurgeSpace runs the feed side as sea water (1,025&nbsp;kg/m&sup3;).</p>
+<p>The permeate (fresh water) leaves the rack at 2&nbsp;m and rises through 250&nbsp;m of DN400 GRP (a = 450&nbsp;m/s) to a product tank at 14&nbsp;m with 4&nbsp;m of water, so the permeate side of the membranes runs at 1.61&nbsp;bar.</p>
+
+<h2 id="trip">2 &middot; The trip</h2>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Feed pressure at the membrane rack after the HP pump stops</div>
+    <div class="fsub">SurgeSpace. Power failure (the pump runs down on its inertia) and a normal stop on a 30&nbsp;s VFD ramp. Below about 40&nbsp;bar the membranes stop producing.</div>
+  </div>
+  <div class="chart-box" style="height:320px;"><canvas id="tripChart"></canvas></div>
+</div>
+<ul class="clean">
+  <li><strong>The pressure falls at 27&nbsp;bar/s</strong> over the first second of a power failure, and production stops 1.0&nbsp;s after the trip. Nothing rises above the running pressure: the HP line is short (2L/a = 0.12&nbsp;s) and the rack drains forward through the concentrate valve, so the pump&rsquo;s check valve never sees reverse flow. A check valve that closes late, at 0.5&nbsp;m/s of reverse velocity, gives exactly the same result.</li>
+  <li><strong>A normal stop on a 30&nbsp;s ramp</strong> falls at 3.9&nbsp;bar/s and production stops after 8&nbsp;s.</li>
+  <li>The high-pressure side is not the problem. The permeate side is (section 4), because production stops in a second and the permeate column does not.</li>
+</ul>
+
+<h2 id="start">3 &middot; The start: speed ramp against pressure ramp</h2>
+<p>Membrane suppliers ask for the feed pressure to be raised slowly, commonly no faster than about 0.7&nbsp;bar/s (10&nbsp;psi/s), to protect the elements from mechanical shock. A VFD usually ramps speed, and pump head goes with the square of speed, so the pressure rises slowly at first and fastest at the end of the ramp: about 2&nbsp;&times;&nbsp;65&nbsp;bar&nbsp;/&nbsp;T.</p>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Feed pressure at the rack during a VFD start</div>
+    <div class="fsub">SurgeSpace. Linear speed ramps over 30, 60, 120 and 180&nbsp;s, from the train standing at low pressure.</div>
+  </div>
+  <div class="chart-box" style="height:320px;"><canvas id="startChart"></canvas></div>
+</div>
+<div class="tbl-wrap"><table>
+  <caption>Fastest rise of the feed pressure over any 1&nbsp;s (SurgeSpace; hand formula 2&nbsp;&times;&nbsp;P&nbsp;/&nbsp;T in brackets)</caption>
+  <thead><tr><th>Speed ramp</th><th>Fastest rise (bar/s)</th><th>Highest feed pressure (bar)</th></tr></thead>
+  <tbody>
+    <tr><td>5&nbsp;s</td><td>21.09 (25.99)</td><td>65.3</td></tr>
+    <tr><td>30&nbsp;s</td><td>3.80 (4.33)</td><td>65.0</td></tr>
+    <tr><td>60&nbsp;s</td><td>1.92 (2.17)</td><td>65.0</td></tr>
+    <tr><td>120&nbsp;s</td><td>0.96 (1.08)</td><td>65.0</td></tr>
+    <tr><td>180&nbsp;s</td><td>0.64 (0.72)</td><td>65.0</td></tr>
+  </tbody>
+</table></div>
+<p>SurgeSpace is about 10&nbsp;% below the hand formula because the outlets take more flow as the pressure rises, and no ramp overshoots by more than 0.3&nbsp;bar. A linear speed ramp meets 0.7&nbsp;bar/s only at about 165&nbsp;s. A pressure-controlled ramp (the VFD following a pressure set point that rises at 0.5&ndash;0.7&nbsp;bar/s) does it in about 90&nbsp;s, which is why most trains start on a pressure ramp, often with the concentrate valve partly open.</p>
+
+<h2 id="perm">4 &middot; The permeate line</h2>
+<p>When production stops, the permeate column in the 250&nbsp;m line keeps moving towards the product tank. The pressure at the rack falls, the water boils at the permeate port, and when the column comes back the cavity collapses against the permeate side of the membranes. Membrane suppliers do not allow the permeate pressure to exceed the feed pressure by more than about 0.3&nbsp;bar, and after a trip the feed side is down to the brine chamber&rsquo;s level.</p>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Permeate pressure at the rack after production stops</div>
+    <div class="fsub">SurgeSpace. Production falls to zero over 1&nbsp;s from t = 0.</div>
+  </div>
+  <div class="chart-box" style="height:320px;"><canvas id="permChart"></canvas></div>
+</div>
+<div class="tbl-wrap"><table>
+  <caption>The permeate side after the trip (SurgeSpace; pressures in bar)</caption>
+  <thead><tr><th>Arrangement</th><th>At the rack, highest</th><th>At the rack, lowest</th><th>Line to the tank, highest</th></tr></thead>
+  <tbody>
+    <tr><td>No protection</td><td>6.46</td><td>&minus;0.99</td><td>6.46</td></tr>
+    <tr><td>Check valve at the rack outlet</td><td>6.46</td><td>&minus;0.99</td><td>6.46</td></tr>
+    <tr><td>Vacuum breaker at the rack, no check valve</td><td>3.98</td><td>&minus;0.02</td><td>3.98</td></tr>
+    <tr><td>Check valve and vacuum breaker on the rack side</td><td>1.61</td><td>&minus;0.02</td><td>3.01</td></tr>
+  </tbody>
+</table></div>
+<ul class="clean">
+  <li><strong>Without protection</strong> the collapse puts 6.5&nbsp;bar on the permeate side, and the column keeps separating and collapsing for half a minute. The peak is a cavity collapse; a separate method-of-characteristics code with the discrete vapour cavity model, written for this check, gives 66.3&ndash;66.7&nbsp;m against SurgeSpace&rsquo;s 66.0&nbsp;m on four grids.</li>
+  <li><strong>A check valve alone changes nothing.</strong> The collapse comes while the flow through the valve is still forward, so the valve is open when the peak passes.</li>
+  <li><strong>A vacuum breaker alone</strong> lets air in and cushions the collapse, but the product tank&rsquo;s static head then comes back onto the rack: 4.0&nbsp;bar.</li>
+  <li><strong>A check valve with a vacuum breaker on the rack side</strong> holds the permeate side at or below its running pressure and then at atmospheric; the collapse now happens on the tank side of the check valve, where the GRP takes 3.0&nbsp;bar at most. An atmospheric break (permeate falling into a tank at the rack&rsquo;s level) or a permeate dump valve that opens on the trip does the same job.</li>
+</ul>
+
+<h2 id="checklist">5 &middot; What to put in the study of an RO train</h2>
+<ol>
+  <li>The start: the pressure rise at the membranes for the chosen VFD logic, against the supplier&rsquo;s limit.</li>
+  <li>The trip: the rate of fall, the HP check valve, and the time production stops.</li>
+  <li>The permeate line: vapour at the permeate port, the collapse, and the static backpressure after the trip, against the 0.3&nbsp;bar rule.</li>
+  <li>The product-water main beyond the product tank is an ordinary pumped main: <a href="surge-vessel.html">the reference main</a> and its protection apply.</li>
+</ol>
+
+<div class="callout green">
+  <span class="lbl">Related</span>
+  <ul class="clean">
+    <li><a href="desalination-swro.html">SWRO desalination</a>: the process around the train.</li>
+    <li><a href="px-energy-recovery.html">Pressure exchanger energy recovery</a>: the part of the train left out here.</li>
+    <li><a href="pump-start-stop-vfd-ramp-surge.html">Pump start, stop and VFD ramps</a>: ramps on a long main.</li>
+    <li><a href="column-separation-cavity-collapse.html">Column separation and cavity collapse</a>: why the permeate peak is a range.</li>
+    <li><a href="surge-course.html">Surge analysis course</a>: the full reading order.</li>
+  </ul>
+</div>
+
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-swro-hp-pump-trip-surge">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-swro-hp-pump-trip-surge">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 1 pipe &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the permeate line of section 4: 116&nbsp;L/s leaving the rack at 2&nbsp;m through 250&nbsp;m of DN400 GRP to a product tank, with production falling to zero over 1&nbsp;s. It runs the four arrangements and prints the permeate pressures in bar.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Open the <strong>Checks</strong> tab after the first run: SurgeSpace lists the vapour cavity at the permeate port and its collapse.</span></div>
+    <div class="ss-step"><span>For the feed side, build the HP pump and rack of section 1, set the liquid to <em>Sea water 20 &deg;C</em> and add a <strong>pump_start</strong> operation with a ramp; read the pressure at the rack in the graphs.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// SWRO train, permeate side (my own generic train): 116 L/s of permeate leaves the rack at 2 m and rises through 250 m
+// of DN400 GRP (a = 450 m/s, class 100 m) to a product tank at 14 m with 4 m of water. When the HP pump trips the
+// membranes stop producing within about 1 s (the feed pressure falls through the osmotic pressure); that is modelled as
+// the permeate source closing linearly over 1 s.
+await ss.new_model({ name: &#x27;SWRO train, permeate line&#x27; });
+await ss.add_node({ id: &#x27;MEM&#x27;, kind: &#x27;reservoir&#x27;, x: -30, y: 0, elevation_m: 2, water_level_m: 300 });
+await ss.add_node({ id: &#x27;PP&#x27;, kind: &#x27;junction&#x27;, x: 0, y: 0, elevation_m: 2 });
+await ss.add_node({ id: &#x27;PO&#x27;, kind: &#x27;junction&#x27;, x: 5, y: 0, elevation_m: 2 });
+await ss.add_node({ id: &#x27;PT&#x27;, kind: &#x27;reservoir&#x27;, x: 255, y: 0, elevation_m: 14, water_level_m: 18 });
+const src = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;MEM&#x27;, to: &#x27;PP&#x27;, diameter_mm: 300 });
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [src.id], values: { k_open: 2060, characteristic: &#x27;area&#x27; } });
+const pc = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;PP&#x27;, to: &#x27;PO&#x27;, diameter_mm: 400 });
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [pc.id], values: { k_open: 0.5 } });
+await ss.add_pipe({ id: &#x27;PERM&#x27;, from: &#x27;PO&#x27;, to: &#x27;PT&#x27;, length_m: 250, diameter_mm: 400, wavespeed_mps: 450, roughness: 0.02, pressure_class_m: 100 });
+await ss.set_run_settings({ duration_s: 30, min_pressure_m: -5, max_pressure_m: 100 });
+await ss.set_operations({ operations: [{ kind: &#x27;valve_close&#x27;, targets: [src.id], start_s: 1, duration_s: 1 }] });
+const rows = [];
+const go = async (label) =&gt; { await ss.run_analysis({}); const n = Object.fromEntries((await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;PP&#x27;, &#x27;PO&#x27;] })).map((q) =&gt; [q.id, q]));
+  rows.push({ case: label, rack_max_bar: n.PP.max_pressure_m * 0.0979, rack_min_bar: n.PP.min_pressure_m * 0.0979, tank_side_max_bar: n.PO.max_pressure_m * 0.0979 }); };
+await go(&#x27;No protection&#x27;);
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [pc.id], values: { check_valve: true } });
+await go(&#x27;Check valve at the rack outlet&#x27;);
+await ss.add_device({ node: &#x27;PP&#x27;, device: &#x27;airValve&#x27;, values: { type: &#x27;vacuumBreaker&#x27;, inflow_mm: 50 } });
+await go(&#x27;Check valve and vacuum breaker on the rack side&#x27;);
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [pc.id], values: { check_valve: false } });
+await go(&#x27;Vacuum breaker alone&#x27;);
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">At the rack, highest (bar)</th><th class="n">At the rack, lowest (bar)</th><th class="n">Tank side, highest (bar)</th></tr></thead>
+    <tbody>
+    <tr><td>No protection</td><td class="n">6.46</td><td class="n">&minus;0.99</td><td class="n">6.46</td></tr>
+    <tr><td>Check valve at the rack outlet</td><td class="n">6.46</td><td class="n">&minus;0.99</td><td class="n">6.46</td></tr>
+    <tr><td>Check valve and vacuum breaker on the rack side</td><td class="n">1.61</td><td class="n">&minus;0.02</td><td class="n">3.01</td></tr>
+    <tr><td>Vacuum breaker alone</td><td class="n">3.97</td><td class="n">&minus;0.02</td><td class="n">3.97</td></tr>
+    </tbody>
+  </table>
+    <p>Only the check valve with the vacuum breaker on the rack side keeps the permeate side at or below its running pressure.</p>
+  <div class="ss-meta">
+    <p><span>Hand check</span><span><a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
+<h2 id="refs">References &amp; standards</h2>
+<ol class="refs">
+  <li>DuPont Water Solutions. <em>FilmTec Reverse Osmosis Membranes Technical Manual</em> (start-up, shutdown and permeate backpressure).</li>
+  <li>Voutchkov, N. <em>Desalination Engineering: Planning and Design</em>. McGraw-Hill, 2013.</li>
+  <li>Thorley, A.R.D. <em>Fluid Transients in Pipeline Systems</em>, 2nd ed. Professional Engineering Publishing, 2004.</li>
+</ol>
+
+<div class="tags">#SWRO #Desalination #ReverseOsmosis #HighPressurePump #WaterHammer #Permeate #VFD #SurgeSpace #MembraneProtection</div>
+
+</div>
+
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:-0.035em; margin-bottom:14px; color:var(--text-primary);">Engineering Insights</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">Get expert articles on water, infrastructure and MEP engineering, delivered to your inbox.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="Email address" placeholder="Your email address" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">Subscribe</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">No spam. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+  var parts = email.split('@');
+  var valid = parts.length === 2 && parts[0].length >= 2 && parts[1].includes('.') && parts[1].split('.')[0].length >= 2 && parts[1].split('.').pop().length >= 2;
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
+    return false;
+  }
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'Subscribing...';
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = '✓ Thank you for subscribing!';
+  }, 1200);
+  return true;
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="chart-theme.js?v=14"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<script>
+
+const D={"trip":{"t":[0,0.09,0.18,0.28,0.37,0.46,0.55,0.65,0.74,0.83,0.92,1.02,1.11,1.2,1.29,1.38,1.48,1.57,1.66,1.75,1.85,1.94,2.03,2.12,2.22,2.31,2.4,2.49,2.58,2.68,2.77,2.86,2.95,3.05,3.14,3.23,3.32,3.42,3.51,3.6,3.69,3.78,3.88,3.97,4.06,4.15,4.25,4.34,4.43,4.52,4.62,4.71,4.8,4.89,4.98,5.08,5.17,5.26,5.35,5.45,5.54,5.63,5.72,5.82,5.91,6,6.09,6.18,6.28,6.37,6.46,6.55,6.65,6.74,6.83,6.92,7.02,7.11,7.2,7.29,7.38,7.48,7.57,7.66,7.75,7.85,7.94,8.03,8.12,8.22,8.31,8.4,8.49,8.58,8.68,8.77,8.86,8.95,9.05,9.14,9.23,9.32,9.42,9.51,9.6,9.69,9.78,9.88,9.97,10.06,10.15,10.25,10.34,10.43,10.52,10.62,10.71,10.8,10.89,10.98,11.08,11.17,11.26,11.35,11.45,11.54,11.63,11.72,11.82,11.91,12,12.09,12.18,12.28,12.37,12.46,12.55,12.65,12.74,12.83,12.92,13.02,13.11,13.2,13.29,13.38,13.48,13.57,13.66,13.75,13.85,13.94,14.03,14.12,14.22,14.31,14.4,14.49,14.58,14.68,14.77,14.86,14.95],"mr":[64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,61.57,57.36,54.13,51.16,48.56,46.27,44.27,42.55,41.13,40.15,38.21,35.43,34.97,33.44,32.15,31.15,29.99,29.01,28.06,27.15,26.3,25.48,24.7,23.97,23.27,22.6,21.97,21.36,20.78,20.23,19.7,19.19,18.71,18.25,17.8,17.38,16.97,16.58,16.2,15.84,15.49,15.16,14.84,14.53,14.23,13.94,13.66,13.4,13.14,12.89,12.65,12.42,12.19,11.98,11.77,11.56,11.37,11.18,10.99,10.81,10.64,10.47,10.31,10.15,10.0,9.85,9.71,9.57,9.43,9.3,9.17,9.04,8.92,8.8,8.69,8.58,8.47,8.36,8.26,8.16,8.06,7.97,7.87,7.78,7.69,7.61,7.52,7.44,7.36,7.28,7.2,7.13,7.06,6.99,6.92,6.85,6.78,6.72,6.65,6.59,6.53,6.47,6.41,6.36,6.3,6.25,6.19,6.14,6.09,6.04,5.99,5.94,5.89,5.85,5.8,5.76,5.71,5.67,5.63,5.59,5.55,5.51,5.47,5.43,5.4,5.36,5.32,5.29,5.25,5.22,5.19,5.15,5.12,5.09,5.06,5.03,5.0,4.97,4.94,4.91,4.88,4.85,4.83,4.8,4.78,4.75,4.72,4.7,4.67,4.65,4.63]},"stop":{"t":[0,0.09,0.18,0.28,0.37,0.46,0.55,0.65,0.74,0.83,0.92,1.02,1.11,1.2,1.29,1.38,1.48,1.57,1.66,1.75,1.85,1.94,2.03,2.12,2.22,2.31,2.4,2.49,2.58,2.68,2.77,2.86,2.95,3.05,3.14,3.23,3.32,3.42,3.51,3.6,3.69,3.78,3.88,3.97,4.06,4.15,4.25,4.34,4.43,4.52,4.62,4.71,4.8,4.89,4.98,5.08,5.17,5.26,5.35,5.45,5.54,5.63,5.72,5.82,5.91,6,6.09,6.18,6.28,6.37,6.46,6.55,6.65,6.74,6.83,6.92,7.02,7.11,7.2,7.29,7.38,7.48,7.57,7.66,7.75,7.85,7.94,8.03,8.12,8.22,8.31,8.4,8.49,8.58,8.68,8.77,8.86,8.95,9.05,9.14,9.23,9.32,9.42,9.51,9.6,9.69,9.78,9.88,9.97,10.06,10.15,10.25,10.34,10.43,10.52,10.62,10.71,10.8,10.89,10.98,11.08,11.17,11.26,11.35,11.45,11.54,11.63,11.72,11.82,11.91,12,12.09,12.18,12.28,12.37,12.46,12.55,12.65,12.74,12.83,12.92,13.02,13.11,13.2,13.29,13.38,13.48,13.57,13.66,13.75,13.85,13.94,14.03,14.12,14.22,14.31,14.4,14.49,14.58,14.68,14.77,14.86,14.95,15.05,15.14,15.23,15.32,15.42,15.51,15.6,15.69,15.78,15.88,15.97],"mr":[64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.78,64.39,64.04,63.69,63.34,62.99,62.64,62.29,61.95,61.6,61.26,60.91,60.57,60.23,59.89,59.56,59.22,58.88,58.55,58.22,57.88,57.55,57.22,56.89,56.57,56.24,55.92,55.59,55.27,54.95,54.63,54.31,54.0,53.68,53.36,53.05,52.74,52.43,52.12,51.81,51.5,51.2,50.89,50.59,50.29,49.99,49.69,49.39,49.1,48.8,48.51,48.22,47.93,47.64,47.35,47.06,46.78,46.5,46.21,45.94,45.66,45.38,45.11,44.84,44.57,44.3,44.03,43.77,43.5,43.24,42.99,42.73,42.48,42.23,41.99,41.75,41.51,41.28,41.06,40.84,40.64,40.45,40.27,40.12,40.03,39.63,38.89,38.82,38.48,38.14,37.88,37.56,37.26,36.97,36.67,36.38,36.08,35.79,35.5,35.21,34.92,34.64,34.35,34.07,33.78,33.5,33.22,32.94,32.66,32.39,32.11,31.84,31.57,31.29,31.02,30.76,30.49,30.22,29.96,29.69,29.43,29.17,28.91,28.65,28.39,28.14,27.88,27.63,27.38,27.13,26.88,26.63,26.38,26.14,25.89,25.65,25.41,25.17,24.93,24.69,24.45,24.22,23.98,23.75,23.52,23.29,23.06,22.83,22.61,22.38,22.16,21.93,21.71,21.49,21.27,21.06,20.84,20.63,20.41,20.2,19.99,19.78]},"s30":{"t":[0,0.46,0.92,1.38,1.85,2.31,2.77,3.23,3.69,4.15,4.62,5.08,5.54,6,6.46,6.92,7.38,7.85,8.31,8.77,9.23,9.69,10.15,10.62,11.08,11.54,12,12.46,12.92,13.38,13.85,14.31,14.77,15.23,15.69,16.15,16.62,17.08,17.54,18,18.46,18.92,19.38,19.85,20.31,20.77,21.23,21.69,22.15,22.62,23.08,23.54,24,24.46,24.92,25.38,25.85,26.31,26.77,27.23,27.69,28.15,28.62,29.08,29.54,30,30.46,30.92,31.38,31.85,32.31,32.77,33.23,33.69,34.15,34.62,35.08,35.54,36,36.46,36.92,37.38,37.85,38.31,38.77,39.23,39.69,40.15,40.62,41.08,41.54,42,42.46,42.92,43.38,43.85,44.31,44.77,45.23,45.69,46.15,46.62,47.08,47.54,48,48.46,48.92,49.38,49.85,50.31,50.77,51.23,51.69,52.15,52.62,53.08,53.54,54,54.46,54.92,55.38,55.85,56.31,56.77,57.23,57.69,58.15,58.62,59.08,59.54,60],"mr":[0.3,0.3,0.3,0.99,2.81,2.86,2.95,3.08,3.25,3.45,3.68,3.94,4.24,4.57,4.93,5.33,5.75,6.21,6.7,7.22,7.78,8.36,8.98,9.63,10.31,11.03,11.78,12.55,13.37,14.21,15.08,15.99,16.93,17.9,18.91,19.94,21.01,22.11,23.24,24.4,25.6,26.83,28.09,29.38,30.7,32.06,33.45,34.87,36.32,37.8,39.32,40.19,41.4,42.69,44.02,45.4,46.81,48.26,49.74,51.26,52.81,54.39,56.0,57.64,59.31,61.01,62.74,64.5,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98]},"s60":{"t":[0,0.46,0.92,1.38,1.85,2.31,2.77,3.23,3.69,4.15,4.62,5.08,5.54,6,6.46,6.92,7.38,7.85,8.31,8.77,9.23,9.69,10.15,10.62,11.08,11.54,12,12.46,12.92,13.38,13.85,14.31,14.77,15.23,15.69,16.15,16.62,17.08,17.54,18,18.46,18.92,19.38,19.85,20.31,20.77,21.23,21.69,22.15,22.62,23.08,23.54,24,24.46,24.92,25.38,25.85,26.31,26.77,27.23,27.69,28.15,28.62,29.08,29.54,30,30.46,30.92,31.38,31.85,32.31,32.77,33.23,33.69,34.15,34.62,35.08,35.54,36,36.46,36.92,37.38,37.85,38.31,38.77,39.23,39.69,40.15,40.62,41.08,41.54,42,42.46,42.92,43.38,43.85,44.31,44.77,45.23,45.69,46.15,46.62,47.08,47.54,48,48.46,48.92,49.38,49.85,50.31,50.77,51.23,51.69,52.15,52.62,53.08,53.54,54,54.46,54.92,55.38,55.85,56.31,56.77,57.23,57.69,58.15,58.62,59.08,59.54,60,60.46,60.92,61.38,61.85,62.31,62.77,63.23,63.69,64.15,64.62,65.08,65.54,66,66.46,66.92,67.38,67.85,68.31,68.77,69.23,69.69,70.15,70.62,71.08,71.54,72,72.46,72.92,73.38,73.85,74.31,74.77,75.23,75.69,76.15,76.62,77.08,77.54,78,78.46,78.92,79.38,79.85,80.31,80.77,81.23,81.69,82.15,82.62,83.08,83.54,84,84.46,84.92,85.38,85.85,86.31,86.77,87.23,87.69,88.15,88.62,89.08,89.54,90],"mr":[0.3,0.3,0.3,0.3,2.71,2.8,2.81,2.84,2.87,2.91,2.97,3.03,3.1,3.18,3.27,3.37,3.48,3.59,3.71,3.84,3.98,4.13,4.28,4.44,4.61,4.79,4.98,5.17,5.38,5.59,5.81,6.03,6.27,6.51,6.76,7.02,7.29,7.56,7.85,8.14,8.43,8.74,9.06,9.38,9.71,10.05,10.4,10.75,11.11,11.49,11.87,12.25,12.65,13.05,13.46,13.88,14.31,14.74,15.19,15.64,16.1,16.56,17.04,17.52,18.01,18.51,19.02,19.54,20.06,20.59,21.13,21.68,22.23,22.8,23.37,23.95,24.54,25.13,25.74,26.35,26.97,27.59,28.23,28.87,29.52,30.18,30.85,31.53,32.21,32.9,33.6,34.31,35.03,35.75,36.48,37.22,37.97,38.73,39.49,40.02,40.43,41.02,41.63,42.26,42.9,43.56,44.23,44.91,45.61,46.31,47.02,47.74,48.47,49.21,49.96,50.71,51.48,52.25,53.03,53.82,54.61,55.42,56.23,57.04,57.87,58.7,59.54,60.39,61.25,62.11,62.98,63.86,64.74,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98]},"s120":{"t":[0,0.37,0.74,1.11,1.48,1.85,2.22,2.58,2.95,3.32,3.69,4.06,4.43,4.8,5.17,5.54,5.91,6.28,6.65,7.02,7.38,7.75,8.12,8.49,8.86,9.23,9.6,9.97,10.34,10.71,11.08,11.45,11.82,12.18,12.55,12.92,13.29,13.66,14.03,14.4,14.77,15.14,15.51,15.88,16.25,16.62,16.98,17.35,17.72,18.09,18.46,18.83,19.2,19.57,19.94,20.31,20.68,21.05,21.42,21.78,22.15,22.52,22.89,23.26,23.63,24,24.37,24.74,25.11,25.48,25.85,26.22,26.58,26.95,27.32,27.69,28.06,28.43,28.8,29.17,29.54,29.91,30.28,30.65,31.02,31.38,31.75,32.12,32.49,32.86,33.23,33.6,33.97,34.34,34.71,35.08,35.45,35.82,36.18,36.55,36.92,37.29,37.66,38.03,38.4,38.77,39.14,39.51,39.88,40.25,40.62,40.98,41.35,41.72,42.09,42.46,42.83,43.2,43.57,43.94,44.31,44.68,45.05,45.42,45.78,46.15,46.52,46.89,47.26,47.63,48,48.37,48.74,49.11,49.48,49.85,50.22,50.58,50.95,51.32,51.69,52.06,52.43,52.8,53.17,53.54,53.91,54.28,54.65,55.02,55.38,55.75,56.12,56.49,56.86,57.23,57.6,57.97,58.34,58.71,59.08,59.45,59.82,60.18,60.55,60.92,61.29,61.66,62.03,62.4,62.77,63.14,63.51,63.88,64.25,64.62,64.98,65.35,65.72,66.09,66.46,66.83,67.2,67.57,67.94,68.31,68.68,69.05,69.42,69.78,70.15,70.52,70.89,71.26,71.63,72,72.37,72.74,73.11,73.48,73.85,74.22,74.58,74.95,75.32,75.69,76.06,76.43,76.8,77.17,77.54,77.91,78.28,78.65,79.02,79.38,79.75,80.12,80.49,80.86,81.23,81.6,81.97,82.34,82.71,83.08,83.45,83.82,84.18,84.55,84.92,85.29,85.66,86.03,86.4,86.77,87.14,87.51,87.88,88.25,88.62,88.98,89.35,89.72,90.09,90.46,90.83,91.2,91.57,91.94,92.31,92.68,93.05,93.42,93.78,94.15,94.52,94.89,95.26,95.63,96,96.37,96.74,97.11,97.48,97.85,98.22,98.58,98.95,99.32,99.69,100.06,100.43,100.8,101.17,101.54,101.91,102.28,102.65,103.02,103.38,103.75,104.12,104.49,104.86,105.23,105.6,105.97,106.34,106.71,107.08,107.45,107.82,108.18,108.55,108.92,109.29,109.66,110.03,110.4,110.77,111.14,111.51,111.88,112.25,112.62,112.98,113.35,113.72,114.09,114.46,114.83,115.2,115.57,115.94,116.31,116.68,117.05,117.42,117.78,118.15,118.52,118.89,119.26,119.63,120,120.37,120.74,121.11,121.48,121.85,122.22,122.58,122.95,123.32,123.69,124.06,124.43,124.8,125.17,125.54,125.91,126.28,126.65,127.02,127.38,127.75,128.12,128.49,128.86,129.23,129.6,129.97,130.34,130.71,131.08,131.45,131.82,132.18,132.55,132.92,133.29,133.66,134.03,134.4,134.77,135.14,135.51,135.88,136.25,136.62,136.98,137.35,137.72,138.09,138.46,138.83,139.2,139.57,139.94,140.31,140.68,141.05,141.42,141.78,142.15,142.52,142.89,143.26,143.63,144,144.37,144.74,145.11,145.48,145.85,146.22,146.58,146.95,147.32,147.69,148.06,148.43,148.8,149.17,149.54,149.91],"mr":[0.3,0.3,0.3,0.3,0.3,0.3,0.3,2.74,2.8,2.8,2.8,2.81,2.81,2.82,2.83,2.84,2.85,2.87,2.88,2.9,2.92,2.94,2.96,2.99,3.01,3.04,3.07,3.1,3.13,3.16,3.19,3.23,3.27,3.3,3.34,3.38,3.43,3.47,3.51,3.56,3.61,3.65,3.7,3.75,3.81,3.86,3.92,3.97,4.03,4.09,4.15,4.21,4.27,4.33,4.4,4.47,4.53,4.6,4.67,4.74,4.82,4.89,4.97,5.04,5.12,5.2,5.28,5.36,5.44,5.53,5.61,5.7,5.79,5.88,5.97,6.06,6.16,6.25,6.35,6.44,6.54,6.64,6.74,6.84,6.95,7.05,7.16,7.27,7.38,7.48,7.6,7.71,7.82,7.94,8.05,8.17,8.29,8.41,8.53,8.65,8.78,8.9,9.03,9.16,9.29,9.42,9.55,9.68,9.82,9.95,10.09,10.23,10.37,10.51,10.65,10.79,10.94,11.08,11.23,11.38,11.53,11.68,11.83,11.99,12.14,12.3,12.46,12.61,12.77,12.94,13.1,13.26,13.43,13.59,13.76,13.93,14.1,14.27,14.44,14.62,14.79,14.97,15.15,15.33,15.51,15.69,15.87,16.06,16.24,16.43,16.62,16.81,17.0,17.19,17.38,17.58,17.78,17.97,18.17,18.37,18.57,18.77,18.98,19.18,19.39,19.6,19.8,20.01,20.23,20.44,20.65,20.87,21.08,21.3,21.52,21.74,21.96,22.19,22.41,22.63,22.86,23.09,23.32,23.55,23.78,24.01,24.25,24.48,24.72,24.96,25.2,25.44,25.68,25.93,26.17,26.42,26.66,26.91,27.16,27.41,27.66,27.92,28.17,28.43,28.69,28.95,29.21,29.47,29.73,29.99,30.26,30.52,30.79,31.06,31.33,31.6,31.88,32.15,32.43,32.7,32.98,33.26,33.54,33.82,34.11,34.39,34.68,34.96,35.25,35.54,35.83,36.12,36.42,36.71,37.01,37.3,37.6,37.9,38.2,38.51,38.81,39.11,39.42,39.73,40.01,40.06,40.24,40.45,40.67,40.9,41.13,41.37,41.61,41.86,42.11,42.36,42.62,42.88,43.14,43.4,43.66,43.93,44.2,44.47,44.74,45.02,45.29,45.57,45.85,46.13,46.41,46.7,46.98,47.27,47.56,47.85,48.14,48.43,48.73,49.02,49.32,49.62,49.92,50.22,50.52,50.82,51.13,51.43,51.74,52.05,52.36,52.67,52.98,53.3,53.61,53.93,54.25,54.56,54.88,55.21,55.53,55.85,56.18,56.5,56.83,57.16,57.49,57.82,58.15,58.48,58.82,59.15,59.49,59.83,60.17,60.51,60.85,61.19,61.54,61.88,62.23,62.58,62.92,63.27,63.62,63.98,64.33,64.68,64.99,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98]},"s180":{"t":[0,0.25,0.49,0.74,0.98,1.23,1.48,1.72,1.97,2.22,2.46,2.71,2.95,3.2,3.45,3.69,3.94,4.18,4.43,4.68,4.92,5.17,5.42,5.66,5.91,6.15,6.4,6.65,6.89,7.14,7.38,7.63,7.88,8.12,8.37,8.62,8.86,9.11,9.35,9.6,9.85,10.09,10.34,10.58,10.83,11.08,11.32,11.57,11.82,12.06,12.31,12.55,12.8,13.05,13.29,13.54,13.78,14.03,14.28,14.52,14.77,15.02,15.26,15.51,15.75,16,16.25,16.49,16.74,16.98,17.23,17.48,17.72,17.97,18.22,18.46,18.71,18.95,19.2,19.45,19.69,19.94,20.18,20.43,20.68,20.92,21.17,21.42,21.66,21.91,22.15,22.4,22.65,22.89,23.14,23.38,23.63,23.88,24.12,24.37,24.62,24.86,25.11,25.35,25.6,25.85,26.09,26.34,26.58,26.83,27.08,27.32,27.57,27.82,28.06,28.31,28.55,28.8,29.05,29.29,29.54,29.78,30.03,30.28,30.52,30.77,31.02,31.26,31.51,31.75,32,32.25,32.49,32.74,32.98,33.23,33.48,33.72,33.97,34.22,34.46,34.71,34.95,35.2,35.45,35.69,35.94,36.18,36.43,36.68,36.92,37.17,37.42,37.66,37.91,38.15,38.4,38.65,38.89,39.14,39.38,39.63,39.88,40.12,40.37,40.62,40.86,41.11,41.35,41.6,41.85,42.09,42.34,42.58,42.83,43.08,43.32,43.57,43.82,44.06,44.31,44.55,44.8,45.05,45.29,45.54,45.78,46.03,46.28,46.52,46.77,47.02,47.26,47.51,47.75,48,48.25,48.49,48.74,48.98,49.23,49.48,49.72,49.97,50.22,50.46,50.71,50.95,51.2,51.45,51.69,51.94,52.18,52.43,52.68,52.92,53.17,53.42,53.66,53.91,54.15,54.4,54.65,54.89,55.14,55.38,55.63,55.88,56.12,56.37,56.62,56.86,57.11,57.35,57.6,57.85,58.09,58.34,58.58,58.83,59.08,59.32,59.57,59.82,60.06,60.31,60.55,60.8,61.05,61.29,61.54,61.78,62.03,62.28,62.52,62.77,63.02,63.26,63.51,63.75,64,64.25,64.49,64.74,64.98,65.23,65.48,65.72,65.97,66.22,66.46,66.71,66.95,67.2,67.45,67.69,67.94,68.18,68.43,68.68,68.92,69.17,69.42,69.66,69.91,70.15,70.4,70.65,70.89,71.14,71.38,71.63,71.88,72.12,72.37,72.62,72.86,73.11,73.35,73.6,73.85,74.09,74.34,74.58,74.83,75.08,75.32,75.57,75.82,76.06,76.31,76.55,76.8,77.05,77.29,77.54,77.78,78.03,78.28,78.52,78.77,79.02,79.26,79.51,79.75,80,80.25,80.49,80.74,80.98,81.23,81.48,81.72,81.97,82.22,82.46,82.71,82.95,83.2,83.45,83.69,83.94,84.18,84.43,84.68,84.92,85.17,85.42,85.66,85.91,86.15,86.4,86.65,86.89,87.14,87.38,87.63,87.88,88.12,88.37,88.62,88.86,89.11,89.35,89.6,89.85,90.09,90.34,90.58,90.83,91.08,91.32,91.57,91.82,92.06,92.31,92.55,92.8,93.05,93.29,93.54,93.78,94.03,94.28,94.52,94.77,95.02,95.26,95.51,95.75,96,96.25,96.49,96.74,96.98,97.23,97.48,97.72,97.97,98.22,98.46,98.71,98.95,99.2,99.45,99.69,99.94,100.18,100.43,100.68,100.92,101.17,101.42,101.66,101.91,102.15,102.4,102.65,102.89,103.14,103.38,103.63,103.88,104.12,104.37,104.62,104.86,105.11,105.35,105.6,105.85,106.09,106.34,106.58,106.83,107.08,107.32,107.57,107.82,108.06,108.31,108.55,108.8,109.05,109.29,109.54,109.78,110.03,110.28,110.52,110.77,111.02,111.26,111.51,111.75,112,112.25,112.49,112.74,112.98,113.23,113.48,113.72,113.97,114.22,114.46,114.71,114.95,115.2,115.45,115.69,115.94,116.18,116.43,116.68,116.92,117.17,117.42,117.66,117.91,118.15,118.4,118.65,118.89,119.14,119.38,119.63,119.88,120.12,120.37,120.62,120.86,121.11,121.35,121.6,121.85,122.09,122.34,122.58,122.83,123.08,123.32,123.57,123.82,124.06,124.31,124.55,124.8,125.05,125.29,125.54,125.78,126.03,126.28,126.52,126.77,127.02,127.26,127.51,127.75,128,128.25,128.49,128.74,128.98,129.23,129.48,129.72,129.97,130.22,130.46,130.71,130.95,131.2,131.45,131.69,131.94,132.18,132.43,132.68,132.92,133.17,133.42,133.66,133.91,134.15,134.4,134.65,134.89,135.14,135.38,135.63,135.88,136.12,136.37,136.62,136.86,137.11,137.35,137.6,137.85,138.09,138.34,138.58,138.83,139.08,139.32,139.57,139.82,140.06,140.31,140.55,140.8,141.05,141.29,141.54,141.78,142.03,142.28,142.52,142.77,143.02,143.26,143.51,143.75,144,144.25,144.49,144.74,144.98,145.23,145.48,145.72,145.97,146.22,146.46,146.71,146.95,147.2,147.45,147.69,147.94,148.18,148.43,148.68,148.92,149.17,149.42,149.66,149.91,150.15,150.4,150.65,150.89,151.14,151.38,151.63,151.88,152.12,152.37,152.62,152.86,153.11,153.35,153.6,153.85,154.09,154.34,154.58,154.83,155.08,155.32,155.57,155.82,156.06,156.31,156.55,156.8,157.05,157.29,157.54,157.78,158.03,158.28,158.52,158.77,159.02,159.26,159.51,159.75,160,160.25,160.49,160.74,160.98,161.23,161.48,161.72,161.97,162.22,162.46,162.71,162.95,163.2,163.45,163.69,163.94,164.18,164.43,164.68,164.92,165.17,165.42,165.66,165.91,166.15,166.4,166.65,166.89,167.14,167.38,167.63,167.88,168.12,168.37,168.62,168.86,169.11,169.35,169.6,169.85,170.09,170.34,170.58,170.83,171.08,171.32,171.57,171.82,172.06,172.31,172.55,172.8,173.05,173.29,173.54,173.78,174.03,174.28,174.52,174.77,175.02,175.26,175.51,175.75,176,176.25,176.49,176.74,176.98,177.23,177.48,177.72,177.97,178.22,178.46,178.71,178.95,179.2,179.45,179.69,179.94,180.18,180.43,180.68,180.92,181.17,181.42,181.66,181.91,182.15,182.4,182.65,182.89,183.14,183.38,183.63,183.88,184.12,184.37,184.62,184.86,185.11,185.35,185.6,185.85,186.09,186.34,186.58,186.83,187.08,187.32,187.57,187.82,188.06,188.31,188.55,188.8,189.05,189.29,189.54,189.78,190.03,190.28,190.52,190.77,191.02,191.26,191.51,191.75,192,192.25,192.49,192.74,192.98,193.23,193.48,193.72,193.97,194.22,194.46,194.71,194.95,195.2,195.45,195.69,195.94,196.18,196.43,196.68,196.92,197.17,197.42,197.66,197.91,198.15,198.4,198.65,198.89,199.14,199.38,199.63,199.88,200.12,200.37,200.62,200.86,201.11,201.35,201.6,201.85,202.09,202.34,202.58,202.83,203.08,203.32,203.57,203.82,204.06,204.31,204.55,204.8,205.05,205.29,205.54,205.78,206.03,206.28,206.52,206.77,207.02,207.26,207.51,207.75,208,208.25,208.49,208.74,208.98,209.23,209.48,209.72,209.97],"mr":[0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,0.3,1.0,2.8,2.8,2.8,2.8,2.8,2.8,2.8,2.8,2.8,2.8,2.81,2.81,2.81,2.82,2.82,2.82,2.83,2.83,2.84,2.84,2.85,2.85,2.86,2.87,2.87,2.88,2.89,2.9,2.9,2.91,2.92,2.93,2.94,2.95,2.96,2.97,2.98,2.99,3.0,3.01,3.02,3.04,3.05,3.06,3.07,3.09,3.1,3.11,3.13,3.14,3.16,3.17,3.19,3.2,3.22,3.24,3.25,3.27,3.28,3.3,3.32,3.34,3.35,3.37,3.39,3.41,3.43,3.45,3.47,3.49,3.51,3.53,3.55,3.57,3.59,3.61,3.63,3.65,3.67,3.7,3.72,3.74,3.76,3.79,3.81,3.83,3.86,3.88,3.91,3.93,3.96,3.98,4.01,4.03,4.06,4.08,4.11,4.14,4.16,4.19,4.22,4.25,4.27,4.3,4.33,4.36,4.39,4.42,4.45,4.48,4.51,4.54,4.57,4.6,4.63,4.66,4.69,4.72,4.76,4.79,4.82,4.85,4.89,4.92,4.95,4.99,5.02,5.06,5.09,5.13,5.16,5.2,5.23,5.27,5.3,5.34,5.38,5.41,5.45,5.49,5.52,5.56,5.6,5.64,5.68,5.72,5.76,5.79,5.83,5.87,5.91,5.95,5.99,6.04,6.08,6.12,6.16,6.2,6.24,6.29,6.33,6.37,6.42,6.46,6.5,6.55,6.59,6.64,6.68,6.72,6.77,6.82,6.86,6.91,6.95,7.0,7.05,7.09,7.14,7.19,7.24,7.28,7.33,7.38,7.43,7.48,7.53,7.58,7.63,7.68,7.73,7.78,7.83,7.88,7.93,7.98,8.03,8.09,8.14,8.19,8.24,8.3,8.35,8.4,8.46,8.51,8.57,8.62,8.67,8.73,8.78,8.84,8.9,8.95,9.01,9.07,9.12,9.18,9.24,9.29,9.35,9.41,9.47,9.53,9.59,9.65,9.7,9.76,9.82,9.88,9.94,10.01,10.07,10.13,10.19,10.25,10.31,10.37,10.44,10.5,10.56,10.63,10.69,10.75,10.82,10.88,10.95,11.01,11.07,11.14,11.21,11.27,11.34,11.4,11.47,11.54,11.6,11.67,11.74,11.81,11.87,11.94,12.01,12.08,12.15,12.22,12.29,12.36,12.43,12.5,12.57,12.64,12.71,12.78,12.85,12.92,13.0,13.07,13.14,13.21,13.29,13.36,13.43,13.51,13.58,13.66,13.73,13.81,13.88,13.96,14.03,14.11,14.18,14.26,14.34,14.41,14.49,14.57,14.65,14.72,14.8,14.88,14.96,15.04,15.12,15.2,15.27,15.36,15.44,15.52,15.6,15.68,15.76,15.84,15.92,16.0,16.09,16.17,16.25,16.33,16.42,16.5,16.58,16.67,16.75,16.84,16.92,17.01,17.09,17.18,17.26,17.35,17.44,17.52,17.61,17.7,17.78,17.87,17.96,18.05,18.13,18.22,18.31,18.4,18.49,18.58,18.67,18.76,18.85,18.94,19.03,19.12,19.21,19.3,19.4,19.49,19.58,19.67,19.77,19.86,19.95,20.05,20.14,20.23,20.33,20.42,20.52,20.61,20.71,20.8,20.9,21.0,21.09,21.19,21.29,21.38,21.48,21.58,21.68,21.77,21.87,21.97,22.07,22.17,22.27,22.37,22.47,22.57,22.67,22.77,22.87,22.97,23.07,23.17,23.28,23.38,23.48,23.58,23.69,23.79,23.89,24.0,24.1,24.21,24.31,24.41,24.52,24.62,24.73,24.84,24.94,25.05,25.15,25.26,25.37,25.48,25.58,25.69,25.8,25.91,26.02,26.12,26.23,26.34,26.45,26.56,26.67,26.78,26.89,27.0,27.11,27.23,27.34,27.45,27.56,27.67,27.79,27.9,28.01,28.13,28.24,28.35,28.47,28.58,28.7,28.81,28.93,29.04,29.16,29.27,29.39,29.51,29.62,29.74,29.86,29.97,30.09,30.21,30.33,30.45,30.57,30.68,30.8,30.92,31.04,31.16,31.28,31.4,31.52,31.64,31.77,31.89,32.01,32.13,32.25,32.37,32.5,32.62,32.74,32.87,32.99,33.11,33.24,33.36,33.49,33.61,33.74,33.86,33.99,34.12,34.24,34.37,34.5,34.62,34.75,34.88,35.01,35.13,35.26,35.39,35.52,35.65,35.78,35.91,36.04,36.17,36.3,36.43,36.56,36.69,36.82,36.95,37.08,37.22,37.35,37.48,37.61,37.75,37.88,38.01,38.15,38.28,38.42,38.55,38.69,38.82,38.96,39.09,39.23,39.36,39.5,39.64,39.77,39.91,40.01,40.02,40.07,40.15,40.23,40.32,40.41,40.5,40.6,40.7,40.8,40.9,41.0,41.1,41.21,41.31,41.42,41.53,41.64,41.74,41.85,41.96,42.08,42.19,42.3,42.41,42.52,42.64,42.75,42.87,42.98,43.1,43.21,43.33,43.45,43.56,43.68,43.8,43.92,44.04,44.16,44.28,44.4,44.52,44.64,44.76,44.88,45.0,45.13,45.25,45.37,45.5,45.62,45.74,45.87,45.99,46.12,46.24,46.37,46.49,46.62,46.75,46.87,47.0,47.13,47.26,47.38,47.51,47.64,47.77,47.9,48.03,48.16,48.29,48.42,48.55,48.68,48.81,48.94,49.07,49.2,49.34,49.47,49.6,49.73,49.87,50.0,50.13,50.27,50.4,50.54,50.67,50.81,50.94,51.08,51.21,51.35,51.49,51.62,51.76,51.9,52.03,52.17,52.31,52.45,52.59,52.72,52.86,53.0,53.14,53.28,53.42,53.56,53.7,53.84,53.98,54.12,54.26,54.41,54.55,54.69,54.83,54.98,55.12,55.26,55.4,55.55,55.69,55.83,55.98,56.12,56.27,56.41,56.56,56.7,56.85,57.0,57.14,57.29,57.43,57.58,57.73,57.88,58.02,58.17,58.32,58.47,58.62,58.76,58.91,59.06,59.21,59.36,59.51,59.66,59.81,59.96,60.11,60.26,60.42,60.57,60.72,60.87,61.02,61.18,61.33,61.48,61.63,61.79,61.94,62.09,62.25,62.4,62.56,62.71,62.87,63.02,63.18,63.33,63.49,63.65,63.8,63.96,64.11,64.27,64.43,64.59,64.74,64.9,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98,64.98]},"p0":{"t":[0,0.05,0.09,0.14,0.19,0.23,0.28,0.32,0.37,0.42,0.46,0.51,0.56,0.6,0.65,0.69,0.74,0.79,0.83,0.88,0.93,0.97,1.02,1.06,1.11,1.16,1.2,1.25,1.3,1.34,1.39,1.44,1.48,1.53,1.57,1.62,1.67,1.71,1.76,1.81,1.85,1.9,1.94,1.99,2.04,2.08,2.13,2.18,2.22,2.27,2.31,2.36,2.41,2.45,2.5,2.55,2.59,2.64,2.69,2.73,2.78,2.82,2.87,2.92,2.96,3.01,3.06,3.1,3.15,3.19,3.24,3.29,3.33,3.38,3.43,3.47,3.52,3.56,3.61,3.66,3.7,3.75,3.8,3.84,3.89,3.94,3.98,4.03,4.07,4.12,4.17,4.21,4.26,4.31,4.35,4.4,4.44,4.49,4.54,4.58,4.63,4.68,4.72,4.77,4.81,4.86,4.91,4.95,5,5.05,5.09,5.14,5.19,5.23,5.28,5.32,5.37,5.42,5.46,5.51,5.56,5.6,5.65,5.69,5.74,5.79,5.83,5.88,5.93,5.97,6.02,6.06,6.11,6.16,6.2,6.25,6.3,6.34,6.39,6.44,6.48,6.53,6.57,6.62,6.67,6.71,6.76,6.81,6.85,6.9,6.94,6.99,7.04,7.08,7.13,7.18,7.22,7.27,7.31,7.36,7.41,7.45,7.5,7.55,7.59,7.64,7.69,7.73,7.78,7.82,7.87,7.92,7.96,8.01,8.06,8.1,8.15,8.19,8.24,8.29,8.33,8.38,8.43,8.47,8.52,8.56,8.61,8.66,8.7,8.75,8.8,8.84,8.89,8.94,8.98,9.03,9.07,9.12,9.17,9.21,9.26,9.31,9.35,9.4,9.44,9.49,9.54,9.58,9.63,9.68,9.72,9.77,9.81,9.86,9.91,9.95,10,10.05,10.09,10.14,10.19,10.23,10.28,10.32,10.37,10.42,10.46,10.51,10.56,10.6,10.65,10.69,10.74,10.79,10.83,10.88,10.93,10.97,11.02,11.06,11.11,11.16,11.2,11.25,11.3,11.34,11.39,11.44,11.48,11.53,11.57,11.62,11.67,11.71,11.76,11.81,11.85,11.9,11.94,11.99,12.04,12.08,12.13,12.18,12.22,12.27,12.31,12.36,12.41,12.45,12.5,12.55,12.59,12.64,12.69,12.73,12.78,12.82,12.87,12.92,12.96,13.01,13.06,13.1,13.15,13.19,13.24,13.29,13.33,13.38,13.43,13.47,13.52,13.56,13.61,13.66,13.7,13.75,13.8,13.84,13.89,13.94,13.98,14.03,14.07,14.12,14.17,14.21,14.26,14.31,14.35,14.4,14.44,14.49,14.54,14.58,14.63,14.68,14.72,14.77,14.81,14.86,14.91,14.95,15,15.05,15.09,15.14,15.19,15.23,15.28,15.32,15.37,15.42,15.46,15.51,15.56,15.6,15.65,15.69,15.74,15.79,15.83,15.88,15.93,15.97,16.02,16.06,16.11,16.16,16.2,16.25,16.3,16.34,16.39,16.44,16.48,16.53,16.57,16.62,16.67,16.71,16.76,16.81,16.85,16.9,16.94,16.99,17.04,17.08,17.13,17.18,17.22,17.27,17.31,17.36,17.41,17.45,17.5,17.55,17.59,17.64,17.69,17.73,17.78,17.82,17.87,17.92,17.96,18.01,18.06,18.1,18.15,18.19,18.24,18.29,18.33,18.38,18.43,18.47,18.52,18.56,18.61,18.66,18.7,18.75,18.8,18.84,18.89,18.94,18.98,19.03,19.07,19.12,19.17,19.21,19.26,19.31,19.35,19.4,19.44,19.49,19.54,19.58,19.63,19.68,19.72,19.77,19.81,19.86,19.91,19.95,20,20.05,20.09,20.14,20.19,20.23,20.28,20.32,20.37,20.42,20.46,20.51,20.56,20.6,20.65,20.69,20.74,20.79,20.83,20.88,20.93,20.97,21.02,21.06,21.11,21.16,21.2,21.25,21.3,21.34,21.39,21.44,21.48,21.53,21.57,21.62,21.67,21.71,21.76,21.81,21.85,21.9,21.94,21.99,22.04,22.08,22.13,22.18,22.22,22.27,22.31,22.36,22.41,22.45,22.5,22.55,22.59,22.64,22.69,22.73,22.78,22.82,22.87,22.92,22.96,23.01,23.06,23.1,23.15,23.19,23.24,23.29,23.33,23.38,23.43,23.47,23.52,23.56,23.61,23.66,23.7,23.75,23.8,23.84,23.89,23.94,23.98,24.03,24.07,24.12,24.17,24.21,24.26,24.31,24.35,24.4,24.44,24.49,24.54,24.58,24.63,24.68,24.72,24.77,24.81,24.86,24.91,24.95,25,25.05,25.09,25.14,25.19,25.23,25.28,25.32,25.37,25.42,25.46,25.51,25.56,25.6,25.65,25.69,25.74,25.79,25.83,25.88,25.93,25.97,26.02,26.06,26.11,26.16,26.2,26.25,26.3,26.34,26.39,26.44,26.48,26.53,26.57,26.62,26.67,26.71,26.76,26.81,26.85,26.9,26.94,26.99,27.04,27.08,27.13,27.18,27.22,27.27,27.31,27.36,27.41,27.45,27.5,27.55,27.59,27.64,27.69,27.73,27.78,27.82,27.87,27.92,27.96,28.01,28.06,28.1,28.15,28.19,28.24,28.29,28.33,28.38,28.43,28.47,28.52,28.56,28.61,28.66,28.7,28.75,28.8,28.84,28.89,28.94,28.98,29.03,29.07,29.12,29.17,29.21,29.26,29.31,29.35,29.4,29.44,29.49,29.54,29.58,29.63,29.68,29.72,29.77,29.81,29.86,29.91,29.95,30],"pp":[1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.535,1.356,1.176,0.994,0.81,0.626,0.44,0.252,0.064,-0.127,-0.318,-0.511,-0.705,-0.899,-0.987,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,-0.988,0.904,1.907,1.94,2.196,2.649,2.354,2.447,3.232,3.447,2.938,3.1,4.142,3.573,3.362,4.437,5.083,4.079,3.893,5.425,5.065,4.364,5.374,6.327,6.46,3.276,1.342,1.198,0.958,0.521,0.776,0.695,-0.034,-0.268,0.186,0.057,-0.909,-0.431,-0.212,-0.987,-0.798,-0.903,-0.871,-0.877,-0.909,-0.903,-0.87,-0.601,-0.346,-0.482,-0.267,-0.196,-0.507,-0.094,-0.024,1.37,2.095,2.869,3.136,2.582,4.011,3.192,3.015,4.621,3.366,3.711,5.649,4.17,4.633,4.517,4.189,5.586,3.543,3.584,3.387,3.309,3.59,3.233,3.141,1.835,1.085,0.331,0.038,0.542,-0.757,-0.08,0.129,-0.988,-0.629,-0.507,-0.639,-0.893,-0.662,-0.883,-0.987,-0.981,-0.798,-0.683,-0.71,-0.527,-0.748,-0.901,-0.874,0.124,1.816,1.505,2.836,3.221,3.276,2.962,3.138,3.354,3.434,3.937,3.721,3.837,3.854,4.037,4.112,4.206,4.054,4.45,4.542,4.39,3.885,4.002,3.969,3.036,1.417,1.613,0.387,-0.042,-0.116,0.17,0.024,-0.188,-0.272,-0.742,-0.572,-0.669,-0.691,-0.829,-0.9,-0.683,-0.778,-0.71,-0.617,-0.459,-0.446,-0.377,-0.301,-0.49,-0.417,0.279,2.087,2.3,2.513,2.926,2.963,3.372,3.69,3.062,4.85,4.157,3.716,3.901,3.95,4.56,4.173,3.92,3.738,3.578,3.56,3.492,3.419,3.587,3.53,2.87,1.155,0.854,0.645,0.247,0.19,-0.192,-0.513,0.064,-0.988,-0.988,-0.987,-0.919,-0.53,-0.702,-0.941,-0.635,-0.683,-0.751,-0.249,-0.539,-0.451,-0.384,0.004,-0.21,1.442,2.242,2.47,2.731,2.951,3.141,3.174,3.302,3.421,3.879,3.894,3.829,4.045,4.051,4.473,4.292,3.826,3.855,3.392,3.636,3.568,3.5,3.135,3.311,1.776,0.945,0.687,0.427,0.21,0.017,-0.022,-0.144,-0.259,-0.691,-0.734,-0.676,-0.871,-0.872,-0.845,-0.889,-0.737,-0.725,-0.719,-0.437,-0.269,-0.261,-0.146,-0.213,1.046,2.13,2.418,2.68,2.814,2.974,3.27,3.293,3.354,3.465,3.587,3.729,3.947,3.966,4.254,4.203,4.043,3.846,3.83,3.564,3.394,3.377,3.27,3.322,2.149,1.071,0.742,0.478,0.34,0.181,-0.102,-0.143,-0.2,-0.306,-0.426,-0.564,-0.777,-0.804,-0.981,-0.977,-0.82,-0.795,-0.771,-0.457,-0.256,-0.223,-0.125,-0.139,0.893,1.992,2.362,2.628,2.773,2.929,3.174,3.261,3.333,3.414,3.532,3.649,3.778,3.921,4.025,4.116,4.073,3.916,3.882,3.585,3.382,3.341,3.247,3.255,2.289,1.207,0.801,0.529,0.381,0.225,-0.011,-0.106,-0.178,-0.258,-0.372,-0.488,-0.615,-0.754,-0.859,-0.941,-0.896,-0.78,-0.712,-0.471,-0.245,-0.191,-0.103,-0.1,0.789,1.859,2.299,2.577,2.732,2.887,3.108,3.221,3.291,3.372,3.478,3.594,3.714,3.855,3.948,4.06,4.018,3.9,3.827,3.596,3.372,3.311,3.225,3.213,2.381,1.338,0.864,0.581,0.422,0.267,0.053,-0.065,-0.137,-0.216,-0.32,-0.434,-0.552,-0.69,-0.784,-0.891,-0.859,-0.75,-0.674,-0.458,-0.236,-0.164,-0.08,-0.058,0.713,1.733,2.237,2.526,2.691,2.846,3.052,3.176,3.251,3.328,3.429,3.542,3.657,3.793,3.89,3.995,3.974,3.869,3.79,3.582,3.364,3.284,3.202,3.174,2.45,1.459,0.93,0.633,0.463,0.308,0.108,-0.02,-0.097,-0.174,-0.272,-0.383,-0.496,-0.63,-0.728,-0.829,-0.816,-0.719,-0.637,-0.441,-0.226,-0.138,-0.058,-0.023,0.651,1.616,2.167,2.475,2.65,2.806,3.0,3.131,3.211,3.287,3.383,3.492,3.604,3.734,3.834,3.935,3.929,3.837,3.754,3.564,3.354,3.261,3.181,3.138,2.507,1.571,1.002,0.684,0.504,0.349,0.158,0.024,-0.058,-0.133,-0.226,-0.334,-0.445,-0.571,-0.672,-0.771,-0.771,-0.685,-0.603,-0.421,-0.215,-0.116,-0.035,0.012,0.6,1.51,2.095,2.422,2.609,2.765,2.95,3.089,3.172,3.247,3.338,3.444,3.553,3.677,3.779,3.877,3.884,3.803,3.72,3.545,3.342,3.239,3.158,3.107,2.553,1.672,1.076,0.739,0.545,0.388,0.206,0.066,-0.019,-0.094,-0.183,-0.287,-0.394,-0.516,-0.618,-0.715,-0.727,-0.653,-0.57,-0.401,-0.203,-0.095,-0.014,0.041,0.559,1.414,2.019,2.367,2.567,2.726,2.904,3.046,3.134,3.208,3.295,3.397,3.503,3.623,3.725,3.821,3.839,3.77,3.688,3.524,3.33,3.219,3.137,3.079,2.59,1.764,1.152,0.794,0.588,0.427,0.252,0.108,0.02,-0.055,-0.141,-0.241,-0.345,-0.463,-0.565,-0.66,-0.682,-0.619,-0.538,-0.38,-0.19,-0.076,0.007,0.069,0.529,1.326,1.943,2.311,2.526]},"p1":{"t":[0,0.05,0.09,0.14,0.19,0.23,0.28,0.32,0.37,0.42,0.46,0.51,0.56,0.6,0.65,0.69,0.74,0.79,0.83,0.88,0.93,0.97,1.02,1.06,1.11,1.16,1.2,1.25,1.3,1.34,1.39,1.44,1.48,1.53,1.57,1.62,1.67,1.71,1.76,1.81,1.85,1.9,1.94,1.99,2.04,2.08,2.13,2.18,2.22,2.27,2.31,2.36,2.41,2.45,2.5,2.55,2.59,2.64,2.69,2.73,2.78,2.82,2.87,2.92,2.96,3.01,3.06,3.1,3.15,3.19,3.24,3.29,3.33,3.38,3.43,3.47,3.52,3.56,3.61,3.66,3.7,3.75,3.8,3.84,3.89,3.94,3.98,4.03,4.07,4.12,4.17,4.21,4.26,4.31,4.35,4.4,4.44,4.49,4.54,4.58,4.63,4.68,4.72,4.77,4.81,4.86,4.91,4.95,5,5.05,5.09,5.14,5.19,5.23,5.28,5.32,5.37,5.42,5.46,5.51,5.56,5.6,5.65,5.69,5.74,5.79,5.83,5.88,5.93,5.97,6.02,6.06,6.11,6.16,6.2,6.25,6.3,6.34,6.39,6.44,6.48,6.53,6.57,6.62,6.67,6.71,6.76,6.81,6.85,6.9,6.94,6.99,7.04,7.08,7.13,7.18,7.22,7.27,7.31,7.36,7.41,7.45,7.5,7.55,7.59,7.64,7.69,7.73,7.78,7.82,7.87,7.92,7.96,8.01,8.06,8.1,8.15,8.19,8.24,8.29,8.33,8.38,8.43,8.47,8.52,8.56,8.61,8.66,8.7,8.75,8.8,8.84,8.89,8.94,8.98,9.03,9.07,9.12,9.17,9.21,9.26,9.31,9.35,9.4,9.44,9.49,9.54,9.58,9.63,9.68,9.72,9.77,9.81,9.86,9.91,9.95,10,10.05,10.09,10.14,10.19,10.23,10.28,10.32,10.37,10.42,10.46,10.51,10.56,10.6,10.65,10.69,10.74,10.79,10.83,10.88,10.93,10.97,11.02,11.06,11.11,11.16,11.2,11.25,11.3,11.34,11.39,11.44,11.48,11.53,11.57,11.62,11.67,11.71,11.76,11.81,11.85,11.9,11.94,11.99,12.04,12.08,12.13,12.18,12.22,12.27,12.31,12.36,12.41,12.45,12.5,12.55,12.59,12.64,12.69,12.73,12.78,12.82,12.87,12.92,12.96,13.01,13.06,13.1,13.15,13.19,13.24,13.29,13.33,13.38,13.43,13.47,13.52,13.56,13.61,13.66,13.7,13.75,13.8,13.84,13.89,13.94,13.98,14.03,14.07,14.12,14.17,14.21,14.26,14.31,14.35,14.4,14.44,14.49,14.54,14.58,14.63,14.68,14.72,14.77,14.81,14.86,14.91,14.95,15,15.05,15.09,15.14,15.19,15.23,15.28,15.32,15.37,15.42,15.46,15.51,15.56,15.6,15.65,15.69,15.74,15.79,15.83,15.88,15.93,15.97,16.02,16.06,16.11,16.16,16.2,16.25,16.3,16.34,16.39,16.44,16.48,16.53,16.57,16.62,16.67,16.71,16.76,16.81,16.85,16.9,16.94,16.99,17.04,17.08,17.13,17.18,17.22,17.27,17.31,17.36,17.41,17.45,17.5,17.55,17.59,17.64,17.69,17.73,17.78,17.82,17.87,17.92,17.96,18.01,18.06,18.1,18.15,18.19,18.24,18.29,18.33,18.38,18.43,18.47,18.52,18.56,18.61,18.66,18.7,18.75,18.8,18.84,18.89,18.94,18.98,19.03,19.07,19.12,19.17,19.21,19.26,19.31,19.35,19.4,19.44,19.49,19.54,19.58,19.63,19.68,19.72,19.77,19.81,19.86,19.91,19.95,20,20.05,20.09,20.14,20.19,20.23,20.28,20.32,20.37,20.42,20.46,20.51,20.56,20.6,20.65,20.69,20.74,20.79,20.83,20.88,20.93,20.97,21.02,21.06,21.11,21.16,21.2,21.25,21.3,21.34,21.39,21.44,21.48,21.53,21.57,21.62,21.67,21.71,21.76,21.81,21.85,21.9,21.94,21.99,22.04,22.08,22.13,22.18,22.22,22.27,22.31,22.36,22.41,22.45,22.5,22.55,22.59,22.64,22.69,22.73,22.78,22.82,22.87,22.92,22.96,23.01,23.06,23.1,23.15,23.19,23.24,23.29,23.33,23.38,23.43,23.47,23.52,23.56,23.61,23.66,23.7,23.75,23.8,23.84,23.89,23.94,23.98,24.03,24.07,24.12,24.17,24.21,24.26,24.31,24.35,24.4,24.44,24.49,24.54,24.58,24.63,24.68,24.72,24.77,24.81,24.86,24.91,24.95,25,25.05,25.09,25.14,25.19,25.23,25.28,25.32,25.37,25.42,25.46,25.51,25.56,25.6,25.65,25.69,25.74,25.79,25.83,25.88,25.93,25.97,26.02,26.06,26.11,26.16,26.2,26.25,26.3,26.34,26.39,26.44,26.48,26.53,26.57,26.62,26.67,26.71,26.76,26.81,26.85,26.9,26.94,26.99,27.04,27.08,27.13,27.18,27.22,27.27,27.31,27.36,27.41,27.45,27.5,27.55,27.59,27.64,27.69,27.73,27.78,27.82,27.87,27.92,27.96,28.01,28.06,28.1,28.15,28.19,28.24,28.29,28.33,28.38,28.43,28.47,28.52,28.56,28.61,28.66,28.7,28.75,28.8,28.84,28.89,28.94,28.98,29.03,29.07,29.12,29.17,29.21,29.26,29.31,29.35,29.4,29.44,29.49,29.54,29.58,29.63,29.68,29.72,29.77,29.81,29.86,29.91,29.95,30],"pp":[1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.535,1.356,1.176,0.994,0.81,0.626,0.44,0.252,0.064,0.0,0.0,-0.001,-0.002,-0.003,-0.004,-0.006,-0.008,-0.01,-0.012,-0.015,-0.017,-0.02,-0.021,-0.022,-0.02,-0.016,-0.011,-0.007,-0.004,-0.002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"p2":{"t":[0,0.05,0.09,0.14,0.19,0.23,0.28,0.32,0.37,0.42,0.46,0.51,0.56,0.6,0.65,0.69,0.74,0.79,0.83,0.88,0.93,0.97,1.02,1.06,1.11,1.16,1.2,1.25,1.3,1.34,1.39,1.44,1.48,1.53,1.57,1.62,1.67,1.71,1.76,1.81,1.85,1.9,1.94,1.99,2.04,2.08,2.13,2.18,2.22,2.27,2.31,2.36,2.41,2.45,2.5,2.55,2.59,2.64,2.69,2.73,2.78,2.82,2.87,2.92,2.96,3.01,3.06,3.1,3.15,3.19,3.24,3.29,3.33,3.38,3.43,3.47,3.52,3.56,3.61,3.66,3.7,3.75,3.8,3.84,3.89,3.94,3.98,4.03,4.07,4.12,4.17,4.21,4.26,4.31,4.35,4.4,4.44,4.49,4.54,4.58,4.63,4.68,4.72,4.77,4.81,4.86,4.91,4.95,5,5.05,5.09,5.14,5.19,5.23,5.28,5.32,5.37,5.42,5.46,5.51,5.56,5.6,5.65,5.69,5.74,5.79,5.83,5.88,5.93,5.97,6.02,6.06,6.11,6.16,6.2,6.25,6.3,6.34,6.39,6.44,6.48,6.53,6.57,6.62,6.67,6.71,6.76,6.81,6.85,6.9,6.94,6.99,7.04,7.08,7.13,7.18,7.22,7.27,7.31,7.36,7.41,7.45,7.5,7.55,7.59,7.64,7.69,7.73,7.78,7.82,7.87,7.92,7.96,8.01,8.06,8.1,8.15,8.19,8.24,8.29,8.33,8.38,8.43,8.47,8.52,8.56,8.61,8.66,8.7,8.75,8.8,8.84,8.89,8.94,8.98,9.03,9.07,9.12,9.17,9.21,9.26,9.31,9.35,9.4,9.44,9.49,9.54,9.58,9.63,9.68,9.72,9.77,9.81,9.86,9.91,9.95,10,10.05,10.09,10.14,10.19,10.23,10.28,10.32,10.37,10.42,10.46,10.51,10.56,10.6,10.65,10.69,10.74,10.79,10.83,10.88,10.93,10.97,11.02,11.06,11.11,11.16,11.2,11.25,11.3,11.34,11.39,11.44,11.48,11.53,11.57,11.62,11.67,11.71,11.76,11.81,11.85,11.9,11.94,11.99,12.04,12.08,12.13,12.18,12.22,12.27,12.31,12.36,12.41,12.45,12.5,12.55,12.59,12.64,12.69,12.73,12.78,12.82,12.87,12.92,12.96,13.01,13.06,13.1,13.15,13.19,13.24,13.29,13.33,13.38,13.43,13.47,13.52,13.56,13.61,13.66,13.7,13.75,13.8,13.84,13.89,13.94,13.98,14.03,14.07,14.12,14.17,14.21,14.26,14.31,14.35,14.4,14.44,14.49,14.54,14.58,14.63,14.68,14.72,14.77,14.81,14.86,14.91,14.95,15,15.05,15.09,15.14,15.19,15.23,15.28,15.32,15.37,15.42,15.46,15.51,15.56,15.6,15.65,15.69,15.74,15.79,15.83,15.88,15.93,15.97,16.02,16.06,16.11,16.16,16.2,16.25,16.3,16.34,16.39,16.44,16.48,16.53,16.57,16.62,16.67,16.71,16.76,16.81,16.85,16.9,16.94,16.99,17.04,17.08,17.13,17.18,17.22,17.27,17.31,17.36,17.41,17.45,17.5,17.55,17.59,17.64,17.69,17.73,17.78,17.82,17.87,17.92,17.96,18.01,18.06,18.1,18.15,18.19,18.24,18.29,18.33,18.38,18.43,18.47,18.52,18.56,18.61,18.66,18.7,18.75,18.8,18.84,18.89,18.94,18.98,19.03,19.07,19.12,19.17,19.21,19.26,19.31,19.35,19.4,19.44,19.49,19.54,19.58,19.63,19.68,19.72,19.77,19.81,19.86,19.91,19.95,20,20.05,20.09,20.14,20.19,20.23,20.28,20.32,20.37,20.42,20.46,20.51,20.56,20.6,20.65,20.69,20.74,20.79,20.83,20.88,20.93,20.97,21.02,21.06,21.11,21.16,21.2,21.25,21.3,21.34,21.39,21.44,21.48,21.53,21.57,21.62,21.67,21.71,21.76,21.81,21.85,21.9,21.94,21.99,22.04,22.08,22.13,22.18,22.22,22.27,22.31,22.36,22.41,22.45,22.5,22.55,22.59,22.64,22.69,22.73,22.78,22.82,22.87,22.92,22.96,23.01,23.06,23.1,23.15,23.19,23.24,23.29,23.33,23.38,23.43,23.47,23.52,23.56,23.61,23.66,23.7,23.75,23.8,23.84,23.89,23.94,23.98,24.03,24.07,24.12,24.17,24.21,24.26,24.31,24.35,24.4,24.44,24.49,24.54,24.58,24.63,24.68,24.72,24.77,24.81,24.86,24.91,24.95,25,25.05,25.09,25.14,25.19,25.23,25.28,25.32,25.37,25.42,25.46,25.51,25.56,25.6,25.65,25.69,25.74,25.79,25.83,25.88,25.93,25.97,26.02,26.06,26.11,26.16,26.2,26.25,26.3,26.34,26.39,26.44,26.48,26.53,26.57,26.62,26.67,26.71,26.76,26.81,26.85,26.9,26.94,26.99,27.04,27.08,27.13,27.18,27.22,27.27,27.31,27.36,27.41,27.45,27.5,27.55,27.59,27.64,27.69,27.73,27.78,27.82,27.87,27.92,27.96,28.01,28.06,28.1,28.15,28.19,28.24,28.29,28.33,28.38,28.43,28.47,28.52,28.56,28.61,28.66,28.7,28.75,28.8,28.84,28.89,28.94,28.98,29.03,29.07,29.12,29.17,29.21,29.26,29.31,29.35,29.4,29.44,29.49,29.54,29.58,29.63,29.68,29.72,29.77,29.81,29.86,29.91,29.95,30],"pp":[1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.607,1.535,1.356,1.176,0.994,0.81,0.626,0.44,0.252,0.064,0.0,0.0,-0.001,-0.002,-0.003,-0.004,-0.006,-0.008,-0.01,-0.012,-0.015,-0.017,-0.02,-0.021,-0.022,-0.02,-0.016,-0.011,-0.007,-0.004,-0.002,0.0,0.003,0.018,0.037,0.056,0.075,0.095,0.115,0.134,0.153,0.172,0.191,0.21,0.229,0.247,0.265,0.284,0.302,0.325,0.365,0.427,0.513,0.63,0.785,0.991,1.264,1.622,2.025,2.414,2.747,2.998,3.169,3.273,3.327,3.348,3.349,3.335,3.316,3.29,3.263,3.232,3.201,3.205,3.287,3.424,3.583,3.734,3.848,3.89,3.838,3.655,3.305,2.844,2.381,1.978,1.648,1.386,1.18,1.016,0.886,0.78,0.695,0.625,0.566,0.516,0.475,0.442,0.415,0.388,0.356,0.319,0.276,0.231,0.188,0.149,0.115,0.089,0.072,0.067,0.071,0.083,0.106,0.138,0.18,0.232,0.296,0.37,0.458,0.559,0.674,0.807,0.957,1.113,1.262,1.391,1.497,1.583,1.658,1.735,1.823,1.933,2.079,2.267,2.492,2.747,3.016,3.277,3.512,3.704,3.848,3.939,3.978,3.967,3.91,3.818,3.689,3.5,3.259,2.996,2.743,2.519,2.332,2.183,2.062,1.964,1.881,1.797,1.698,1.578,1.435,1.277,1.113,0.957,0.812,0.683,0.57,0.475,0.395,0.329,0.275,0.232,0.199,0.175,0.163,0.16,0.165,0.179,0.202,0.23,0.263,0.301,0.339,0.376,0.412,0.446,0.479,0.512,0.547,0.589,0.637,0.695,0.766,0.851,0.954,1.075,1.219,1.391,1.596,1.836,2.105,2.391,2.672,2.924,3.129,3.27,3.343,3.358,3.33,3.28,3.224,3.171,3.131,3.104,3.091,3.089,3.09,3.091,3.083,3.052,2.999,2.922,2.814,2.667,2.479,2.255,2.007,1.756,1.519,1.306,1.123,0.971,0.848,0.749,0.67,0.608,0.559,0.519,0.487,0.458,0.434,0.411,0.39,0.37,0.352,0.337,0.324,0.314,0.308,0.306,0.307,0.313,0.325,0.344,0.37,0.407,0.456,0.519,0.596,0.69,0.801,0.927,1.068,1.219,1.376,1.533,1.686,1.828,1.961,2.086,2.202,2.31,2.412,2.509,2.601,2.693,2.787,2.885,2.988,3.095,3.203,3.304,3.386,3.438,3.448,3.409,3.321,3.187,3.019,2.828,2.626,2.426,2.234,2.057,1.896,1.748,1.613,1.489,1.378,1.274,1.179,1.091,1.007,0.925,0.847,0.77,0.695,0.623,0.556,0.496,0.444,0.401,0.366,0.342,0.327,0.32,0.322,0.332,0.35,0.375,0.407,0.446,0.492,0.543,0.602,0.666,0.735,0.809,0.885,0.962,1.039,1.117,1.197,1.281,1.374,1.48,1.6,1.738,1.893,2.063,2.244,2.43,2.611,2.777,2.92,3.037,3.124,3.182,3.21,3.212,3.187,3.14,3.073,2.99,2.895,2.796,2.699,2.606,2.519,2.436,2.354,2.266,2.168,2.056,1.929,1.79,1.641,1.49,1.343,1.203,1.076,0.963,0.862,0.775,0.7,0.637,0.584,0.542,0.508,0.483,0.466,0.456,0.453,0.455,0.462,0.472,0.485,0.5,0.518,0.538,0.56,0.587,0.617,0.653,0.695,0.746,0.805,0.874,0.955,1.046,1.151,1.268,1.399,1.543,1.697,1.858,2.02,2.177,2.321,2.447,2.551,2.634,2.698,2.745,2.78,2.807,2.83,2.85,2.867,2.882,2.891,2.892,2.882,2.857,2.816,2.757,2.677,2.578,2.459,2.323,2.173,2.014,1.854,1.697,1.549,1.414,1.293,1.186,1.092,1.011,0.94,0.877,0.823,0.774,0.73,0.689,0.652,0.62,0.591,0.567,0.546,0.531,0.52,0.515,0.515,0.52,0.533,0.55,0.576,0.609,0.651,0.701,0.761,0.83,0.909,0.995,1.088,1.188,1.291,1.396,1.503,1.609,1.714,1.817,1.919,2.021,2.121,2.22,2.317,2.412,2.503,2.591,2.673,2.749,2.815,2.869,2.908,2.927,2.926,2.9,2.853,2.783,2.695,2.593,2.48,2.362,2.242,2.124,2.007,1.895,1.786,1.68,1.58,1.482,1.388,1.297,1.21,1.128,1.049,0.974,0.905,0.84,0.781,0.73,0.684,0.645,0.615,0.591,0.575,0.566,0.565,0.571,0.583,0.601,0.626,0.655,0.691,0.731,0.777,0.826,0.881,0.94,1.003,1.069,1.139,1.213,1.292,1.375,1.465,1.561,1.663,1.772,1.888,2.007,2.129,2.247,2.361,2.466,2.557,2.632,2.691,2.733,2.758,2.766,2.759,2.74,2.708,2.665,2.615,2.556,2.492,2.425,2.352,2.276,2.195,2.109,2.018,1.92,1.817,1.712,1.603,1.494,1.389,1.288,1.193,1.106,1.027,0.957,0.895,0.842,0.796,0.758,0.727,0.702,0.684,0.672,0.665,0.663,0.666,0.673,0.684,0.699,0.719,0.741,0.768,0.799,0.836,0.877,0.925,0.979,1.041,1.109,1.185,1.269,1.359,1.456,1.559,1.665,1.773,1.882,1.989,2.091,2.185,2.27,2.346,2.411,2.465,2.509,2.544,2.57,2.589,2.601,2.606,2.603,2.592,2.572,2.542,2.501]}};
+const FF="'IBM Plex Sans', system-ui, sans-serif";
+const AX={grid:{color:'#eef2f5'},ticks:{font:{family:FF,size:11}}};
+const TTL={family:FF,size:12,weight:'600'};
+const LEG={labels:{font:{family:FF,size:11.5},boxWidth:14}};
+const hl=(lines)=>({id:'hl',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{y}}=ch;ctx.save();
+  lines.forEach(([v,c,l])=>{const py=y.getPixelForValue(v);if(py<a.top||py>a.bottom)return;ctx.strokeStyle=c;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=c;ctx.font="11px "+FF;ctx.fillText(l,a.left+6,py-4);});ctx.restore();}});
+const XY=(c,k)=>c.t.map((t,i)=>({x:+(t-1).toFixed(2),y:c[k][i]}));
+const O=(xmax,xl,ymin,ymax,yl)=>({responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
+  scales:{x:{...AX,type:'linear',min:0,max:xmax,title:{display:true,text:xl,font:TTL}},y:{...AX,min:ymin,max:ymax,title:{display:true,text:yl,font:TTL}}},
+  plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(2)} bar at ${i.parsed.x.toFixed(2)} s`}}}});
+new Chart(document.getElementById('tripChart'),{type:'line',plugins:[hl([[40,'#7c3aed','about 40 bar: production stops']])],
+  data:{datasets:[{label:'Power failure',data:XY(D.trip,'mr'),borderColor:'#c2410c',borderWidth:2,pointRadius:0},
+    {label:'Normal stop, VFD ramp 30 s',data:XY(D.stop,'mr'),borderColor:'#0f766e',borderWidth:2,pointRadius:0}]},
+  options:O(15,'Time after the stop begins, s',0,70,'Feed pressure at the rack, bar')});
+new Chart(document.getElementById('startChart'),{type:'line',
+  data:{datasets:[['s30','30 s','#c2410c'],['s60','60 s','#b45309'],['s120','120 s','#0f766e'],['s180','180 s','#7c3aed']].map(([k,l,c])=>({label:'Speed ramp '+l,data:XY(D[k],'mr'),borderColor:c,borderWidth:2,pointRadius:0}))},
+  options:O(200,'Time after the start, s',0,70,'Feed pressure at the rack, bar')});
+new Chart(document.getElementById('permChart'),{type:'line',
+  data:{datasets:[{label:'No protection',data:XY(D.p0,'pp'),borderColor:'#94a3b8',borderWidth:1.3,pointRadius:0},
+    {label:'Vacuum breaker alone',data:XY(D.p2,'pp'),borderColor:'#c2410c',borderWidth:1.6,pointRadius:0},
+    {label:'Check valve and vacuum breaker',data:XY(D.p1,'pp'),borderColor:'#0f766e',borderWidth:2.2,pointRadius:0}]},
+  options:O(20,'Time after production starts to fall, s',-1.5,7,'Permeate pressure at the rack, bar')});
+
+</script>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+
+<!-- End WhatsApp Button -->
+
+<script src="article-features.js?v=22"></script>
+<script src="theme.js?v=14"></script>
+</body>
+</html>

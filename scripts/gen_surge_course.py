@@ -57,6 +57,9 @@ def page_info(slug):
 
 def esc(s): return html.escape(s, quote=True)
 
+def active(page):     # mark Courses in the top menu
+    return page.replace('<li><a href="courses.html">Courses</a></li>', '<li><a href="courses.html" class="active">Courses</a></li>', 1)
+
 def build():
     shell = io.open('surge-transients.html', encoding='utf-8').read()
     head_end = shell.index('</head>'); nav_end = shell.index('</script>', shell.index('</nav>')) + len('</script>')
@@ -69,7 +72,8 @@ def build():
             if not i: continue
             n_art += 1; n_min += i['mins'] or 0
             ld_parts.append(i)
-            img = f'<img src="{i["thumb"]}" alt="" width="160" height="100" loading="lazy">' if i['thumb'] else ''
+            img = (f'<img src="{i["thumb"]}" alt="" width="160" height="100" loading="lazy">' if i['thumb']
+                   else '<span class="sc-noimg" aria-hidden="true"></span>')
             rows.append(f'''      <li class="sc-item">
         <a href="{s}.html" class="sc-link">{img}<span class="sc-text"><span class="sc-title">{esc(i["title"])}</span>
           <span class="sc-desc">{i["desc"]}</span></span><span class="sc-min">{i["mins"]} min</span></a>
@@ -112,7 +116,8 @@ def build():
     .sc-link{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:center;padding:10px;border:1px solid var(--glass-border);border-radius:var(--radius);background:var(--glass);text-decoration:none;color:inherit;transition:border-color .2s;}
     .sc-link:hover{border-color:var(--accent);}
     .sc-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-    .sc-link img{width:96px;height:60px;object-fit:cover;border-radius:2px;display:block;filter:grayscale(60%);}
+    .sc-link img,.sc-noimg{width:96px;height:60px;object-fit:cover;border-radius:2px;display:block;filter:grayscale(60%);}
+    .sc-noimg{background:var(--bg-4);}
     .sc-text{display:flex;flex-direction:column;gap:4px;min-width:0;}
     .sc-title{font-weight:600;font-size:15px;line-height:1.4;color:var(--text-primary);}
     .sc-desc{font-size:13px;color:var(--text-secondary);line-height:1.5;}
@@ -123,7 +128,7 @@ def build():
     .sc-ex a{color:var(--accent);}
     .sc-how{max-width:var(--max-w);margin:0 auto;padding:32px 24px 0;font-size:15px;color:var(--text-secondary);line-height:1.7;}
     .sc-how p{max-width:760px;}
-    @media(max-width:860px){.sc-mod{grid-template-columns:1fr;}.sc-ex{grid-column:1;}.sc-link{grid-template-columns:72px 1fr;}.sc-link img{width:72px;height:46px;}.sc-min{grid-column:2;}}
+    @media(max-width:860px){.sc-mod{grid-template-columns:1fr;}.sc-ex{grid-column:1;}.sc-link{grid-template-columns:72px 1fr;}.sc-link img,.sc-noimg{width:72px;height:46px;}.sc-min{grid-column:2;}}
     @media(max-width:768px){.sc-hero{padding:100px 20px 40px;}.sc-body,.sc-how{padding-left:20px;padding-right:20px;}}
   </style>'''
     import json
@@ -155,14 +160,67 @@ def build():
 </main>
 '''
     out = head + '</head>\n<body>\n' + shell[shell.index('<nav class="nav">'):nav_end] + '\n' + body + '\n' + shell[foot:]
-    return out, n_art
+    return active(out), n_art
+
+def build_hub(n_art, n_mod):
+    shell = io.open('surge-transients.html', encoding='utf-8').read()
+    head_end = shell.index('</head>'); nav_end = shell.index('</script>', shell.index('</nav>')) + len('</script>')
+    foot = shell.index('<footer>')
+    title = 'Courses: Surge Analysis and MEP for Megatall Buildings'
+    desc = 'Two free self-study courses by Mohamed Abokhatwa: surge analysis for water and wastewater pipelines, and MEP engineering for megatall buildings.'
+    css = """  <style>
+    .co-hero{padding:120px 24px 40px;max-width:var(--max-w);margin:0 auto;border-bottom:1px solid var(--border);}
+    .co-hero h1{font-family:var(--font-display);font-size:clamp(30px,4.6vw,50px);font-weight:700;letter-spacing:-.03em;margin-bottom:12px;}
+    .co-hero p{font-size:17px;color:var(--text-secondary);max-width:640px;line-height:1.7;}
+    .co-grid{max-width:var(--max-w);margin:0 auto;padding:48px 24px 100px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    .co-card{display:flex;flex-direction:column;border:1px solid var(--glass-border);border-radius:var(--radius);background:var(--glass);overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s;}
+    .co-card:hover{border-color:var(--accent);} .co-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+    .co-card img{width:100%;height:220px;object-fit:cover;display:block;filter:grayscale(50%);}
+    .co-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1;}
+    .co-k{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+    .co-body h2{font-family:var(--font-display);font-size:24px;letter-spacing:-.02em;line-height:1.25;}
+    .co-body p{font-size:15px;color:var(--text-secondary);line-height:1.65;flex:1;}
+    .co-go{font-weight:600;color:var(--accent);font-size:14px;}
+    @media(max-width:860px){.co-grid{grid-template-columns:1fr;}.co-hero{padding:100px 20px 32px;}}
+  </style>"""
+    head = shell[:head_end]
+    head = re.sub(r'<title>.*?</title>', '<title>%s | Mohamed Abokhatwa</title>' % esc(title), head, flags=re.S)
+    head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(desc), head)
+    head = head.replace('https://abokhatwa.com/surge-transients.html', 'https://abokhatwa.com/courses.html')
+    head = re.sub(r'  <style>.*?</style>', lambda m: css, head, count=1, flags=re.S)
+    head = re.sub(r'"@type":"CollectionPage",\s*"name":"[^"]*",\s*"description":"[^"]*"', lambda m: '"@type":"CollectionPage",\n    "name":"%s",\n    "description":"%s"' % (title, desc), head, count=1)
+    body = f"""
+<header class="co-hero">
+  <h1>Courses</h1>
+  <p>Two free, self-paced courses built from the articles of this site, in the order to read them, with worked numbers and interactive charts.</p>
+</header>
+<main class="co-grid">
+  <a href="surge-course.html" class="co-card">
+    <img src="surge-vessel.webp" alt="Surge vessels at a water pumping station" width="800" height="447" loading="lazy">
+    <div class="co-body"><span class="co-k">{n_mod} modules &middot; {n_art} articles</span>
+      <h2>Surge Analysis: Water Hammer from First Principles to a Checked Design</h2>
+      <p>Wave speed, pump trips, vessels, air valves, control valves, field tests and the surge report, for water and wastewater pipelines. Each module ends with a SurgeSpace exercise with the numbers it should print.</p>
+      <span class="co-go">Open the surge course &rarr;</span></div>
+  </a>
+  <a href="mep-course/" class="co-card">
+    <img src="mep-course/mep-course-hero.webp" alt="Cutaway of a megatall tower showing its MEP systems" width="800" height="447" loading="lazy">
+    <div class="co-body"><span class="co-k">7 modules</span>
+      <h2>MEP Engineering for Megatall Buildings</h2>
+      <p>HVAC, plumbing, fire, electrical, ELV/BMS and vertical transport for super-tall towers, from first principles to real design, with every key figure tied to a code.</p>
+      <span class="co-go">Open the MEP course &rarr;</span></div>
+  </a>
+</main>
+"""
+    return active(head + '</head>\n<body>\n' + shell[shell.index('<nav class="nav">'):nav_end] + '\n' + body + '\n' + shell[foot:])
 
 if __name__ == '__main__':
     out, n = build()
+    n_mod = out.count('class="sc-mod"')
+    files = {'surge-course.html': out, 'courses.html': build_hub(n, n_mod)}
     check = '--check' in sys.argv
-    cur = io.open('surge-course.html', encoding='utf-8').read() if os.path.exists('surge-course.html') else ''
+    stale = [f for f, s in files.items() if not os.path.exists(f) or io.open(f, encoding='utf-8').read() != s]
     if check:
-        if cur != out: print('surge-course.html is stale: run python3 scripts/gen_surge_course.py'); sys.exit(1)
+        if stale: print('%s stale: run python3 scripts/gen_surge_course.py' % ', '.join(stale)); sys.exit(1)
         sys.exit(0)
-    io.open('surge-course.html', 'w', encoding='utf-8').write(out)
-    print('surge-course.html: %d articles' % n)
+    for f, s in files.items(): io.open(f, 'w', encoding='utf-8').write(s)
+    print('surge-course.html: %d articles in %d modules; courses.html' % (n, n_mod))

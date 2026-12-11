@@ -491,4 +491,19 @@ BOXES.update({
     docs=[DOC_SURGE, DOC_ELEM],
 ),
 
+'valve-closure-gravity-main': dict(
+    script='valve-gravity',
+    lead=('The script builds the article&rsquo;s gravity main (a reservoir at 80 m, 8 km of DN700 ductile iron falling from 75 m to 30 m, '
+          'a DN700 butterfly valve into a tank at 50 m, about 740 L/s) and closes the valve five ways: a linear stroke in 60, 120 and 240 s, and two two-stage stroke curves.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Select the valve and look at its <strong>Characteristic</strong> (gate, globe, ball, butterfly, needle, or the manufacturer&rsquo;s curve). Change it to <strong>gate</strong> and run again to see how much the curve matters.',
+           'In the left pane, <strong>Operations</strong>, the valve closure takes a closure time and a law: linear, an exponent, or a <strong>stroke curve</strong> of time and stroke pairs, which is how a two-stage actuator is modelled.',
+           'Tutorial 2 does the same on the built-in <strong>Gravity main &middot; valve closure</strong> example, and the Script console example runs four closure times in one go.'],
+    cols=[CASE, MAX, MIN, CAV],
+    note=('A lowest value of 5.0 m is the reservoir end of the line: nothing else falls that low. The two-stage closures are the only ones that keep the line out of vapour and under the 160 m class '
+          'in less than four minutes.'),
+    calcs=[('pipeline-critical-time', 'Critical time 2L/a'), ('water-hammer-joukowsky', 'Joukowsky surge'), ('michaud-slow-closure-surge', 'Michaud slow closure')],
+    docs=[TUT2, DOC_SURGE],
+),
+
 })

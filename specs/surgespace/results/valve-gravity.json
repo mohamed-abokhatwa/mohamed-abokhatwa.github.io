@@ -1,0 +1,447 @@
+{
+ "script": "valve-gravity.js",
+ "model": {
+  "nodes": 7,
+  "pipes": 5,
+  "pumps": 0,
+  "valves": 1
+ },
+ "error": null,
+ "seconds": 0.3,
+ "output": [
+  "case\tmax_m\tmin_m\tcavity_l\nButterfly, linear stroke in 60 s\t236.9\t-10.1\t551\nButterfly, linear stroke in 120 s\t155.1\t-10.1\t58\nButterfly, linear stroke in 240 s\t96.3\t5\t0\nTwo stages, 10 s + 50 s\t119.2\t5\t0\nTwo stages, 10 s + 110 s\t81.3\t5\t0"
+ ],
+ "tables": [
+  [
+   {
+    "case": "Butterfly, linear stroke in 60 s",
+    "max_m": 236.9,
+    "min_m": -10.1,
+    "cavity_l": 551
+   },
+   {
+    "case": "Butterfly, linear stroke in 120 s",
+    "max_m": 155.1,
+    "min_m": -10.1,
+    "cavity_l": 58
+   },
+   {
+    "case": "Butterfly, linear stroke in 240 s",
+    "max_m": 96.3,
+    "min_m": 5,
+    "cavity_l": 0
+   },
+   {
+    "case": "Two stages, 10 s + 50 s",
+    "max_m": 119.2,
+    "min_m": 5,
+    "cavity_l": 0
+   },
+   {
+    "case": "Two stages, 10 s + 110 s",
+    "max_m": 81.3,
+    "min_m": 5,
+    "cavity_l": 0
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "RES"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "J1"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "J2"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "J3"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "VU"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "VD"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "OUT"
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "P1",
+    "length_m": 2000
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "P2",
+    "length_m": 2000
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "P3",
+    "length_m": 2000
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "P4",
+    "length_m": 2000
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "TAIL",
+    "length_m": 20
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 236.9,
+     "pipe": "P4",
+     "chainage_m": 2000,
+     "time_s": 61.03
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P3",
+     "chainage_m": 2000,
+     "time_s": 94.89
+    },
+    "vapour_cavity": {
+     "litres": 551,
+     "pipe": "P3",
+     "chainage_m": 2000
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "236.9 m in P4 at 2000.0 m, class 160.0 m (148 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P3 at 2000.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 551 L in P3 at 2000.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04914,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 155.1,
+     "pipe": "P4",
+     "chainage_m": 2000,
+     "time_s": 118.92
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "P3",
+     "chainage_m": 2000,
+     "time_s": 138.72
+    },
+    "vapour_cavity": {
+     "litres": 58,
+     "pipe": "P3",
+     "chainage_m": 2000
+    },
+    "checks": [
+     {
+      "level": "warn",
+      "title": "Maximum pressure is close to the pipe class",
+      "detail": "155.1 m in P4 (97 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in P3 at 2000.0 m (limit 3.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 58 L in P3 at 2000.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04914,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 96.3,
+     "pipe": "P4",
+     "chainage_m": 2000,
+     "time_s": 220.15
+    },
+    "lowest_pressure_m": {
+     "value": 5,
+     "pipe": "P1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 96.3 m in P4 (60 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 5.0 m in P1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04914,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 119.2,
+     "pipe": "P4",
+     "chainage_m": 2000,
+     "time_s": 51.6
+    },
+    "lowest_pressure_m": {
+     "value": 5,
+     "pipe": "P1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 119.2 m in P4 (74 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 5.0 m in P1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04914,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 81.3,
+     "pipe": "P4",
+     "chainage_m": 2000,
+     "time_s": 84.37
+    },
+    "lowest_pressure_m": {
+     "value": 5,
+     "pipe": "P1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 81.3 m in P4 (51 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 5.0 m in P1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04914,
+     "warnings": []
+    }
+   }
+  }
+ ],
+ "captures": []
+}

@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'valve-closure-gravity-main.html', title:'Valve Closure on a Gravity Main: Effective Closure Time and the Two-Stage Stroke', cat:'surge', thumb:'valve-closure-gravity-main.webp', mins:10, tag:'Surge Analysis · Valve Closure' },
     { url:'column-separation-cavity-collapse.html', title:'Column Separation and Cavity Collapse: Why the Surge Peak Is a Range', cat:'surge', thumb:'column-separation-cavity-collapse.webp', mins:11, tag:'Surge Analysis · Column Separation' },
     { url:'wastewater-force-main-surge.html', title:'Surge in Wastewater Force Mains: Plastic Pipe, Low Heads, Sewage Air Valves and Thousands of Cycles', cat:'surge', thumb:'wastewater-force-main-surge.webp', mins:14, tag:'Surge Analysis · Wastewater · Force Mains' },
     { url:'pump-start-stop-vfd-ramp-surge.html', title:'Pump Starts, Controlled Stops and Drive Ramps: Sizing Normal Operations from the Surge Model', cat:'surge', thumb:'pump-start-stop-vfd-ramp-surge.webp', mins:14, tag:'Surge Analysis · Normal Operations · VFD' },
@@ -1217,6 +1218,7 @@
     "transient-analysis-scada.html":"الطرق المائي ونظام سكادا: ماذا يسجل المؤرخ من توقف المضخة، والإنذار الذي يهم",
     "transient-forces-pipe-supports.html":"القوى العابرة على دعامات الأنابيب والأكواع: من نتائج HAMMER إلى أحمال يتحملها المنشأ",
     "transient-model-demands-network-detail.html":"الاستهلاكات والفروع والنهايات المغلقة في نموذج الطرق المائي: ما يجب أن يبقى عند تبسيط الشبكة",
+    "valve-closure-gravity-main.html":"إغلاق المحبس على خط بالجاذبية: زمن الإغلاق الفعال والإغلاق على مرحلتين",
     "vertical-transportation-mep-tall-buildings.html":"المصاعد وأنظمة الميكانيكا في المباني فائقة الارتفاع: حرارة غرفة الماكينة وتأثير المكبس وتضغيط البئر",
     "vfd-myth-hydraulic-design.html":"أسطورة VFD: لماذا لا تُصلح محركات التردد المتغير ضعف التصميم الهيدروليكي؟",
     "vibration-noise-control-tall-buildings.html":"التحكم في الاهتزاز والضوضاء لأنظمة الميكانيكا في المباني فائقة الارتفاع: الانحراف الاستاتيكي والمسارات الجانبية",

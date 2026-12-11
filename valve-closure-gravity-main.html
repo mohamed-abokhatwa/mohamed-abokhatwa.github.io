@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valve Closure on a Gravity Main: Effective Closure Time and the Two-Stage Stroke | Mohamed Abokhatwa</title>
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+  <style>
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;}
+    .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
+    .article-hero .back:hover{color:var(--text-primary);}
+    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:880px;}
+    .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
+    .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
+    .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;scroll-margin-top:90px;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;scroll-margin-top:90px;}
+    .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
+    .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
+    .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
+    .article-body strong{color:var(--text-primary);font-weight:500;}
+    .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+    .lead{font-size:21px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:400;margin-bottom:1.6rem !important;}
+    sup.cite{font-size:11px;color:var(--accent);font-weight:600;vertical-align:super;}
+
+    .article-body .eq{background:var(--bg-3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:6px 20px;margin:22px 0;overflow-x:auto;color:var(--text-primary);}
+
+    .callout{border-radius:3px;padding:20px 24px;margin:28px 0;font-size:16px;line-height:1.7;border:1px solid var(--border);background:var(--bg-3);color:var(--text-secondary);border-left:3px solid var(--accent);}
+    .callout .lbl{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--accent);}
+    .callout strong{color:var(--text-primary);}
+    .callout.warn{border-left-color:var(--danger);} .callout.warn .lbl{color:var(--danger);}
+    .callout.key{border-left-color:var(--warning);} .callout.key .lbl{color:var(--warning);}
+    .callout.green{border-left-color:var(--success);} .callout.green .lbl{color:var(--success);}
+
+    .tbl-wrap{overflow-x:auto;margin:24px 0;}
+    .article-body table{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg-3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+    .article-body caption{caption-side:top;text-align:start;font-size:13px;color:var(--text-tertiary);margin-bottom:10px;}
+    .article-body th{background:var(--bg-4);color:var(--text-primary);text-align:start;padding:11px 14px;font-weight:600;font-size:13px;}
+    .article-body td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text-secondary);line-height:1.6;}
+    .article-body td.num,.article-body th.num{text-align:end;font-variant-numeric:tabular-nums;}
+
+    ul.clean li{margin-bottom:9px;}
+
+    .schematic{margin:30px 0;border:1px solid var(--border);border-radius:3px;background:var(--bg-3);padding:22px 20px 10px;box-shadow:var(--shadow-glass);}
+    .schematic svg{width:100%;height:auto;display:block;}
+    .schematic .cap{font-size:13px;color:var(--text-tertiary);margin-top:12px;text-align:center;line-height:1.5;}
+
+    .fig{margin:30px 0;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-glass);}
+    .fig-head{padding:18px 22px 6px;}
+    .fig-head .ftitle{font-weight:700;font-size:15px;color:var(--air);}
+    .fig-head .fsub{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;}
+    .chart-box{position:relative;height:430px;padding:8px 14px 18px;}
+    @media(max-width:640px){.chart-box{height:340px;}}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 22px 22px;border-top:1px solid var(--border);background:var(--bg-2);}
+    .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+    .ctrl label span{color:var(--air);font-variant-numeric:tabular-nums;}
+    .ctrl input[type=range]{width:100%;accent-color:var(--danger);}
+    .ctrl .hint{font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
+    .ctrl select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:3px;font-size:13px;font-family:inherit;background:var(--sheet);color:var(--text-primary);}
+    .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);}
+    .readout .cell{padding:14px 16px;border-right:1px solid var(--border);}
+    .readout .cell:last-child{border-right:none;}
+    .readout .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+    .readout .v{font-size:22px;font-weight:700;color:var(--air);font-variant-numeric:tabular-nums;margin-top:2px;}
+    .readout .v small{font-size:13px;font-weight:500;color:var(--text-secondary);}
+    .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600;}
+    .badge.good{background:var(--success-w);color:var(--success);}
+    .badge.warn{background:var(--warning-w);color:var(--warning);}
+    .badge.bad{background:var(--danger-w);color:var(--danger);}
+    .fig-note{font-size:15px;color:var(--text-tertiary);margin-top:-8px;}
+
+    .article-body ol.refs{counter-reset:ref;list-style:none;padding:0;font-size:14px;}
+    .article-body ol.refs li{counter-increment:ref;padding:10px 0 10px 38px;position:relative;border-bottom:1px solid var(--border);color:var(--text-secondary);line-height:1.55;margin-bottom:0;}
+    .article-body ol.refs li::before{content:"["counter(ref)"]";position:absolute;left:0;top:10px;color:var(--accent);font-weight:700;}
+    .article-body ol.refs em{color:var(--text-tertiary);}
+    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+    .breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+    .breadcrumb a:hover{color:var(--text-primary);}
+    .breadcrumb-sep{opacity:.4;}
+    .breadcrumb-current{color:var(--text-secondary);}
+
+    .fig-head{position:relative;}
+    .calc-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;font-weight:600;color:var(--air);text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:4px 11px;background:var(--sheet);transition:.18s;}
+    .calc-link:hover{border-color:var(--air);background:var(--bg-2);}
+  </style>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <meta name="description" content="Valve closure on an 8 km DN700 gravity main: why a butterfly valve closing evenly over two minutes still exceeds the pipe class, the installed characteristic and effective closure time, closure time by valve type, and a two-stage stroke curve that fixes it.">
+  <meta property="og:title" content="Valve Closure on a Gravity Main: Effective Closure Time and the Two-Stage Stroke | Mohamed Abokhatwa">
+  <meta property="og:description" content="On an 8 km gravity main 2L/a is 14.5 s, yet a butterfly valve closing evenly in 120 s still reaches 155 m against a 160 m class and pulls vapour. A two-stage stroke in the same time gives 81 m. The installed characteristic explains why.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abokhatwa.com/valve-closure-gravity-main.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-valve-closure-gravity-main.jpg">
+  <meta property="og:image:alt" content="A large butterfly valve with an electric actuator in a valve chamber at the end of a gravity water main">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Valve Closure on a Gravity Main: Effective Closure Time and the Two-Stage Stroke | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="On an 8 km gravity main 2L/a is 14.5 s, yet a butterfly valve closing evenly in 120 s still reaches 155 m against a 160 m class and pulls vapour. A two-stage stroke in the same time gives 81 m. The installed characteristic explains why.">
+  <link rel="canonical" href="https://abokhatwa.com/valve-closure-gravity-main.html">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Valve Closure on a Gravity Main: Effective Closure Time and the Two-Stage Stroke",
+  "description": "Valve closure surge on a gravity transmission main: installed characteristic, effective closure time, valve type, and two-stage closure by stroke curve, checked with two independent codes.",
+  "image": "https://abokhatwa.com/og-valve-closure-gravity-main.jpg",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": { "@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html" },
+  "publisher": { "@type": "Person", "name": "Mohamed Abokhatwa" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://abokhatwa.com/valve-closure-gravity-main.html" }
+}
+  </script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Valve Closure on a Gravity Main: Effective Closure Time and the Two-Stage Stroke", "item": "https://abokhatwa.com/valve-closure-gravity-main.html"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="article-hero">
+  <a href="/" class="back">&#8592; All articles</a>
+  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Surge &amp; Transient Analysis</span></div>
+  <span class="tag">Surge Analysis &middot; Valve Closure &middot; Gravity Mains</span>
+  <h1>Valve Closure on a Gravity Main: Effective Closure Time and the Two-Stage Stroke</h1>
+  <div class="byline">
+    <span>Mohamed Abokhatwa</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>Mechanical Manager &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>December 2026</span>
+    <span style="color:var(--border-light)">|</span>
+    <span data-mins-fixed>10 min read</span>
+  </div>
+</div>
+
+<div class="hero-img-wrap">
+  <img fetchpriority="high" width="1376" height="768" src="valve-closure-gravity-main.webp" alt="A large butterfly valve with an electric actuator in a valve chamber at the end of a gravity water main">
+</div>
+
+<div class="article-body">
+
+<p class="lead">A valve at the end of a long gravity main is the textbook water hammer case, and the textbook answer, close slower than 2L/a, is where most designs go wrong. On the 8&nbsp;km example of this article, 2L/a is <strong>14.5&nbsp;s</strong>, yet a butterfly valve closing at an even rate over two minutes still sends the line to <strong>155.1&nbsp;m</strong> against a 160&nbsp;m class, and takes it to vapour on the rebound. The reason is that the flow does not fall with the stroke: it stays almost full until the last quarter of the travel. A two-stage stroke, fast where nothing happens and slow where everything does, brings the same closure to <strong>81.3&nbsp;m</strong> without vapour.</p>
+
+<h2 id="main">1 &middot; The main and the hand numbers</h2>
+<p>A reservoir at 80&nbsp;m feeds 8&nbsp;km of DN700 ductile iron (a = 1,100&nbsp;m/s, &epsilon; = 0.1&nbsp;mm) that falls from 75&nbsp;m to 30&nbsp;m, through a DN700 butterfly valve into a tank at 50&nbsp;m. The 30&nbsp;m of fall drives 741&nbsp;L/s at 1.93&nbsp;m/s.</p>
+<div class="tbl-wrap"><table>
+  <caption>Hand numbers for the gravity main</caption>
+  <thead><tr><th>Number</th><th>Value</th><th>What it says</th></tr></thead>
+  <tbody>
+    <tr><td>Joukowsky head a&middot;v/g</td><td>216.4&nbsp;m</td><td>A closure faster than 2L/a adds this to the 20.1&nbsp;m at the valve: about 236&nbsp;m.</td></tr>
+    <tr><td>Wave return time 2L/a</td><td>14.5&nbsp;s</td><td>The dividing line between a fast and a slow closure.</td></tr>
+    <tr><td>Michaud, closure in T &gt; 2L/a</td><td>2Lv/(gT)</td><td>52&nbsp;m for 60&nbsp;s, 26&nbsp;m for 120&nbsp;s, 13&nbsp;m for 240&nbsp;s, if the flow fell evenly in time.</td></tr>
+    <tr><td>Pipe class</td><td>160&nbsp;m</td><td>A margin of about 140&nbsp;m over the running pressure at the valve.</td></tr>
+  </tbody>
+</table></div>
+<p>By Michaud, any closure longer than about 23&nbsp;s would stay under the class. The runs below say otherwise, because the formula assumes the flow falls evenly over the closure time [1][2].</p>
+
+<h2 id="installed">2 &middot; Where in the stroke the flow actually stops</h2>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Installed characteristic: flow against valve stroke on this main</div>
+    <div class="fsub">Steady flow at each stroke, as a share of the full-open flow, with the friction factor held at its full-flow value. Typical inherent curves (SurgeSpace&rsquo;s defaults for each valve type). The dashed line is the butterfly valve&rsquo;s own relative area.</div>
+  </div>
+  <div class="chart-box" style="height:320px;"><canvas id="iChart"></canvas></div>
+</div>
+<p>The line itself is the main resistance: its friction is about 160 velocity heads, the open valve 0.2. A valve throttles only when its own loss becomes comparable, which for the butterfly happens below 27&nbsp;% of the stroke (90&nbsp;% of the flow still passes there) and for half the flow below 13&nbsp;%. The globe and gate curves reach the same point even later, below 6&nbsp;% and 17&nbsp;%. The <strong>effective closure time</strong> is the time spent in that last part of the stroke: in a linear two-minute butterfly closure the flow falls from 90&nbsp;% to nothing in the last 32&nbsp;s, about two wave return times [2][3].</p>
+
+<h2 id="time">3 &middot; Closure time and valve type</h2>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Highest pressure head against closure time</div>
+    <div class="fsub">Linear stroke. Lines: SurgeSpace. Points: the clean-room code (quasi-steady friction, vapour cavity model). The grey curve is Michaud for an even fall in flow. Open points: the line reaches vapour, and the peak includes a cavity collapse.</div>
+  </div>
+  <div class="chart-box" style="height:340px;"><canvas id="tChart"></canvas></div>
+</div>
+<ul class="clean">
+  <li><strong>Below 2L/a the valve type hardly matters:</strong> the 10&nbsp;s closures give 255&ndash;261&nbsp;m in SurgeSpace, every one of them with vapour on the rebound.</li>
+  <li><strong>The butterfly needs two minutes to get under the class</strong> (155.1&nbsp;m, still with a 58&nbsp;L cavity at the 6&nbsp;km point on the rebound) and four minutes to stay out of vapour (96.3&nbsp;m). Michaud would have accepted 23&nbsp;s.</li>
+  <li><strong>The globe and gate curves never get there</strong> within four minutes of linear stroke, because their flow falls in the last few percent of travel.</li>
+  <li><strong>The two codes agree within 0.5&nbsp;m</strong> wherever the line stays out of vapour. Where it reaches vapour, the peaks differ by up to 80&nbsp;m, the collapse range explained in <a href="column-separation-cavity-collapse.html">column separation and cavity collapse</a>.</li>
+</ul>
+
+<h2 id="twostage">4 &middot; Two-stage closure by stroke curve</h2>
+<p>An actuator can move fast through the part of the stroke that does not change the flow and slowly through the part that does. In SurgeSpace this is a stroke curve, a list of time and stroke pairs, on the valve closure.</p>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Linear and two-stage closure of the butterfly valve in 120 s</div>
+    <div class="fsub">SurgeSpace. Pressure head upstream of the valve (left axis) and flow in the last 2&nbsp;km (right axis). Two-stage: 70&nbsp;% of the stroke in 10&nbsp;s, then the last 30&nbsp;% in 110&nbsp;s.</div>
+  </div>
+  <div class="chart-box" style="height:340px;"><canvas id="sChart"></canvas></div>
+</div>
+<div class="tbl-wrap"><table>
+  <caption>Butterfly valve, total closure in 120 s, first stage in 10 s, by where the first stage stops</caption>
+  <thead><tr><th>First stage ends at stroke</th><th>Flow left after the first stage</th><th>SurgeSpace highest (m)</th><th>Clean-room highest (m)</th><th>Lowest (m)</th></tr></thead>
+  <tbody id="bTbl"></tbody>
+</table></div>
+<p>The first stage may take off some flow, as long as the Joukowsky head of that change fits in the margin: stopping at 20&nbsp;% stroke removes 25&nbsp;% of the flow in 10&nbsp;s and still gives the lowest peak. The same 10&nbsp;s + 50&nbsp;s curve closes in one minute at 119.2&nbsp;m, where the linear one-minute closure reached 236.9&nbsp;m and vapour.</p>
+<p>The break point belongs to the valve curve. With the gate and globe curves, a first stage to 30&nbsp;% stroke helps little (202.8 and 223.6&nbsp;m); the globe needs to go down to 5&nbsp;% before the second stage (88.3&nbsp;m), and the gate still reaches vapour at 5&nbsp;%. Take the curve from the valve maker, compute the installed characteristic as in section 2, and put the break where about 70&ndash;90&nbsp;% of the flow is left.</p>
+
+<h2 id="practice">5 &middot; In the specification</h2>
+<ol>
+  <li><strong>Specify the stroke, not only the time.</strong> State the closure time of each stage and the stroke at the break, and ask for the valve&rsquo;s flow (or Cv) against stroke.</li>
+  <li><strong>Check every way the valve can close:</strong> the actuator on normal power, on loss of power (fail-close or fail-last), the local hand wheel, and an emergency trip. A gearbox and hand wheel can close a butterfly far faster than the motor.</li>
+  <li><strong>Test it.</strong> Record the stroke against time at commissioning, and compare with the curve used in the surge study (see <a href="surge-model-field-validation.html">field validation</a>).</li>
+</ol>
+
+<div class="callout green">
+  <span class="lbl">Related</span>
+  <ul class="clean">
+    <li><a href="water-hammer-control-valve.html">Control valve closure time and water hammer</a>: the shorter introduction to closure time.</li>
+    <li><a href="control-valve-transients-hammer.html">FCVs and PRVs in a surge run</a>: valves that keep controlling during the transient.</li>
+    <li><a href="transient-forces-pipe-supports.html">Transient forces on pipe supports</a>: what the closure does to thrust blocks.</li>
+    <li><a href="surge-course.html">Surge analysis course</a>: the full reading order.</li>
+  </ul>
+</div>
+
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-valve-closure-gravity-main">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-valve-closure-gravity-main">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 5 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the article&rsquo;s gravity main (a reservoir at 80 m, 8 km of DN700 ductile iron falling from 75 m to 30 m, a DN700 butterfly valve into a tank at 50 m, about 740 L/s) and closes the valve five ways: a linear stroke in 60, 120 and 240 s, and two two-stage stroke curves.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Select the valve and look at its <strong>Characteristic</strong> (gate, globe, ball, butterfly, needle, or the manufacturer&rsquo;s curve). Change it to <strong>gate</strong> and run again to see how much the curve matters.</span></div>
+    <div class="ss-step"><span>In the left pane, <strong>Operations</strong>, the valve closure takes a closure time and a law: linear, an exponent, or a <strong>stroke curve</strong> of time and stroke pairs, which is how a two-stage actuator is modelled.</span></div>
+    <div class="ss-step"><span>Tutorial 2 does the same on the built-in <strong>Gravity main &middot; valve closure</strong> example, and the Script console example runs four closure times in one go.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// The article&#x27;s gravity main: reservoir at 80 m, 8 km of DN700 ductile iron falling from 75 m to 30 m (a = 1,100 m/s),
+// a DN700 butterfly valve at the end into a tank at 50 m. About 740 L/s; 2L/a = 14.5 s; class 160 m.
+await ss.new_model({ name: &#x27;Gravity main&#x27; });
+await ss.add_node({ id: &#x27;RES&#x27;, kind: &#x27;reservoir&#x27;, x: 0, y: 0, elevation_m: 75, water_level_m: 80 });
+const pts = [[&#x27;J1&#x27;, 2000, 60], [&#x27;J2&#x27;, 4000, 45], [&#x27;J3&#x27;, 6000, 38], [&#x27;VU&#x27;, 8000, 30]];
+for (const [id, x, z] of pts) await ss.add_node({ id, kind: &#x27;junction&#x27;, x, y: 0, elevation_m: z });
+await ss.add_node({ id: &#x27;VD&#x27;, kind: &#x27;junction&#x27;, x: 8010, y: 0, elevation_m: 30 });
+await ss.add_node({ id: &#x27;OUT&#x27;, kind: &#x27;reservoir&#x27;, x: 8040, y: 0, elevation_m: 30, water_level_m: 50 });
+let prev = &#x27;RES&#x27;; let k = 1;
+for (const [id] of pts) { await ss.add_pipe({ id: &#x27;P&#x27; + k++, from: prev, to: id, diameter_mm: 700, length_m: 2000, wavespeed_mps: 1100, roughness: 0.1, pressure_class_m: 160 }); prev = id; }
+await ss.add_pipe({ id: &#x27;TAIL&#x27;, from: &#x27;VD&#x27;, to: &#x27;OUT&#x27;, diameter_mm: 700, length_m: 20, wavespeed_mps: 1100, roughness: 0.1, pressure_class_m: 160 });
+const v = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;VU&#x27;, to: &#x27;VD&#x27;, diameter_mm: 700 });
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [v.id], values: { k_open: 0.2, characteristic: &#x27;butterfly&#x27; } });
+await ss.set_run_settings({ duration_s: 300, min_pressure_m: 3, max_pressure_m: 160 });
+const rows = [];
+const close = async (label, op) =&gt; {
+  await ss.set_operations({ operations: [{ kind: &#x27;valve_close&#x27;, targets: [v.id], start_s: 1, ...op }] });
+  const r = await ss.run_analysis({});
+  rows.push({ case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, cavity_l: r.vapour_cavity === &#x27;none&#x27; ? 0 : r.vapour_cavity.litres });
+};
+
+for (const T of [60, 120, 240]) await close(`Butterfly, linear stroke in ${T} s`, { duration_s: T, exponent: 1 });
+// Two stages: 70 % of the stroke in 10 s, where the flow hardly changes, then the last 30 % slowly.
+await close(&#x27;Two stages, 10 s + 50 s&#x27;, { curve: [[0, 1], [10, 0.3], [60, 0]] });
+await close(&#x27;Two stages, 10 s + 110 s&#x27;, { curve: [[0, 1], [10, 0.3], [120, 0]] });
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th><th class="n">Cavity (L)</th></tr></thead>
+    <tbody>
+    <tr><td>Butterfly, linear stroke in 60 s</td><td class="n">236.9</td><td class="n">&minus;10.1</td><td class="n">551</td></tr>
+    <tr><td>Butterfly, linear stroke in 120 s</td><td class="n">155.1</td><td class="n">&minus;10.1</td><td class="n">58</td></tr>
+    <tr><td>Butterfly, linear stroke in 240 s</td><td class="n">96.3</td><td class="n">5.0</td><td class="n">0</td></tr>
+    <tr><td>Two stages, 10 s + 50 s</td><td class="n">119.2</td><td class="n">5.0</td><td class="n">0</td></tr>
+    <tr><td>Two stages, 10 s + 110 s</td><td class="n">81.3</td><td class="n">5.0</td><td class="n">0</td></tr>
+    </tbody>
+  </table>
+    <p>A lowest value of 5.0 m is the reservoir end of the line: nothing else falls that low. The two-stage closures are the only ones that keep the line out of vapour and under the 160 m class in less than four minutes.</p>
+  <div class="ss-meta">
+    <p><span>Hand check</span><span><a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a> <a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a> <a class="calc-link" href="michaud-slow-closure-surge-calculator.html">Michaud slow closure &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/tutorials.html#2-valve-closure-on-a-gravity-main">Tutorial 2: valve closure on a gravity main</a>, <a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
+<h2 id="refs">References &amp; standards</h2>
+<ol class="refs">
+  <li>Wylie, E.B. &amp; Streeter, V.L. <em>Fluid Transients in Systems</em>. Prentice Hall, 1993.</li>
+  <li>Thorley, A.R.D. <em>Fluid Transients in Pipeline Systems</em>, 2nd ed. Professional Engineering Publishing, 2004.</li>
+  <li>AWWA M49. <em>Quarter-Turn Valves: Head Loss, Torque, and Cavitation Analysis</em>. American Water Works Association.</li>
+  <li>Chaudhry, M.H. <em>Applied Hydraulic Transients</em>, 3rd ed. Springer, 2014.</li>
+</ol>
+
+<div class="tags">#ValveClosure #WaterHammer #GravityMain #ButterflyValve #EffectiveClosureTime #Michaud #Joukowsky #TwoStageClosure #StrokeCurve #SurgeSpace #HAMMER</div>
+
+</div>
+
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:-0.035em; margin-bottom:14px; color:var(--text-primary);">Engineering Insights</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">Get expert articles on water, infrastructure and MEP engineering, delivered to your inbox.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="Email address" placeholder="Your email address" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">Subscribe</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">No spam. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+  var parts = email.split('@');
+  var valid = parts.length === 2 && parts[0].length >= 2 && parts[1].includes('.') && parts[1].split('.')[0].length >= 2 && parts[1].split('.').pop().length >= 2;
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
+    return false;
+  }
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'Subscribing...';
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = '✓ Thank you for subscribing!';
+  }, 1200);
+  return true;
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="chart-theme.js?v=14"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<script>
+
+const D={"inst":{"s":[0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5,10.0,10.5,11.0,11.5,12.0,12.5,13.0,13.5,14.0,14.5,15.0,15.5,16.0,16.5,17.0,17.5,18.0,18.5,19.0,19.5,20.0,20.5,21.0,21.5,22.0,22.5,23.0,23.5,24.0,24.5,25.0,25.5,26.0,26.5,27.0,27.5,28.0,28.5,29.0,29.5,30.0,30.5,31.0,31.5,32.0,32.5,33.0,33.5,34.0,34.5,35.0,35.5,36.0,36.5,37.0,37.5,38.0,38.5,39.0,39.5,40.0,40.5,41.0,41.5,42.0,42.5,43.0,43.5,44.0,44.5,45.0,45.5,46.0,46.5,47.0,47.5,48.0,48.5,49.0,49.5,50.0,50.5,51.0,51.5,52.0,52.5,53.0,53.5,54.0,54.5,55.0,55.5,56.0,56.5,57.0,57.5,58.0,58.5,59.0,59.5,60.0,60.5,61.0,61.5,62.0,62.5,63.0,63.5,64.0,64.5,65.0,65.5,66.0,66.5,67.0,67.5,68.0,68.5,69.0,69.5,70.0,70.5,71.0,71.5,72.0,72.5,73.0,73.5,74.0,74.5,75.0,75.5,76.0,76.5,77.0,77.5,78.0,78.5,79.0,79.5,80.0,80.5,81.0,81.5,82.0,82.5,83.0,83.5,84.0,84.5,85.0,85.5,86.0,86.5,87.0,87.5,88.0,88.5,89.0,89.5,90.0,90.5,91.0,91.5,92.0,92.5,93.0,93.5,94.0,94.5,95.0,95.5,96.0,96.5,97.0,97.5,98.0,98.5,99.0,99.5,100.0],"butterfly":[0.0,1.41,2.82,4.22,5.62,7.02,8.42,9.81,11.2,12.57,13.95,15.31,16.66,18.01,19.34,20.67,21.98,23.28,24.57,25.85,27.11,30.82,34.39,37.81,41.09,44.22,47.19,50.01,52.68,55.21,57.59,59.83,61.94,63.92,65.79,67.54,69.19,70.73,72.18,73.54,74.82,76.77,78.54,80.13,81.57,82.87,84.05,85.13,86.1,86.99,87.8,88.55,89.23,89.86,90.43,90.96,91.45,91.9,92.32,92.71,93.07,93.54,93.96,94.34,94.69,95.01,95.3,95.57,95.81,96.04,96.25,96.45,96.62,96.79,96.95,97.09,97.23,97.35,97.47,97.58,97.68,97.82,97.95,98.06,98.17,98.27,98.36,98.44,98.52,98.59,98.66,98.72,98.78,98.84,98.89,98.94,98.98,99.03,99.07,99.11,99.14,99.19,99.23,99.27,99.31,99.35,99.38,99.41,99.44,99.46,99.49,99.51,99.53,99.55,99.57,99.59,99.61,99.63,99.64,99.66,99.67,99.69,99.7,99.72,99.73,99.74,99.75,99.77,99.78,99.79,99.8,99.8,99.81,99.82,99.83,99.84,99.84,99.85,99.86,99.86,99.87,99.88,99.88,99.89,99.89,99.9,99.9,99.91,99.91,99.91,99.92,99.92,99.93,99.93,99.93,99.94,99.94,99.94,99.95,99.95,99.95,99.95,99.96,99.96,99.96,99.96,99.96,99.97,99.97,99.97,99.97,99.97,99.98,99.98,99.98,99.98,99.98,99.98,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0],"globe":[0.0,16.66,32.02,45.23,56.01,64.56,71.22,76.4,80.43,83.59,86.1,88.11,89.73,91.06,92.16,93.07,93.84,94.5,95.05,95.53,95.95,96.25,96.52,96.77,96.99,97.19,97.37,97.53,97.68,97.82,97.95,98.06,98.17,98.27,98.36,98.44,98.52,98.59,98.66,98.72,98.78,98.84,98.9,98.95,99.0,99.05,99.09,99.13,99.17,99.2,99.24,99.27,99.3,99.33,99.35,99.38,99.4,99.43,99.45,99.47,99.49,99.51,99.52,99.54,99.55,99.57,99.58,99.59,99.6,99.62,99.63,99.64,99.65,99.66,99.67,99.68,99.69,99.7,99.71,99.72,99.72,99.73,99.74,99.75,99.75,99.76,99.77,99.77,99.78,99.78,99.79,99.8,99.8,99.81,99.81,99.82,99.82,99.83,99.83,99.83,99.84,99.84,99.85,99.85,99.85,99.86,99.86,99.87,99.87,99.87,99.88,99.88,99.88,99.89,99.89,99.89,99.89,99.9,99.9,99.9,99.9,99.91,99.91,99.91,99.91,99.92,99.92,99.92,99.92,99.92,99.93,99.93,99.93,99.93,99.93,99.94,99.94,99.94,99.94,99.94,99.94,99.95,99.95,99.95,99.95,99.95,99.95,99.95,99.96,99.96,99.96,99.96,99.96,99.96,99.96,99.96,99.97,99.97,99.97,99.97,99.97,99.97,99.97,99.97,99.97,99.97,99.98,99.98,99.98,99.98,99.98,99.98,99.98,99.98,99.98,99.98,99.98,99.98,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,99.99,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0],"gate":[0.0,34.21,45.77,53.34,58.87,63.14,66.57,69.39,71.75,73.77,75.52,77.04,78.38,79.57,80.64,81.6,82.46,83.25,83.98,84.64,85.24,85.74,86.2,86.63,87.04,87.42,87.78,88.12,88.45,88.75,89.04,89.31,89.58,89.82,90.06,90.29,90.51,90.71,90.91,91.1,91.28,91.57,91.84,92.09,92.33,92.55,92.77,92.96,93.15,93.33,93.5,93.66,93.82,93.97,94.11,94.24,94.37,94.49,94.61,94.72,94.83,95.01,95.19,95.35,95.5,95.64,95.77,95.9,96.02,96.13,96.24,96.34,96.43,96.52,96.61,96.69,96.77,96.84,96.91,96.98,97.05,97.15,97.24,97.32,97.4,97.48,97.55,97.62,97.68,97.75,97.8,97.86,97.91,97.96,98.01,98.05,98.1,98.14,98.18,98.22,98.26,98.34,98.41,98.48,98.54,98.6,98.65,98.7,98.75,98.79,98.83,98.87,98.9,98.94,98.97,99.0,99.03,99.06,99.08,99.11,99.13,99.17,99.2,99.24,99.27,99.29,99.32,99.35,99.37,99.39,99.41,99.43,99.45,99.46,99.48,99.5,99.51,99.52,99.54,99.55,99.56,99.59,99.61,99.63,99.64,99.66,99.68,99.69,99.7,99.72,99.73,99.74,99.75,99.76,99.77,99.78,99.78,99.79,99.8,99.81,99.81,99.82,99.83,99.84,99.85,99.86,99.87,99.88,99.88,99.89,99.9,99.9,99.91,99.91,99.91,99.92,99.92,99.93,99.93,99.93,99.94,99.94,99.95,99.95,99.96,99.96,99.97,99.97,99.97,99.98,99.98,99.98,99.98,99.99,99.99,99.99,99.99,99.99,100.0,100.0,100.0],"barea":[0.0,0.05,0.1,0.15,0.2,0.25,0.3,0.35,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95,1.0,1.15,1.3,1.45,1.6,1.75,1.9,2.05,2.2,2.35,2.5,2.65,2.8,2.95,3.1,3.25,3.4,3.55,3.7,3.85,4.0,4.25,4.5,4.75,5.0,5.25,5.5,5.75,6.0,6.25,6.5,6.75,7.0,7.25,7.5,7.75,8.0,8.25,8.5,8.75,9.0,9.35,9.7,10.05,10.4,10.75,11.1,11.45,11.8,12.15,12.5,12.85,13.2,13.55,13.9,14.25,14.6,14.95,15.3,15.65,16.0,16.5,17.0,17.5,18.0,18.5,19.0,19.5,20.0,20.5,21.0,21.5,22.0,22.5,23.0,23.5,24.0,24.5,25.0,25.5,26.0,26.7,27.4,28.1,28.8,29.5,30.2,30.9,31.6,32.3,33.0,33.7,34.4,35.1,35.8,36.5,37.2,37.9,38.6,39.3,40.0,40.85,41.7,42.55,43.4,44.25,45.1,45.95,46.8,47.65,48.5,49.35,50.2,51.05,51.9,52.75,53.6,54.45,55.3,56.15,57.0,57.9,58.8,59.7,60.6,61.5,62.4,63.3,64.2,65.1,66.0,66.9,67.8,68.7,69.6,70.5,71.4,72.3,73.2,74.1,75.0,75.85,76.7,77.55,78.4,79.25,80.1,80.95,81.8,82.65,83.5,84.35,85.2,86.05,86.9,87.75,88.6,89.45,90.3,91.15,92.0,92.4,92.8,93.2,93.6,94.0,94.4,94.8,95.2,95.6,96.0,96.4,96.8,97.2,97.6,98.0,98.4,98.8,99.2,99.6,100.0]},"sweep":{"gate":[[5,259.4],[10,255.5],[20,250.3],[40,243.6],[60,238.8],[120,227.5],[240,213.5]],"butterfly":[[5,261.2],[10,258],[20,253],[40,245],[60,236.9],[120,155.1],[240,96.3]],"globe":[[5,296.8],[10,261.1],[20,258.7],[40,255.1],[60,252],[120,244.6],[240,233.9]]},"check":{"gate":[[5,259.35,1],[10,255.44,1],[20,250.17,1],[40,243.54,1],[60,238.77,1],[120,227.68,1],[240,292.26,1]],"butterfly":[[5,311.21,1],[10,281.98,1],[20,252.99,1],[40,245.06,1],[60,237.05,1],[120,155.16,1],[240,96.65,0]],"globe":[[5,262.71,1],[10,261.01,1],[20,258.57,1],[40,254.99,1],[60,304.14,1],[120,244.65,1],[240,234.03,1]]},"mich":[[4,236.5],[5,236.5],[7,236.5],[10,236.5],[14.545454545454545,236.5],[16,216.8],[20,177.5],[24,151.3],[28,132.5],[32,118.5],[36,107.5],[40,98.8],[44,91.7],[48,85.7],[52,80.6],[56,76.3],[60,72.6],[64,69.3],[68,66.4],[72,63.8],[76,61.5],[80,59.5],[84,57.6],[88,55.9],[92,54.3],[96,52.9],[100,51.6],[104,50.4],[108,49.3],[112,48.2],[116,47.2],[120,46.3],[124,45.5],[128,44.7],[132,44.0],[136,43.3],[140,42.6],[144,42.0],[148,41.4],[152,40.8],[156,40.3],[160,39.8],[164,39.3],[168,38.8],[172,38.4],[176,38.0],[180,37.6],[184,37.2],[188,36.9],[192,36.5],[196,36.2],[200,35.8],[204,35.5],[208,35.2],[212,35.0],[216,34.7],[220,34.4],[224,34.2],[228,33.9],[232,33.7],[236,33.4],[240,33.2],[244,33.0],[248,32.8],[252,32.6],[256,32.4],[260,32.2],[264,32.0],[268,31.9],[272,31.7],[276,31.5],[280,31.4],[284,31.2],[288,31.0],[292,30.9],[296,30.7],[300,30.6]],"caps":{"lin":{"t":[0,0.59,1.18,1.77,2.36,2.95,3.54,4.13,4.72,5.31,5.9,6.49,7.08,7.67,8.26,8.85,9.43,10.02,10.61,11.2,11.79,12.38,12.97,13.56,14.15,14.74,15.33,15.92,16.51,17.1,17.69,18.28,18.87,19.46,20.05,20.64,21.23,21.82,22.41,23,23.59,24.18,24.77,25.36,25.95,26.54,27.13,27.71,28.3,28.89,29.48,30.07,30.66,31.25,31.84,32.43,33.02,33.61,34.2,34.79,35.38,35.97,36.56,37.15,37.74,38.33,38.92,39.51,40.1,40.69,41.28,41.87,42.46,43.05,43.64,44.23,44.82,45.41,46,46.58,47.17,47.76,48.35,48.94,49.53,50.12,50.71,51.3,51.89,52.48,53.07,53.66,54.25,54.84,55.43,56.02,56.61,57.2,57.79,58.38,58.97,59.56,60.15,60.74,61.33,61.92,62.51,63.1,63.69,64.28,64.86,65.45,66.04,66.63,67.22,67.81,68.4,68.99,69.58,70.17,70.76,71.35,71.94,72.53,73.12,73.71,74.3,74.89,75.48,76.07,76.66,77.25,77.84,78.43,79.02,79.61,80.2,80.79,81.38,81.97,82.56,83.14,83.73,84.32,84.91,85.5,86.09,86.68,87.27,87.86,88.45,89.04,89.63,90.22,90.81,91.4,91.99,92.58,93.17,93.76,94.35,94.94,95.53,96.12,96.71,97.3,97.89,98.48,99.07,99.66,100.25,100.84,101.43,102.01,102.6,103.19,103.78,104.37,104.96,105.55,106.14,106.73,107.32,107.91,108.5,109.09,109.68,110.27,110.86,111.45,112.04,112.63,113.22,113.81,114.4,114.99,115.58,116.17,116.76,117.35,117.94,118.53,119.12,119.71,120.29,120.88,121.47,122.06,122.65,123.24,123.83,124.42,125.01,125.6,126.19,126.78,127.37,127.96,128.55,129.14,129.73,130.32,130.91,131.5,132.09,132.68,133.27,133.86,134.45,135.04,135.63,136.22,136.81,137.4,137.99,138.57,139.16,139.75,140.34,140.93,141.52,142.11,142.7,143.29,143.88,144.47,145.06,145.65,146.24,146.83,147.42,148.01,148.6,149.19,149.78,150.37,150.96,151.55,152.14,152.73,153.32,153.91,154.5,155.09,155.68,156.27,156.86,157.44,158.03,158.62,159.21,159.8,160.39,160.98,161.57,162.16,162.75,163.34,163.93,164.52,165.11,165.7,166.29,166.88,167.47,168.06,168.65,169.24,169.83,170.42,171.01,171.6,172.19,172.78,173.37,173.96,174.55,175.14,175.72,176.31,176.9,177.49,178.08,178.67,179.26,179.85,180.44,181.03,181.62,182.21,182.8,183.39,183.98,184.57,185.16,185.75,186.34,186.93,187.52,188.11,188.7,189.29,189.88,190.47,191.06,191.65,192.24,192.83,193.42,194,194.59,195.18,195.77,196.36,196.95,197.54,198.13,198.72,199.31,199.9,200.49,201.08,201.67,202.26,202.85,203.44,204.03,204.62,205.21,205.8,206.39,206.98,207.57,208.16,208.75,209.34,209.93,210.52,211.11,211.7,212.29,212.87,213.46,214.05,214.64,215.23,215.82,216.41,217,217.59,218.18,218.77,219.36,219.95,220.54,221.13,221.72,222.31,222.9,223.49,224.08,224.67,225.26,225.85,226.44,227.03,227.62,228.21,228.8,229.39,229.98,230.57,231.15,231.74,232.33,232.92,233.51,234.1,234.69,235.28,235.87,236.46,237.05,237.64,238.23,238.82,239.41,240,240.59,241.18,241.77,242.36,242.95,243.54,244.13,244.72,245.31,245.9,246.49,247.08,247.67,248.26,248.85,249.43,250.02,250.61,251.2,251.79,252.38,252.97,253.56,254.15,254.74,255.33,255.92,256.51,257.1,257.69,258.28,258.87,259.46,260.05,260.64,261.23,261.82,262.41,263,263.59,264.18,264.77,265.36,265.95,266.54,267.13,267.71,268.3,268.89,269.48,270.07,270.66,271.25,271.84,272.43,273.02,273.61,274.2,274.79,275.38,275.97,276.56,277.15,277.74,278.33,278.92,279.51,280.1,280.69,281.28,281.87,282.46,283.05,283.64,284.23,284.82,285.41,286,286.58,287.17,287.76,288.35,288.94,289.53,290.12,290.71,291.3,291.89,292.48,293.07,293.66,294.25,294.84,295.43,296.02,296.61,297.2,297.79,298.38,298.97,299.56],"h":[20.11,20.11,20.11,20.11,20.11,20.11,20.11,20.11,20.11,20.11,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.12,20.13,20.13,20.13,20.13,20.13,20.13,20.13,20.13,20.13,20.14,20.14,20.14,20.14,20.14,20.14,20.14,20.15,20.15,20.15,20.15,20.15,20.16,20.16,20.16,20.16,20.16,20.17,20.17,20.17,20.18,20.18,20.18,20.18,20.19,20.19,20.2,20.2,20.2,20.21,20.21,20.22,20.22,20.22,20.23,20.24,20.24,20.25,20.25,20.26,20.27,20.27,20.28,20.29,20.3,20.31,20.32,20.33,20.34,20.34,20.35,20.37,20.38,20.39,20.4,20.42,20.43,20.45,20.46,20.48,20.5,20.52,20.54,20.56,20.59,20.62,20.64,20.66,20.69,20.71,20.74,20.77,20.8,20.83,20.86,20.9,20.94,20.98,21.02,21.07,21.12,21.18,21.24,21.3,21.38,21.45,21.53,21.6,21.67,21.74,21.82,21.9,21.99,22.09,22.19,22.3,22.42,22.55,22.7,22.85,23.02,23.2,23.4,23.63,23.87,24.14,24.44,24.69,24.95,25.22,25.52,25.84,26.2,26.59,27.02,27.49,28,28.58,29.21,29.92,30.71,31.59,32.58,33.71,34.98,36.44,38.1,39.63,40.87,42.22,43.69,45.3,47.1,49.08,51.27,53.68,56.36,59.33,62.64,66.33,70.45,75.05,80.2,85.98,92.46,99.73,107.88,116.03,118.71,121.31,123.81,126.14,129.02,132.08,135.11,138.09,140.99,143.8,146.45,148.89,151.04,152.84,154.19,154.99,155.09,154.33,152.51,149.41,139.9,127.59,113.53,97.49,85.07,79.17,73.1,66.9,60.58,53.69,46.59,39.32,31.91,24.37,16.75,9.11,1.52,-5.93,-9.74,-8.86,-6.95,-5.75,-8.43,-7.95,-7.57,-6.66,-3.08,0.16,-4.07,-4.93,-4.25,-4.13,-1.05,12.16,2.22,51.09,53.27,60.82,69.32,66.23,67.53,72.49,77.26,89.19,83.74,89.47,99.68,103.71,107.66,106.97,107.39,129.72,115.99,133.21,135.43,90.7,95.69,100.14,100.68,98.38,48.65,41.98,35.55,29.87,34.43,30.32,26.51,19,14.18,16.06,9.78,6.55,1,-1.16,-7.65,-8.55,-7.62,-6.84,-6.72,-2.54,0.42,-0.94,4.49,0.13,4.3,16.06,46.94,55.94,64.8,73.96,78.49,85.26,87.61,85,86.14,88.67,91.52,95.05,97.41,99.7,102.91,105.79,114.78,120.01,104.09,97.48,98.89,95.34,96.68,94.54,80.11,49.97,40.09,35.84,27.99,20.08,15.22,7.53,14.88,14.39,11.55,8.63,6.13,4.06,0.84,-1.35,-5.19,-6.77,-7.83,-5.49,-4.58,7.05,10.62,14.22,18.16,23.64,30.98,55.98,66.56,74.35,79.32,88.11,89.07,92.8,85.07,87.58,90.85,92.9,95.21,97.41,100.55,102.48,103.69,105.28,103.36,98.02,90.59,86.91,82.48,78.75,77.08,48.94,40.75,35.54,29.11,21.55,16.14,10.77,6.98,15.43,12.8,10.17,8.13,5.55,3.25,1.09,-1.03,-2.49,-2.23,-0.9,5.13,11.62,15.69,19.52,23.04,26.61,54.21,61.46,67.84,72.56,78.17,84.34,89.69,92.01,84.27,86.69,89.41,91.25,93.56,95.69,98.25,100.11,101.17,100.44,98.75,90.08,86.38,82.28,78.53,75.2,71.59,43.96,37.48,31.74,26.61,20.53,14.77,11.9,16.58,16.13,13.45,11.36,9.48,7.18,4.95,2.39,1.25,0.61,1.77,3.69,12.44,15.89,19.78,23.35,26.51,44.67,57.09,63.69,69.45,74.68,80.03,85.92,87.93,81.4,83.57,86.08,87.93,90.13,92,94.41,96.06,97.36,97.66,96.06,91.76,85.24,81.81,78.28,75.01,71.8,47.68,41,35,30.14,24.63,19.23,14,12.19,18.97,16.77,14.38,12.68,10.59,8.57,6.6,4.83,3.69,4.01,5.68,12.51,16.49,20.11,23.51,26.62,29.85,54.66,60.74,66.35,70.95,76.06,81.47,84.87,83.3,80.81,83.04,85.15,86.76,88.87,90.7,93.03,94.34,95.02,94.22],"q":[740.97,740.97,740.97,740.97,740.97,740.97,740.97,740.97,740.97,740.97,740.97,740.96,740.96,740.96,740.96,740.96,740.96,740.96,740.96,740.96,740.96,740.95,740.95,740.95,740.95,740.95,740.94,740.94,740.94,740.93,740.93,740.92,740.92,740.91,740.91,740.91,740.9,740.9,740.89,740.89,740.88,740.87,740.87,740.86,740.86,740.85,740.84,740.84,740.83,740.82,740.81,740.8,740.79,740.78,740.76,740.75,740.74,740.73,740.71,740.7,740.68,740.67,740.65,740.64,740.62,740.6,740.59,740.57,740.55,740.53,740.51,740.48,740.46,740.44,740.41,740.38,740.35,740.32,740.29,740.25,740.22,740.18,740.14,740.1,740.05,740.01,739.97,739.92,739.88,739.83,739.78,739.72,739.67,739.61,739.54,739.48,739.4,739.33,739.25,739.16,739.07,738.97,738.86,738.75,738.63,738.5,738.39,738.28,738.16,738.04,737.91,737.77,737.63,737.47,737.31,737.13,736.95,736.75,736.53,736.3,736.05,735.79,735.5,735.19,734.85,734.48,734.14,733.81,733.48,733.13,732.75,732.36,731.95,731.5,731.03,730.52,729.96,729.37,728.72,728.02,727.26,726.42,725.51,724.52,723.42,722.21,720.97,719.85,718.7,717.45,716.1,714.68,713.15,711.48,709.66,707.67,705.49,703.08,700.42,697.46,694.17,690.49,686.36,681.71,676.44,670.46,663.63,658.65,653.42,647.8,641.62,634.92,627.62,619.61,610.76,600.96,590.1,578.03,564.59,549.57,532.77,513.94,492.8,469.02,442.24,412.05,378,355.28,340.28,326.22,311.67,296.41,279.85,262.61,244.59,225.74,205.98,185.31,163.72,141.17,117.63,93.07,67.47,40.83,13.19,-15.35,-44.64,-68.09,-77.65,-66.24,-50.76,-32.06,-31.52,-32.58,-34.06,-35.68,-36.94,-37.75,-38.45,-38.95,-39.21,-39.13,-38.69,-37.68,-29.3,-20.35,-11.4,-2.45,6.38,15.18,23.96,32.72,16.34,-4.51,-14.3,-1.71,6.44,29.15,21.99,-2.98,68.85,94.27,111.08,41.58,9.87,15.79,-6.03,17.24,33.83,49.65,32.09,11.54,-0.69,22.83,45.89,29.76,45.64,-3.21,42.2,-71.55,-48.27,-80.71,7.96,9.76,-72.03,-96.54,-102.34,-36.92,-21.58,-15.11,-4.01,-10.26,-16.49,-33.36,-36.12,-31.83,-18.12,-15,-23.29,-15.35,-18.63,-6.39,2.51,11.2,19.98,4.23,16.32,8.47,17.26,-3.75,28.57,78.58,103.47,77.18,54.34,34.95,33.05,15.02,2.8,3.84,-2.65,15.43,14.99,14.94,11.93,14.57,11.62,28.15,25.38,-9.91,-29.47,-38.17,-10.18,-10.42,-8.22,-67.46,-84.21,-95.01,-40.48,-41.94,-27.62,-36.78,-5.38,-8.15,4.93,-12.24,-13.94,-13.44,-13.51,-13.38,-12.83,-11.24,-9.4,-7.38,-1.09,13.78,26.85,29.76,25.74,20.65,19.31,61.32,64.03,72.41,32.59,31.26,33.76,34.46,39.06,0.15,-4.52,-11.86,13.18,12.64,11.87,12.78,12.54,10.51,4.63,-1.3,-20.63,-24.77,-31.21,-21.58,-19.66,-16.96,-62.23,-71.15,-75.59,-32.01,-30.26,-28.1,-24.85,-6.32,-0.15,0.61,-10.37,-12.12,-12,-11.63,-13.61,-11.23,-8.81,-1.19,3.68,21.48,25.37,30.06,20.22,19.82,37.03,61.35,67.98,54.98,31.74,29.42,29,24.79,2.74,-3.46,-3.11,12.19,12.19,10.71,12.18,11.11,10.17,5.99,0.42,-7.71,-22.64,-25.97,-26.79,-18.5,-18.25,-55.19,-60.81,-66.09,-32.22,-31.04,-29.42,-30.08,-22.71,-0.78,5.14,3.94,-11.65,-11.43,-10.94,-11.13,-10.61,-9.06,-5.28,1.05,14.43,22.77,26.26,21.43,18.4,17.72,56.07,61.69,66.39,30.12,27.74,27.2,25.98,19.31,-0.8,-3.82,-1.99,10.98,10.9,10.07,11.41,10.23,8.32,2.86,-2.85,-18.33,-22.72,-26.31,-18.29,-17.98,-20.19,-55.88,-61.27,-62.08,-28.32,-27.14,-27.18,-23.29,-4.81,2.66,2.52,-9.44,-10.71,-9.8,-10.46,-10.81,-9.29,-6.39,-0.69,5.37,19.55,22.88,24.84,17.23,16.92,44.46,55.13,60.17,36.04,28.33,26.58,26.79,20.96,1.77,-3.94,-3.08,10.4,10.36,9.61,10.2,9.49,8.38,5.07,-0.36,-11.1]},"two":{"t":[0,0.59,1.18,1.77,2.36,2.95,3.54,4.13,4.72,5.31,5.9,6.49,7.08,7.67,8.26,8.85,9.43,10.02,10.61,11.2,11.79,12.38,12.97,13.56,14.15,14.74,15.33,15.92,16.51,17.1,17.69,18.28,18.87,19.46,20.05,20.64,21.23,21.82,22.41,23,23.59,24.18,24.77,25.36,25.95,26.54,27.13,27.71,28.3,28.89,29.48,30.07,30.66,31.25,31.84,32.43,33.02,33.61,34.2,34.79,35.38,35.97,36.56,37.15,37.74,38.33,38.92,39.51,40.1,40.69,41.28,41.87,42.46,43.05,43.64,44.23,44.82,45.41,46,46.58,47.17,47.76,48.35,48.94,49.53,50.12,50.71,51.3,51.89,52.48,53.07,53.66,54.25,54.84,55.43,56.02,56.61,57.2,57.79,58.38,58.97,59.56,60.15,60.74,61.33,61.92,62.51,63.1,63.69,64.28,64.86,65.45,66.04,66.63,67.22,67.81,68.4,68.99,69.58,70.17,70.76,71.35,71.94,72.53,73.12,73.71,74.3,74.89,75.48,76.07,76.66,77.25,77.84,78.43,79.02,79.61,80.2,80.79,81.38,81.97,82.56,83.14,83.73,84.32,84.91,85.5,86.09,86.68,87.27,87.86,88.45,89.04,89.63,90.22,90.81,91.4,91.99,92.58,93.17,93.76,94.35,94.94,95.53,96.12,96.71,97.3,97.89,98.48,99.07,99.66,100.25,100.84,101.43,102.01,102.6,103.19,103.78,104.37,104.96,105.55,106.14,106.73,107.32,107.91,108.5,109.09,109.68,110.27,110.86,111.45,112.04,112.63,113.22,113.81,114.4,114.99,115.58,116.17,116.76,117.35,117.94,118.53,119.12,119.71,120.29,120.88,121.47,122.06,122.65,123.24,123.83,124.42,125.01,125.6,126.19,126.78,127.37,127.96,128.55,129.14,129.73,130.32,130.91,131.5,132.09,132.68,133.27,133.86,134.45,135.04,135.63,136.22,136.81,137.4,137.99,138.57,139.16,139.75,140.34,140.93,141.52,142.11,142.7,143.29,143.88,144.47,145.06,145.65,146.24,146.83,147.42,148.01,148.6,149.19,149.78,150.37,150.96,151.55,152.14,152.73,153.32,153.91,154.5,155.09,155.68,156.27,156.86,157.44,158.03,158.62,159.21,159.8,160.39,160.98,161.57,162.16,162.75,163.34,163.93,164.52,165.11,165.7,166.29,166.88,167.47,168.06,168.65,169.24,169.83,170.42,171.01,171.6,172.19,172.78,173.37,173.96,174.55,175.14,175.72,176.31,176.9,177.49,178.08,178.67,179.26,179.85,180.44,181.03,181.62,182.21,182.8,183.39,183.98,184.57,185.16,185.75,186.34,186.93,187.52,188.11,188.7,189.29,189.88,190.47,191.06,191.65,192.24,192.83,193.42,194,194.59,195.18,195.77,196.36,196.95,197.54,198.13,198.72,199.31,199.9,200.49,201.08,201.67,202.26,202.85,203.44,204.03,204.62,205.21,205.8,206.39,206.98,207.57,208.16,208.75,209.34,209.93,210.52,211.11,211.7,212.29,212.87,213.46,214.05,214.64,215.23,215.82,216.41,217,217.59,218.18,218.77,219.36,219.95,220.54,221.13,221.72,222.31,222.9,223.49,224.08,224.67,225.26,225.85,226.44,227.03,227.62,228.21,228.8,229.39,229.98,230.57,231.15,231.74,232.33,232.92,233.51,234.1,234.69,235.28,235.87,236.46,237.05,237.64,238.23,238.82,239.41,240,240.59,241.18,241.77,242.36,242.95,243.54,244.13,244.72,245.31,245.9,246.49,247.08,247.67,248.26,248.85,249.43,250.02,250.61,251.2,251.79,252.38,252.97,253.56,254.15,254.74,255.33,255.92,256.51,257.1,257.69,258.28,258.87,259.46,260.05,260.64,261.23,261.82,262.41,263,263.59,264.18,264.77,265.36,265.95,266.54,267.13,267.71,268.3,268.89,269.48,270.07,270.66,271.25,271.84,272.43,273.02,273.61,274.2,274.79,275.38,275.97,276.56,277.15,277.74,278.33,278.92,279.51,280.1,280.69,281.28,281.87,282.46,283.05,283.64,284.23,284.82,285.41,286,286.58,287.17,287.76,288.35,288.94,289.53,290.12,290.71,291.3,291.89,292.48,293.07,293.66,294.25,294.84,295.43,296.02,296.61,297.2,297.79,298.38,298.97,299.56],"h":[20.11,20.11,20.11,20.12,20.12,20.13,20.14,20.15,20.17,20.19,20.23,20.28,20.36,20.47,20.66,20.91,21.36,22.01,23.13,24.58,24.66,24.74,24.83,24.91,25,25.09,25.19,25.29,25.38,25.49,25.59,25.7,25.81,25.92,26.04,26.15,26.27,26.39,26.51,26.63,26.73,26.82,26.88,26.86,27,27.15,27.31,27.47,27.64,27.81,27.98,28.17,28.36,28.55,28.75,28.96,29.18,29.4,29.63,29.87,30.11,30.36,30.62,30.88,31.15,31.4,31.64,31.85,31.96,32.31,32.65,33.01,33.38,33.77,34.17,34.59,35.03,35.49,35.96,36.46,36.98,37.48,37.8,38.12,38.45,38.79,39.13,39.47,39.81,40.15,40.48,40.79,41.04,41.24,41.64,42.04,42.45,42.86,43.28,43.71,44.15,44.59,45.04,45.49,45.95,46.42,46.93,47.51,48.1,48.7,49.32,49.95,50.59,51.25,51.91,52.57,53.23,53.84,54.47,55.24,56.03,56.83,57.66,58.51,59.38,60.27,61.18,62.12,63.07,64.05,65.05,66.12,67.23,68.38,69.56,70.76,72,73.26,74.55,75.86,77.2,78.55,79.9,81.31,81.18,80.95,80.68,80.36,79.99,79.57,79.09,78.56,77.97,77.32,76.6,75.82,74.97,74.06,73.06,71.99,70.83,69.58,68.24,66.81,65.28,63.66,61.94,60.12,58.75,58.77,58.79,58.82,58.86,58.91,58.98,59.06,59.16,59.28,59.42,59.59,59.78,60.01,60.27,60.56,60.9,61.29,61.72,62.21,62.76,63.37,64.05,64.8,65.63,66.1,66.26,66.41,66.56,66.71,66.85,66.98,67.11,67.22,67.31,67.39,67.45,67.48,66.5,65.24,63.94,62.6,61.21,59.77,58.27,56.71,55.09,53.39,51.61,49.74,48.33,47,45.68,44.34,43.01,41.68,40.36,39.04,37.73,36.43,35.14,33.88,32.88,34.08,35.34,36.63,37.96,39.34,40.78,42.27,43.83,45.46,47.16,48.94,50.72,52.03,53.34,54.66,55.97,57.28,58.59,59.9,61.2,62.49,63.76,65.02,66.25,66.55,65.35,64.11,62.82,61.49,60.12,58.68,57.19,55.63,54.01,52.3,50.52,48.9,47.61,46.32,45.02,43.73,42.43,41.14,39.85,38.57,37.31,36.06,34.83,33.62,34.01,35.21,36.44,37.72,39.04,40.42,41.85,43.34,44.9,46.52,48.23,50.02,51.46,52.73,54.01,55.29,56.57,57.85,59.12,60.39,61.65,62.89,64.11,65.32,66.41,65.44,64.25,63.02,61.76,60.43,59.06,57.63,56.14,54.58,52.95,51.25,49.49,48.19,46.93,45.67,44.4,43.14,41.88,40.63,39.39,38.14,36.93,35.72,34.55,33.98,35.1,36.28,37.5,38.77,40.08,41.46,42.88,44.38,45.93,47.57,49.27,50.9,52.15,53.4,54.65,55.89,57.14,58.38,59.62,60.84,62.06,63.25,64.43,65.58,65.5,64.37,63.2,61.98,60.72,59.41,58.04,56.61,55.12,53.56,51.92,50.21,48.74,47.52,46.28,45.05,43.82,42.59,41.36,40.15,38.94,37.75,36.58,35.43,34.33,35.02,36.15,37.31,38.52,39.78,41.09,42.46,43.89,45.39,46.95,48.58,50.28,51.6,52.81,54.03,55.25,56.46,57.68,58.88,60.08,61.27,62.43,63.58,64.71,65.48,64.47,63.35,62.19,60.98,59.72,58.41,57.04,55.61,54.12,52.55,50.92,49.29,48.07,46.87,45.67,44.46,43.26,42.07,40.88,39.71,38.54,37.39,36.26,35.17,34.97,36.03,37.15,38.3,39.51,40.76,42.08,43.45,44.88,46.37,47.94,49.58,51.07,52.25,53.44,54.63,55.82,57,58.18,59.35,60.51,61.65,62.78,63.88,64.94,64.54,63.47,62.37,61.21,60.01,58.76,57.44,56.07,54.64,53.14,51.58,49.93,48.6,47.43,46.25,45.08,43.91,42.74,41.58,40.43,39.29,38.17,37.06,35.99,35.1,35.94,37.01,38.11,39.26,40.47,41.72,43.03,44.4,45.84,47.34,48.9,50.51,51.72,52.88,54.04,55.2,56.36,57.51,58.66,59.78,60.91,62.01,63.09,64.14,64.57,63.58,62.52,61.42,60.27,59.07,57.81],"q":[740.97,740.97,740.97,740.97,740.97,740.96,740.94,740.91,740.88,740.83,740.76,740.66,740.52,740.3,740.01,739.51,738.81,737.73,735.86,733.19,727.84,726.2,726.08,725.96,725.83,725.68,725.53,725.37,725.19,724.99,724.77,724.53,724.25,723.93,723.55,723.09,722.51,721.69,720.68,719.15,716.85,713.44,707.87,706.05,703.48,699.17,698.5,697.92,697.31,696.68,696.01,695.32,694.6,693.84,693.04,692.2,691.31,690.38,689.38,688.3,687.14,685.85,684.35,682.67,680.5,677.83,674.08,669.81,667.46,664.4,660.94,659.25,657.51,655.69,653.8,651.82,649.76,647.61,645.36,643.01,640.55,637.97,635.27,632.96,630.83,628.59,626.21,623.67,620.92,617.79,614.3,609.87,605.89,602.55,598.68,594.99,591.81,588.51,585.08,581.53,577.85,574.03,570.06,565.95,561.67,557.86,553.97,549.96,546.08,542.12,538.01,533.74,529.3,524.65,519.72,514.48,508.63,503.29,497.94,492.29,486.7,481.03,475.19,469.17,462.96,456.55,449.95,443.15,436.13,428.95,421.77,414.39,406.78,398.97,390.92,382.62,374.04,365.2,356.06,346.6,336.81,326.63,316.42,305.93,295.16,286.68,281.03,275.27,269.42,263.46,257.4,251.24,244.98,238.61,232.16,225.62,218.97,212.2,205.33,198.34,191.24,184.03,176.71,169.29,161.76,154.14,146.42,142.71,140.27,137.97,134.53,130.82,127.12,123.45,119.8,116.18,112.59,109.03,105.5,102,98.53,95.09,91.69,88.32,84.98,81.68,78.4,75.15,71.92,68.7,65.48,62.16,57.4,52.48,47.48,43.35,39.22,35.06,30.88,26.68,22.45,18.19,13.91,9.6,5.27,0.92,-3.47,-6.59,-6.8,-7.03,-7.28,-7.56,-7.87,-8.21,-8.57,-8.96,-9.01,-8.3,-7.45,-6.83,-6.84,-6.85,-6.84,-6.83,-6.81,-6.77,-6.71,-6.64,-6.55,-3.95,0.35,4.66,6.54,6.76,7,7.26,7.55,7.86,8.2,8.57,8.97,8.71,7.97,7.09,6.75,6.76,6.76,6.75,6.73,6.7,6.66,6.59,6.51,6.39,2.66,-1.57,-5.81,-6.5,-6.72,-6.97,-7.24,-7.54,-7.86,-8.2,-8.57,-8.96,-8.41,-7.64,-6.75,-6.66,-6.67,-6.67,-6.66,-6.63,-6.6,-6.54,-6.47,-6.38,-5.53,-1.41,2.75,6.23,6.48,6.7,6.95,7.23,7.53,7.85,8.2,8.58,8.77,8.1,7.31,6.58,6.59,6.59,6.58,6.56,6.53,6.49,6.43,6.35,6.25,4.29,0.21,-3.9,-6.21,-6.43,-6.67,-6.94,-7.22,-7.53,-7.85,-8.21,-8.59,-8.49,-7.8,-6.97,-6.5,-6.51,-6.5,-6.49,-6.47,-6.43,-6.38,-6.31,-6.22,-6.1,-3.06,0.96,5,6.17,6.4,6.64,6.92,7.21,7.53,7.86,8.21,8.6,8.21,7.49,6.63,6.42,6.42,6.42,6.4,6.37,6.33,6.27,6.2,6.1,5.64,1.88,-2.1,-5.75,-6.15,-6.38,-6.64,-6.91,-7.2,-7.52,-7.86,-8.22,-8.5,-7.92,-7.17,-6.38,-6.34,-6.34,-6.33,-6.31,-6.27,-6.23,-6.16,-6.09,-5.97,-4.58,-0.71,3.2,5.88,6.12,6.36,6.63,6.9,7.21,7.52,7.87,8.23,8.28,7.63,6.85,6.27,6.27,6.26,6.25,6.22,6.18,6.13,6.05,5.96,5.84,3.41,-0.42,-4.27,-5.87,-6.1,-6.34,-6.62,-6.9,-7.21,-7.53,-7.87,-8.24,-8.01,-7.33,-6.52,-6.19,-6.19,-6.18,-6.16,-6.13,-6.09,-6.02,-5.94,-5.84,-5.58,-2.28,1.51,5.17,5.85,6.09,6.34,6.62,6.9,7.21,7.54,7.88,8.21,7.74,7.03,6.24,6.11,6.11,6.1,6.08,6.03,5.99,5.92,5.84,5.72,4.79,1.16,-2.57,-5.53,-5.84,-6.07,-6.33,-6.61,-6.9,-7.21,-7.55,-7.89,-8.06,-7.46,-6.73,-6.07,-6.04,-6.04,-6.02,-5.99,-5.95,-5.89,-5.81,-5.72,-5.59,-3.73,-0.08,3.59,5.58,5.82,6.06,6.33,6.61,6.91,7.22,7.55,7.91,7.83,7.18,6.42,5.97,5.97,5.96,5.94,5.91,5.86,5.79,5.71,5.6,5.42,2.64,-0.97,-4.54,-5.57,-5.81,-6.06,-6.33,-6.61]}},"breaks":[[50,99,100.6,100.9,5],[40,98,90.6,90.96,5],[30,93,81.3,81.72,5],[20,75,70.9,71.26,5]]};
+const FF="'IBM Plex Sans', system-ui, sans-serif";
+const AX={grid:{color:'#eef2f5'},ticks:{font:{family:FF,size:11}}};
+const TTL={family:FF,size:12,weight:'600'};
+const LEG={labels:{font:{family:FF,size:11.5},boxWidth:14}};
+const hl=(lines)=>({id:'hl',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{y}}=ch;ctx.save();
+  lines.forEach(([v,c,l])=>{const py=y.getPixelForValue(v);if(py<a.top||py>a.bottom)return;ctx.strokeStyle=c;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=c;ctx.font="11px "+FF;ctx.fillText(l,a.left+6,py-4);});ctx.restore();}});
+const COL={gate:'#64748b',butterfly:'#0f766e',globe:'#c2410c'};
+const NAME={gate:'Gate',butterfly:'Butterfly',globe:'Globe'};
+new Chart(document.getElementById('iChart'),{type:'line',
+  data:{datasets:[...['butterfly','globe','gate'].map(k=>({label:NAME[k]+', flow',data:D.inst.s.map((s,i)=>({x:s,y:D.inst[k][i]})),borderColor:COL[k],borderWidth:2,pointRadius:0})),
+    {label:'Butterfly, relative area',data:D.inst.s.map((s,i)=>({x:s,y:D.inst.barea[i]})),borderColor:COL.butterfly,borderDash:[5,4],borderWidth:1.3,pointRadius:0}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
+    scales:{x:{...AX,type:'linear',min:0,max:100,title:{display:true,text:'Valve stroke, % open',font:TTL}},y:{...AX,min:0,max:100,title:{display:true,text:'Share of full-open flow or area, %',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(0)} % at ${i.parsed.x.toFixed(0)} % stroke`}}}}});
+const ds=[];
+['butterfly','globe','gate'].forEach(k=>{
+  ds.push({label:NAME[k]+', SurgeSpace',data:D.sweep[k].map(r=>({x:r[0],y:r[1]})),borderColor:COL[k],backgroundColor:COL[k],borderWidth:2,pointRadius:2});
+  ds.push({label:NAME[k]+', clean-room',data:D.check[k].map(r=>({x:r[0],y:r[1],vap:r[2]})),showLine:false,borderColor:COL[k],backgroundColor:D.check[k].map(r=>r[2]?'rgba(255,255,255,0.9)':COL[k]),pointRadius:5,pointStyle:'circle'});});
+ds.push({label:'Michaud',data:D.mich.map(r=>({x:r[0],y:r[1]})),borderColor:'#94a3b8',borderDash:[5,4],borderWidth:1.3,pointRadius:0});
+new Chart(document.getElementById('tChart'),{type:'line',plugins:[hl([[160,'#b91c1c','Class 160 m']])],
+  data:{datasets:ds},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,
+    scales:{x:{...AX,type:'logarithmic',min:4,max:300,title:{display:true,text:'Closure time, s (log scale)',font:TTL},ticks:{...AX.ticks,callback:v=>[5,10,20,40,60,120,240].includes(v)?v:null}},
+      y:{...AX,min:0,max:340,title:{display:true,text:'Highest pressure head, m',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m in ${i.parsed.x} s`+(i.raw.vap?' (vapour on the line)':'')}}}}});
+const C=D.caps;
+new Chart(document.getElementById('sChart'),{type:'line',plugins:[hl([[160,'#b91c1c','Class 160 m']])],
+  data:{datasets:[
+    {label:'Linear, head',data:C.lin.t.map((t,i)=>({x:t-1,y:C.lin.h[i]})),borderColor:'#c2410c',borderWidth:2,pointRadius:0,yAxisID:'y'},
+    {label:'Two-stage, head',data:C.two.t.map((t,i)=>({x:t-1,y:C.two.h[i]})),borderColor:'#0f766e',borderWidth:2,pointRadius:0,yAxisID:'y'},
+    {label:'Linear, flow',data:C.lin.t.map((t,i)=>({x:t-1,y:C.lin.q[i]})),borderColor:'#c2410c',borderDash:[5,4],borderWidth:1.3,pointRadius:0,yAxisID:'y2'},
+    {label:'Two-stage, flow',data:C.two.t.map((t,i)=>({x:t-1,y:C.two.q[i]})),borderColor:'#0f766e',borderDash:[5,4],borderWidth:1.3,pointRadius:0,yAxisID:'y2'}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
+    scales:{x:{...AX,type:'linear',min:0,max:200,title:{display:true,text:'Time from the start of closure, s',font:TTL}},
+      y:{...AX,min:-20,max:180,title:{display:true,text:'Pressure head at the valve, m',font:TTL}},
+      y2:{position:'right',min:-200,max:800,grid:{display:false},ticks:{font:{family:FF,size:11}},title:{display:true,text:'Flow, L/s',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(i.dataset.yAxisID==='y'?1:0)} ${i.dataset.yAxisID==='y'?'m':'L/s'} at ${i.parsed.x.toFixed(1)} s`}}}}});
+document.getElementById('bTbl').innerHTML=D.breaks.map(r=>`<tr><td>${r[0]} %</td><td>${r[1]} %</td><td>${r[2].toFixed(1)}</td><td>${r[3].toFixed(1)}</td><td>${r[4].toFixed(1)}</td></tr>`).join('');
+
+</script>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+
+<!-- End WhatsApp Button -->
+
+<script src="article-features.js?v=22"></script>
+<script src="theme.js?v=14"></script>
+</body>
+</html>

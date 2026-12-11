@@ -25,8 +25,9 @@ def read(f):
 
 # 1) real article files = pages that contain an article body
 # (translations, marked data-translation-of, share their English page's entry)
+NOT_LISTED = {'pipeline-checklist.html'}     # the free field guide: built like an article, promoted by the home banner, not a card
 disk = sorted(f for f in glob.glob("*.html")
-              if 'class="article-body"' in read(f) and 'data-translation-of=' not in read(f))
+              if 'class="article-body"' in read(f) and 'data-translation-of=' not in read(f) and f not in NOT_LISTED)
 
 # 2) registry urls
 reg = sorted(re.findall(r"url:'([^']+)'", read("article-features.js")))

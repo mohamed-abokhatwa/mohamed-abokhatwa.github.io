@@ -28,6 +28,17 @@ REF_LEAD = ('The script builds the reference main of this series (12 km of DN800
 
 BOXES = {
 
+'pipeline-checklist': dict(
+    script='fieldguide',
+    lead=('The script builds the one pipeline of this guide (12 km of DN800 ductile iron, one pump with its non-return valve, an end valve before the delivery reservoir) '
+          'and runs the transient mistakes one after the other: the unprotected trip, the two air valve sizes, the vessel at four pre-charges, the end valve closed in one and in two stages, and two drive stop ramps.'),
+    steps=['Open SurgeSpace, then <strong>Tools &rarr; Script console&hellip;</strong>, paste the script and press <strong>Run</strong>. It takes a few seconds.',
+           'The last run is left on screen. Open <strong>Results &rarr; Minimum pressure</strong> to see the envelope on the long section.',
+           'To see one case on its own, delete the lines after it and run again; the graphs at M0, HP1 and HP2 show the histories of the figures above.'],
+    cols=[CASE, MAX, MIN, AT, CAV],
+    note=('Each row matches the guide. The vessel rows enter the gas volume that each pre-charge gives at the running pressure; in the vessel editor you can enter the pre-charge itself.'),
+),
+
 'choosing-surge-protection': dict(
     script='choosing-protection',
     lead=REF_LEAD + ' It then runs the four options of this article on the same pipe, one after the other.',

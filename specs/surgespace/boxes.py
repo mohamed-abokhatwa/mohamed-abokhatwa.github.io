@@ -548,4 +548,18 @@ BOXES.update({
     docs=[DOC_ELEM, DOC_SURGE],
 ),
 
+'least-cost-surge-protection-ga': dict(
+    script='least-cost-ga',
+    lead=('The script lays the reference main (12 km of DN800 ductile iron, 700 L/s, class 136 m) over a hilly profile with high points at 3 km and 8 km, stops the station at once, '
+          'and asks the genetic algorithm for the least-cost vessel and air valves. It then runs the algorithm&rsquo;s design, the same design without its air valve, and the engineer&rsquo;s vessel.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it; the optimisation takes about ten seconds.',
+           'The log shows the design, its relative cost and the number of surge runs it took. The vessel it places is charged half full of gas.',
+           'Select M0 and open <strong>Protection devices</strong> to compare the two vessels: the gas charge, not the shell, decides the result.'],
+    cols=[CASE, MAX, MIN, ('gas_m3', 'Largest gas volume (m³)', 1)],
+    note=('The algorithm meets the limits with an 80 m³ vessel; the engineer&rsquo;s 50 m³ vessel with a 40 % gas charge meets them too, at about 30 % less relative cost. '
+          'Charged half full, the 50 m³ vessel empties. An independent DVCM code agrees within 0.4 m on every vessel row.'),
+    calcs=[('surge-vessel-sizing', 'Surge vessel sizing'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_ELEM, DOC_SURGE],
+),
+
 })

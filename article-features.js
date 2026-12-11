@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'least-cost-surge-protection-ga.html', title:'Least-Cost Surge Protection: the Genetic Algorithm Against the Engineer', cat:'surge', thumb:'least-cost-surge-protection-ga.webp', mins:9, tag:'Surge Protection · Optimisation · Genetic Algorithm' },
     { url:'hdpe-pvc-viscoelastic-surge.html', title:'Surge in HDPE and PVC Pipe: Wave Speed, Creep and Why the Swing Dies Away', cat:'surge', thumb:'hdpe-pvc-viscoelastic-surge.webp', mins:9, tag:'Surge Analysis · HDPE · Viscoelastic Pipe' },
     { url:'surge-tank-differential-surge-tank.html', title:'Surge Tanks: Plain, Throttled and Differential, Sized on the Mass Oscillation', cat:'surge', thumb:'surge-tank-differential-surge-tank.webp', mins:10, tag:'Surge Protection · Surge Tank · Mass Oscillation' },
     { url:'surge-anticipating-valve-vs-relief.html', title:'Surge Anticipating Valve or Relief Valve: Size, Timing and Where Each One Protects', cat:'surge', thumb:'surge-anticipating-valve-vs-relief.webp', mins:11, tag:'Surge Protection · SAV · Relief Valve' },
@@ -1171,6 +1172,7 @@
     "hydraulic-mistakes.html":"الأخطاء الشائعة في النمذجة الهيدروليكية لشبكات نقل المياه",
     "infrastructure-at-scale.html":"البنية التحتية على نطاق واسع: دروس من إدارة مشاريع أنابيب تجاوزت 400 كم",
     "kitchen-exhaust-grease-risers-tall-buildings.html":"شفط المطابخ ومواسير الشحوم الصاعدة في المباني الشاهقة: سرعة النقل والتخفيض وهواء التعويض",
+    "least-cost-surge-protection-ga.html":"أقل تكلفة لحماية الطرق المائي: الخوارزمية الجينية في مواجهة المهندس",
     "mechanical-floors-tall-buildings.html":"الطوابق الميكانيكية في المباني فائقة الارتفاع: التباعد وارتفاعات المناطق واقتصاديات المناور والتخطيط",
     "mega-swro-engineering.html":"هندسة الحجم: لماذا التصميم التقليدي لا يكفي لمحطات SWRO العملاقة",
     "mep-commissioning-tall-buildings.html":"اختبار وتشغيل الأنظمة الميكانيكية في المباني فائقة الارتفاع: التسليم المرحلي والاختبار المتكامل",

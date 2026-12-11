@@ -83,7 +83,7 @@ NAV_AR = '''    <a href="index-ar.html" class="nav-logo" style="font-family:'Cai
       <li><a href="about-ar.html">نبذة</a></li>
       <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
       <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
-      <li><a href="/index-ar.html#app" title="كوكب المهندسين: تطبيق مجاني للمهندسين والطلاب على آيفون وأندرويد">التطبيق</a></li>
+      <li><a href="/index-ar.html#app" title="كوكب المهندسين: تطبيق مجاني للمهندسين والطلاب على آيفون وأندرويد">الكوكب</a></li>
       <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
       <li><a href="%s" class="lang-switch" hreflang="en" lang="en">English</a></li>
     </ul>'''

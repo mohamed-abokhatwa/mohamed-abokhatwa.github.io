@@ -614,4 +614,17 @@ BOXES.update({
     docs=[DOC_ELEM],
 ),
 
+'hydropower-load-rejection-surge': dict(
+    script='hydro',
+    lead=('The script loads SurgeSpace&rsquo;s built-in hydropower plant and runs the full load rejection with the wicket gates closing in 5, 10, 20 and 40&nbsp;s. '
+          'It prints the highest penstock pressure, the lowest pressure at the bend and the highest runner speed.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'For the surge shaft, set the duration to 900&nbsp;s, run the 10&nbsp;s case and plot the level of SHAFT in the graphs.',
+           'To try a runner characteristic or a PI governor, select the turbine TU-1 and set them in its properties.'],
+    cols=[CASE, ('penstock_max_m', 'Penstock, highest (m)', 1), ('bend_min_m', 'At the bend, lowest (m)', 1), ('speed_pct', 'Runner speed, highest (%)', 1)],
+    note=('The 5&nbsp;s row ends in a cavity collapse, so its peak moves with the friction model; quote it as the range in section 2.'),
+    calcs=[('michaud-slow-closure-surge', 'Michaud slow closure')],
+    docs=[DOC_ELEM],
+),
+
 })

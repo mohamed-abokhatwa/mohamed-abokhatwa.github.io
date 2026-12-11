@@ -32,7 +32,7 @@ MODULES = [
      ('air-admission-networks', 'Have SurgeSpace draw the AWWA M51 air valve plan and test it with a pump trip.')),
     ('Systems', 'Boosters, networks, force mains, filling and normal operation, and special systems.',
      ['booster-stations-series-surge', 'looped-network-prv-transients', 'wastewater-force-main-surge', 'pipeline-filling-draining-restart-surge',
-      'pump-start-stop-vfd-ramp-surge', 'daily-operation-governing-hour', 'swro-hp-pump-trip-surge', 'tower-pumped-riser-surge', 'hydropower-load-rejection'],
+      'pump-start-stop-vfd-ramp-surge', 'daily-operation-governing-hour', 'swro-hp-pump-trip-surge', 'tower-pumped-riser-surge', 'hydropower-load-rejection-surge'],
      ('booster-stations-series-surge', 'Trip one booster in a series pair and see the surge arrive at both stations.')),
     ('Results, limits and evidence', 'Reading the envelope against the pipe, forces, uncertainty, field tests, live data and the report.',
      ['surge-envelope-pipe-pressure-limits', 'transient-forces-pipe-supports', 'surge-sensitivity-uncertainty', 'surge-model-field-validation',

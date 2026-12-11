@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'hydropower-load-rejection-surge.html', title:'Hydropower Load Rejection: Gate Closure Time, Penstock Pressure, Overspeed and the Surge Shaft', cat:'surge', thumb:'hydropower-load-rejection-surge.webp', mins:10, tag:'Surge Analysis · Hydropower · Penstock' },
     { url:'swro-hp-pump-trip-surge.html', title:'SWRO High-Pressure Pump Trip and Start: Membrane Pressure Rates and the Permeate Line', cat:'surge', thumb:'swro-hp-pump-trip-surge.webp', mins:10, tag:'Surge Analysis · Desalination · SWRO' },
     { url:'looped-network-prv-transients.html', title:'Surge in Looped Distribution Networks: PRVs, Dead Ends and Demands', cat:'surge', thumb:'looped-network-prv-transients.webp', mins:10, tag:'Surge Analysis · Distribution Networks · PRV' },
     { url:'daily-operation-governing-hour.html', title:'The Governing Hour: From the Daily Operation Model to the Surge Run', cat:'surge', thumb:'daily-operation-governing-hour.webp', mins:9, tag:'Surge Analysis · Daily Operation · Pump Trip' },
@@ -1175,6 +1176,7 @@
     "hammer-transient-tips.html":"نصائح لاستخدام HAMMER لفهم نتائج تحليل المطرقة المائية",
     "hdpe-pvc-viscoelastic-surge.html":"الطرق المائي في أنابيب البولي إيثيلين والبي في سي: سرعة الموجة والزحف وتخامد التذبذب",
     "hydraulic-mistakes.html":"الأخطاء الشائعة في النمذجة الهيدروليكية لشبكات نقل المياه",
+    "hydropower-load-rejection-surge.html":"فصل الحمل في محطات الطاقة الكهرومائية: زمن غلق البوابات وضغط الأنبوب الضاغط وتجاوز السرعة وبئر التهدئة",
     "infrastructure-at-scale.html":"البنية التحتية على نطاق واسع: دروس من إدارة مشاريع أنابيب تجاوزت 400 كم",
     "kitchen-exhaust-grease-risers-tall-buildings.html":"شفط المطابخ ومواسير الشحوم الصاعدة في المباني الشاهقة: سرعة النقل والتخفيض وهواء التعويض",
     "least-cost-surge-protection-ga.html":"أقل تكلفة لحماية الطرق المائي: الخوارزمية الجينية في مواجهة المهندس",

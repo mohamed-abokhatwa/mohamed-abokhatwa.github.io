@@ -1,0 +1,674 @@
+{
+ "script": "hydro.js",
+ "model": {
+  "nodes": 6,
+  "pipes": 4,
+  "pumps": 0,
+  "valves": 1
+ },
+ "error": null,
+ "seconds": 1.3,
+ "output": [
+  "case\tpenstock_max_m\tbend_min_m\tspeed_pct\nGates close in 5 s\t388.4\t-10.1\t114.6\nGates close in 10 s\t236.8\t26.2\t121.4\nGates close in 20 s\t195\t44.9\t132.3\nGates close in 40 s\t180.2\t52.7\t147.8"
+ ],
+ "tables": [
+  [
+   {
+    "case": "Gates close in 5 s",
+    "penstock_max_m": 388.4,
+    "bend_min_m": -10.1,
+    "speed_pct": 114.6
+   },
+   {
+    "case": "Gates close in 10 s",
+    "penstock_max_m": 236.8,
+    "bend_min_m": 26.2,
+    "speed_pct": 121.4
+   },
+   {
+    "case": "Gates close in 20 s",
+    "penstock_max_m": 195,
+    "bend_min_m": 44.9,
+    "speed_pct": 132.3
+   },
+   {
+    "case": "Gates close in 40 s",
+    "penstock_max_m": 180.2,
+    "bend_min_m": 52.7,
+    "speed_pct": 147.8
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "load_example",
+   "ok": true,
+   "out": {
+    "ok": true,
+    "name": "Hydropower plant · load rejection"
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 388.4,
+     "pipe": "PEN2",
+     "chainage_m": 700,
+     "time_s": 10.77
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "PEN1",
+     "chainage_m": 500,
+     "time_s": 9.08
+    },
+    "vapour_cavity": {
+     "litres": 275,
+     "pipe": "PEN1",
+     "chainage_m": 500
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "388.4 m in PEN2 at 700.0 m, class 260.0 m (149 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in PEN1 at 500.0 m (limit -5.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 275 L in PEN1 at 500.0 m. The collapse can cause pressure peaks above the normal surge; their height depends on the grid, the friction model and the free gas assumed, so run Uncertainty for the range (it re-runs at half the time step, with quasi-steady friction and with less free gas)."
+     },
+     {
+      "level": "pass",
+      "title": "Standpipe SHAFT",
+      "detail": "Water level 388.40–399.38 m (bottom 375 m, top 420 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.33 %; pipe lengths unchanged."
+     },
+     {
+      "level": "pass",
+      "title": "Turbine TU-1 speed rise acceptable",
+      "detail": "Speed rises 15 % at 5.92 s on load rejection."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [
+     {
+      "id": "TU-1",
+      "max_speed_pct": 114.6,
+      "mode": "rejection"
+     }
+    ],
+    "run": {
+     "time_step_s": 0.00667,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 388.4,
+     "pipe": "PEN2",
+     "chainage_m": 700,
+     "time_s": 10.77
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "PEN1",
+     "chainage_m": 500,
+     "time_s": 9.08
+    },
+    "vapour_cavity": {
+     "litres": 275,
+     "pipe": "PEN1",
+     "chainage_m": 500
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "388.4 m in PEN2 at 700.0 m, class 260.0 m (149 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in PEN1 at 500.0 m (limit -5.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 275 L in PEN1 at 500.0 m. The collapse can cause pressure peaks above the normal surge; their height depends on the grid, the friction model and the free gas assumed, so run Uncertainty for the range (it re-runs at half the time step, with quasi-steady friction and with less free gas)."
+     },
+     {
+      "level": "pass",
+      "title": "Standpipe SHAFT",
+      "detail": "Water level 388.40–399.38 m (bottom 375 m, top 420 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.33 %; pipe lengths unchanged."
+     },
+     {
+      "level": "pass",
+      "title": "Turbine TU-1 speed rise acceptable",
+      "detail": "Speed rises 15 % at 5.92 s on load rejection."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [
+     {
+      "id": "TU-1",
+      "max_speed_pct": 114.6,
+      "mode": "rejection"
+     }
+    ],
+    "run": {
+     "time_step_s": 0.00667,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "BEND",
+     "elevation_m": 330,
+     "steady_pressure_m": 52.7,
+     "max_pressure_m": 203.7,
+     "min_pressure_m": -10.1
+    },
+    {
+     "id": "INLET",
+     "elevation_m": 232,
+     "steady_pressure_m": 142.7,
+     "max_pressure_m": 388.4,
+     "min_pressure_m": -9.2
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 236.8,
+     "pipe": "PEN2",
+     "chainage_m": 700,
+     "time_s": 11
+    },
+    "lowest_pressure_m": {
+     "value": -0.5,
+     "pipe": "DRAFT",
+     "chainage_m": 0,
+     "time_s": 11
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "warn",
+      "title": "Maximum pressure is close to the pipe class",
+      "detail": "236.8 m in PEN2 (91 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest -0.5 m in DRAFT (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Standpipe SHAFT",
+      "detail": "Water level 388.40–399.19 m (bottom 375 m, top 420 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.33 %; pipe lengths unchanged."
+     },
+     {
+      "level": "pass",
+      "title": "Turbine TU-1 speed rise acceptable",
+      "detail": "Speed rises 21 % at 10.88 s on load rejection."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [
+     {
+      "id": "TU-1",
+      "max_speed_pct": 121.4,
+      "mode": "rejection"
+     }
+    ],
+    "run": {
+     "time_step_s": 0.00667,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 236.8,
+     "pipe": "PEN2",
+     "chainage_m": 700,
+     "time_s": 11
+    },
+    "lowest_pressure_m": {
+     "value": -0.5,
+     "pipe": "DRAFT",
+     "chainage_m": 0,
+     "time_s": 11
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "warn",
+      "title": "Maximum pressure is close to the pipe class",
+      "detail": "236.8 m in PEN2 (91 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest -0.5 m in DRAFT (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Standpipe SHAFT",
+      "detail": "Water level 388.40–399.19 m (bottom 375 m, top 420 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.33 %; pipe lengths unchanged."
+     },
+     {
+      "level": "pass",
+      "title": "Turbine TU-1 speed rise acceptable",
+      "detail": "Speed rises 21 % at 10.88 s on load rejection."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [
+     {
+      "id": "TU-1",
+      "max_speed_pct": 121.4,
+      "mode": "rejection"
+     }
+    ],
+    "run": {
+     "time_step_s": 0.00667,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "BEND",
+     "elevation_m": 330,
+     "steady_pressure_m": 52.7,
+     "max_pressure_m": 94.4,
+     "min_pressure_m": 26.2
+    },
+    {
+     "id": "INLET",
+     "elevation_m": 232,
+     "steady_pressure_m": 142.7,
+     "max_pressure_m": 236.8,
+     "min_pressure_m": 78.3
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 195,
+     "pipe": "PEN2",
+     "chainage_m": 700,
+     "time_s": 116.79
+    },
+    "lowest_pressure_m": {
+     "value": 0.3,
+     "pipe": "DRAFT",
+     "chainage_m": 0,
+     "time_s": 20.95
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 195.0 m in PEN2 (75 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 0.3 m in DRAFT (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Standpipe SHAFT",
+      "detail": "Water level 388.40–398.82 m (bottom 375 m, top 420 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.33 %; pipe lengths unchanged."
+     },
+     {
+      "level": "pass",
+      "title": "Turbine TU-1 speed rise acceptable",
+      "detail": "Speed rises 32 % at 20.56 s on load rejection."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [
+     {
+      "id": "TU-1",
+      "max_speed_pct": 132.3,
+      "mode": "rejection"
+     }
+    ],
+    "run": {
+     "time_step_s": 0.00667,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 195,
+     "pipe": "PEN2",
+     "chainage_m": 700,
+     "time_s": 116.79
+    },
+    "lowest_pressure_m": {
+     "value": 0.3,
+     "pipe": "DRAFT",
+     "chainage_m": 0,
+     "time_s": 20.95
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 195.0 m in PEN2 (75 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 0.3 m in DRAFT (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Standpipe SHAFT",
+      "detail": "Water level 388.40–398.82 m (bottom 375 m, top 420 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.33 %; pipe lengths unchanged."
+     },
+     {
+      "level": "pass",
+      "title": "Turbine TU-1 speed rise acceptable",
+      "detail": "Speed rises 32 % at 20.56 s on load rejection."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [
+     {
+      "id": "TU-1",
+      "max_speed_pct": 132.3,
+      "mode": "rejection"
+     }
+    ],
+    "run": {
+     "time_step_s": 0.00667,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "BEND",
+     "elevation_m": 330,
+     "steady_pressure_m": 52.7,
+     "max_pressure_m": 80.8,
+     "min_pressure_m": 44.9
+    },
+    {
+     "id": "INLET",
+     "elevation_m": 232,
+     "steady_pressure_m": 142.7,
+     "max_pressure_m": 195,
+     "min_pressure_m": 122.2
+    }
+   ]
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 180.2,
+     "pipe": "PEN2",
+     "chainage_m": 700,
+     "time_s": 115.97
+    },
+    "lowest_pressure_m": {
+     "value": 0.7,
+     "pipe": "DRAFT",
+     "chainage_m": 0,
+     "time_s": 40.89
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 180.2 m in PEN2 (69 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 0.7 m in DRAFT (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Standpipe SHAFT",
+      "detail": "Water level 388.40–398.02 m (bottom 375 m, top 420 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.33 %; pipe lengths unchanged."
+     },
+     {
+      "level": "warn",
+      "title": "Turbine TU-1 speed rise is high",
+      "detail": "Speed rises 48 % at 39.20 s on load rejection (typical guarantee 35–50 %)."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [
+     {
+      "id": "TU-1",
+      "max_speed_pct": 147.8,
+      "mode": "rejection"
+     }
+    ],
+    "run": {
+     "time_step_s": 0.00667,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 180.2,
+     "pipe": "PEN2",
+     "chainage_m": 700,
+     "time_s": 115.97
+    },
+    "lowest_pressure_m": {
+     "value": 0.7,
+     "pipe": "DRAFT",
+     "chainage_m": 0,
+     "time_s": 40.89
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 180.2 m in PEN2 (69 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 0.7 m in DRAFT (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Standpipe SHAFT",
+      "detail": "Water level 388.40–398.02 m (bottom 375 m, top 420 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.33 %; pipe lengths unchanged."
+     },
+     {
+      "level": "warn",
+      "title": "Turbine TU-1 speed rise is high",
+      "detail": "Speed rises 48 % at 39.20 s on load rejection (typical guarantee 35–50 %)."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [
+     {
+      "id": "TU-1",
+      "max_speed_pct": 147.8,
+      "mode": "rejection"
+     }
+    ],
+    "run": {
+     "time_step_s": 0.00667,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "BEND",
+     "elevation_m": 330,
+     "steady_pressure_m": 52.7,
+     "max_pressure_m": 74.2,
+     "min_pressure_m": 52.7
+    },
+    {
+     "id": "INLET",
+     "elevation_m": 232,
+     "steady_pressure_m": 142.7,
+     "max_pressure_m": 180.2,
+     "min_pressure_m": 141.9
+    }
+   ]
+  }
+ ],
+ "captures": []
+}

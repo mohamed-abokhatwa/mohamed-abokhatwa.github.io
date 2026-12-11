@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'hdpe-pvc-viscoelastic-surge.html', title:'Surge in HDPE and PVC Pipe: Wave Speed, Creep and Why the Swing Dies Away', cat:'surge', thumb:'hdpe-pvc-viscoelastic-surge.webp', mins:9, tag:'Surge Analysis · HDPE · Viscoelastic Pipe' },
     { url:'surge-tank-differential-surge-tank.html', title:'Surge Tanks: Plain, Throttled and Differential, Sized on the Mass Oscillation', cat:'surge', thumb:'surge-tank-differential-surge-tank.webp', mins:10, tag:'Surge Protection · Surge Tank · Mass Oscillation' },
     { url:'surge-anticipating-valve-vs-relief.html', title:'Surge Anticipating Valve or Relief Valve: Size, Timing and Where Each One Protects', cat:'surge', thumb:'surge-anticipating-valve-vs-relief.webp', mins:11, tag:'Surge Protection · SAV · Relief Valve' },
     { url:'valve-closure-gravity-main.html', title:'Valve Closure on a Gravity Main: Effective Closure Time and the Two-Stage Stroke', cat:'surge', thumb:'valve-closure-gravity-main.webp', mins:10, tag:'Surge Analysis · Valve Closure' },
@@ -1166,6 +1167,7 @@
     "greywater-reuse-tall-buildings.html":"إعادة استخدام المياه الرمادية في المباني فائقة الارتفاع: مطابقة المصدر بالمصرف والمعالجة والشبكة المزدوجة",
     "hammer-transient-simulation-workflow.html":"نمذجة المطرقة المائية في Bentley HAMMER: دليل عملي خطوة بخطوة",
     "hammer-transient-tips.html":"نصائح لاستخدام HAMMER لفهم نتائج تحليل المطرقة المائية",
+    "hdpe-pvc-viscoelastic-surge.html":"الطرق المائي في أنابيب البولي إيثيلين والبي في سي: سرعة الموجة والزحف وتخامد التذبذب",
     "hydraulic-mistakes.html":"الأخطاء الشائعة في النمذجة الهيدروليكية لشبكات نقل المياه",
     "infrastructure-at-scale.html":"البنية التحتية على نطاق واسع: دروس من إدارة مشاريع أنابيب تجاوزت 400 كم",
     "kitchen-exhaust-grease-risers-tall-buildings.html":"شفط المطابخ ومواسير الشحوم الصاعدة في المباني الشاهقة: سرعة النقل والتخفيض وهواء التعويض",

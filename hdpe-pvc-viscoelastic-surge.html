@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surge in HDPE and PVC Pipe: Wave Speed, Creep and Why the Swing Dies Away | Mohamed Abokhatwa</title>
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+  <style>
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;}
+    .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
+    .article-hero .back:hover{color:var(--text-primary);}
+    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:880px;}
+    .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
+    .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
+    .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;scroll-margin-top:90px;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;scroll-margin-top:90px;}
+    .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
+    .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
+    .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
+    .article-body strong{color:var(--text-primary);font-weight:500;}
+    .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+    .lead{font-size:21px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:400;margin-bottom:1.6rem !important;}
+    sup.cite{font-size:11px;color:var(--accent);font-weight:600;vertical-align:super;}
+
+    .article-body .eq{background:var(--bg-3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:6px 20px;margin:22px 0;overflow-x:auto;color:var(--text-primary);}
+
+    .callout{border-radius:3px;padding:20px 24px;margin:28px 0;font-size:16px;line-height:1.7;border:1px solid var(--border);background:var(--bg-3);color:var(--text-secondary);border-left:3px solid var(--accent);}
+    .callout .lbl{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--accent);}
+    .callout strong{color:var(--text-primary);}
+    .callout.warn{border-left-color:var(--danger);} .callout.warn .lbl{color:var(--danger);}
+    .callout.key{border-left-color:var(--warning);} .callout.key .lbl{color:var(--warning);}
+    .callout.green{border-left-color:var(--success);} .callout.green .lbl{color:var(--success);}
+
+    .tbl-wrap{overflow-x:auto;margin:24px 0;}
+    .article-body table{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg-3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+    .article-body caption{caption-side:top;text-align:start;font-size:13px;color:var(--text-tertiary);margin-bottom:10px;}
+    .article-body th{background:var(--bg-4);color:var(--text-primary);text-align:start;padding:11px 14px;font-weight:600;font-size:13px;}
+    .article-body td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text-secondary);line-height:1.6;}
+    .article-body td.num,.article-body th.num{text-align:end;font-variant-numeric:tabular-nums;}
+
+    ul.clean li{margin-bottom:9px;}
+
+    .schematic{margin:30px 0;border:1px solid var(--border);border-radius:3px;background:var(--bg-3);padding:22px 20px 10px;box-shadow:var(--shadow-glass);}
+    .schematic svg{width:100%;height:auto;display:block;}
+    .schematic .cap{font-size:13px;color:var(--text-tertiary);margin-top:12px;text-align:center;line-height:1.5;}
+
+    .fig{margin:30px 0;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-glass);}
+    .fig-head{padding:18px 22px 6px;}
+    .fig-head .ftitle{font-weight:700;font-size:15px;color:var(--air);}
+    .fig-head .fsub{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;}
+    .chart-box{position:relative;height:430px;padding:8px 14px 18px;}
+    @media(max-width:640px){.chart-box{height:340px;}}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 22px 22px;border-top:1px solid var(--border);background:var(--bg-2);}
+    .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+    .ctrl label span{color:var(--air);font-variant-numeric:tabular-nums;}
+    .ctrl input[type=range]{width:100%;accent-color:var(--danger);}
+    .ctrl .hint{font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
+    .ctrl select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:3px;font-size:13px;font-family:inherit;background:var(--sheet);color:var(--text-primary);}
+    .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);}
+    .readout .cell{padding:14px 16px;border-right:1px solid var(--border);}
+    .readout .cell:last-child{border-right:none;}
+    .readout .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+    .readout .v{font-size:22px;font-weight:700;color:var(--air);font-variant-numeric:tabular-nums;margin-top:2px;}
+    .readout .v small{font-size:13px;font-weight:500;color:var(--text-secondary);}
+    .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600;}
+    .badge.good{background:var(--success-w);color:var(--success);}
+    .badge.warn{background:var(--warning-w);color:var(--warning);}
+    .badge.bad{background:var(--danger-w);color:var(--danger);}
+    .fig-note{font-size:15px;color:var(--text-tertiary);margin-top:-8px;}
+
+    .article-body ol.refs{counter-reset:ref;list-style:none;padding:0;font-size:14px;}
+    .article-body ol.refs li{counter-increment:ref;padding:10px 0 10px 38px;position:relative;border-bottom:1px solid var(--border);color:var(--text-secondary);line-height:1.55;margin-bottom:0;}
+    .article-body ol.refs li::before{content:"["counter(ref)"]";position:absolute;left:0;top:10px;color:var(--accent);font-weight:700;}
+    .article-body ol.refs em{color:var(--text-tertiary);}
+    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+    .breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+    .breadcrumb a:hover{color:var(--text-primary);}
+    .breadcrumb-sep{opacity:.4;}
+    .breadcrumb-current{color:var(--text-secondary);}
+
+    .fig-head{position:relative;}
+    .calc-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;font-weight:600;color:var(--air);text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:4px 11px;background:var(--sheet);transition:.18s;}
+    .calc-link:hover{border-color:var(--air);background:var(--bg-2);}
+  </style>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <meta name="description" content="Elastic and viscoelastic surge runs on a 2 km PE100 SDR17 main: the creep lowers the first peak from 100.7 to 94.0 m and halves the swing after two minutes. Wave speed of PE, the low wave speed shortcut, surge allowance and fatigue. SurgeSpace checked with a clean-room code.">
+  <meta property="og:title" content="Surge in HDPE and PVC Pipe: Wave Speed, Creep and Why the Swing Dies Away | Mohamed Abokhatwa">
+  <meta property="og:description" content="On a 2 km PE100 main a 1 s valve closure reaches 100.7 m in an elastic model and 94.0 m with pipe-wall creep; two minutes later the viscoelastic swing is half the elastic one. Wave speed, the low wave speed shortcut, surge allowance.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abokhatwa.com/hdpe-pvc-viscoelastic-surge.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-hdpe-pvc-viscoelastic-surge.jpg">
+  <meta property="og:image:alt" content="A large black HDPE pipeline being butt-fused in a trench beside a row of blue PVC pipes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Surge in HDPE and PVC Pipe: Wave Speed, Creep and Why the Swing Dies Away | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="On a 2 km PE100 main a 1 s valve closure reaches 100.7 m in an elastic model and 94.0 m with pipe-wall creep; two minutes later the viscoelastic swing is half the elastic one. Wave speed, the low wave speed shortcut, surge allowance.">
+  <link rel="canonical" href="https://abokhatwa.com/hdpe-pvc-viscoelastic-surge.html">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Surge in HDPE and PVC Pipe: Wave Speed, Creep and Why the Swing Dies Away",
+  "description": "Water hammer in HDPE and PVC pipe: wave speed from the instantaneous modulus, Kelvin-Voigt creep, viscoelastic damping, unsteady friction, surge allowance and fatigue.",
+  "image": "https://abokhatwa.com/og-hdpe-pvc-viscoelastic-surge.jpg",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": { "@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html" },
+  "publisher": { "@type": "Person", "name": "Mohamed Abokhatwa" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://abokhatwa.com/hdpe-pvc-viscoelastic-surge.html" }
+}
+  </script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Surge in HDPE and PVC Pipe: Wave Speed, Creep and Why the Swing Dies Away", "item": "https://abokhatwa.com/hdpe-pvc-viscoelastic-surge.html"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="article-hero">
+  <a href="/" class="back">&#8592; All articles</a>
+  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Surge &amp; Transient Analysis</span></div>
+  <span class="tag">Surge Analysis &middot; HDPE and PVC &middot; Viscoelastic Damping</span>
+  <h1>Surge in HDPE and PVC Pipe: Wave Speed, Creep and Why the Swing Dies Away</h1>
+  <div class="byline">
+    <span>Mohamed Abokhatwa</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>Mechanical Manager &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>December 2026</span>
+    <span style="color:var(--border-light)">|</span>
+    <span data-mins-fixed>9 min read</span>
+  </div>
+</div>
+
+<div class="hero-img-wrap">
+  <img fetchpriority="high" width="1376" height="768" src="hdpe-pvc-viscoelastic-surge.webp" alt="A large black HDPE pipeline being butt-fused in a trench beside a row of blue PVC pipes">
+</div>
+
+<div class="article-body">
+
+<p class="lead">Polyethylene pipe creeps: under a pressure step its wall keeps stretching for seconds after the elastic response, and that delayed strain soaks up energy from every pressure wave. On the 2&nbsp;km PE100 main of this article a 1&nbsp;s valve closure reaches <strong>100.7&nbsp;m</strong> in an elastic model and <strong>94.0&nbsp;m</strong> with the creep included, and two minutes later the viscoelastic swing is <strong>half</strong> the elastic one. The elastic model is conservative for the first peak and pessimistic about everything after it.</p>
+
+<h2 id="pipe">1 &middot; The pipe and its wave speed</h2>
+<p>The main is 2&nbsp;km of PE100 OD&nbsp;500 SDR17 (bore 441.2&nbsp;mm, wall 29.4&nbsp;mm, PN10, so a class of about 100&nbsp;m) from a reservoir at 60&nbsp;m to a valve that discharges into a tank at 50&nbsp;m. It carries 205&nbsp;L/s at 1.34&nbsp;m/s, and the head at the valve is 54.6&nbsp;m.</p>
+<p>The wave speed of a thin-walled pipe is a = &radic;((K/&rho;)/(1 + K&middot;D/(E&middot;e))), with K = 2.19&nbsp;GPa for water and D/e = 15.0 here. For PE the modulus E is the difficulty: it depends on how long the load lasts.</p>
+<div class="tbl-wrap"><table>
+  <caption>PE100 modulus and wave speed on this pipe</caption>
+  <thead><tr><th>Modulus</th><th>E (GPa)</th><th>Wave speed (m/s)</th><th>Joukowsky a&middot;v/g (m)</th></tr></thead>
+  <tbody>
+    <tr><td>Instantaneous (dynamic), the front of a surge wave</td><td>1.4</td><td>299</td><td>41</td></tr>
+    <tr><td>Short-term, as in most catalogues</td><td>1.1</td><td>266</td><td>36</td></tr>
+    <tr><td>After seconds of creep</td><td>0.8</td><td>228</td><td>31</td></tr>
+  </tbody>
+</table></div>
+<p>The surge front travels at the instantaneous wave speed, about 300&nbsp;m/s here; the creep then acts behind it. A viscoelastic model takes the instantaneous wave speed and adds the creep as a set of Kelvin-Voigt elements, each a creep compliance J<sub>k</sub> with a retardation time &tau;<sub>k</sub> [1][2]. The values used here are J = 0.05, 0.10 and 0.15&nbsp;GPa<sup>&minus;1</sup> at &tau; = 0.05, 0.5 and 5&nbsp;s: of the order of those fitted to laboratory tests on PE pipe, and to be replaced by fitted values on a real job.</p>
+
+<h2 id="runs">2 &middot; Elastic and viscoelastic runs</h2>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Head at the valve after a 1&nbsp;s closure</div>
+    <div class="fsub">SurgeSpace, sampled every second. Dashed: the clean-room viscoelastic code, every half second.</div>
+  </div>
+  <div class="chart-box" style="height:340px;"><canvas id="hChart"></canvas></div>
+</div>
+<div class="tbl-wrap"><table>
+  <caption>Head at the valve (SurgeSpace; clean-room code in brackets). The SurgeSpace troughs, second peaks and swings are read from samples one second apart.</caption>
+  <thead><tr><th>Model</th><th>First peak (m)</th><th>First trough (m)</th><th>Second peak (m)</th><th>Swing, last 20&nbsp;s (m)</th></tr></thead>
+  <tbody>
+    <tr><td>Elastic, a = 300&nbsp;m/s</td><td>100.7 (100.8)</td><td>23.8 (23.6)</td><td>92.4 (92.5)</td><td>41.6 (42.0)</td></tr>
+    <tr><td>Elastic, a = 266&nbsp;m/s</td><td>96.1 (96.1)</td><td>28.8 (28.4)</td><td>86.3 (86.5)</td><td>37.5 (37.8)</td></tr>
+    <tr><td>Elastic, a = 228&nbsp;m/s</td><td>91.0 (91.0)</td><td>35.1 (34.9)</td><td>79.9 (79.9)</td><td>32.0 (32.3)</td></tr>
+    <tr><td>Elastic, a = 300&nbsp;m/s, unsteady friction</td><td>100.7</td><td>23.9</td><td>92.2</td><td>40.6</td></tr>
+    <tr><td>Viscoelastic, a = 300&nbsp;m/s</td><td>94.0 (94.0)</td><td>31.4 (31.4)</td><td>81.8 (81.8)</td><td>20.7 (20.2)</td></tr>
+    <tr><td>Viscoelastic, unsteady friction</td><td>94.0</td><td>31.5</td><td>81.6</td><td>20.1</td></tr>
+    <tr><td>Viscoelastic, 0.05&nbsp;s element only</td><td>99.3 (99.3)</td><td>25.1 (25.0)</td><td>90.8 (90.9)</td><td>38.7 (38.9)</td></tr>
+    <tr><td>Viscoelastic, creep doubled</td><td>91.7 (90.6)</td><td>36.5 (36.5)</td><td>71.8 (71.7)</td><td>10.2 (10.4)</td></tr>
+  </tbody>
+</table></div>
+<ul class="clean">
+  <li><strong>The first peak:</strong> 100.7&nbsp;m elastic (a little over the PN10 class, as the Joukowsky head of 41&nbsp;m on 54.6&nbsp;m suggests, plus some line packing) and 94.0&nbsp;m viscoelastic. The creep acts during the 13&nbsp;s round trip and takes the top off the first wave.</li>
+  <li><strong>After it</strong> the two models part. Each elastic cycle loses only what friction takes; each viscoelastic cycle loses a large share to the creep. Two minutes after the closure the swing is 20.7&nbsp;m against 41.6&nbsp;m.</li>
+  <li><strong>The two codes</strong> agree within 0.5&nbsp;m on every row but the doubled creep, where the first peaks differ by 1.1&nbsp;m.</li>
+  <li><strong>Unsteady friction</strong> on the elastic model changes the swing by about 1&nbsp;m: in PE pipe the wall, not the fluid, does the damping.</li>
+  <li><strong>The slow elements carry the damping.</strong> With only the 0.05&nbsp;s element the first peak is 99.3&nbsp;m and the swing at two minutes 38.7&nbsp;m, close to elastic; doubling all three compliances gives 91.7&nbsp;m and 10.2&nbsp;m.</li>
+</ul>
+
+<h2 id="shortcut">3 &middot; The low wave speed shortcut</h2>
+<p>A common shortcut is to run an elastic model with a lower wave speed, from the short-term or a creep modulus. On this main a = 228&nbsp;m/s gives a first peak of 91.0&nbsp;m, close to the viscoelastic 94.0&nbsp;m, and a period a third longer. It still swings at 32.0&nbsp;m after two minutes, against 20.7&nbsp;m. It also understates the first peak whenever the closure is fast against the creep times, because the front of a real wave travels at the instantaneous speed. Use the instantaneous wave speed in an elastic model for the peak, and a viscoelastic model when the decay matters: repeated pump starts and trips, resonance, a trace from a field test.</p>
+
+<h2 id="rating">4 &middot; Pressure class and fatigue</h2>
+<ol>
+  <li><strong>Surge allowance.</strong> AWWA C906 and the AWWA M55 manual let PE pipe of a given pressure class take recurring surges up to 1.5 times the class and occasional surges up to twice it [3][4]. The 100.7&nbsp;m elastic peak on this PN10 main is inside the occasional allowance.</li>
+  <li><strong>Fatigue.</strong> Recurring surges count by cycles; the viscoelastic model gives far fewer large cycles per event than the elastic one, and that is where the creep matters for the design.</li>
+  <li><strong>PVC</strong> is stiffer (E about 3&nbsp;GPa, wave speeds of about 350&ndash;460&nbsp;m/s for common pressure classes) and creeps less, so its damping lies between ductile iron and PE. Its fatigue rules are stricter, so the cycle count matters more.</li>
+  <li><strong>Temperature</strong> lowers the modulus of both. A warm main has a lower wave speed and more creep than the same main in winter.</li>
+</ol>
+
+<div class="callout green">
+  <span class="lbl">Related</span>
+  <ul class="clean">
+    <li><a href="wave-speed-surge-analysis.html">Wave speed in surge analysis</a>: the wave speed of every pipe material.</li>
+    <li><a href="valve-closure-gravity-main.html">Valve closure on a gravity main</a>: the same event on a ductile iron main.</li>
+    <li><a href="surge-course.html">Surge analysis course</a>: the full reading order.</li>
+  </ul>
+</div>
+
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-hdpe-pvc-viscoelastic-surge">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-hdpe-pvc-viscoelastic-surge">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 3 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script builds the article&rsquo;s main: 2 km of PE100 OD 500 SDR17 (bore 441.2 mm, wall 29.4 mm, PN10) from a reservoir at 60 m to a valve that discharges into a tank at 50 m, and closes the valve in 1 s. It runs the pipe as elastic at two wave speeds, with unsteady friction, and as viscoelastic with two levels of creep.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Select a pipe and look at <strong>Viscoelastic creep</strong> in its properties: the creep is given as J/&tau; pairs (J in 1/GPa, &tau; in s), and it needs the wall thickness.</span></div>
+    <div class="ss-step"><span>Plot the head at VU for the elastic and the viscoelastic runs: the first peak differs by almost 7 m, the swing after two minutes by half.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// PE article: 2 km of PE100 OD 500 SDR17 (bore 441.2 mm, wall 29.4 mm, PN10 = 100 m) from a reservoir at 60 m to a
+// throttling valve that discharges into a tank at 50 m. The valve closes in 1 s (2L/a is about 13 s).
+await ss.new_model({ name: &#x27;PE gravity main&#x27; });
+await ss.add_node({ id: &#x27;RES&#x27;, kind: &#x27;reservoir&#x27;, x: 0, y: 0, elevation_m: 0, water_level_m: 60 });
+await ss.add_node({ id: &#x27;MID&#x27;, kind: &#x27;junction&#x27;, x: 1000, y: 0, elevation_m: 0 });
+await ss.add_node({ id: &#x27;VU&#x27;, kind: &#x27;junction&#x27;, x: 2000, y: 0, elevation_m: 0 });
+await ss.add_node({ id: &#x27;VD&#x27;, kind: &#x27;junction&#x27;, x: 2005, y: 0, elevation_m: 0 });
+await ss.add_node({ id: &#x27;OUT&#x27;, kind: &#x27;reservoir&#x27;, x: 2010, y: 0, elevation_m: 0, water_level_m: 50 });
+const P = (id, f, t, L) =&gt; ss.add_pipe({ id, from: f, to: t, diameter_mm: 441.2, length_m: L, wavespeed_mps: 300, roughness: 0.007, pressure_class_m: 100 });
+await P(&#x27;P1&#x27;, &#x27;RES&#x27;, &#x27;MID&#x27;, 1000); await P(&#x27;P2&#x27;, &#x27;MID&#x27;, &#x27;VU&#x27;, 1000); await P(&#x27;T&#x27;, &#x27;VD&#x27;, &#x27;OUT&#x27;, 5);
+const v = await ss.add_link({ kind: &#x27;lineValve&#x27;, from: &#x27;VU&#x27;, to: &#x27;VD&#x27;, diameter_mm: 441.2 });
+await ss.set_properties({ type: &#x27;valve&#x27;, ids: [v.id], values: { k_open: 50, characteristic: &#x27;area&#x27; } });
+await ss.set_properties({ type: &#x27;pipe&#x27;, ids: [&#x27;P1&#x27;, &#x27;P2&#x27;], values: { wall_mm: 29.4 } });
+await ss.set_run_settings({ duration_s: 120, min_pressure_m: 0, max_pressure_m: 100 });
+await ss.set_operations({ operations: [{ kind: &#x27;valve_close&#x27;, targets: [v.id], start_s: 1, duration_s: 1, exponent: 1 }] });
+const rows = [];
+const run = async (label, a, ve, uf) =&gt; {
+  await ss.set_properties({ type: &#x27;pipe&#x27;, ids: [&#x27;P1&#x27;, &#x27;P2&#x27;], values: { wavespeed_mps: a, viscoelastic: ve } });
+  await ss.set_run_settings({ unsteady_friction: uf });
+  const r = await ss.run_analysis({});
+  rows.push({ case: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value }); };
+await run(&#x27;Elastic, a = 300 m/s&#x27;, 300, &#x27;&#x27;, false);
+await run(&#x27;Elastic, a = 228 m/s (long-term modulus)&#x27;, 228, &#x27;&#x27;, false);
+await run(&#x27;Elastic, a = 300 m/s, unsteady friction&#x27;, 300, &#x27;&#x27;, true);
+await run(&#x27;Viscoelastic, a = 300 m/s&#x27;, 300, &#x27;0.05/0.05, 0.1/0.5, 0.15/5&#x27;, false);
+await run(&#x27;Viscoelastic, creep doubled&#x27;, 300, &#x27;0.1/0.05, 0.2/0.5, 0.3/5&#x27;, false);
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Highest (m)</th><th class="n">Lowest (m)</th></tr></thead>
+    <tbody>
+    <tr><td>Elastic, a = 300 m/s</td><td class="n">100.7</td><td class="n">23.6</td></tr>
+    <tr><td>Elastic, a = 228 m/s (long-term modulus)</td><td class="n">91.0</td><td class="n">33.1</td></tr>
+    <tr><td>Elastic, a = 300 m/s, unsteady friction</td><td class="n">100.7</td><td class="n">23.7</td></tr>
+    <tr><td>Viscoelastic, a = 300 m/s</td><td class="n">94.0</td><td class="n">31.3</td></tr>
+    <tr><td>Viscoelastic, creep doubled</td><td class="n">91.7</td><td class="n">36.3</td></tr>
+    </tbody>
+  </table>
+    <p>The creep lowers the first peak from 100.7 to 94.0 m and halves the swing after two minutes; unsteady friction alone changes almost nothing. An independent viscoelastic MOC code agrees within 0.5 m.</p>
+  <div class="ss-meta">
+    <p><span>Hand check</span><span><a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a> <a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a>, <a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
+<h2 id="refs">References &amp; standards</h2>
+<ol class="refs">
+  <li>Covas, D., Stoianov, I., Mano, J.F., Ramos, H., Graham, N. &amp; Maksimovi&cacute;, &Ccaron;. &ldquo;The dynamic effect of pipe-wall viscoelasticity in hydraulic transients. Part II: model development, calibration and verification.&rdquo; <em>Journal of Hydraulic Research</em>, 43(1), 2005.</li>
+  <li>Wylie, E.B. &amp; Streeter, V.L. <em>Fluid Transients in Systems</em>. Prentice Hall, 1993.</li>
+  <li>AWWA C906. <em>Polyethylene (PE) Pressure Pipe and Fittings, 4 In. (100 mm) Through 65 In. (1,650 mm), for Waterworks</em>. American Water Works Association.</li>
+  <li>AWWA M55. <em>PE Pipe: Design and Installation</em>. American Water Works Association.</li>
+</ol>
+
+<div class="tags">#HDPE #PE100 #PVC #Viscoelastic #WaterHammer #WaveSpeed #SurgeAnalysis #SurgeSpace #PipeCreep</div>
+
+</div>
+
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:-0.035em; margin-bottom:14px; color:var(--text-primary);">Engineering Insights</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">Get expert articles on water, infrastructure and MEP engineering, delivered to your inbox.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="Email address" placeholder="Your email address" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">Subscribe</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">No spam. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+  var parts = email.split('@');
+  var valid = parts.length === 2 && parts[0].length >= 2 && parts[1].includes('.') && parts[1].split('.')[0].length >= 2 && parts[1].split('.').pop().length >= 2;
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
+    return false;
+  }
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'Subscribing...';
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = '✓ Thank you for subscribing!';
+  }, 1200);
+  return true;
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="chart-theme.js?v=14"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<script>
+
+const D={"el":{"t":[0,1.04,2.09,3.13,4.18,5.22,6.27,7.31,8.36,9.4,10.45,11.49,12.54,13.58,14.63,15.67,16.72,17.76,18.81,19.85,20.9,21.94,22.99,24.03,25.07,26.12,27.16,28.21,29.25,30.3,31.34,32.39,33.43,34.48,35.52,36.57,37.61,38.66,39.7,40.75,41.79,42.84,43.88,44.93,45.97,47.01,48.06,49.1,50.15,51.19,52.24,53.28,54.33,55.37,56.42,57.46,58.51,59.55,60.6,61.64,62.69,63.73,64.78,65.82,66.87,67.91,68.96,70,71.04,72.09,73.13,74.18,75.22,76.27,77.31,78.36,79.4,80.45,81.49,82.54,83.58,84.63,85.67,86.72,87.76,88.81,89.85,90.9,91.94,92.99,94.03,95.07,96.12,97.16,98.21,99.25,100.3,101.34,102.39,103.43,104.48,105.52,106.57,107.61,108.66,109.7,110.75,111.79,112.84,113.88,114.93,115.97,117.01,118.06,119.1],"vu":[54.6,54.88,95.8,96.23,96.65,97.07,97.49,97.91,98.34,98.76,99.18,99.6,100.02,100.44,95.53,28.27,27.86,27.45,27.03,26.63,26.22,25.8,25.41,24.99,24.57,24.16,23.76,36.28,88.42,88.86,89.25,89.65,90.04,90.44,90.83,91.23,91.62,92.02,92.41,92.81,64.44,35.26,33.84,33.46,33.09,32.7,32.32,31.95,31.57,31.18,30.81,30.43,30.05,82.22,83.55,83.92,84.27,84.64,84.99,85.36,85.72,86.08,86.45,86.81,87.17,84.87,38.8,38.33,38,37.64,37.3,36.95,36.61,36.26,35.92,35.57,35.23,34.92,41.78,79.72,80.05,80.35,80.71,81.04,81.37,81.7,82.03,82.36,82.69,83.02,83.34,66.75,42.13,41.33,41.04,40.71,40.4,40.08,39.77,39.45,39.14,38.83,38.51,38.2,73.99,77.14,77.44,77.74,78.04,78.34,78.64,78.95,79.24,79.55,79.84]},"ve":{"t":[0,1.04,2.09,3.13,4.18,5.22,6.27,7.31,8.36,9.4,10.45,11.49,12.54,13.58,14.63,15.67,16.72,17.76,18.81,19.85,20.9,21.94,22.99,24.03,25.07,26.12,27.16,28.21,29.25,30.3,31.34,32.39,33.43,34.48,35.52,36.57,37.61,38.66,39.7,40.75,41.79,42.84,43.88,44.93,45.97,47.01,48.06,49.1,50.15,51.19,52.24,53.28,54.33,55.37,56.42,57.46,58.51,59.55,60.6,61.64,62.69,63.73,64.78,65.82,66.87,67.91,68.96,70,71.04,72.09,73.13,74.18,75.22,76.27,77.31,78.36,79.4,80.45,81.49,82.54,83.58,84.63,85.67,86.72,87.76,88.81,89.85,90.9,91.94,92.99,94.03,95.07,96.12,97.16,98.21,99.25,100.3,101.34,102.39,103.43,104.48,105.52,106.57,107.61,108.66,109.7,110.75,111.79,112.84,113.88,114.93,115.97,117.01,118.06,119.1],"vu":[54.6,54.88,93.26,91.94,91.77,91.82,91.93,92.1,92.38,92.72,92.9,93.15,93.44,93.76,94.01,80.16,54.93,44.26,39.96,37.9,36.59,35.55,34.58,33.79,33.11,32.49,31.91,31.37,33.07,44.83,57.6,66.21,71.27,74.37,76.5,78.18,79.59,80.79,81.83,82.75,83.57,84,81.04,73.76,65.69,59.14,54.47,51.16,48.68,46.69,45.01,43.57,42.31,41.19,40.24,40.21,42.63,47.34,52.8,57.75,61.75,64.9,67.42,69.51,71.31,72.88,74.26,75.49,76.42,76.37,74.69,71.56,67.77,64.03,60.71,57.9,55.51,53.45,51.64,50.04,48.6,47.34,46.46,46.41,47.47,49.55,52.22,55.03,57.71,60.14,62.31,64.25,65.99,67.57,69.01,70.24,71.1,71.3,70.69,69.34,67.47,65.37,63.24,61.2,59.29,57.53,55.89,54.38,53,51.81,50.96,50.63,50.9,51.75,53.03]},"low":{"t":[0,1.05,2.09,3.14,4.19,5.23,6.28,7.33,8.37,9.42,10.47,11.51,12.56,13.61,14.65,15.7,16.75,17.79,18.84,19.89,20.93,21.98,23.03,24.07,25.12,26.17,27.21,28.26,29.31,30.35,31.4,32.45,33.49,34.54,35.59,36.63,37.68,38.73,39.77,40.82,41.87,42.91,43.96,45.01,46.05,47.1,48.15,49.19,50.24,51.29,52.33,53.38,54.43,55.47,56.52,57.57,58.61,59.66,60.71,61.75,62.8,63.85,64.89,65.94,66.99,68.03,69.08,70.13,71.17,72.22,73.27,74.31,75.36,76.41,77.45,78.5,79.55,80.59,81.64,82.69,83.73,84.78,85.83,86.87,87.92,88.97,90.01,91.06,92.11,93.15,94.2,95.25,96.29,97.34,98.39,99.43,100.48,101.53,102.57,103.62,104.67,105.71,106.76,107.81,108.85,109.9,110.94,111.99,113.04,114.08,115.13,116.18,117.22,118.27,119.32],"vu":[54.6,54.86,85.92,86.25,86.57,86.89,87.21,87.53,87.85,88.17,88.49,88.81,89.13,89.45,89.77,90.09,90.41,90.73,86.36,37.86,37.56,37.25,36.94,36.64,36.33,36.02,35.71,35.4,35.09,34.79,34.48,34.17,33.87,33.57,33.26,43.89,79.27,79.57,79.86,80.14,80.44,80.73,81.01,81.31,81.6,81.89,82.18,82.48,82.76,83.05,83.35,83.63,62.36,42.95,42.68,42.42,42.14,41.86,41.6,41.32,41.04,40.77,40.5,40.21,39.95,39.68,39.4,39.13,38.87,74.29,75.27,75.51,75.77,76.03,76.28,76.54,76.8,77.05,77.31,77.58,77.82,78.08,78.35,78.6,78.84,77,46.48,46.2,45.96,45.73,45.49,45.24,44.99,44.76,44.52,44.26,44.03,43.79,43.54,43.31,43.07,42.82,48.31,72.36,72.59,72.82,73.03,73.27,73.49,73.72,73.94,74.18,74.4,74.63,74.87]},"chk":[[0.08,54.59],[0.58,54.59],[1.08,55.27],[1.58,64.53],[2.08,92.96],[2.58,92.19],[3.08,91.9],[3.58,91.78],[4.08,91.74],[4.58,91.74],[5.08,91.77],[5.58,91.81],[6.08,91.87],[6.58,91.95],[7.08,92.03],[7.58,92.12],[8.08,92.23],[8.58,92.34],[9.08,92.45],[9.58,92.58],[10.08,92.7],[10.58,92.84],[11.08,92.98],[11.58,93.12],[12.08,93.26],[12.58,93.41],[13.08,93.56],[13.58,93.71],[14.08,93.87],[14.58,93.97],[15.08,92.32],[15.58,82.78],[16.08,68.19],[16.58,57.66],[17.08,50.57],[17.58,45.92],[18.08,42.9],[18.58,40.91],[19.08,39.54],[19.58,38.54],[20.08,37.75],[20.58,37.1],[21.08,36.54],[21.58,36.03],[22.08,35.56],[22.58,35.12],[23.08,34.71],[23.58,34.32],[24.08,33.95],[24.58,33.6],[25.08,33.26],[25.58,32.94],[26.08,32.63],[26.58,32.34],[27.08,32.05],[27.58,31.78],[28.08,31.52],[28.58,31.41],[29.08,32.36],[29.58,35.99],[30.08,41.8],[30.58,48.22],[31.08,54.25],[31.58,59.41],[32.08,63.59],[32.58,66.87],[33.08,69.42],[33.58,71.41],[34.08,73.0],[34.58,74.3],[35.08,75.4],[35.58,76.35],[36.08,77.19],[36.58,77.96],[37.08,78.66],[37.58,79.31],[38.08,79.91],[38.58,80.48],[39.08,81.01],[39.58,81.51],[40.08,81.98],[40.58,82.43],[41.08,82.86],[41.58,83.26],[42.08,83.64],[42.58,83.87],[43.08,83.59],[43.58,82.3],[44.08,79.88],[44.58,76.59],[45.08,72.84],[45.58,69.01],[46.08,65.39],[46.58,62.14],[47.08,59.31],[47.58,56.89],[48.08,54.85],[48.58,53.1],[49.08,51.61],[49.58,50.31],[50.08,49.16],[50.58,48.13],[51.08,47.2],[51.58,46.34],[52.08,45.54],[52.58,44.8],[53.08,44.11],[53.58,43.46],[54.08,42.84],[54.58,42.27],[55.08,41.72],[55.58,41.2],[56.08,40.72],[56.58,40.34],[57.08,40.21],[57.58,40.52],[58.08,41.41],[58.58,42.9],[59.08,44.9],[59.58,47.25],[60.08,49.77],[60.58,52.31],[61.08,54.75],[61.58,57.01],[62.08,59.07],[62.58,60.93],[63.08,62.58],[63.58,64.06],[64.08,65.39],[64.58,66.6],[65.08,67.69],[65.58,68.7],[66.08,69.64],[66.58,70.5],[67.08,71.32],[67.58,72.08],[68.08,72.81],[68.58,73.49],[69.08,74.13],[69.58,74.74],[70.08,75.32],[70.58,75.82],[71.08,76.19],[71.58,76.34],[72.08,76.19],[72.58,75.67],[73.08,74.77],[73.58,73.55],[74.08,72.05],[74.58,70.38],[75.08,68.61],[75.58,66.82],[76.08,65.08],[76.58,63.41],[77.08,61.84],[77.58,60.38],[78.08,59.03],[78.58,57.78],[79.08,56.62],[79.58,55.54],[80.08,54.53],[80.58,53.59],[81.08,52.7],[81.58,51.86],[82.08,51.07],[82.58,50.32],[83.08,49.6],[83.58,48.92],[84.08,48.28],[84.58,47.69],[85.08,47.18],[85.58,46.79],[86.08,46.57],[86.58,46.56],[87.08,46.8],[87.58,47.3],[88.08,48.03],[88.58,48.97],[89.08,50.07],[89.58,51.28],[90.08,52.56],[90.58,53.87],[91.08,55.17],[91.58,56.44],[92.08,57.66],[92.58,58.83],[93.08,59.95],[93.58,61.0],[94.08,62.01],[94.58,62.96],[95.08,63.87],[95.58,64.73],[96.08,65.55],[96.58,66.34],[97.08,67.09],[97.58,67.81],[98.08,68.49],[98.58,69.14],[99.08,69.73],[99.58,70.25],[100.08,70.67],[100.58,70.95],[101.08,71.09],[101.58,71.05],[102.08,70.82],[102.58,70.43],[103.08,69.86],[103.58,69.16],[104.08,68.35],[104.58,67.46],[105.08,66.51],[105.58,65.53],[106.08,64.54],[106.58,63.55],[107.08,62.58],[107.58,61.63],[108.08,60.7],[108.58,59.81],[109.08,58.94],[109.58,58.11],[110.08,57.3],[110.58,56.52],[111.08,55.77],[111.58,55.05],[112.08,54.35],[112.58,53.69],[113.08,53.06],[113.58,52.47],[114.08,51.95],[114.58,51.51],[115.08,51.17],[115.58,50.95],[116.08,50.85],[116.58,50.89],[117.08,51.06],[117.58,51.36],[118.08,51.77],[118.58,52.29],[119.08,52.89],[119.58,53.56]]};
+const FF="'IBM Plex Sans', system-ui, sans-serif";
+const AX={grid:{color:'#eef2f5'},ticks:{font:{family:FF,size:11}}};
+const TTL={family:FF,size:12,weight:'600'};
+const LEG={labels:{font:{family:FF,size:11.5},boxWidth:14}};
+const hl=(lines)=>({id:'hl',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{y}}=ch;ctx.save();
+  lines.forEach(([v,c,l])=>{const py=y.getPixelForValue(v);if(py<a.top||py>a.bottom)return;ctx.strokeStyle=c;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(a.left,py);ctx.lineTo(a.right,py);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=c;ctx.font="11px "+FF;ctx.fillText(l,a.left+6,py-4);});ctx.restore();}});
+const XY=(c)=>c.t.map((x,i)=>({x,y:c.vu[i]}));
+new Chart(document.getElementById('hChart'),{type:'line',plugins:[hl([[100,'#b91c1c','PN10, 100 m']])],
+  data:{datasets:[
+    {label:'Elastic, a = 300 m/s',data:XY(D.el),borderColor:'#94a3b8',borderWidth:1.6,pointRadius:0},
+    {label:'Elastic, a = 228 m/s',data:XY(D.low),borderColor:'#7c3aed',borderWidth:1.3,pointRadius:0},
+    {label:'Viscoelastic, a = 300 m/s',data:XY(D.ve),borderColor:'#0f766e',borderWidth:2.2,pointRadius:0},
+    {label:'Viscoelastic, clean-room',data:D.chk.map(r=>({x:r[0],y:r[1]})),borderColor:'#0f766e',borderDash:[5,4],borderWidth:1.2,pointRadius:0}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
+    scales:{x:{...AX,type:'linear',min:0,max:120,title:{display:true,text:'Time, s',font:TTL}},y:{...AX,min:10,max:110,title:{display:true,text:'Head at the valve, m',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m at ${i.parsed.x.toFixed(1)} s`}}}}});
+
+</script>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+
+<!-- End WhatsApp Button -->
+
+<script src="article-features.js?v=22"></script>
+<script src="theme.js?v=14"></script>
+</body>
+</html>

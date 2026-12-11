@@ -534,4 +534,18 @@ BOXES.update({
     docs=[DOC_ELEM, DOC_SURGE],
 ),
 
+'hdpe-pvc-viscoelastic-surge': dict(
+    script='pe-viscoelastic',
+    lead=('The script builds the article&rsquo;s main: 2 km of PE100 OD 500 SDR17 (bore 441.2 mm, wall 29.4 mm, PN10) from a reservoir at 60 m to a valve that discharges into a tank at 50 m, '
+          'and closes the valve in 1 s. It runs the pipe as elastic at two wave speeds, with unsteady friction, and as viscoelastic with two levels of creep.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Select a pipe and look at <strong>Viscoelastic creep</strong> in its properties: the creep is given as J/&tau; pairs (J in 1/GPa, &tau; in s), and it needs the wall thickness.',
+           'Plot the head at VU for the elastic and the viscoelastic runs: the first peak differs by almost 7 m, the swing after two minutes by half.'],
+    cols=[CASE, MAX, MIN],
+    note=('The creep lowers the first peak from 100.7 to 94.0 m and halves the swing after two minutes; unsteady friction alone changes almost nothing. '
+          'An independent viscoelastic MOC code agrees within 0.5 m.'),
+    calcs=[('water-hammer-joukowsky', 'Joukowsky surge'), ('pipeline-critical-time', 'Critical time 2L/a')],
+    docs=[DOC_ELEM, DOC_SURGE],
+),
+
 })

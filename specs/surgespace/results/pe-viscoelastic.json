@@ -1,0 +1,443 @@
+{
+ "script": "pe-viscoelastic.js",
+ "model": {
+  "nodes": 5,
+  "pipes": 3,
+  "pumps": 0,
+  "valves": 1
+ },
+ "error": null,
+ "seconds": 0.2,
+ "output": [
+  "case\tmax_m\tmin_m\nElastic, a = 300 m/s\t100.7\t23.6\nElastic, a = 228 m/s (long-term modulus)\t91\t33.1\nElastic, a = 300 m/s, unsteady friction\t100.7\t23.7\nViscoelastic, a = 300 m/s\t94\t31.3\nViscoelastic, creep doubled\t91.7\t36.3"
+ ],
+ "tables": [
+  [
+   {
+    "case": "Elastic, a = 300 m/s",
+    "max_m": 100.7,
+    "min_m": 23.6
+   },
+   {
+    "case": "Elastic, a = 228 m/s (long-term modulus)",
+    "max_m": 91,
+    "min_m": 33.1
+   },
+   {
+    "case": "Elastic, a = 300 m/s, unsteady friction",
+    "max_m": 100.7,
+    "min_m": 23.7
+   },
+   {
+    "case": "Viscoelastic, a = 300 m/s",
+    "max_m": 94,
+    "min_m": 31.3
+   },
+   {
+    "case": "Viscoelastic, creep doubled",
+    "max_m": 91.7,
+    "min_m": 36.3
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "new_model",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "RES"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "MID"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "VU"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "VD"
+   }
+  },
+  {
+   "cmd": "add_node",
+   "ok": true,
+   "out": {
+    "id": "OUT"
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "P1",
+    "length_m": 1000
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "P2",
+    "length_m": 1000
+   }
+  },
+  {
+   "cmd": "add_pipe",
+   "ok": true,
+   "out": {
+    "id": "T",
+    "length_m": 5
+   }
+  },
+  {
+   "cmd": "add_link",
+   "ok": true,
+   "out": {
+    "id": "V-1",
+    "type": "valve"
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 1
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 2
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_operations",
+   "ok": true,
+   "out": {
+    "operations": 1
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 2
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 100.7,
+     "pipe": "P2",
+     "chainage_m": 1000,
+     "time_s": 14.33
+    },
+    "lowest_pressure_m": {
+     "value": 23.6,
+     "pipe": "P2",
+     "chainage_m": 1000,
+     "time_s": 27.66
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "100.7 m in P2 at 1000.0 m, class 100.0 m (101 %)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 23.6 m in P2 (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04975,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 2
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 91,
+     "pipe": "P2",
+     "chainage_m": 1000,
+     "time_s": 18.54
+    },
+    "lowest_pressure_m": {
+     "value": 33.1,
+     "pipe": "P2",
+     "chainage_m": 1000,
+     "time_s": 36.08
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "warn",
+      "title": "Maximum pressure is close to the pipe class",
+      "detail": "91.0 m in P2 (91 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 33.1 m in P2 (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04984,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 2
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 100.7,
+     "pipe": "P2",
+     "chainage_m": 1000,
+     "time_s": 14.28
+    },
+    "lowest_pressure_m": {
+     "value": 23.7,
+     "pipe": "P2",
+     "chainage_m": 1000,
+     "time_s": 27.61
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "100.7 m in P2 at 1000.0 m, class 100.0 m (101 %)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 23.7 m in P2 (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04975,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 2
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 94,
+     "pipe": "P2",
+     "chainage_m": 1000,
+     "time_s": 14.53
+    },
+    "lowest_pressure_m": {
+     "value": 31.3,
+     "pipe": "P2",
+     "chainage_m": 1000,
+     "time_s": 28.51
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "warn",
+      "title": "Maximum pressure is close to the pipe class",
+      "detail": "94.0 m in P2 (94 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 31.3 m in P2 (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04975,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "set_properties",
+   "ok": true,
+   "out": {
+    "changed": 2
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 91.7,
+     "pipe": "P2",
+     "chainage_m": 1000,
+     "time_s": 2.04
+    },
+    "lowest_pressure_m": {
+     "value": 36.3,
+     "pipe": "P2",
+     "chainage_m": 1000,
+     "time_s": 30
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "warn",
+      "title": "Maximum pressure is close to the pipe class",
+      "detail": "91.7 m in P2 (92 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 36.3 m in P2 (limit 0.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [],
+    "air_valves": [],
+    "pumps": [],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04975,
+     "warnings": []
+    }
+   }
+  }
+ ],
+ "captures": []
+}

@@ -667,6 +667,19 @@ for (const dn of [100, 150]) {
 table(rows);
 """
 
+S['scada-air'] = REF + """
+// A real power failure with the series vessel at the pump, for five air charges: the alarm band SCADA needs.
+await ss.set_operations({ operations: TRIP });
+const rows = [];
+for (const g of [4.5, 3.5, 3.0, 2.5, 1.75]) {
+  await ss.add_device({ node: 'M0', device: 'vessel', values: { volume_m3: 20, gas_volume_m3: g, connection_mm: 400, k_out: 2, k_in: 10 } });
+  const r = await ss.run_analysis({});
+  rows.push({ air_m3: g, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value });
+  await ss.remove_device({ node: 'M0', device: 'vessel' });
+}
+table(rows);
+"""
+
 if __name__ == '__main__':
     import sys
     only = sys.argv[1:]

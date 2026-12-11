@@ -425,14 +425,16 @@ BOXES.update({
 ),
 
 'transient-analysis-scada': dict(
-    script='field-data',
-    lead=('The script opens SurgeSpace&rsquo;s built-in rising main, runs the pump trip and turns the envelope at each node into a first alarm list for the SCADA: a high alarm just above the surge peak, a low alarm near the surge minimum.'),
+    script='scada-air',
+    lead=REF_LEAD + ' It trips the pump on a real power failure with the series vessel and five air charges, from too much air to half the design charge.',
     steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
-           '<strong>Analysis &rarr; Live data and field data&hellip;</strong> connects SurgeSpace to the SCADA through MQTT, OPC UA or Modbus, and shows the live pressures on the model.',
-           'A historian CSV of a real trip can be loaded in the same panel to calibrate the model.'],
-    cols=[('node', 'Node', 0), ('steady_m', 'Steady (m)', 1), ('max_m', 'Highest (m)', 1), ('min_m', 'Lowest (m)', 1), ('high_alarm_m', 'High alarm (m)', 1), ('low_alarm_m', 'Low alarm (m)', 1)],
-    note='The alarm rule in the script is a starting point only; set the final values with the operator, and log fast enough to see the event.',
-    docs=[DOC_LIVE],
+           'Select the vessel after a run and open its graph: the air volume during the trip is what the high-air limit is checked against.',
+           'SurgeSpace&rsquo;s live data panel can read a historian export or live tags and set levels and pump states from them before a run.'],
+    cols=[('air_m3', 'Air at steady pressure (m&sup3;)', 2), MAX, MIN],
+    note='The low point falls below the 3 m criterion between 3.0 and 2.5 m&sup3; of air: that is where the low-air alarm on the vessel level belongs.',
+    hammer='Run the vessel&rsquo;s initial gas volume as a sensitivity case; compare recorded trips with the transient results at the logger locations.',
+    calcs=[('surge-vessel-sizing', 'Surge vessel sizing')],
+    docs=[DOC_ELEM],
 ),
 
 'air-admission-networks': dict(

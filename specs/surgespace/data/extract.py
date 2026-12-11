@@ -109,5 +109,34 @@ def boundaries():
     W('boundaries', dict(cases=cases, range=rng))
     for c in cases: print('%-45s max %6.1f min %6.1f end %6.2f lvl %s cav %s | check %s' % (c['label'], c['max'], c['min'], c['end_min'], c['level_min'], c['cav'], c['check']))
 
+def scada():
+    d = R('scada-data'); rows = d['tables'][-1]
+    c = d['captures'][0]; t = c['t']; dt = round(t[1] - t[0], 4)
+    out = dict(dt=dt, t=t, nodes={}, methods={}, air=[r for r in rows if r['case'].startswith('Vessel air')],
+               instant=[r for r in rows if r['case'].startswith('Station stops at once')])
+    M = [('logger', 'Transient logger, 10 samples/s', 0.1, 'inst'), ('poll1', 'SCADA poll every 1 s', 1, 'inst'),
+         ('avg1', 'Historian 1 s average', 1, 'avg'), ('poll10', 'SCADA poll every 10 s', 10, 'inst'),
+         ('avg60', 'Historian 1 min average', 60, 'avg'), ('rbe', 'Report by exception, 0.5 bar deadband', 1, 'rbe')]
+    for node, nm in (('M0', 'pump'), ('J-1', 'mid')):
+        y = c['nodes'][node]; out['nodes'][nm] = y
+        for key, lab, P, kind in M:
+            k = max(1, int(round(P / dt))); res = []
+            for off in range(0, k, max(1, k // 10)):
+                if kind == 'inst': ts = t[off::k]; ys = y[off::k]
+                elif kind == 'avg':
+                    ts = [t[min(i + k - 1, len(t) - 1)] for i in range(0, len(y), k)]; ys = [sum(y[i:i + k]) / len(y[i:i + k]) for i in range(0, len(y), k)]
+                else:
+                    last = y[0]; ts = [t[0]]; ys = [last]
+                    for i in range(0, len(y), k):
+                        if abs(y[i] - last) >= 5.1: last = y[i]; ts.append(t[i]); ys.append(y[i])
+                res.append((max(ys), min(ys), ts, ys))
+                if kind == 'rbe': break
+            mx = [r[0] for r in res]; mn = [r[1] for r in res]
+            out['methods'].setdefault(key, dict(label=lab))[nm] = dict(max_lo=round(min(mx), 1), max_hi=round(max(mx), 1), min_lo=round(min(mn), 1), min_hi=round(max(mn), 1),
+                                                                        t=[round(x, 2) for x in res[0][2]], y=[round(x, 2) for x in res[0][3]], n=len(res[0][3]))
+    W('scada', out)
+    for k, v in out['methods'].items(): print('%-42s pump %s-%s / %s-%s   mid %s-%s / %s-%s  n=%d' % (v['label'], v['pump']['max_lo'], v['pump']['max_hi'], v['pump']['min_lo'], v['pump']['min_hi'], v['mid']['max_lo'], v['mid']['max_hi'], v['mid']['min_lo'], v['mid']['min_hi'], v['pump']['n']))
+    print('true pump', max(out['nodes']['pump']), min(out['nodes']['pump']), 'mid', max(out['nodes']['mid']), min(out['nodes']['mid']))
+
 if __name__ == '__main__':
     for n in (sys.argv[1:] or ['check_valve']): globals()[n.replace('-', '_')]()

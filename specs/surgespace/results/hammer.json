@@ -1,0 +1,1349 @@
+{
+ "script": "hammer.js",
+ "model": {
+  "nodes": 7,
+  "pipes": 5,
+  "pumps": 2,
+  "valves": 0
+ },
+ "error": null,
+ "seconds": 1.3,
+ "output": [
+  "case\tpump_min_m\thigh_point_min_m\tline_min_m\tat_s\tline_max_m\nVessel 30 m3, run 60 s\t32\t-0.4\t-0.4\t60.05\t75.5\nVessel 30 m3, run 200 s\t32\t-0.4\t-0.4\t60.91\t75.5\nVessel 30 m3, run 400 s\t32\t-0.4\t-7.4\t357.23\t75.5\nVessel, gas law exponent 1.0, 400 s\t34.3\t-0.3\t-6.3\t359.05\t75.5\nNo vessel, air valve only, 400 s\t0.4\t-0.5\t-10.1\t5.18\t99.1"
+ ],
+ "tables": [
+  [
+   {
+    "case": "Vessel 30 m3, run 60 s",
+    "pump_min_m": 32,
+    "high_point_min_m": -0.4,
+    "line_min_m": -0.4,
+    "at_s": 60.05,
+    "line_max_m": 75.5
+   },
+   {
+    "case": "Vessel 30 m3, run 200 s",
+    "pump_min_m": 32,
+    "high_point_min_m": -0.4,
+    "line_min_m": -0.4,
+    "at_s": 60.91,
+    "line_max_m": 75.5
+   },
+   {
+    "case": "Vessel 30 m3, run 400 s",
+    "pump_min_m": 32,
+    "high_point_min_m": -0.4,
+    "line_min_m": -7.4,
+    "at_s": 357.23,
+    "line_max_m": 75.5
+   },
+   {
+    "case": "Vessel, gas law exponent 1.0, 400 s",
+    "pump_min_m": 34.3,
+    "high_point_min_m": -0.3,
+    "line_min_m": -6.3,
+    "at_s": 359.05,
+    "line_max_m": 75.5
+   },
+   {
+    "case": "No vessel, air valve only, 400 s",
+    "pump_min_m": 0.4,
+    "high_point_min_m": -0.5,
+    "line_min_m": -10.1,
+    "at_s": 5.18,
+    "line_max_m": 99.1
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "load_example",
+   "ok": true,
+   "out": {
+    "ok": true,
+    "name": "Rising main · pump trip"
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 75.5,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -0.4,
+     "pipe": "M2",
+     "chainage_m": 1400,
+     "time_s": 60.05
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 75.5 m in M1 (47 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest -0.4 m in M2 (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel PS-D",
+      "detail": "Gas volume 15.00–26.61 m³ of 30 m³ (start 15.00 m³); lowest water volume 3.39 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "PS-D",
+      "gas_min_m3": 15,
+      "gas_max_m3": 26.61,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 9160.2
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 75.5,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -0.4,
+     "pipe": "M2",
+     "chainage_m": 1400,
+     "time_s": 60.05
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 75.5 m in M1 (47 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest -0.4 m in M2 (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel PS-D",
+      "detail": "Gas volume 15.00–26.61 m³ of 30 m³ (start 15.00 m³); lowest water volume 3.39 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "PS-D",
+      "gas_min_m3": 15,
+      "gas_max_m3": 26.61,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 9160.2
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "PS-D",
+     "elevation_m": 96,
+     "steady_pressure_m": 75.5,
+     "max_pressure_m": 75.5,
+     "min_pressure_m": 32
+    },
+    {
+     "id": "HP2600",
+     "elevation_m": 146,
+     "steady_pressure_m": 14.3,
+     "max_pressure_m": 14.3,
+     "min_pressure_m": -0.4
+    }
+   ]
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 75.5,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -0.4,
+     "pipe": "M2",
+     "chainage_m": 1400,
+     "time_s": 60.91
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 75.5 m in M1 (47 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest -0.4 m in M2 (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel PS-D",
+      "detail": "Gas volume 15.00–26.61 m³ of 30 m³ (start 15.00 m³); lowest water volume 3.39 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "PS-D",
+      "gas_min_m3": 15,
+      "gas_max_m3": 26.61,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 15998.1
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 1,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 1,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 75.5,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -0.4,
+     "pipe": "M2",
+     "chainage_m": 1400,
+     "time_s": 60.91
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 75.5 m in M1 (47 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest -0.4 m in M2 (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel PS-D",
+      "detail": "Gas volume 15.00–26.61 m³ of 30 m³ (start 15.00 m³); lowest water volume 3.39 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "PS-D",
+      "gas_min_m3": 15,
+      "gas_max_m3": 26.61,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 15998.1
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 1,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 1,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "PS-D",
+     "elevation_m": 96,
+     "steady_pressure_m": 75.5,
+     "max_pressure_m": 75.5,
+     "min_pressure_m": 32
+    },
+    {
+     "id": "HP2600",
+     "elevation_m": 146,
+     "steady_pressure_m": 14.3,
+     "max_pressure_m": 14.3,
+     "min_pressure_m": -0.4
+    }
+   ]
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 75.5,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -7.4,
+     "pipe": "M3",
+     "chainage_m": 150,
+     "time_s": 357.23
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 75.5 m in M1 (47 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-7.4 m in M3 at 150.0 m (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel PS-D",
+      "detail": "Gas volume 15.00–26.61 m³ of 30 m³ (start 15.00 m³); lowest water volume 3.39 m³."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP2600",
+      "detail": "The air pocket closed with the water arriving at 0.10 m/s (7 closures; the largest at 334.32 s): slam surge a·v/g = 10.7 m; peak pressure just after: 15.8 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 334.32,
+      "surge_m": 10.7,
+      "peak_pressure_m": 15.8
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 349.91,
+      "surge_m": 8.6,
+      "peak_pressure_m": 11.7
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 362.36,
+      "surge_m": 4.6,
+      "peak_pressure_m": 18.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 375.05,
+      "surge_m": 4.6,
+      "peak_pressure_m": 14.3
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 386.45,
+      "surge_m": 4.6,
+      "peak_pressure_m": 8.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 397.82,
+      "surge_m": 4.2,
+      "peak_pressure_m": 5.6
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 398.82,
+      "surge_m": 0.6,
+      "peak_pressure_m": 9.4
+     }
+    ],
+    "vessels": [
+     {
+      "node": "PS-D",
+      "gas_min_m3": 15,
+      "gas_max_m3": 26.61,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 15998.1
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 75.5,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -7.4,
+     "pipe": "M3",
+     "chainage_m": 150,
+     "time_s": 357.23
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 75.5 m in M1 (47 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-7.4 m in M3 at 150.0 m (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel PS-D",
+      "detail": "Gas volume 15.00–26.61 m³ of 30 m³ (start 15.00 m³); lowest water volume 3.39 m³."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP2600",
+      "detail": "The air pocket closed with the water arriving at 0.10 m/s (7 closures; the largest at 334.32 s): slam surge a·v/g = 10.7 m; peak pressure just after: 15.8 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 334.32,
+      "surge_m": 10.7,
+      "peak_pressure_m": 15.8
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 349.91,
+      "surge_m": 8.6,
+      "peak_pressure_m": 11.7
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 362.36,
+      "surge_m": 4.6,
+      "peak_pressure_m": 18.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 375.05,
+      "surge_m": 4.6,
+      "peak_pressure_m": 14.3
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 386.45,
+      "surge_m": 4.6,
+      "peak_pressure_m": 8.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 397.82,
+      "surge_m": 4.2,
+      "peak_pressure_m": 5.6
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 398.82,
+      "surge_m": 0.6,
+      "peak_pressure_m": 9.4
+     }
+    ],
+    "vessels": [
+     {
+      "node": "PS-D",
+      "gas_min_m3": 15,
+      "gas_max_m3": 26.61,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 15998.1
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "PS-D",
+     "elevation_m": 96,
+     "steady_pressure_m": 75.5,
+     "max_pressure_m": 75.5,
+     "min_pressure_m": 32
+    },
+    {
+     "id": "HP2600",
+     "elevation_m": 146,
+     "steady_pressure_m": 14.3,
+     "max_pressure_m": 22,
+     "min_pressure_m": -0.4
+    }
+   ]
+  },
+  {
+   "cmd": "set_device",
+   "ok": true,
+   "out": {
+    "node": "PS-D",
+    "values": {
+     "volume_m3": 30,
+     "gas_volume_m3": 15,
+     "connection_mm": 400,
+     "k_in": 2.5,
+     "k_out": 0.5,
+     "polytropic_n": 1,
+     "shape": "vertical",
+     "bladder": false
+    }
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 75.5,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -6.3,
+     "pipe": "M3",
+     "chainage_m": 150,
+     "time_s": 359.05
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 75.5 m in M1 (47 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-6.3 m in M3 at 150.0 m (limit -5.0 m)."
+     },
+     {
+      "level": "warn",
+      "title": "Air vessel PS-D",
+      "detail": "Gas volume 15.00–28.14 m³ of 30 m³ (start 15.00 m³); lowest water volume 1.86 m³."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP2600",
+      "detail": "The air pocket closed with the water arriving at 0.08 m/s (8 closures; the largest at 327.05 s): slam surge a·v/g = 8.5 m; peak pressure just after: 12.8 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 327.05,
+      "surge_m": 8.5,
+      "peak_pressure_m": 12.8
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 340.73,
+      "surge_m": 7.3,
+      "peak_pressure_m": 16
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 352.77,
+      "surge_m": 5.7,
+      "peak_pressure_m": 18.5
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 364.18,
+      "surge_m": 5.2,
+      "peak_pressure_m": 5.5
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 375.64,
+      "surge_m": 3.4,
+      "peak_pressure_m": 8.8
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 381.95,
+      "surge_m": 1,
+      "peak_pressure_m": 5.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 387.05,
+      "surge_m": 3.9,
+      "peak_pressure_m": 5.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 398.23,
+      "surge_m": 4.8,
+      "peak_pressure_m": 6
+     }
+    ],
+    "vessels": [
+     {
+      "node": "PS-D",
+      "gas_min_m3": 15,
+      "gas_max_m3": 28.14,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 15100.4
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 75.5,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": -6.3,
+     "pipe": "M3",
+     "chainage_m": 150,
+     "time_s": 359.05
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 75.5 m in M1 (47 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-6.3 m in M3 at 150.0 m (limit -5.0 m)."
+     },
+     {
+      "level": "warn",
+      "title": "Air vessel PS-D",
+      "detail": "Gas volume 15.00–28.14 m³ of 30 m³ (start 15.00 m³); lowest water volume 1.86 m³."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP2600",
+      "detail": "The air pocket closed with the water arriving at 0.08 m/s (8 closures; the largest at 327.05 s): slam surge a·v/g = 8.5 m; peak pressure just after: 12.8 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 327.05,
+      "surge_m": 8.5,
+      "peak_pressure_m": 12.8
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 340.73,
+      "surge_m": 7.3,
+      "peak_pressure_m": 16
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 352.77,
+      "surge_m": 5.7,
+      "peak_pressure_m": 18.5
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 364.18,
+      "surge_m": 5.2,
+      "peak_pressure_m": 5.5
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 375.64,
+      "surge_m": 3.4,
+      "peak_pressure_m": 8.8
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 381.95,
+      "surge_m": 1,
+      "peak_pressure_m": 5.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 387.05,
+      "surge_m": 3.9,
+      "peak_pressure_m": 5.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 398.23,
+      "surge_m": 4.8,
+      "peak_pressure_m": 6
+     }
+    ],
+    "vessels": [
+     {
+      "node": "PS-D",
+      "gas_min_m3": 15,
+      "gas_max_m3": 28.14,
+      "volume_m3": 30,
+      "emptied": false
+     }
+    ],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 15100.4
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "PS-D",
+     "elevation_m": 96,
+     "steady_pressure_m": 75.5,
+     "max_pressure_m": 75.5,
+     "min_pressure_m": 34.3
+    },
+    {
+     "id": "HP2600",
+     "elevation_m": 146,
+     "steady_pressure_m": 14.3,
+     "max_pressure_m": 19,
+     "min_pressure_m": -0.3
+    }
+   ]
+  },
+  {
+   "cmd": "set_device",
+   "ok": true,
+   "out": {
+    "node": "PS-D",
+    "values": {
+     "volume_m3": 30,
+     "gas_volume_m3": 15,
+     "connection_mm": 400,
+     "k_in": 2.5,
+     "k_out": 0.5,
+     "polytropic_n": 1.2,
+     "shape": "vertical",
+     "bladder": false
+    }
+   }
+  },
+  {
+   "cmd": "remove_device",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 99.1,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 16.73
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "M2",
+     "chainage_m": 700,
+     "time_s": 5.18
+    },
+    "vapour_cavity": {
+     "litres": 49,
+     "pipe": "M2",
+     "chainage_m": 700
+    },
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 99.1 m in M1 (62 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in M2 at 700.0 m (limit -5.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 49 L in M2 at 700.0 m. The collapse can cause pressure peaks above the normal surge; their height depends on the grid, the friction model and the free gas assumed, so run Uncertainty for the range (it re-runs at half the time step, with quasi-steady friction and with less free gas)."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP2600",
+      "detail": "The air pocket closed with the water arriving at 0.10 m/s (9 closures; the largest at 279.00 s): slam surge a·v/g = 11.3 m; peak pressure just after: 18.7 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 279,
+      "surge_m": 11.3,
+      "peak_pressure_m": 18.7
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 312.64,
+      "surge_m": 6.9,
+      "peak_pressure_m": 16.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 341.5,
+      "surge_m": 8.2,
+      "peak_pressure_m": 11.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 365.64,
+      "surge_m": 5.9,
+      "peak_pressure_m": 7.8
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 378.05,
+      "surge_m": 2.6,
+      "peak_pressure_m": 2.4
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 388.05,
+      "surge_m": 9.7,
+      "peak_pressure_m": 11.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 392.32,
+      "surge_m": 1.1,
+      "peak_pressure_m": 12.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 392.86,
+      "surge_m": 4.6,
+      "peak_pressure_m": 12.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 399.55,
+      "surge_m": 2.6,
+      "peak_pressure_m": 4.8
+     }
+    ],
+    "vessels": [],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 13313.6
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 99.1,
+     "pipe": "M1",
+     "chainage_m": 0,
+     "time_s": 16.73
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "M2",
+     "chainage_m": 700,
+     "time_s": 5.18
+    },
+    "vapour_cavity": {
+     "litres": 49,
+     "pipe": "M2",
+     "chainage_m": 700
+    },
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 99.1 m in M1 (62 % of class)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in M2 at 700.0 m (limit -5.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 49 L in M2 at 700.0 m. The collapse can cause pressure peaks above the normal surge; their height depends on the grid, the friction model and the free gas assumed, so run Uncertainty for the range (it re-runs at half the time step, with quasi-steady friction and with less free gas)."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP2600",
+      "detail": "The air pocket closed with the water arriving at 0.10 m/s (9 closures; the largest at 279.00 s): slam surge a·v/g = 11.3 m; peak pressure just after: 18.7 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 279,
+      "surge_m": 11.3,
+      "peak_pressure_m": 18.7
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 312.64,
+      "surge_m": 6.9,
+      "peak_pressure_m": 16.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 341.5,
+      "surge_m": 8.2,
+      "peak_pressure_m": 11.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 365.64,
+      "surge_m": 5.9,
+      "peak_pressure_m": 7.8
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 378.05,
+      "surge_m": 2.6,
+      "peak_pressure_m": 2.4
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 388.05,
+      "surge_m": 9.7,
+      "peak_pressure_m": 11.2
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 392.32,
+      "surge_m": 1.1,
+      "peak_pressure_m": 12.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 392.86,
+      "surge_m": 4.6,
+      "peak_pressure_m": 12.1
+     },
+     {
+      "kind": "airValve",
+      "id": "HP2600",
+      "time_s": 399.55,
+      "surge_m": 2.6,
+      "peak_pressure_m": 4.8
+     }
+    ],
+    "vessels": [],
+    "air_valves": [
+     {
+      "node": "HP2600",
+      "max_air_litres": 13313.6
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.04545,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "PS-D",
+     "elevation_m": 96,
+     "steady_pressure_m": 75.5,
+     "max_pressure_m": 99.1,
+     "min_pressure_m": 0.4
+    },
+    {
+     "id": "HP2600",
+     "elevation_m": 146,
+     "steady_pressure_m": 14.3,
+     "max_pressure_m": 19,
+     "min_pressure_m": -0.5
+    }
+   ]
+  }
+ ],
+ "captures": []
+}

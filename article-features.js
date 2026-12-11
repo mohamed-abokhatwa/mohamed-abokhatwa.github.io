@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'surgespace-vs-hammer-pump-trip.html', title:'The Same Pump Trip in SurgeSpace and in HAMMER: Settings, Terms and What Should Match', cat:'surge', thumb:'surgespace-vs-hammer-pump-trip.webp', mins:10, tag:'Surge Analysis · SurgeSpace · HAMMER' },
     { url:'drawings-to-surge-model.html', title:'From Drawings to a Surge Model: Reading the Long Section and Checking Every Value', cat:'surge', thumb:'drawings-to-surge-model.webp', mins:10, tag:'Surge Analysis · Modelling · Quality' },
     { url:'hydropower-load-rejection-surge.html', title:'Hydropower Load Rejection: Gate Closure Time, Penstock Pressure, Overspeed and the Surge Shaft', cat:'surge', thumb:'hydropower-load-rejection-surge.webp', mins:10, tag:'Surge Analysis · Hydropower · Penstock' },
     { url:'swro-hp-pump-trip-surge.html', title:'SWRO High-Pressure Pump Trip and Start: Membrane Pressure Rates and the Permeate Line', cat:'surge', thumb:'swro-hp-pump-trip-surge.webp', mins:10, tag:'Surge Analysis · Desalination · SWRO' },
@@ -1227,6 +1228,7 @@
     "surge-vessel-differential-orifice.html":"الفتحة التفاضلية: لماذا ينبغي أن يَفرغ خزان الحماية الهيدروهوائي بحرية ويمتلئ ببطء",
     "surge-vessel-type-selection.html":"مثانة أم غشاء أم هواء فوق الماء: اختيار نوع خزان الحماية من المطرقة المائية",
     "surge-vessel.html":"تحديد حجم خزان الحماية الهيدروهوائي في خطوط نقل المياه",
+    "surgespace-vs-hammer-pump-trip.html":"توقف المضخة نفسه في SurgeSpace وفي HAMMER: الإعدادات والمصطلحات وما يجب أن يتطابق",
     "sustainability-in-design.html":"من الاستراتيجية إلى المواصفات: دمج الاستدامة في التصميم الهندسي",
     "sustainable-pump-selection.html":"اختيار المضخة المستدام: ما وراء نقطة التشغيل",
     "swro-hp-pump-trip-surge.html":"توقف وتشغيل مضخة الضغط العالي في محطات التحلية: معدل تغير الضغط على الأغشية وخط المياه المنتجة",

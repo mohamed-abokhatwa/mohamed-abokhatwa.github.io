@@ -640,4 +640,18 @@ BOXES.update({
     docs=[DOC_SURGE],
 ),
 
+'surgespace-vs-hammer-pump-trip': dict(
+    script='hammer',
+    lead=('The script loads the built-in rising main and runs the pump trip for 60, 200 and 400&nbsp;s, then with the gas law exponent at 1.0, then without the vessel. '
+          'It prints the lowest pressure at the pump discharge, at the high point and anywhere in the line, with the time of the line minimum.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Open the graphs for PS-D and HP2600 and add the air volume of the air valve: the late minimum follows the last of the air leaving.',
+           'Build the same main in HAMMER from the table in section 1 and compare the steady state first, then the rows below.'],
+    cols=[CASE, ('pump_min_m', 'Pump discharge, lowest (m)', 1), ('high_point_min_m', 'High point, lowest (m)', 1), ('line_min_m', 'Line, lowest (m)', 1), ('at_s', 'at (s)', 0)],
+    note=('The 60 and 200&nbsp;s runs stop before the air valve has vented its air and miss the lowest pressure.'),
+    hammer='<em>Transient Calculation Options</em>: run duration in time, at least 400&nbsp;s here; Hydropneumatic Tank and Air Valve as in section 1.',
+    calcs=[('pipeline-critical-time', 'Critical time 2L/a'), ('surge-vessel-sizing', 'Surge vessel sizing')],
+    docs=[DOC_SURGE],
+),
+
 })

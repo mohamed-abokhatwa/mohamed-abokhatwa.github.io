@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Same Pump Trip in SurgeSpace and in HAMMER: Settings, Terms and What Should Match | Mohamed Abokhatwa</title>
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+  <style>
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;}
+    .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
+    .article-hero .back:hover{color:var(--text-primary);}
+    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:880px;}
+    .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
+    .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
+    .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;scroll-margin-top:90px;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;scroll-margin-top:90px;}
+    .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
+    .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
+    .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
+    .article-body strong{color:var(--text-primary);font-weight:500;}
+    .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+    .lead{font-size:21px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:400;margin-bottom:1.6rem !important;}
+    sup.cite{font-size:11px;color:var(--accent);font-weight:600;vertical-align:super;}
+
+    .article-body .eq{background:var(--bg-3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:6px 20px;margin:22px 0;overflow-x:auto;color:var(--text-primary);}
+
+    .callout{border-radius:3px;padding:20px 24px;margin:28px 0;font-size:16px;line-height:1.7;border:1px solid var(--border);background:var(--bg-3);color:var(--text-secondary);border-left:3px solid var(--accent);}
+    .callout .lbl{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--accent);}
+    .callout strong{color:var(--text-primary);}
+    .callout.warn{border-left-color:var(--danger);} .callout.warn .lbl{color:var(--danger);}
+    .callout.key{border-left-color:var(--warning);} .callout.key .lbl{color:var(--warning);}
+    .callout.green{border-left-color:var(--success);} .callout.green .lbl{color:var(--success);}
+
+    .tbl-wrap{overflow-x:auto;margin:24px 0;}
+    .article-body table{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg-3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+    .article-body caption{caption-side:top;text-align:start;font-size:13px;color:var(--text-tertiary);margin-bottom:10px;}
+    .article-body th{background:var(--bg-4);color:var(--text-primary);text-align:start;padding:11px 14px;font-weight:600;font-size:13px;}
+    .article-body td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text-secondary);line-height:1.6;}
+    .article-body td.num,.article-body th.num{text-align:end;font-variant-numeric:tabular-nums;}
+
+    ul.clean li{margin-bottom:9px;}
+
+    .schematic{margin:30px 0;border:1px solid var(--border);border-radius:3px;background:var(--bg-3);padding:22px 20px 10px;box-shadow:var(--shadow-glass);}
+    .schematic svg{width:100%;height:auto;display:block;}
+    .schematic .cap{font-size:13px;color:var(--text-tertiary);margin-top:12px;text-align:center;line-height:1.5;}
+
+    .fig{margin:30px 0;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-glass);}
+    .fig-head{padding:18px 22px 6px;}
+    .fig-head .ftitle{font-weight:700;font-size:15px;color:var(--air);}
+    .fig-head .fsub{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;}
+    .chart-box{position:relative;height:430px;padding:8px 14px 18px;}
+    @media(max-width:640px){.chart-box{height:340px;}}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 22px 22px;border-top:1px solid var(--border);background:var(--bg-2);}
+    .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+    .ctrl label span{color:var(--air);font-variant-numeric:tabular-nums;}
+    .ctrl input[type=range]{width:100%;accent-color:var(--danger);}
+    .ctrl .hint{font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
+    .ctrl select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:3px;font-size:13px;font-family:inherit;background:var(--sheet);color:var(--text-primary);}
+    .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);}
+    .readout .cell{padding:14px 16px;border-right:1px solid var(--border);}
+    .readout .cell:last-child{border-right:none;}
+    .readout .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+    .readout .v{font-size:22px;font-weight:700;color:var(--air);font-variant-numeric:tabular-nums;margin-top:2px;}
+    .readout .v small{font-size:13px;font-weight:500;color:var(--text-secondary);}
+    .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600;}
+    .badge.good{background:var(--success-w);color:var(--success);}
+    .badge.warn{background:var(--warning-w);color:var(--warning);}
+    .badge.bad{background:var(--danger-w);color:var(--danger);}
+    .fig-note{font-size:15px;color:var(--text-tertiary);margin-top:-8px;}
+
+    .article-body ol.refs{counter-reset:ref;list-style:none;padding:0;font-size:14px;}
+    .article-body ol.refs li{counter-increment:ref;padding:10px 0 10px 38px;position:relative;border-bottom:1px solid var(--border);color:var(--text-secondary);line-height:1.55;margin-bottom:0;}
+    .article-body ol.refs li::before{content:"["counter(ref)"]";position:absolute;left:0;top:10px;color:var(--accent);font-weight:700;}
+    .article-body ol.refs em{color:var(--text-tertiary);}
+    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+    .breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+    .breadcrumb a:hover{color:var(--text-primary);}
+    .breadcrumb-sep{opacity:.4;}
+    .breadcrumb-current{color:var(--text-secondary);}
+
+    .fig-head{position:relative;}
+    .calc-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;font-weight:600;color:var(--air);text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:4px 11px;background:var(--sheet);transition:.18s;}
+    .calc-link:hover{border-color:var(--air);background:var(--bg-2);}
+  </style>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <meta name="description" content="A pump trip on a 5 km rising main with a vessel and an air valve, set out so it can be run in SurgeSpace and in HAMMER: the model as data, the settings side by side, and how far each modelling choice moves the result. The lowest pressure comes six minutes after the trip.">
+  <meta property="og:title" content="The Same Pump Trip in SurgeSpace and in HAMMER: Settings, Terms and What Should Match | Mohamed Abokhatwa">
+  <meta property="og:description" content="The same pump trip in SurgeSpace and HAMMER: model data, settings side by side, and the band of modelling choices. The vessel results hardly move; the lowest pressure comes six minutes later, when the air valve vents its last air.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abokhatwa.com/surgespace-vs-hammer-pump-trip.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-surgespace-vs-hammer-pump-trip.jpg">
+  <meta property="og:image:alt" content="Two laptop screens side by side showing the same pipeline surge envelope in two analysis programs">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Same Pump Trip in SurgeSpace and in HAMMER: Settings, Terms and What Should Match | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="The same pump trip in SurgeSpace and HAMMER: model data, settings side by side, and the band of modelling choices. The vessel results hardly move; the lowest pressure comes six minutes later, when the air valve vents its last air.">
+  <link rel="canonical" href="https://abokhatwa.com/surgespace-vs-hammer-pump-trip.html">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "The Same Pump Trip in SurgeSpace and in HAMMER: Settings, Terms and What Should Match",
+  "description": "Comparing a pump trip surge study between SurgeSpace and Bentley HAMMER: model data, equivalent settings, sensitivity to modelling choices and an independent check.",
+  "image": "https://abokhatwa.com/og-surgespace-vs-hammer-pump-trip.jpg",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": { "@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html" },
+  "publisher": { "@type": "Person", "name": "Mohamed Abokhatwa" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://abokhatwa.com/surgespace-vs-hammer-pump-trip.html" }
+}
+  </script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "The Same Pump Trip in SurgeSpace and in HAMMER: Settings, Terms and What Should Match", "item": "https://abokhatwa.com/surgespace-vs-hammer-pump-trip.html"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="article-hero">
+  <a href="/" class="back">&#8592; All articles</a>
+  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Surge &amp; Transient Analysis</span></div>
+  <span class="tag">Surge Analysis &middot; SurgeSpace &middot; HAMMER</span>
+  <h1>The Same Pump Trip in SurgeSpace and in HAMMER: Settings, Terms and What Should Match</h1>
+  <div class="byline">
+    <span>Mohamed Abokhatwa</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>Mechanical Manager &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>December 2026</span>
+    <span style="color:var(--border-light)">|</span>
+    <span data-mins-fixed>10 min read</span>
+  </div>
+</div>
+
+<div class="hero-img-wrap">
+  <img fetchpriority="high" width="1376" height="768" src="surgespace-vs-hammer-pump-trip.webp" alt="Two laptop screens side by side showing the same pipeline surge envelope in two analysis programs">
+</div>
+
+<div class="article-body">
+
+<p class="lead">Readers who use HAMMER ask how SurgeSpace compares. Rather than set one program&rsquo;s numbers against the other&rsquo;s, this article gives the study in a form both can run: the model as data, the settings side by side, SurgeSpace&rsquo;s results, and how far each modelling choice moves them. On this main the vessel results hardly move: the gas reaches 26.6&nbsp;m&sup3; and the pump discharge does not fall below 30&nbsp;m in any variant. The lowest pressure in the line comes six minutes after the trip, when the air valve at the high point has vented the last of the 16&nbsp;m&sup3; of air it let in: &minus;7.4&nbsp;m, between &minus;6.3 and &minus;9.9&nbsp;m across the choices and the independent check. A run of 60 or 200&nbsp;s reports &minus;0.4&nbsp;m.</p>
+
+<h2 id="model">1 &middot; The model</h2>
+<p>The main is SurgeSpace&rsquo;s built-in rising main (<strong>File &rarr; Examples &rarr; Rising main</strong>). To build it in HAMMER, enter:</p>
+<div class="tbl-wrap"><table>
+  <caption>The rising main as data</caption>
+  <thead><tr><th>Element</th><th>Data</th></tr></thead>
+  <tbody>
+    <tr><td>Sump</td><td>reservoir, water level 100.0&nbsp;m; suction pipe 15&nbsp;m DN700</td></tr>
+    <tr><td>Pumps</td><td>two in parallel, each: 98&nbsp;m at 0, 74&nbsp;m at 250&nbsp;L/s, 52&nbsp;m at 375&nbsp;L/s; 1,480&nbsp;rpm; efficiency 84&nbsp;%; inertia (pump and motor) 8.9&nbsp;kg&middot;m&sup2;; non-return valve on each</td></tr>
+    <tr><td>Main</td><td>DN600 (600&nbsp;mm bore) ductile iron, a = 1,100&nbsp;m/s, roughness 0.1&nbsp;mm (Darcy&ndash;Weisbach), class 160&nbsp;m, 5.0&nbsp;km</td></tr>
+    <tr><td>Profile (chainage: pipe level)</td><td>0: 96; 500: 104; 900: 116; 1,200: 121; 1,900: 136; <strong>2,600: 146 (high point)</strong>; 3,200: 140; 3,800: 138; 4,400: 143; 5,000: 147&nbsp;m</td></tr>
+    <tr><td>Tank</td><td>reservoir, water level 150.0&nbsp;m</td></tr>
+    <tr><td>Vessel at the pump discharge</td><td>30&nbsp;m&sup3;, 15&nbsp;m&sup3; of gas at the running pressure, gas law exponent 1.2, connection 400&nbsp;mm, loss coefficient 0.5 out of the vessel and 2.5 into it</td></tr>
+    <tr><td>Air valve at the high point</td><td>double-acting, 100&nbsp;mm inflow, 25&nbsp;mm outflow, discharge coefficient 0.6</td></tr>
+    <tr><td>Event</td><td>both pumps lose power at t = 1&nbsp;s</td></tr>
+  </tbody>
+</table></div>
+<p>The steady flow is 531.8&nbsp;L/s, not the 500&nbsp;L/s of the example&rsquo;s description, with 75.5&nbsp;m at the pump discharge and 14.3&nbsp;m at the high point. Match these first: every transient comparison starts from the steady state.</p>
+
+<h2 id="terms">2 &middot; The settings side by side</h2>
+<p>Field names in HAMMER differ a little between versions; read the right-hand column as a description of the field.</p>
+<div class="tbl-wrap"><table>
+  <caption>Where each input lives</caption>
+  <thead><tr><th>Input</th><th>SurgeSpace</th><th>HAMMER</th></tr></thead>
+  <tbody>
+    <tr><td>Power failure</td><td>Operation <em>pump trip</em> on both pumps</td><td>Pump transient type <em>Shut Down After Time Delay</em>, with the delay</td></tr>
+    <tr><td>Run-down</td><td>Pump <em>inertia</em> (estimated from the duty if left blank)</td><td>Pump definition, Transient tab: <em>Inertia</em> (with its calculator) and <em>Speed</em></td></tr>
+    <tr><td>Reverse quadrants</td><td><em>Four-quadrant behaviour</em>: off, generic or a Suter table</td><td><em>Specific Speed</em>, which picks the four-quadrant curve set</td></tr>
+    <tr><td>Wave speed</td><td>On each pipe, or from material, bore and wall</td><td><em>Wave Speed Calculator</em> (Tools), applied to the pipes</td></tr>
+    <tr><td>Time step</td><td>Automatic; wave speeds adjusted by at most 0.5&nbsp;%</td><td><em>Transient Time Step Options</em>, with the Max, Mean and RMS adjustment report</td></tr>
+    <tr><td>Run length</td><td>Run settings, <em>duration</em></td><td><em>Transient Calculation Options</em>, run duration in time</td></tr>
+    <tr><td>Friction</td><td>Unsteady friction on by default</td><td>Friction method in the transient calculation options; check which is set</td></tr>
+    <tr><td>Vessel</td><td>Volume, gas volume, exponent, connection, losses in and out</td><td><em>Hydropneumatic Tank</em>: tank volume, initial gas volume, gas law exponent, connection losses (ratio of losses)</td></tr>
+    <tr><td>Air valve</td><td>Inflow and outflow sizes, type; <em>treat as junction</em> to switch it off</td><td><em>Air Valve</em> element; <em>Treat Air Valve as Junction During Transient</em></td></tr>
+    <tr><td>Starting state from an extended run</td><td><strong>Surge run from&hellip;</strong> a chosen hour</td><td>Transient initialisation time from the EPS</td></tr>
+    <tr><td>Run</td><td>Run</td><td>Compute Initial Conditions, Validate, Compute</td></tr>
+    <tr><td>Results</td><td>Envelope, graphs, animation</td><td><em>Transient Results Viewer</em> and <em>Profiles</em></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="results">3 &middot; SurgeSpace&rsquo;s results</h2>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Pressure at the pump discharge and at the high point</div>
+    <div class="fsub">SurgeSpace, both pumps trip at t = 1&nbsp;s, vessel and air valve in place, 400&nbsp;s.</div>
+  </div>
+  <div class="chart-box" style="height:300px;"><canvas id="pChart"></canvas></div>
+</div>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Gas in the vessel and air at the high point</div>
+    <div class="fsub">SurgeSpace. The air valve lets air in while the vessel is still feeding the line, and vents it slowly through its 25&nbsp;mm outflow.</div>
+  </div>
+  <div class="chart-box" style="height:280px;"><canvas id="vChart"></canvas></div>
+</div>
+<ul class="clean">
+  <li><strong>The vessel</strong> gas grows from 15 to 26.6&nbsp;m&sup3; at 38&nbsp;s; the pump discharge stays above 30&nbsp;m, and nothing in the line rises above the running pressure.</li>
+  <li><strong>The high point still drops to atmospheric</strong> and the air valve lets in 16&nbsp;m&sup3; of air by 88&nbsp;s. The vessel holds the line near the pumps; 2.6&nbsp;km away, the column beyond the summit runs on towards the tank.</li>
+  <li><strong>The air leaves through the 25&nbsp;mm outflow</strong> over four minutes. The last of it goes at 335&nbsp;s, the valve closes with a surge of 11&nbsp;m, and the columns meeting at the summit pull the pressure just beyond it to &minus;7.4&nbsp;m at 357&nbsp;s. That is the lowest pressure of the whole event.</li>
+  <li><strong>Without the vessel</strong> the column separates at CH&nbsp;1,900 within 5&nbsp;s and the pump discharge reaches 99&nbsp;m on the return.</li>
+</ul>
+
+<h2 id="band">4 &middot; How far the modelling choices move the answer</h2>
+<p>Times are run times; the pumps trip at t = 1&nbsp;s. These are the settings that most often differ between two models of the same main, changed one at a time in SurgeSpace (400&nbsp;s runs unless stated):</p>
+<div class="tbl-wrap"><table>
+  <caption>Lowest pressure head (m) for each modelling choice (SurgeSpace)</caption>
+  <thead><tr><th>Choice</th><th>Pump discharge</th><th>High point</th><th>Line</th><th>Time of the line minimum (s)</th></tr></thead>
+  <tbody>
+    <tr><td>Base case, 400&nbsp;s run</td><td>32.0</td><td>&minus;0.4</td><td>&minus;7.4</td><td>357</td></tr>
+    <tr><td>Run of 60&nbsp;s</td><td>32.0</td><td>&minus;0.4</td><td>&minus;0.4</td><td>60</td></tr>
+    <tr><td>Run of 200&nbsp;s</td><td>32.0</td><td>&minus;0.4</td><td>&minus;0.4</td><td>61</td></tr>
+    <tr><td>Run of 600&nbsp;s</td><td>32.0</td><td>&minus;0.4</td><td>&minus;7.4</td><td>357</td></tr>
+    <tr><td>Quasi-steady friction (unsteady off)</td><td>32.1</td><td>&minus;0.4</td><td>&minus;9.0</td><td>356</td></tr>
+    <tr><td>Four-quadrant pump data</td><td>32.0</td><td>&minus;0.4</td><td>&minus;7.4</td><td>357</td></tr>
+    <tr><td>Gas law exponent 1.0</td><td>34.3</td><td>&minus;0.3</td><td>&minus;6.3</td><td>359</td></tr>
+    <tr><td>Gas law exponent 1.4</td><td>30.0</td><td>&minus;0.4</td><td>&minus;8.6</td><td>356</td></tr>
+    <tr><td>Vessel losses 1.0 both ways</td><td>32.2</td><td>&minus;0.4</td><td>&minus;7.5</td><td>358</td></tr>
+    <tr><td>Wave speed adjustment up to 5&nbsp;%</td><td>32.1</td><td>&minus;0.4</td><td>&minus;7.3</td><td>357</td></tr>
+    <tr><td>Coarse grid (about 400 reaches)</td><td>32.0</td><td>&minus;0.4</td><td>&minus;7.4</td><td>357</td></tr>
+    <tr><td>Pump inertia halved</td><td>32.0</td><td>&minus;0.4</td><td>&minus;7.5</td><td>357</td></tr>
+  </tbody>
+</table></div>
+<ul class="clean">
+  <li><strong>The run length decides the answer.</strong> Any run shorter than about 335&nbsp;s misses the event that governs the lowest pressure. 400 and 600&nbsp;s agree.</li>
+  <li><strong>The gas law exponent</strong> moves the pump discharge minimum by about 2&nbsp;m each way and the late minimum by about 1&nbsp;m.</li>
+  <li><strong>Friction</strong> moves the late minimum by 1.6&nbsp;m: the air valve closure is a column collision, and as with every cavity collapse its peak depends on the friction model. Quote it as a range.</li>
+  <li><strong>Four-quadrant data, vessel losses, wave speed adjustment, grid and inertia</strong> move nothing by more than 0.2&nbsp;m here. On a main without a vessel the inertia and the four-quadrant data matter far more; see <a href="pump-trip-data-inertia-specific-speed.html">the pump data article</a>.</li>
+</ul>
+<p>So a HAMMER model of this main that agrees with SurgeSpace on the steady state should give a vessel gas peak within a few per cent of 26.6&nbsp;m&sup3;, a high point at about atmospheric, and, run long enough, a late minimum somewhere between &minus;6.3 and &minus;9.9&nbsp;m. A larger difference points to an input, not to the programs.</p>
+
+<h2 id="check">5 &middot; The independent check</h2>
+<p>A separate method-of-characteristics code written for this article: the vessel and the isothermal air valve (Wylie and Streeter&rsquo;s orifice mass-flow equations) as its own boundary conditions, discrete vapour cavities elsewhere, Darcy&ndash;Weisbach friction. The pumps stop at once and friction is quasi-steady, so it is compared with a SurgeSpace run set up the same way:</p>
+<div class="tbl-wrap"><table>
+  <caption>SurgeSpace against the check (pumps stopping at once, quasi-steady friction, 400&nbsp;s; check on two grids)</caption>
+  <thead><tr><th>Result</th><th>SurgeSpace</th><th>Check</th></tr></thead>
+  <tbody>
+    <tr><td>Vessel gas, largest (m&sup3;)</td><td>26.6 at 38&nbsp;s</td><td>26.7 / 26.7 at 38&nbsp;s</td></tr>
+    <tr><td>Air at the high point, largest (m&sup3;)</td><td>15.9 at 87&nbsp;s</td><td>15.9 / 15.9 at 88&nbsp;s</td></tr>
+    <tr><td>Last air vented (s)</td><td>333</td><td>332 / 332</td></tr>
+    <tr><td>Pump discharge, lowest (m)</td><td>32.1</td><td>32.6 / 32.6</td></tr>
+    <tr><td>High point, lowest (m)</td><td>&minus;0.4</td><td>&minus;0.4 / &minus;0.4</td></tr>
+    <tr><td>Line, lowest after the air has gone (m)</td><td>&minus;8.0 at 356&nbsp;s</td><td>&minus;9.3 / &minus;9.9 at 355&nbsp;s</td></tr>
+  </tbody>
+</table></div>
+<p>Everything up to the venting agrees within 2&nbsp;%. The late minimum differs by 1&ndash;2&nbsp;m between the codes and between the two grids of the check, which is why it is quoted as a range.</p>
+
+<h2 id="list">6 &middot; When the two programs disagree</h2>
+<ol>
+  <li>Steady state first: flow, the head at the pumps and at the high point.</li>
+  <li>The vessel&rsquo;s initial gas: a volume at the running pressure, or a pre-charge pressure, and whether that pressure is gauge or absolute.</li>
+  <li>The air valve sizes, both of them, and whether the valve is switched off as a junction.</li>
+  <li>The run length: past the last air venting and past the vessel&rsquo;s return swing.</li>
+  <li>The friction model and the gas law exponent: they bound the result; neither is a bug.</li>
+  <li>Then compare the envelope, not one number, and quote collapse-governed minima as ranges.</li>
+</ol>
+
+<div class="callout green">
+  <span class="lbl">Related</span>
+  <ul class="clean">
+    <li><a href="hammer-transient-simulation-workflow.html">Computing a transient simulation in HAMMER</a>: the HAMMER workflow step by step.</li>
+    <li><a href="surge-model-time-step-convergence.html">Is your HAMMER run right?</a> Time step, wave speed adjustment and run length.</li>
+    <li><a href="air-valves-pipeline-safety.html">Air valves</a>: what the valve at the summit is doing.</li>
+    <li><a href="surge-course.html">Surge analysis course</a>: the full reading order.</li>
+  </ul>
+</div>
+
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-surgespace-vs-hammer-pump-trip">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-surgespace-vs-hammer-pump-trip">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 5 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script loads the built-in rising main and runs the pump trip for 60, 200 and 400&nbsp;s, then with the gas law exponent at 1.0, then without the vessel. It prints the lowest pressure at the pump discharge, at the high point and anywhere in the line, with the time of the line minimum.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Open the graphs for PS-D and HP2600 and add the air volume of the air valve: the late minimum follows the last of the air leaving.</span></div>
+    <div class="ss-step"><span>Build the same main in HAMMER from the table in section 1 and compare the steady state first, then the rows below.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// The pump trip on SurgeSpace&#x27;s built-in rising main, for comparison with the same study in HAMMER.
+await ss.load_example({ id: &#x27;rising&#x27; });
+const rows = [];
+const go = async (label, dur) =&gt; {
+  await ss.set_run_settings({ duration_s: dur });
+  await ss.run_analysis({});
+  const s = await ss.get_results({ what: &#x27;summary&#x27; });
+  const n = Object.fromEntries((await ss.get_results({ what: &#x27;nodes&#x27;, ids: [&#x27;PS-D&#x27;, &#x27;HP2600&#x27;] })).map((q) =&gt; [q.id, q]));
+  rows.push({ case: label, pump_min_m: n[&#x27;PS-D&#x27;].min_pressure_m, high_point_min_m: n.HP2600.min_pressure_m, line_min_m: s.lowest_pressure_m.value, at_s: s.lowest_pressure_m.time_s, line_max_m: s.highest_pressure_m.value });
+};
+await go(&#x27;Vessel 30 m3, run 60 s&#x27;, 60);
+await go(&#x27;Vessel 30 m3, run 200 s&#x27;, 200);
+await go(&#x27;Vessel 30 m3, run 400 s&#x27;, 400);
+await ss.set_device({ node: &#x27;PS-D&#x27;, device: &#x27;vessel&#x27;, values: { polytropic_n: 1.0 } });
+await go(&#x27;Vessel, gas law exponent 1.0, 400 s&#x27;, 400);
+await ss.set_device({ node: &#x27;PS-D&#x27;, device: &#x27;vessel&#x27;, values: { polytropic_n: 1.2 } });
+await ss.remove_device({ node: &#x27;PS-D&#x27;, device: &#x27;vessel&#x27; });
+await go(&#x27;No vessel, air valve only, 400 s&#x27;, 400);
+table(rows);</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Pump discharge, lowest (m)</th><th class="n">High point, lowest (m)</th><th class="n">Line, lowest (m)</th><th class="n">at (s)</th></tr></thead>
+    <tbody>
+    <tr><td>Vessel 30 m3, run 60 s</td><td class="n">32.0</td><td class="n">&minus;0.4</td><td class="n">&minus;0.4</td><td class="n">60</td></tr>
+    <tr><td>Vessel 30 m3, run 200 s</td><td class="n">32.0</td><td class="n">&minus;0.4</td><td class="n">&minus;0.4</td><td class="n">61</td></tr>
+    <tr><td>Vessel 30 m3, run 400 s</td><td class="n">32.0</td><td class="n">&minus;0.4</td><td class="n">&minus;7.4</td><td class="n">357</td></tr>
+    <tr><td>Vessel, gas law exponent 1.0, 400 s</td><td class="n">34.3</td><td class="n">&minus;0.3</td><td class="n">&minus;6.3</td><td class="n">359</td></tr>
+    <tr><td>No vessel, air valve only, 400 s</td><td class="n">0.4</td><td class="n">&minus;0.5</td><td class="n">&minus;10.1</td><td class="n">5</td></tr>
+    </tbody>
+  </table>
+    <p>The 60 and 200&nbsp;s runs stop before the air valve has vented its air and miss the lowest pressure.</p>
+  <div class="ss-meta">
+    <p><span>In HAMMER</span><span><em>Transient Calculation Options</em>: run duration in time, at least 400&nbsp;s here; Hydropneumatic Tank and Air Valve as in section 1.</span></p>
+    <p><span>Hand check</span><span><a class="calc-link" href="pipeline-critical-time-calculator.html">Critical time 2L/a &rarr;</a> <a class="calc-link" href="surge-vessel-sizing-calculator.html">Surge vessel sizing &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
+<h2 id="refs">References &amp; standards</h2>
+<ol class="refs">
+  <li>Bentley Systems. <em>OpenFlows HAMMER CONNECT Edition Help</em> (transient calculation options, hydropneumatic tank, air valve).</li>
+  <li>Wylie, E.B. &amp; Streeter, V.L. <em>Fluid Transients in Systems</em>. Prentice Hall, 1993 (air valve boundary condition).</li>
+  <li>Thorley, A.R.D. <em>Fluid Transients in Pipeline Systems</em>, 2nd ed. Professional Engineering Publishing, 2004.</li>
+</ol>
+
+<div class="tags">#SurgeAnalysis #WaterHammer #HAMMER #OpenFlowsHAMMER #SurgeSpace #PumpTrip #SurgeVessel #AirValves #ModelVerification #RisingMain</div>
+
+</div>
+
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:-0.035em; margin-bottom:14px; color:var(--text-primary);">Engineering Insights</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">Get expert articles on water, infrastructure and MEP engineering, delivered to your inbox.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="Email address" placeholder="Your email address" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">Subscribe</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">No spam. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+  var parts = email.split('@');
+  var valid = parts.length === 2 && parts[0].length >= 2 && parts[1].includes('.') && parts[1].split('.')[0].length >= 2 && parts[1].split('.').pop().length >= 2;
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
+    return false;
+  }
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'Subscribing...';
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = '✓ Thank you for subscribing!';
+  }, 1200);
+  return true;
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="chart-theme.js?v=14"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<script>
+
+const D={"t":[0,1.36,2.73,4.09,5.45,6.82,8.18,9.55,10.91,12.27,13.64,15,16.36,17.73,19.09,20.45,21.82,23.18,24.55,25.91,27.27,28.64,30,31.36,32.73,34.09,35.45,36.82,38.18,39.55,40.91,42.27,43.64,45,46.36,47.73,49.09,50.45,51.82,53.18,54.55,55.91,57.27,58.64,60,61.36,62.73,64.09,65.45,66.82,68.18,69.55,70.91,72.27,73.64,75,76.36,77.73,79.09,80.45,81.82,83.18,84.55,85.91,87.27,88.64,90,91.36,92.73,94.09,95.45,96.82,98.18,99.55,100.91,102.27,103.64,105,106.36,107.73,109.09,110.45,111.82,113.18,114.55,115.91,117.27,118.64,120,121.36,122.73,124.09,125.45,126.82,128.18,129.55,130.91,132.27,133.64,135,136.36,137.73,139.09,140.45,141.82,143.18,144.55,145.91,147.27,148.64,150,151.36,152.73,154.09,155.45,156.82,158.18,159.55,160.91,162.27,163.64,165,166.36,167.73,169.09,170.45,171.82,173.18,174.55,175.91,177.27,178.64,180,181.36,182.73,184.09,185.45,186.82,188.18,189.55,190.91,192.27,193.64,195,196.36,197.73,199.09,200.45,201.82,203.18,204.55,205.91,207.27,208.64,210,211.36,212.73,214.09,215.45,216.82,218.18,219.55,220.91,222.27,223.64,225,226.36,227.73,229.09,230.45,231.82,233.18,234.55,235.91,237.27,238.64,240,241.36,242.73,244.09,245.45,246.82,248.18,249.55,250.91,252.27,253.64,255,256.36,257.73,259.09,260.45,261.82,263.18,264.55,265.91,267.27,268.64,270,271.36,272.73,274.09,275.45,276.82,278.18,279.55,280.91,282.27,283.64,285,286.36,287.73,289.09,290.45,291.82,293.18,294.55,295.91,297.27,298.64,300,301.36,302.73,304.09,305.45,306.82,308.18,309.55,310.91,312.27,313.64,315,316.36,317.73,319.09,320.45,321.82,323.18,324.55,325.91,327.27,328.64,330,331.36,332.73,334.09,335.45,336.82,338.18,339.55,340.91,342.27,343.64,345,346.36,347.73,349.09,350.45,351.82,353.18,354.55,355.91,357.27,358.64,360,361.36,362.73,364.09,365.45,366.82,368.18,369.55,370.91,372.27,373.64,375,376.36,377.73,379.09,380.45,381.82,383.18,384.55,385.91,387.27,388.64,390,391.36,392.73,394.09,395.45,396.82,398.18,399.55],"psd":[75.48,74.32,69.77,65.71,62.07,58.77,55.77,53.02,50.52,48.3,46.3,44.49,42.83,41.34,40,38.79,37.7,36.73,35.88,35.12,34.45,33.88,33.39,32.97,32.64,32.39,32.2,32.09,32.05,32.09,32.2,32.4,32.68,33.04,33.48,34,34.58,35.24,35.99,36.79,37.65,38.6,39.61,40.66,41.77,42.96,44.19,45.45,46.78,48.15,49.53,50.94,52.39,53.83,55.26,56.69,58.09,59.44,60.73,61.95,63.08,64.08,64.98,65.73,66.32,66.74,67,67.08,66.97,66.67,66.2,65.57,64.78,63.87,62.86,61.75,60.6,59.41,58.19,56.98,55.78,54.62,53.48,52.41,51.39,50.44,49.56,48.76,48.03,47.38,46.83,46.35,45.96,45.66,45.44,45.32,45.27,45.32,45.47,45.7,46.02,46.43,46.91,47.46,48.08,48.75,49.47,50.24,51.04,51.86,52.7,53.55,54.4,55.23,56.04,56.83,57.56,58.25,58.88,59.44,59.91,60.31,60.61,60.82,60.93,60.94,60.85,60.66,60.37,59.99,59.53,59,58.41,57.77,57.08,56.38,55.66,54.93,54.2,53.49,52.81,52.15,51.53,50.96,50.43,49.96,49.55,49.2,48.92,48.71,48.56,48.48,48.48,48.55,48.69,48.89,49.16,49.49,49.87,50.3,50.76,51.25,51.77,52.3,52.84,53.38,53.91,54.43,54.92,55.38,55.82,56.2,56.54,56.84,57.07,57.25,57.37,57.43,57.43,57.37,57.25,57.07,56.84,56.57,56.26,55.91,55.53,55.15,54.74,54.34,53.94,53.56,53.19,52.86,52.56,52.3,52.09,51.93,51.83,51.78,51.78,51.85,51.97,52.13,52.33,52.56,52.81,53.08,53.35,53.62,53.88,54.12,54.34,54.53,54.69,54.82,54.92,54.97,55,54.99,54.94,54.86,54.75,54.62,54.47,54.3,54.13,53.96,53.79,53.64,53.51,53.4,53.33,53.3,53.31,53.35,53.42,53.49,53.57,53.64,53.7,53.73,53.75,53.75,53.73,53.71,53.68,53.73,54.03,54.34,54.63,54.75,54.93,55.1,55.14,55.18,55.21,55.23,55.12,55.24,55.45,55.69,55.81,55.85,55.91,55.98,55.85,55.75,55.73,55.89,56.06,56.08,56.09,56.09,56.01,55.86,55.7,55.58,55.63,55.68,55.75,55.62,55.51,55.42,55.23,54.99,54.9,54.86,54.89,54.8,54.68,54.57,54.43,54.2],"hp":[14.31,14.31,14.31,12,7.81,4.06,1.93,2.78,3.49,4.09,1.57,0,0,0,0,0,-0.01,-0.01,-0.01,-0.02,-0.02,-0.03,-0.04,-0.05,-0.06,-0.08,-0.09,-0.1,-0.12,-0.14,-0.16,-0.18,-0.2,-0.22,-0.25,-0.27,-0.29,-0.3,-0.33,-0.34,-0.35,-0.37,-0.37,-0.38,-0.38,-0.38,-0.38,-0.37,-0.37,-0.35,-0.33,-0.32,-0.3,-0.27,-0.25,-0.22,-0.19,-0.16,-0.14,-0.1,-0.08,-0.05,-0.03,-0.01,0,0,0.02,0.06,0.13,0.22,0.34,0.48,0.65,0.85,1.07,1.33,1.61,1.92,2.26,2.63,3.03,3.46,3.92,4.4,4.9,5.42,5.94,6.46,6.99,7.48,7.94,8.37,8.72,8.98,9.18,9.26,9.23,9.1,8.88,8.54,8.13,7.66,7.13,6.57,6,5.42,4.85,4.3,3.78,3.29,2.83,2.41,2.03,1.68,1.38,1.11,0.87,0.67,0.51,0.38,0.28,0.22,0.18,0.18,0.2,0.24,0.32,0.43,0.55,0.71,0.9,1.11,1.35,1.63,1.93,2.26,2.64,3.04,3.46,3.93,4.41,4.91,5.44,5.97,6.48,6.99,7.47,7.88,8.22,8.49,8.64,8.66,8.58,8.37,8.04,7.62,7.12,6.55,5.96,5.35,4.74,4.14,3.59,3.06,2.57,2.14,1.74,1.4,1.11,0.86,0.65,0.5,0.39,0.31,0.28,0.28,0.32,0.39,0.5,0.64,0.81,1.03,1.28,1.56,1.9,2.28,2.69,3.17,3.69,4.24,4.85,5.5,6.16,6.83,7.49,8.09,8.58,8.97,9.16,9.14,8.92,8.48,7.84,7.1,6.26,5.39,4.54,3.75,3.02,2.38,1.85,1.39,1.04,0.79,0.62,0.52,0.52,0.56,0.67,0.85,1.08,1.36,1.73,2.17,2.65,3.24,3.92,4.63,5.41,6.24,6.98,7.55,7.93,7.85,7.27,6.37,5.12,3.76,2.66,1.84,1.35,1.34,1.62,2.1,3.02,4.13,15.47,15.9,14.65,0,0,0,0.38,0.03,0.05,0.17,1.94,10.68,11.65,21.36,7.16,0,-0.01,0,1.13,0.82,4.33,17.64,15.08,8.42,0,0,0.17,0.33,0.28,0.4,14.22,12.87,13.49,0.17,0,0,0.3,0.52,5.88,8.95,15.07,2.67,3.28,0,0,0.51,3.49,3.93],"air":[0,0,0,0,0,0,0,0,0,0,0,0,0.02,0.05,0.07,0.11,0.16,0.23,0.3,0.4,0.51,0.64,0.79,0.97,1.16,1.37,1.61,1.86,2.14,2.45,2.77,3.12,3.49,3.88,4.29,4.72,5.16,5.62,6.1,6.59,7.09,7.6,8.11,8.62,9.14,9.66,10.17,10.67,11.17,11.65,12.12,12.58,13.01,13.42,13.82,14.18,14.52,14.82,15.1,15.34,15.54,15.72,15.85,15.93,15.99,16,15.96,15.89,15.77,15.61,15.42,15.18,14.91,14.61,14.27,13.91,13.53,13.13,12.71,12.28,11.85,11.41,10.98,10.55,10.13,9.72,9.33,8.96,8.61,8.3,8.01,7.75,7.53,7.34,7.19,7.08,7.01,6.98,6.98,7.02,7.1,7.2,7.34,7.51,7.69,7.89,8.11,8.34,8.57,8.81,9.05,9.28,9.5,9.72,9.92,10.1,10.27,10.41,10.53,10.62,10.69,10.73,10.75,10.73,10.69,10.62,10.51,10.38,10.23,10.04,9.83,9.61,9.36,9.09,8.8,8.51,8.2,7.89,7.58,7.26,6.95,6.65,6.35,6.07,5.81,5.56,5.33,5.13,4.96,4.81,4.69,4.61,4.55,4.52,4.52,4.54,4.59,4.67,4.76,4.86,4.99,5.11,5.24,5.38,5.52,5.64,5.77,5.88,5.98,6.06,6.14,6.19,6.22,6.24,6.23,6.2,6.15,6.08,5.98,5.87,5.74,5.59,5.42,5.24,5.03,4.82,4.61,4.38,4.15,3.92,3.69,3.46,3.25,3.04,2.85,2.68,2.53,2.4,2.3,2.22,2.17,2.14,2.13,2.14,2.17,2.21,2.26,2.31,2.37,2.42,2.46,2.5,2.52,2.54,2.54,2.52,2.49,2.44,2.38,2.3,2.21,2.11,1.99,1.86,1.73,1.59,1.44,1.3,1.16,1.03,0.91,0.8,0.71,0.63,0.57,0.52,0.48,0.45,0.41,0.38,0.34,0.29,0.23,0.16,0.09,0.01,0,0,0,0.02,0.07,0.12,0.14,0.13,0.12,0.1,0.03,0,0,0,0,0.01,0.03,0.08,0.05,0.01,0,0,0,0,0,0.05,0.07,0.05,0.03,0,0,0,0,0,0.03,0.05,0.06,0.01,0,0,0,0,0,0.03,0.06,0.02,0,0],"gas":[15,15.1,15.82,16.52,17.2,17.88,18.55,19.21,19.85,20.47,21.06,21.63,22.17,22.69,23.18,23.64,24.07,24.47,24.84,25.17,25.47,25.73,25.96,26.16,26.32,26.45,26.54,26.6,26.61,26.6,26.55,26.47,26.35,26.2,26.02,25.81,25.56,25.3,25.01,24.69,24.36,24,23.63,23.25,22.86,22.45,22.05,21.64,21.23,20.81,20.41,20.01,19.62,19.24,18.88,18.54,18.21,17.9,17.62,17.36,17.13,16.92,16.75,16.6,16.49,16.41,16.36,16.35,16.37,16.42,16.5,16.62,16.76,16.93,17.12,17.34,17.57,17.82,18.08,18.34,18.62,18.89,19.17,19.44,19.7,19.95,20.19,20.42,20.63,20.82,20.98,21.13,21.25,21.34,21.41,21.45,21.46,21.45,21.41,21.34,21.25,21.13,20.99,20.84,20.66,20.48,20.28,20.07,19.86,19.64,19.43,19.21,19,18.8,18.61,18.42,18.25,18.1,17.96,17.83,17.73,17.65,17.58,17.54,17.51,17.51,17.53,17.57,17.63,17.7,17.8,17.91,18.04,18.18,18.33,18.49,18.66,18.83,19,19.17,19.34,19.51,19.67,19.82,19.96,20.09,20.2,20.3,20.38,20.44,20.48,20.51,20.51,20.49,20.45,20.4,20.32,20.24,20.13,20.02,19.9,19.77,19.64,19.5,19.36,19.23,19.1,18.97,18.85,18.74,18.63,18.54,18.46,18.39,18.34,18.3,18.27,18.26,18.26,18.27,18.3,18.34,18.39,18.45,18.52,18.6,18.69,18.78,18.87,18.97,19.07,19.16,19.25,19.34,19.41,19.48,19.53,19.57,19.6,19.61,19.61,19.6,19.57,19.53,19.48,19.42,19.35,19.29,19.22,19.15,19.09,19.03,18.98,18.93,18.89,18.86,18.84,18.82,18.82,18.82,18.83,18.85,18.87,18.91,18.94,18.98,19.02,19.07,19.11,19.14,19.18,19.2,19.22,19.23,19.23,19.22,19.2,19.18,19.16,19.14,19.13,19.12,19.12,19.12,19.12,19.13,19.13,19.13,19.05,18.98,18.91,18.88,18.83,18.79,18.78,18.77,18.77,18.76,18.79,18.76,18.71,18.66,18.63,18.62,18.6,18.59,18.62,18.64,18.65,18.61,18.57,18.56,18.56,18.56,18.58,18.61,18.65,18.68,18.67,18.66,18.64,18.67,18.69,18.72,18.76,18.82,18.84,18.85,18.84,18.86,18.89,18.92,18.95,19.01]};
+const FF="'IBM Plex Sans', system-ui, sans-serif";
+const AX={grid:{color:'#eef2f5'},ticks:{font:{family:FF,size:11}}};
+const TTL={family:FF,size:12,weight:'600'};
+const LEG={labels:{font:{family:FF,size:11.5},boxWidth:14}};
+const XY=(k)=>D.t.map((t,i)=>({x:t,y:D[k][i]}));
+const O=(ymin,ymax,yl,u)=>({responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
+  scales:{x:{...AX,type:'linear',min:0,max:400,title:{display:true,text:'Time, s',font:TTL}},y:{...AX,min:ymin,max:ymax,title:{display:true,text:yl,font:TTL}}},
+  plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} ${u} at ${i.parsed.x.toFixed(0)} s`}}}});
+new Chart(document.getElementById('pChart'),{type:'line',
+  data:{datasets:[{label:'Pump discharge',data:XY('psd'),borderColor:'#c2410c',borderWidth:2,pointRadius:0},
+    {label:'High point (CH 2,600)',data:XY('hp'),borderColor:'#0f766e',borderWidth:2,pointRadius:0}]},
+  options:O(-5,80,'Pressure head, m','m')});
+new Chart(document.getElementById('vChart'),{type:'line',
+  data:{datasets:[{label:'Gas in the vessel',data:XY('gas'),borderColor:'#7c3aed',borderWidth:2,pointRadius:0},
+    {label:'Air at the high point',data:XY('air'),borderColor:'#0369a1',borderWidth:2,pointRadius:0}]},
+  options:O(0,30,'Volume, m³','m³')});
+
+</script>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+
+<!-- End WhatsApp Button -->
+
+<script src="article-features.js?v=22"></script>
+<script src="theme.js?v=14"></script>
+</body>
+</html>

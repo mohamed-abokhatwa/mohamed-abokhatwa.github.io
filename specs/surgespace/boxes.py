@@ -576,4 +576,16 @@ BOXES.update({
     docs=[DOC_ELEM, DOC_SURGE],
 ),
 
+'daily-operation-governing-hour': dict(
+    script='daily',
+    lead=('The script opens the built-in town supply, runs 48&nbsp;h of daily operation, sets the surge run to 150&nbsp;s and trips both pumps from the state the model is drawn in, with and without the vessel.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'Open the Results dock, <strong>Daily operation</strong>, and move the time slider to 09:00 or 23:00; press <strong>Surge run from&hellip;</strong> for a new case with that hour&rsquo;s tank level, demands and pumps.',
+           'Run the trip in each case and compare them in the <strong>Cases</strong> tab.'],
+    cols=[CASE, ('pumps_max', 'Pumps, highest (m)', 1), ('hp_min', 'High point, lowest (m)', 1), ('line_max', 'Main, highest (m)', 1)],
+    note=('The two-pump state is the example&rsquo;s starting point, not a state the normal day returns to; the article&rsquo;s sweep shows when one pump governs.'),
+    calcs=[('surge-vessel-sizing', 'Surge vessel sizing'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_ELEM, DOC_SURGE],
+),
+
 })

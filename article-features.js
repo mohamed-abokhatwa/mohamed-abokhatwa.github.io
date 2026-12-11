@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'daily-operation-governing-hour.html', title:'The Governing Hour: From the Daily Operation Model to the Surge Run', cat:'surge', thumb:'daily-operation-governing-hour.webp', mins:9, tag:'Surge Analysis · Daily Operation · Pump Trip' },
     { url:'tower-pumped-riser-surge.html', title:'Pumped Risers in a 1,006 m Tower: Transfer Pump Trip, Check Valves and Vessels', cat:'surge', thumb:'tower-pumped-riser-surge.webp', mins:9, tag:'Surge Analysis · Tall Buildings · Transfer Riser' },
     { url:'least-cost-surge-protection-ga.html', title:'Least-Cost Surge Protection: the Genetic Algorithm Against the Engineer', cat:'surge', thumb:'least-cost-surge-protection-ga.webp', mins:9, tag:'Surge Protection · Optimisation · Genetic Algorithm' },
     { url:'hdpe-pvc-viscoelastic-surge.html', title:'Surge in HDPE and PVC Pipe: Wave Speed, Creep and Why the Swing Dies Away', cat:'surge', thumb:'hdpe-pvc-viscoelastic-surge.webp', mins:9, tag:'Surge Analysis · HDPE · Viscoelastic Pipe' },
@@ -1156,6 +1157,7 @@
     "cooling-load-modelling-tall-buildings.html":"حساب أحمال التبريد والنمذجة للمباني فائقة الارتفاع: نسبة الواجهة والإشعاع مع الارتفاع والتزامن",
     "cooling-towers-heat-rejection-tall-buildings.html":"أبراج التبريد وطرد الحرارة في المباني فائقة الارتفاع: الدائرة المفتوحة ودرجة البصيلة الرطبة وميزان المياه",
     "daf-swro-pretreatment.html":"التصميم التقني لوحدات DAF في محطات تحلية المياه الكبرى",
+    "daily-operation-governing-hour.html":"الساعة الحاكمة: من نموذج التشغيل اليومي إلى تحليل الطرق المائي",
     "design-vs-reality.html":"التصميم مقابل الواقع: ما يعلمك إياه الميدان ولا يعلمك أي برنامج",
     "distribution-network-looped-branched.html":"تصميم شبكة التوزيع: الحلقات مقابل الأطراف الميتة",
     "district-cooling-ets-tall-buildings.html":"التبريد المركزي ومحطات نقل الطاقة للمباني فائقة الارتفاع: فرق الحرارة والاقتراب والعدادات",

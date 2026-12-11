@@ -1,0 +1,474 @@
+{
+ "script": "daily.js",
+ "model": {
+  "nodes": 9,
+  "pipes": 8,
+  "pumps": 2,
+  "valves": 0
+ },
+ "error": null,
+ "seconds": 0.8,
+ "output": [
+  "Daily operation, 48 h: {\"tanks\":[{\"id\":\"TANK\",\"min_level_m\":2.01,\"max_level_m\":5.49,\"start_m\":4,\"end_m\":5.07}],\"pumps\":[{\"id\":\"PU1\",\"hours_running\":31.3,\"energy_kwh\":1586},{\"id\":\"PU2\",\"hours_running\":0.5,\"energy_kwh\":20}]}",
+  "case\tpumps_max\thp_min\tline_max\nBoth pumps trip, tank at 4 m (the model as loaded)\t70.9\t17.2\t70.9\nThe same without the vessel\t157.8\t0\t157.8"
+ ],
+ "tables": [
+  [
+   {
+    "case": "Both pumps trip, tank at 4 m (the model as loaded)",
+    "pumps_max": 70.9,
+    "hp_min": 17.2,
+    "line_max": 70.9
+   },
+   {
+    "case": "The same without the vessel",
+    "pumps_max": 157.8,
+    "hp_min": 0,
+    "line_max": 157.8
+   }
+  ]
+ ],
+ "calls": [
+  {
+   "cmd": "load_example",
+   "ok": true,
+   "out": {
+    "ok": true,
+    "name": "Town supply · daily operation"
+   }
+  },
+  {
+   "cmd": "set_eps",
+   "ok": true,
+   "out": {
+    "ok": true,
+    "eps": {
+     "duration": 172800,
+     "hydStep": 900,
+     "quality": "none",
+     "qualStep": 120,
+     "patternStep": 3600,
+     "reportStep": 900,
+     "chemical": "Chlorine",
+     "bulk": -0.5,
+     "wall": -0.1
+    }
+   }
+  },
+  {
+   "cmd": "run_eps",
+   "ok": true,
+   "out": {
+    "duration_h": 48,
+    "tanks": [
+     {
+      "id": "TANK",
+      "min_level_m": 2.01,
+      "max_level_m": 5.49,
+      "start_m": 4,
+      "end_m": 5.07
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "hours_running": 31.3,
+      "energy_kwh": 1586
+     },
+     {
+      "id": "PU2",
+      "hours_running": 0.5,
+      "energy_kwh": 20
+     }
+    ],
+    "lowest_pressure_m": {
+     "value": 2,
+     "node": "PS-S",
+     "time_h": 0
+    },
+    "highest_pressure_m": {
+     "value": 71.1,
+     "node": "PS-D",
+     "time_h": 0.25
+    },
+    "events": [
+     "0.46 h: PU2 closed (TANK above 4.5)",
+     "1.98 h: PU1 closed (TANK above 5.5)",
+     "8.85 h: PU1 open (TANK below 2)",
+     "23.06 h: PU1 closed (TANK above 5.5)",
+     "31.82 h: PU1 open (TANK below 2)",
+     "46.91 h: PU1 closed (TANK above 5.5)"
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "cmd": "set_run_settings",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 70.9,
+     "pipe": "RM1",
+     "chainage_m": 0,
+     "time_s": 0
+    },
+    "lowest_pressure_m": {
+     "value": 2,
+     "pipe": "SUC",
+     "chainage_m": 20,
+     "time_s": 0
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 70.9 m in RM1 (71 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 2.0 m in SUC (limit -5.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel PS-D",
+      "detail": "Gas volume 3.00–4.65 m³ of 6 m³ (start 3.00 m³); lowest water volume 1.35 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.29 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "PS-D",
+      "gas_min_m3": 3,
+      "gas_max_m3": 4.65,
+      "volume_m3": 6,
+      "emptied": false
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 1,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 1,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.01701,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "WORKS",
+     "elevation_m": 100,
+     "steady_pressure_m": 2,
+     "max_pressure_m": 2,
+     "min_pressure_m": 2
+    },
+    {
+     "id": "PS-S",
+     "elevation_m": 100,
+     "steady_pressure_m": 2,
+     "max_pressure_m": 15.7,
+     "min_pressure_m": 2
+    },
+    {
+     "id": "PS-D",
+     "elevation_m": 100,
+     "steady_pressure_m": 70.9,
+     "max_pressure_m": 70.9,
+     "min_pressure_m": 37.4
+    },
+    {
+     "id": "HP",
+     "elevation_m": 128,
+     "steady_pressure_m": 33.9,
+     "max_pressure_m": 33.9,
+     "min_pressure_m": 17.2
+    },
+    {
+     "id": "TANK",
+     "elevation_m": 150,
+     "steady_pressure_m": 4,
+     "max_pressure_m": 4,
+     "min_pressure_m": 4
+    },
+    {
+     "id": "T1",
+     "elevation_m": 112,
+     "steady_pressure_m": 39.7,
+     "max_pressure_m": 39.7,
+     "min_pressure_m": 39.7
+    },
+    {
+     "id": "T2",
+     "elevation_m": 108,
+     "steady_pressure_m": 42.5,
+     "max_pressure_m": 42.5,
+     "min_pressure_m": 42.5
+    },
+    {
+     "id": "T3",
+     "elevation_m": 104,
+     "steady_pressure_m": 46.1,
+     "max_pressure_m": 46.1,
+     "min_pressure_m": 46.1
+    },
+    {
+     "id": "T4",
+     "elevation_m": 110,
+     "steady_pressure_m": 40.4,
+     "max_pressure_m": 40.4,
+     "min_pressure_m": 40.4
+    }
+   ]
+  },
+  {
+   "cmd": "remove_device",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 157.8,
+     "pipe": "RM1",
+     "chainage_m": 0,
+     "time_s": 18.04
+    },
+    "lowest_pressure_m": {
+     "value": -10.1,
+     "pipe": "RM2",
+     "chainage_m": 755,
+     "time_s": 36.53
+    },
+    "vapour_cavity": {
+     "litres": 13,
+     "pipe": "RM2",
+     "chainage_m": 755
+    },
+    "checks": [
+     {
+      "level": "fail",
+      "title": "Maximum pressure exceeds the pipe class",
+      "detail": "157.8 m in RM1 at 0.0 m, class 100.0 m (158 %)."
+     },
+     {
+      "level": "fail",
+      "title": "Minimum pressure below the limit",
+      "detail": "-10.1 m in RM2 at 755.3 m (limit -5.0 m)."
+     },
+     {
+      "level": "fail",
+      "title": "Column separation (vapour cavity)",
+      "detail": "Largest cavity 13 L in RM2 at 755.3 m. The collapse can cause pressure peaks above the normal surge; their height depends on the grid, the friction model and the free gas assumed, so run Uncertainty for the range (it re-runs at half the time step, with quasi-steady friction and with less free gas)."
+     },
+     {
+      "level": "warn",
+      "title": "Air-valve slam: HP",
+      "detail": "The air pocket closed with the water arriving at 0.32 m/s (14 closures; the largest at 28.04 s): slam surge a·v/g = 35.6 m; peak pressure just after: 75.8 m. A three-stage (anti-slam) valve or a smaller outflow orifice reduces it."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.29 %; pipe lengths unchanged. 1 very short pipe(s) modelled as rigid columns."
+     }
+    ],
+    "slams": [
+     {
+      "kind": "airValve",
+      "id": "HP",
+      "time_s": 14.69,
+      "surge_m": 31.3,
+      "peak_pressure_m": 69.5
+     },
+     {
+      "kind": "airValve",
+      "id": "HP",
+      "time_s": 28.04,
+      "surge_m": 35.6,
+      "peak_pressure_m": 75.8
+     },
+     {
+      "kind": "airValve",
+      "id": "HP",
+      "time_s": 31.04,
+      "surge_m": 19,
+      "peak_pressure_m": 78.9
+     },
+     {
+      "kind": "airValve",
+      "id": "HP",
+      "time_s": 35.34,
+      "surge_m": 8.8,
+      "peak_pressure_m": 29.7
+     },
+     {
+      "kind": "airValve",
+      "id": "HP",
+      "time_s": 38.74,
+      "surge_m": 27.3,
+      "peak_pressure_m": 36.6
+     },
+     {
+      "kind": "airValve",
+      "id": "HP",
+      "time_s": 48.95,
+      "surge_m": 24.1,
+      "peak_pressure_m": 34.3
+     },
+     {
+      "kind": "airValve",
+      "id": "HP",
+      "time_s": 50.07,
+      "surge_m": 1.2,
+      "peak_pressure_m": 29.6
+     },
+     {
+      "kind": "airValve",
+      "id": "HP",
+      "time_s": 50.39,
+      "surge_m": 12,
+      "peak_pressure_m": 31
+     },
+     {
+      "kind": "airValve",
+      "id": "HP",
+      "time_s": 51.9,
+      "surge_m": 1.6,
+      "peak_pressure_m": 53.7
+     },
+     {
+      "kind": "airValve",
+      "id": "HP",
+      "time_s": 52.01,
+      "surge_m": 0.9,
+      "peak_pressure_m": 53.7
+     }
+    ],
+    "vessels": [],
+    "air_valves": [
+     {
+      "node": "HP",
+      "max_air_litres": 154.3
+     }
+    ],
+    "pumps": [
+     {
+      "id": "PU1",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     },
+     {
+      "id": "PU2",
+      "lowest_speed_pct": 0,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.01701,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "WORKS",
+     "elevation_m": 100,
+     "steady_pressure_m": 2,
+     "max_pressure_m": 2,
+     "min_pressure_m": 2
+    },
+    {
+     "id": "PS-S",
+     "elevation_m": 100,
+     "steady_pressure_m": 2,
+     "max_pressure_m": 7.3,
+     "min_pressure_m": 0
+    },
+    {
+     "id": "PS-D",
+     "elevation_m": 100,
+     "steady_pressure_m": 70.9,
+     "max_pressure_m": 157.8,
+     "min_pressure_m": -10.1
+    },
+    {
+     "id": "HP",
+     "elevation_m": 128,
+     "steady_pressure_m": 33.9,
+     "max_pressure_m": 89.4,
+     "min_pressure_m": 0
+    },
+    {
+     "id": "TANK",
+     "elevation_m": 150,
+     "steady_pressure_m": 4,
+     "max_pressure_m": 4,
+     "min_pressure_m": 4
+    },
+    {
+     "id": "T1",
+     "elevation_m": 112,
+     "steady_pressure_m": 39.7,
+     "max_pressure_m": 39.7,
+     "min_pressure_m": 39.7
+    },
+    {
+     "id": "T2",
+     "elevation_m": 108,
+     "steady_pressure_m": 42.5,
+     "max_pressure_m": 42.5,
+     "min_pressure_m": 42.5
+    },
+    {
+     "id": "T3",
+     "elevation_m": 104,
+     "steady_pressure_m": 46.1,
+     "max_pressure_m": 46.1,
+     "min_pressure_m": 46.1
+    },
+    {
+     "id": "T4",
+     "elevation_m": 110,
+     "steady_pressure_m": 40.4,
+     "max_pressure_m": 40.4,
+     "min_pressure_m": 40.4
+    }
+   ]
+  }
+ ],
+ "captures": []
+}

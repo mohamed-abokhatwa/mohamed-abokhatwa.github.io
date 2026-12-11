@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Governing Hour: From the Daily Operation Model to the Surge Run | Mohamed Abokhatwa</title>
+    <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <script>
+    MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js" id="MathJax-script" async></script>
+  <style>
+    .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;}
+    .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
+    .article-hero .back:hover{color:var(--text-primary);}
+    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:880px;}
+    .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
+    .hero-img-wrap img{width:100%;height:auto;display:block;max-width:100%;}
+    .article-body{max-width:720px;margin:0 auto;padding:80px 24px 120px;}
+    .article-body h2{font-size:28px;font-weight:600;color:var(--text-primary);margin:3.5rem 0 1rem;letter-spacing:-.02em;scroll-margin-top:90px;}
+    .article-body h3{font-size:19px;font-weight:500;color:var(--text-primary);margin:2.5rem 0 .6rem;letter-spacing:-.01em;scroll-margin-top:90px;}
+    .article-body p{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:1.2rem;}
+    .article-body ul,.article-body ol{padding-left:24px;margin-bottom:1.2rem;}
+    .article-body li{font-size:17px;color:var(--text-secondary);line-height:1.8;margin-bottom:6px;}
+    .article-body strong{color:var(--text-primary);font-weight:500;}
+    .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
+    .lead{font-size:21px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:400;margin-bottom:1.6rem !important;}
+    sup.cite{font-size:11px;color:var(--accent);font-weight:600;vertical-align:super;}
+
+    .article-body .eq{background:var(--bg-3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:6px 20px;margin:22px 0;overflow-x:auto;color:var(--text-primary);}
+
+    .callout{border-radius:3px;padding:20px 24px;margin:28px 0;font-size:16px;line-height:1.7;border:1px solid var(--border);background:var(--bg-3);color:var(--text-secondary);border-left:3px solid var(--accent);}
+    .callout .lbl{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:8px;color:var(--accent);}
+    .callout strong{color:var(--text-primary);}
+    .callout.warn{border-left-color:var(--danger);} .callout.warn .lbl{color:var(--danger);}
+    .callout.key{border-left-color:var(--warning);} .callout.key .lbl{color:var(--warning);}
+    .callout.green{border-left-color:var(--success);} .callout.green .lbl{color:var(--success);}
+
+    .tbl-wrap{overflow-x:auto;margin:24px 0;}
+    .article-body table{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg-3);border-radius:3px;overflow:hidden;border:1px solid var(--border);}
+    .article-body caption{caption-side:top;text-align:start;font-size:13px;color:var(--text-tertiary);margin-bottom:10px;}
+    .article-body th{background:var(--bg-4);color:var(--text-primary);text-align:start;padding:11px 14px;font-weight:600;font-size:13px;}
+    .article-body td{padding:11px 14px;border-top:1px solid var(--border);vertical-align:top;color:var(--text-secondary);line-height:1.6;}
+    .article-body td.num,.article-body th.num{text-align:end;font-variant-numeric:tabular-nums;}
+
+    ul.clean li{margin-bottom:9px;}
+
+    .schematic{margin:30px 0;border:1px solid var(--border);border-radius:3px;background:var(--bg-3);padding:22px 20px 10px;box-shadow:var(--shadow-glass);}
+    .schematic svg{width:100%;height:auto;display:block;}
+    .schematic .cap{font-size:13px;color:var(--text-tertiary);margin-top:12px;text-align:center;line-height:1.5;}
+
+    .fig{margin:30px 0;border:1px solid var(--border);border-radius:3px;overflow:hidden;background:var(--sheet);box-shadow:var(--shadow-glass);}
+    .fig-head{padding:18px 22px 6px;}
+    .fig-head .ftitle{font-weight:700;font-size:15px;color:var(--air);}
+    .fig-head .fsub{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;}
+    .chart-box{position:relative;height:430px;padding:8px 14px 18px;}
+    @media(max-width:640px){.chart-box{height:340px;}}
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:10px 22px 22px;border-top:1px solid var(--border);background:var(--bg-2);}
+    .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
+    .ctrl label span{color:var(--air);font-variant-numeric:tabular-nums;}
+    .ctrl input[type=range]{width:100%;accent-color:var(--danger);}
+    .ctrl .hint{font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
+    .ctrl select{width:100%;padding:7px 9px;border:1px solid var(--border);border-radius:3px;font-size:13px;font-family:inherit;background:var(--sheet);color:var(--text-primary);}
+    .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);}
+    .readout .cell{padding:14px 16px;border-right:1px solid var(--border);}
+    .readout .cell:last-child{border-right:none;}
+    .readout .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+    .readout .v{font-size:22px;font-weight:700;color:var(--air);font-variant-numeric:tabular-nums;margin-top:2px;}
+    .readout .v small{font-size:13px;font-weight:500;color:var(--text-secondary);}
+    .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600;}
+    .badge.good{background:var(--success-w);color:var(--success);}
+    .badge.warn{background:var(--warning-w);color:var(--warning);}
+    .badge.bad{background:var(--danger-w);color:var(--danger);}
+    .fig-note{font-size:15px;color:var(--text-tertiary);margin-top:-8px;}
+
+    .article-body ol.refs{counter-reset:ref;list-style:none;padding:0;font-size:14px;}
+    .article-body ol.refs li{counter-increment:ref;padding:10px 0 10px 38px;position:relative;border-bottom:1px solid var(--border);color:var(--text-secondary);line-height:1.55;margin-bottom:0;}
+    .article-body ol.refs li::before{content:"["counter(ref)"]";position:absolute;left:0;top:10px;color:var(--accent);font-weight:700;}
+    .article-body ol.refs em{color:var(--text-tertiary);}
+    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-tertiary);margin-bottom:20px;flex-wrap:wrap;}
+    .breadcrumb a{color:var(--text-tertiary);text-decoration:none;transition:color .2s;}
+    .breadcrumb a:hover{color:var(--text-primary);}
+    .breadcrumb-sep{opacity:.4;}
+    .breadcrumb-current{color:var(--text-secondary);}
+
+    .fig-head{position:relative;}
+    .calc-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;font-weight:600;color:var(--air);text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:4px 11px;background:var(--sheet);transition:.18s;}
+    .calc-link:hover{border-color:var(--air);background:var(--bg-2);}
+  </style>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <meta name="description" content="A 48 h extended-period run of a small town supply, then a pump trip from every quarter hour. The start of pumping governs the lowest pressure, the end of pumping the highest, two pumps the design case, and a 40 s run misses the vessel swing. SurgeSpace, checked independently.">
+  <meta property="og:title" content="The Governing Hour: From the Daily Operation Model to the Surge Run | Mohamed Abokhatwa">
+  <meta property="og:description" content="A pump trip from every quarter hour of a 48 h daily-operation run: the start of pumping gives the lowest pressure, a nearly full tank the highest, and two pumps, which the normal day never runs, the design case.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abokhatwa.com/daily-operation-governing-hour.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-daily-operation-governing-hour.jpg">
+  <meta property="og:image:alt" content="An elevated water tank above a small town at dusk with a pumping station and rising main in the foreground">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Governing Hour: From the Daily Operation Model to the Surge Run | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="A pump trip from every quarter hour of a 48 h daily-operation run: the start of pumping gives the lowest pressure, a nearly full tank the highest, and two pumps, which the normal day never runs, the design case.">
+  <link rel="canonical" href="https://abokhatwa.com/daily-operation-governing-hour.html">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "The Governing Hour: From the Daily Operation Model to the Surge Run",
+  "description": "Choosing the governing steady state for a surge run from an extended-period simulation: tank level, pump combinations, run duration and the vessel mass oscillation.",
+  "image": "https://abokhatwa.com/og-daily-operation-governing-hour.jpg",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "author": { "@type": "Person", "name": "Mohamed Abokhatwa", "url": "https://abokhatwa.com/about.html" },
+  "publisher": { "@type": "Person", "name": "Mohamed Abokhatwa" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://abokhatwa.com/daily-operation-governing-hour.html" }
+}
+  </script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "The Governing Hour: From the Daily Operation Model to the Surge Run", "item": "https://abokhatwa.com/daily-operation-governing-hour.html"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">App</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<div class="article-hero">
+  <a href="/" class="back">&#8592; All articles</a>
+  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Surge &amp; Transient Analysis</span></div>
+  <span class="tag">Surge Analysis &middot; Daily Operation &middot; Pump Trip</span>
+  <h1>The Governing Hour: From the Daily Operation Model to the Surge Run</h1>
+  <div class="byline">
+    <span>Mohamed Abokhatwa</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>Mechanical Manager &middot; MSc, PMP, PMI-RMP, Envision SP</span>
+    <span style="color:var(--border-light)">|</span>
+    <span>December 2026</span>
+    <span style="color:var(--border-light)">|</span>
+    <span data-mins-fixed>9 min read</span>
+  </div>
+</div>
+
+<div class="hero-img-wrap">
+  <img fetchpriority="high" width="1376" height="768" src="daily-operation-governing-hour.webp" alt="An elevated water tank above a small town at dusk with a pumping station and rising main in the foreground">
+</div>
+
+<div class="article-body">
+
+<p class="lead">A surge run starts from one steady state: one tank level, one set of demands, one or two pumps running. A daily-operation model has 96 of them a day. Running the pump trip from every quarter hour of a 48&nbsp;h run of a small town supply shows which hour governs: the start of pumping, with the tank low and the flow highest, gives the lowest pressure (16.7&nbsp;m at the high point); the end of pumping, with the tank nearly full, gives the highest (67.9&nbsp;m). Two pumps together, which the normal day never runs, give the true design case. And a 40&nbsp;s surge run would have missed the highest pressure altogether.</p>
+
+<h2 id="model">1 &middot; The town and its day</h2>
+<p>The model is SurgeSpace&rsquo;s built-in <em>Town supply</em> example: a works sump at 102&nbsp;m, two pumps (82&nbsp;m shut-off, 64&nbsp;m at 60&nbsp;L/s), 3&nbsp;km of DN300 ductile iron (a = 1,080&nbsp;m/s, PN10) over a high point at 128&nbsp;m into an 18&nbsp;m diameter elevated tank on a 150&nbsp;m floor, and a small PVC network below the tank taking 45&nbsp;L/s on a 24&nbsp;h pattern. A 6&nbsp;m&sup3; vessel (3&nbsp;m&sup3; of gas) sits at the pumps and a double air valve at the high point. Pump 1 starts when the tank falls to 2&nbsp;m and stops at 5.5&nbsp;m; pump 2 starts at 1.2&nbsp;m and stops at 4.5&nbsp;m.</p>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">48 hours of operation</div>
+    <div class="fsub">SurgeSpace extended-period run, 15&nbsp;min steps. Tank level and the flow up the rising main.</div>
+  </div>
+  <div class="chart-box" style="height:320px;"><canvas id="epsChart"></canvas></div>
+</div>
+<p>The run starts with both pumps on and the tank at 4&nbsp;m, the state the example is drawn in. Pump 2 stops after 28 minutes and does not run again. Pump 1 fills the tank to 5.5&nbsp;m by 01:59, the tank drains overnight, pump 1 starts again at 08:51 and runs until 23:03, and the second day repeats it (07:49 to 22:55): 31.3&nbsp;h of pumping in 48&nbsp;h. One pump delivers 69.9&nbsp;L/s when it starts with the tank at 2&nbsp;m and 65.4&nbsp;L/s when it stops at 5.5&nbsp;m, because the static lift grows as the tank fills.</p>
+<p>A separate mass balance of the tank (the same pump curve, Darcy&ndash;Weisbach friction and the demand pattern, written without SurgeSpace) switches the pumps at 01:59, 08:51, 23:02 and 07:49, within two minutes of SurgeSpace, and gives 70.0 and 65.5&nbsp;L/s for the same two flows.</p>
+
+<h2 id="sweep">2 &middot; A pump trip from every quarter hour</h2>
+<p>Each run below takes SurgeSpace&rsquo;s state at that moment (tank level, demands, the pumps that are running), trips the running pumps and runs 150&nbsp;s. When no pump is running there is nothing to trip.</p>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">Pump trip with the vessel, by time of day</div>
+    <div class="fsub">SurgeSpace. Highest pressure head at the pumps and lowest at the high point, for a trip at each quarter hour; gaps are the hours with no pump running.</div>
+  </div>
+  <div class="chart-box" style="height:320px;"><canvas id="tripChart"></canvas></div>
+</div>
+<ul class="clean">
+  <li><strong>The lowest pressure comes when the pump starts.</strong> The tank is at its lowest, so the line runs closest to the profile, and the flow is at its highest, so the downsurge is largest: 16.7&nbsp;m at the high point for a trip in the first quarter hour of pumping. An hour before the pump stops it is 19.7&nbsp;m.</li>
+  <li><strong>The highest pressure comes just before the pump stops.</strong> The vessel&rsquo;s gas expands during the downsurge and the column swings back 70&ndash;75&nbsp;s after the trip; with the tank nearly full the swing reaches 67.9&nbsp;m at the pumps, against 64.2&nbsp;m from the start of pumping.</li>
+  <li><strong>Both are mild.</strong> With the vessel no trip, at any hour, takes the main above 71.1&nbsp;m against its 100&nbsp;m class or the high point below 16.7&nbsp;m.</li>
+  <li><strong>The town does not feel the trip.</strong> The tank stands between the rising main and the network, so the highest pressure in the town during every trip is its steady pressure at that hour: 50.9&nbsp;m at the lowest node in the small hours, when the tank is full and the demand lowest, and 39.8&nbsp;m at the morning peak of the second day. For the network, the governing hour of the static pressure is the night.</li>
+</ul>
+
+<h2 id="long">3 &middot; Run long enough to see the swing</h2>
+<p>The example&rsquo;s own surge run lasts 40&nbsp;s. That is ample for the downsurge, which reaches the high point within a few seconds, but the vessel&rsquo;s mass oscillation has a period of about two and a half minutes and its first upswing peaks about 74&nbsp;s after the trip. A 40&nbsp;s run from 09:00 reports 60.6&nbsp;m, the steady head at the pumps; 150&nbsp;s reports 64.2&nbsp;m. The rule is to run at least one full period of the slowest oscillation in the system, and to check that the envelope has stopped growing before the run ends.</p>
+
+<h2 id="design">4 &middot; The states a normal day never reaches</h2>
+<div class="tbl-wrap"><table>
+  <caption>The governing states (SurgeSpace, 150&nbsp;s runs; clean-room MOC in brackets, which models an instant stop with the same vessel)</caption>
+  <thead><tr><th>State</th><th>Flow (L/s)</th><th>With vessel: pumps, highest (m)</th><th>With vessel: high point, lowest (m)</th><th>No vessel: main, highest (m)</th></tr></thead>
+  <tbody>
+    <tr><td>One pump starts, tank at 2.0&nbsp;m</td><td>69.9</td><td>64.2 (64.5)</td><td>16.7 (16.7)</td><td>141.0</td></tr>
+    <tr><td>One pump about to stop, tank at 5.5&nbsp;m</td><td>65.4</td><td>67.9 (68.2)</td><td>20.1 (20.1)</td><td>151.2</td></tr>
+    <tr><td>Two pumps, tank at 4.5&nbsp;m</td><td>98.4</td><td>71.2 (71.2)</td><td>17.7 (17.6)</td><td>159.7</td></tr>
+    <tr><td>Two pumps, tank at 1.2&nbsp;m</td><td>104.3</td><td>69.8 (69.8)</td><td>14.6 (14.5)</td><td>159.6</td></tr>
+    <tr><td>Two pumps, tank at 0.5&nbsp;m</td><td>105.5</td><td>69.5</td><td>13.9</td><td>159.2</td></tr>
+  </tbody>
+</table></div>
+<p>Two pumps run together only when the tank falls to 1.2&nbsp;m: on a day of higher demand, after a long outage, or with pump 1 out of service and pump 2 starting late. The normal day of the model never gets there, but the design has to. With both pumps the flow is 98&ndash;105&nbsp;L/s, the lowest head at the high point falls to 13.9&nbsp;m with the tank at 0.5&nbsp;m, and the highest pressure is the running head itself, 69.5&ndash;71.2&nbsp;m: with this much flow the swing back up never climbs above it.</p>
+<p>Without the vessel the same sweep puts vapour at the pump discharge in every run, and the collapse drives the main to 141&ndash;152&nbsp;m through the day on one pump and 158&ndash;160&nbsp;m on two, against its 100&nbsp;m class. These are cavity-collapse peaks, sensitive to the grid and the free gas, so they are ranges; the order of the hours (start of pumping lowest, end of pumping and two pumps highest) is the robust part.</p>
+
+<h2 id="method">5 &middot; How to choose the governing hour</h2>
+<ol>
+  <li><strong>Run the day first.</strong> An extended-period run of a normal day and of the design day shows which pump combinations, tank levels and flows actually occur.</li>
+  <li><strong>Sweep the trip across it.</strong> A trip from every hour (SurgeSpace: Results dock, Daily operation, the time slider, <em>Surge run from&hellip;</em>) costs minutes and shows which state governs the minimum and which the maximum; here they are different hours.</li>
+  <li><strong>Add the credible states the day does not reach</strong>: all duty pumps on, the tank at its lowest control level, the standby pump in service, the highest suction level.</li>
+  <li><strong>Run each long enough</strong> to see the slowest oscillation, and keep the governing cases in the report with their hour and state.</li>
+</ol>
+
+<div class="callout green">
+  <span class="lbl">Related</span>
+  <ul class="clean">
+    <li><a href="pump-start-stop-vfd-ramp-surge.html">Pump start, stop and VFD ramps</a>: the normal operations of the same day.</li>
+    <li><a href="boundary-conditions-reservoir-tank.html">The downstream end of a surge model</a>: why the tank isolates the town.</li>
+    <li><a href="transient-analysis-scada.html">Surge and SCADA</a>: checking the daily model against the historian.</li>
+    <li><a href="surge-vessel.html">Surge vessel sizing</a>: the vessel&rsquo;s mass oscillation.</li>
+    <li><a href="surge-course.html">Surge analysis course</a>: the full reading order.</li>
+  </ul>
+</div>
+
+<!-- surgespace:start -->
+<section class="ss-run" id="run-in-surgespace" aria-labelledby="ss-h-daily-operation-governing-hour">
+  <div class="ss-bar"><span class="ss-k" id="ss-h-daily-operation-governing-hour">Run it in SurgeSpace</span><span class="ss-plan">Free plan &middot; 8 pipes &middot; SurgeSpace 3.0</span></div>
+  <div class="ss-in">
+    <p>The script opens the built-in town supply, runs 48&nbsp;h of daily operation, sets the surge run to 150&nbsp;s and trips both pumps from the state the model is drawn in, with and without the vessel.</p>
+  <div class="ss-steps">
+    <div class="ss-step"><span>Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.</span></div>
+    <div class="ss-step"><span>Open the Results dock, <strong>Daily operation</strong>, and move the time slider to 09:00 or 23:00; press <strong>Surge run from&hellip;</strong> for a new case with that hour&rsquo;s tank level, demands and pumps.</span></div>
+    <div class="ss-step"><span>Run the trip in each case and compare them in the <strong>Cases</strong> tab.</span></div>
+  </div>
+  <div class="ss-code">
+    <div class="ss-code-bar"><span>Tools &rarr; Script console&hellip; &rarr; paste &rarr; Run</span><button type="button" class="ss-copy">Copy script</button></div>
+    <pre><code>// The built-in town supply: works, two pumps, 3 km DN300 rising main with a 6 m3 vessel, 1,500 m3 elevated tank, a small town.
+await ss.load_example({ id: &#x27;town&#x27; });
+await ss.set_eps({ duration_h: 48, quality: &#x27;none&#x27; });
+const eps = await ss.run_eps({});
+log(&#x27;Daily operation, 48 h:&#x27;, JSON.stringify({ tanks: eps.tanks, pumps: eps.pumps }));
+// The example&#x27;s surge run lasts 40 s; the vessel&#x27;s swing back up peaks about 72 s after the trip, so run 150 s.
+await ss.set_run_settings({ duration_s: 150 });
+const rows = [];
+const go = async (label) =&gt; { const r = await ss.run_analysis({}); const n = Object.fromEntries((await ss.get_results({ what: &#x27;nodes&#x27; })).map((q) =&gt; [q.id, q]));
+  rows.push({ case: label, pumps_max: n[&#x27;PS-D&#x27;].max_pressure_m, hp_min: n.HP.min_pressure_m, line_max: r.highest_pressure_m.value }); };
+await go(&#x27;Both pumps trip, tank at 4 m (the model as loaded)&#x27;);
+await ss.remove_device({ node: &#x27;PS-D&#x27;, device: &#x27;vessel&#x27; });
+await go(&#x27;The same without the vessel&#x27;);
+table(rows);
+// For any other hour: Results dock -&gt; Daily operation -&gt; move the slider -&gt; Surge run from ... (a new case with that hour&#x27;s
+// tank level, demands and pumps). The article&#x27;s sweep does this every 15 minutes over 48 h.</code></pre>
+  </div>
+  <table class="ss-exp">
+    <caption>What SurgeSpace prints</caption>
+    <thead><tr><th>Case</th><th class="n">Pumps, highest (m)</th><th class="n">High point, lowest (m)</th><th class="n">Main, highest (m)</th></tr></thead>
+    <tbody>
+    <tr><td>Both pumps trip, tank at 4 m (the model as loaded)</td><td class="n">70.9</td><td class="n">17.2</td><td class="n">70.9</td></tr>
+    <tr><td>The same without the vessel</td><td class="n">157.8</td><td class="n">0.0</td><td class="n">157.8</td></tr>
+    </tbody>
+  </table>
+    <p>The two-pump state is the example&rsquo;s starting point, not a state the normal day returns to; the article&rsquo;s sweep shows when one pump governs.</p>
+  <div class="ss-meta">
+    <p><span>Hand check</span><span><a class="calc-link" href="surge-vessel-sizing-calculator.html">Surge vessel sizing &rarr;</a> <a class="calc-link" href="water-hammer-joukowsky-calculator.html">Joukowsky surge &rarr;</a></span></p>
+    <p><span>Manual</span><span><a href="https://surgespace.engspace.app/docs/manual.html#3-elements">Elements and protection devices</a>, <a href="https://surgespace.engspace.app/docs/manual.html#4-surge-analysis">Surge analysis</a></span></p>
+    <p><span>Get it</span><span><a href="https://surgespace.engspace.app/download.html">Download SurgeSpace</a> (Windows, from the Microsoft Store). The free plan runs the built-in examples and your own models up to 25 pipes; <a href="https://surgespace.engspace.app/plans.html">plans</a>.</span></p>
+  </div>
+  </div>
+</section>
+<!-- surgespace:end -->
+
+<h2 id="refs">References &amp; standards</h2>
+<ol class="refs">
+  <li>Rossman, L.A. et al. <em>EPANET 2.2 User Manual</em>. US EPA, 2020.</li>
+  <li>Thorley, A.R.D. <em>Fluid Transients in Pipeline Systems</em>, 2nd ed. Professional Engineering Publishing, 2004.</li>
+  <li>Boulos, P.F., Karney, B.W., Wood, D.J. &amp; Lingireddy, S. &ldquo;Hydraulic transient guidelines for protecting water distribution systems.&rdquo; <em>Journal AWWA</em>, 97(5), 2005.</li>
+</ol>
+
+<div class="tags">#SurgeAnalysis #ExtendedPeriod #DailyOperation #PumpTrip #SurgeVessel #WaterHammer #SurgeSpace #EPANET #WaterSupply</div>
+
+</div>
+
+<!-- Newsletter Section -->
+<iframe name="mc_hidden" style="display:none;width:0;height:0;border:none;" aria-hidden="true"></iframe>
+<section style="padding:96px 24px; text-align:center; border-top:1px solid var(--border);">
+  <div style="max-width:560px; margin:0 auto;">
+    <h2 style="font-family:var(--font-display); font-size:clamp(28px,4vw,40px); font-weight:700; letter-spacing:-0.035em; margin-bottom:14px; color:var(--text-primary);">Engineering Insights</h2>
+    <p style="color:var(--text-secondary); margin-bottom:32px; font-size:17px; line-height:1.6;">Get expert articles on water, infrastructure and MEP engineering, delivered to your inbox.</p>
+    <form id="mc-newsletter-form" action="https://abokhatwa.us20.list-manage.com/subscribe/post?u=645cde9278168c77168879d6b&amp;id=1891a44d03&amp;f_id=003dc2e1f0" method="post" target="mc_hidden" onsubmit="return mcSubmit(event)" style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <input type="email" name="EMAIL" id="mc-email" aria-label="Email address" placeholder="Your email address" style="flex:1; min-width:240px; max-width:340px; padding:13px 18px; border-radius:3px; border:1px solid var(--border-light); font-size:15px; outline:none; background:var(--bg-3); color:var(--text-primary); font-family:inherit; transition:border-color .2s, box-shadow .2s;">
+      <div aria-hidden="true" style="position:absolute;left:-5000px;width:0;height:0;overflow:hidden;"><input type="text" name="b_645cde9278168c77168879d6b_1891a44d03" tabindex="-1" value=""></div>
+      <button type="submit" class="btn btn-primary" style="padding:13px 28px;">Subscribe</button>
+    </form>
+    <div id="mc-msg" style="margin-top:16px; font-size:13px; color:var(--text-tertiary);">No spam. Unsubscribe anytime.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<script>
+function mcSubmit(e) {
+  var email = document.getElementById('mc-email').value.trim();
+  var msg = document.getElementById('mc-msg');
+  var input = document.getElementById('mc-email');
+  var parts = email.split('@');
+  var valid = parts.length === 2 && parts[0].length >= 2 && parts[1].includes('.') && parts[1].split('.')[0].length >= 2 && parts[1].split('.').pop().length >= 2;
+  if (!valid) {
+    input.style.border = '1.5px solid #e34000';
+    msg.style.color = '#e34000';
+    msg.textContent = 'Please enter a valid email address (e.g. name@domain.com)';
+    return false;
+  }
+  input.style.border = '1.5px solid rgba(0,113,227,0.2)';
+  msg.style.color = '#6e6e73';
+  msg.textContent = 'Subscribing...';
+  setTimeout(function() {
+    document.getElementById('mc-newsletter-form').style.display = 'none';
+    msg.style.color = '#0071e3';
+    msg.style.fontSize = '1.1rem';
+    msg.style.fontWeight = '600';
+    msg.textContent = '✓ Thank you for subscribing!';
+  }, 1200);
+  return true;
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="chart-theme.js?v=14"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-annotation/3.0.1/chartjs-plugin-annotation.min.js"></script>
+<script>
+
+const D={"eps":[[0,4,99.33],[0.25,4.27,98.83],[0.5,4.52,66.7],[0.75,4.68,66.5],[1,4.84,66.3],[1.25,5.01,66.08],[1.5,5.18,65.86],[1.75,5.35,65.64],[2,5.49,0],[2.25,5.44,0],[2.5,5.38,0],[2.75,5.33,0],[3,5.27,0],[3.25,5.22,0],[3.5,5.16,0],[3.75,5.1,0],[4,5.05,0],[4.25,4.99,0],[4.5,4.92,0],[4.75,4.86,0],[5,4.79,0],[5.25,4.7,0],[5.5,4.6,0],[5.75,4.51,0],[6,4.41,0],[6.25,4.24,0],[6.5,4.06,0],[6.75,3.89,0],[7,3.71,0],[7.25,3.47,0],[7.5,3.23,0],[7.75,3,0],[8,2.76,0],[8.25,2.53,0],[8.5,2.31,0],[8.75,2.09,0],[9,2.01,69.86],[9.25,2.07,69.79],[9.5,2.13,69.72],[9.75,2.18,69.65],[10,2.24,69.58],[10.25,2.31,69.5],[10.5,2.38,69.41],[10.75,2.45,69.32],[11,2.52,69.23],[11.25,2.6,69.14],[11.5,2.68,69.04],[11.75,2.75,68.94],[12,2.83,68.85],[12.25,2.9,68.76],[12.5,2.97,68.68],[12.75,3.03,68.59],[13,3.1,68.51],[13.25,3.18,68.4],[13.5,3.27,68.3],[13.75,3.35,68.19],[14,3.43,68.09],[14.25,3.52,67.98],[14.5,3.61,67.86],[14.75,3.7,67.75],[15,3.79,67.64],[15.25,3.88,67.53],[15.5,3.96,67.42],[15.75,4.05,67.3],[16,4.14,67.19],[16.25,4.22,67.09],[16.5,4.29,66.99],[16.75,4.37,66.89],[17,4.45,66.79],[17.25,4.49,66.74],[17.5,4.54,66.68],[17.75,4.58,66.62],[18,4.63,66.56],[18.25,4.63,66.56],[18.5,4.64,66.55],[18.75,4.64,66.55],[19,4.65,66.54],[19.25,4.64,66.54],[19.5,4.64,66.55],[19.75,4.64,66.55],[20,4.63,66.56],[20.25,4.66,66.52],[20.5,4.69,66.48],[20.75,4.72,66.45],[21,4.75,66.41],[21.25,4.82,66.31],[21.5,4.9,66.22],[21.75,4.97,66.12],[22,5.05,66.02],[22.25,5.15,65.89],[22.5,5.26,65.75],[22.75,5.36,65.61],[23,5.47,65.48],[23.25,5.43,0],[23.5,5.33,0],[23.75,5.24,0],[24,5.14,0],[24.25,5.06,0],[24.5,4.98,0],[24.75,4.9,0],[25,4.82,0],[25.25,4.76,0],[25.5,4.69,0],[25.75,4.63,0],[26,4.57,0],[26.25,4.51,0],[26.5,4.46,0],[26.75,4.4,0],[27,4.34,0],[27.25,4.29,0],[27.5,4.23,0],[27.75,4.18,0],[28,4.12,0],[28.25,4.06,0],[28.5,3.99,0],[28.75,3.93,0],[29,3.87,0],[29.25,3.77,0],[29.5,3.68,0],[29.75,3.58,0],[30,3.48,0],[30.25,3.31,0],[30.5,3.13,0],[30.75,2.96,0],[31,2.78,0],[31.25,2.55,0],[31.5,2.31,0],[31.75,2.07,0],[32,2.01,69.87],[32.25,2.03,69.84],[32.5,2.05,69.81],[32.75,2.08,69.78],[33,2.1,69.75],[33.25,2.16,69.68],[33.5,2.21,69.61],[33.75,2.27,69.55],[34,2.32,69.48],[34.25,2.39,69.39],[34.5,2.46,69.3],[34.75,2.54,69.21],[35,2.6,69.13],[35.25,2.68,69.03],[35.5,2.76,68.93],[35.75,2.84,68.84],[36,2.91,68.74],[36.25,2.98,68.66],[36.5,3.05,68.57],[36.75,3.12,68.49],[37,3.18,68.4],[37.25,3.27,68.3],[37.5,3.35,68.2],[37.75,3.43,68.09],[38,3.51,67.99],[38.25,3.6,67.88],[38.5,3.69,67.76],[38.75,3.78,67.65],[39,3.87,67.54],[39.25,3.95,67.43],[39.5,4.04,67.32],[39.75,4.13,67.21],[40,4.21,67.09],[40.25,4.29,66.99],[40.5,4.37,66.9],[40.75,4.45,66.8],[41,4.52,66.7],[41.25,4.57,66.64],[41.5,4.61,66.58],[41.75,4.66,66.52],[42,4.7,66.47],[42.25,4.71,66.46],[42.5,4.71,66.46],[42.75,4.72,66.45],[43,4.72,66.45],[43.25,4.72,66.45],[43.5,4.71,66.46],[43.75,4.71,66.46],[44,4.71,66.46],[44.25,4.73,66.43],[44.5,4.76,66.39],[44.75,4.79,66.36],[45,4.82,66.32],[45.25,4.89,66.22],[45.5,4.97,66.13],[45.75,5.04,66.03],[46,5.12,65.93],[46.25,5.22,65.8],[46.5,5.33,65.66],[46.75,5.43,65.52],[47,5.45,0],[47.25,5.36,0],[47.5,5.26,0],[47.75,5.17,0],[48,5.07,0]],"trip":[[0,70.95,17.18],[0.25,71.06,17.44],[0.5,66.89,19.16],[0.75,67.06,19.31],[1,67.22,19.47],[1.25,67.4,19.64],[1.5,67.57,19.81],[1.75,67.75,19.98],[2,null,null],[2.25,null,null],[2.5,null,null],[2.75,null,null],[3,null,null],[3.25,null,null],[3.5,null,null],[3.75,null,null],[4,null,null],[4.25,null,null],[4.5,null,null],[4.75,null,null],[5,null,null],[5.25,null,null],[5.5,null,null],[5.75,null,null],[6,null,null],[6.25,null,null],[6.5,null,null],[6.75,null,null],[7,null,null],[7.25,null,null],[7.5,null,null],[7.75,null,null],[8,null,null],[8.25,null,null],[8.5,null,null],[8.75,null,null],[9,64.22,16.7],[9.25,64.28,16.75],[9.5,64.34,16.81],[9.75,64.4,16.86],[10,64.46,16.91],[10.25,64.53,16.98],[10.5,64.61,17.05],[10.75,64.68,17.12],[11,64.76,17.19],[11.25,64.84,17.26],[11.5,64.92,17.34],[11.75,65.01,17.42],[12,65.09,17.49],[12.25,65.16,17.56],[12.5,65.24,17.62],[12.75,65.31,17.69],[13,65.38,17.76],[13.25,65.47,17.84],[13.5,65.56,17.92],[13.75,65.65,18],[14,65.73,18.08],[14.25,65.83,18.17],[14.5,65.93,18.26],[14.75,66.02,18.34],[15,66.11,18.43],[15.25,66.21,18.52],[15.5,66.3,18.6],[15.75,66.39,18.69],[16,66.48,18.77],[16.25,66.57,18.85],[16.5,66.65,18.93],[16.75,66.73,19.01],[17,66.81,19.08],[17.25,66.86,19.13],[17.5,66.91,19.17],[17.75,66.95,19.22],[18,67,19.26],[18.25,67.01,19.27],[18.5,67.01,19.27],[18.75,67.02,19.28],[19,67.02,19.28],[19.25,67.02,19.28],[19.5,67.01,19.27],[19.75,67.01,19.27],[20,67.01,19.27],[20.25,67.04,19.3],[20.5,67.07,19.32],[20.75,67.1,19.35],[21,67.12,19.38],[21.25,67.2,19.45],[21.5,67.28,19.53],[21.75,67.36,19.6],[22,67.44,19.68],[22.25,67.55,19.78],[22.5,67.66,19.89],[22.75,67.77,20],[23,67.88,20.1],[23.25,null,null],[23.5,null,null],[23.75,null,null],[24,null,null],[24.25,null,null],[24.5,null,null],[24.75,null,null],[25,null,null],[25.25,null,null],[25.5,null,null],[25.75,null,null],[26,null,null],[26.25,null,null],[26.5,null,null],[26.75,null,null],[27,null,null],[27.25,null,null],[27.5,null,null],[27.75,null,null],[28,null,null],[28.25,null,null],[28.5,null,null],[28.75,null,null],[29,null,null],[29.25,null,null],[29.5,null,null],[29.75,null,null],[30,null,null],[30.25,null,null],[30.5,null,null],[30.75,null,null],[31,null,null],[31.25,null,null],[31.5,null,null],[31.75,null,null],[32,64.21,16.69],[32.25,64.23,16.71],[32.5,64.26,16.74],[32.75,64.29,16.76],[33,64.31,16.78],[33.25,64.37,16.84],[33.5,64.43,16.89],[33.75,64.49,16.95],[34,64.55,17],[34.25,64.62,17.07],[34.5,64.7,17.14],[34.75,64.77,17.2],[35,64.85,17.27],[35.25,64.93,17.35],[35.5,65.01,17.42],[35.75,65.1,17.5],[36,65.18,17.57],[36.25,65.25,17.64],[36.5,65.32,17.7],[36.75,65.4,17.77],[37,65.47,17.84],[37.25,65.56,17.92],[37.5,65.65,18],[37.75,65.73,18.08],[38,65.82,18.16],[38.25,65.92,18.25],[38.5,66.01,18.33],[38.75,66.1,18.42],[39,66.2,18.51],[39.25,66.29,18.59],[39.5,66.38,18.68],[39.75,66.47,18.77],[40,66.57,18.85],[40.25,66.65,18.93],[40.5,66.73,19.01],[40.75,66.81,19.08],[41,66.89,19.16],[41.25,66.94,19.2],[41.5,66.99,19.25],[41.75,67.03,19.29],[42,67.08,19.34],[42.25,67.08,19.34],[42.5,67.09,19.34],[42.75,67.09,19.35],[43,67.1,19.35],[43.25,67.09,19.35],[43.5,67.09,19.35],[43.75,67.09,19.34],[44,67.08,19.34],[44.25,67.11,19.37],[44.5,67.14,19.39],[44.75,67.17,19.42],[45,67.2,19.45],[45.25,67.28,19.52],[45.5,67.36,19.6],[45.75,67.43,19.67],[46,67.51,19.75],[46.25,67.62,19.85],[46.5,67.73,19.96],[46.75,67.84,20.06],[47,null,null],[47.25,null,null],[47.5,null,null],[47.75,null,null]]};
+const FF="'IBM Plex Sans', system-ui, sans-serif";
+const AX={grid:{color:'#eef2f5'},ticks:{font:{family:FF,size:11}}};
+const TTL={family:FF,size:12,weight:'600'};
+const LEG={labels:{font:{family:FF,size:11.5},boxWidth:14}};
+const XH={...AX,type:'linear',min:0,max:48,ticks:{...AX.ticks,stepSize:6,callback:(v)=>String(v%24).padStart(2,'0')+':00'},title:{display:true,text:'Time of day (two days)',font:TTL}};
+new Chart(document.getElementById('epsChart'),{type:'line',
+  data:{datasets:[
+    {label:'Tank level, m',data:D.eps.map(r=>({x:r[0],y:r[1]})),borderColor:'#0f766e',borderWidth:2,pointRadius:0,yAxisID:'y'},
+    {label:'Flow up the rising main, L/s',data:D.eps.map(r=>({x:r[0],y:r[2]})),borderColor:'#c2410c',borderWidth:1.5,pointRadius:0,stepped:true,yAxisID:'y1'}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
+    scales:{x:XH,y:{...AX,min:0,max:6,title:{display:true,text:'Tank level, m',font:TTL}},y1:{...AX,position:'right',min:0,max:120,grid:{drawOnChartArea:false},title:{display:true,text:'Flow, L/s',font:TTL}}},
+    plugins:{legend:LEG}}});
+const pts=(k)=>D.trip.map(r=>({x:r[0],y:r[k]}));
+new Chart(document.getElementById('tripChart'),{type:'line',
+  data:{datasets:[
+    {label:'Pumps, highest',data:pts(1),borderColor:'#c2410c',borderWidth:2,pointRadius:0,spanGaps:false},
+    {label:'High point, lowest',data:pts(2),borderColor:'#0f766e',borderWidth:2,pointRadius:0,spanGaps:false}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
+    scales:{x:XH,y:{...AX,min:0,max:80,title:{display:true,text:'Pressure head, m',font:TTL}}},
+    plugins:{legend:LEG,tooltip:{callbacks:{title:(i)=>'Trip at '+String(Math.floor(i[0].parsed.x)%24).padStart(2,'0')+':'+String(Math.round((i[0].parsed.x%1)*60)).padStart(2,'0'),label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m`}}}}});
+
+</script>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+
+<!-- End WhatsApp Button -->
+
+<script src="article-features.js?v=22"></script>
+<script src="theme.js?v=14"></script>
+</body>
+</html>

@@ -2,37 +2,46 @@
  "script": "boundaries.js",
  "model": {
   "nodes": 5,
-  "pipes": 2,
+  "pipes": 1,
   "pumps": 1,
-  "valves": 1
+  "valves": 2
  },
  "error": null,
- "seconds": 2.7,
+ "seconds": 3.6,
  "output": [
-  "downstream_end\tmax_m\tmin_m\tend_min_m\tend_max_m\nFixed-level reservoir, 44.8 m\t85\t-10.1\t44.8\t44.8\nJunction with a fixed 700 L/s demand\t85\t-10.1\t2.1\t44.6\nReservoir 50 m beyond the end\t83.5\t-10.1\t21.1\t52.1"
+  "downstream_end\tmax_m\tmin_m\tend_min_m\nReservoir at 44.8 m\t116.9\t4.9\t44.8\nJunction drawing a fixed 700 L/s\t85\t-10.1\t-10.1\nTank 30 m diameter\t115.9\t4.8\t44.4\nTank 5 m diameter\t108.7\t4.7\t39.8\nInlet above the water\t85.1\t-10.1\t-10.1"
  ],
  "tables": [
   [
    {
-    "downstream_end": "Fixed-level reservoir, 44.8 m",
-    "max_m": 85,
-    "min_m": -10.1,
-    "end_min_m": 44.8,
-    "end_max_m": 44.8
+    "downstream_end": "Reservoir at 44.8 m",
+    "max_m": 116.9,
+    "min_m": 4.9,
+    "end_min_m": 44.8
    },
    {
-    "downstream_end": "Junction with a fixed 700 L/s demand",
+    "downstream_end": "Junction drawing a fixed 700 L/s",
     "max_m": 85,
     "min_m": -10.1,
-    "end_min_m": 2.1,
-    "end_max_m": 44.6
+    "end_min_m": -10.1
    },
    {
-    "downstream_end": "Reservoir 50 m beyond the end",
-    "max_m": 83.5,
+    "downstream_end": "Tank 30 m diameter",
+    "max_m": 115.9,
+    "min_m": 4.8,
+    "end_min_m": 44.4
+   },
+   {
+    "downstream_end": "Tank 5 m diameter",
+    "max_m": 108.7,
+    "min_m": 4.7,
+    "end_min_m": 39.8
+   },
+   {
+    "downstream_end": "Inlet above the water",
+    "max_m": 85.1,
     "min_m": -10.1,
-    "end_min_m": 21.1,
-    "end_max_m": 52.1
+    "end_min_m": -10.1
    }
   ]
  ],
@@ -112,10 +121,21 @@
    }
   },
   {
-   "cmd": "set_operations",
+   "cmd": "add_device",
    "ok": true,
    "out": {
-    "operations": 1
+    "node": "M0",
+    "device": "vessel",
+    "values": {
+     "volume_m3": 20,
+     "gas_volume_m3": 3.5,
+     "connection_mm": 400,
+     "k_in": 10,
+     "k_out": 2,
+     "polytropic_n": 1.2,
+     "shape": "vertical",
+     "bladder": false
+    }
    }
   },
   {
@@ -123,37 +143,33 @@
    "ok": true,
    "out": {
     "highest_pressure_m": {
-     "value": 85,
+     "value": 116.9,
      "pipe": "P-1",
      "chainage_m": 0,
-     "time_s": 0
+     "time_s": 103.41
     },
     "lowest_pressure_m": {
-     "value": -10.1,
+     "value": 4.9,
      "pipe": "P-1",
-     "chainage_m": 8279,
-     "time_s": 16.52
+     "chainage_m": 445,
+     "time_s": 46.31
     },
-    "vapour_cavity": {
-     "litres": 3,
-     "pipe": "P-1",
-     "chainage_m": 8279
-    },
+    "vapour_cavity": "none",
     "checks": [
      {
       "level": "pass",
       "title": "Maximum pressure within pipe class",
-      "detail": "Highest 85.0 m in P-1 (63 % of class)."
+      "detail": "Highest 116.9 m in P-1 (86 % of class)."
      },
      {
-      "level": "fail",
-      "title": "Minimum pressure below the limit",
-      "detail": "-10.1 m in P-1 at 8279.5 m (limit 3.0 m)."
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 4.9 m in P-1 (limit 3.0 m)."
      },
      {
-      "level": "fail",
-      "title": "Column separation (vapour cavity)",
-      "detail": "Largest cavity 3 L in P-1 at 8279.5 m. The collapse can cause pressure peaks above the normal surge."
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 2.73–16.38 m³ of 20 m³ (start 3.50 m³); lowest water volume 3.62 m³."
      },
      {
       "level": "pass",
@@ -162,18 +178,26 @@
      }
     ],
     "slams": [],
-    "vessels": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 2.73,
+      "gas_max_m3": 16.38,
+      "volume_m3": 20,
+      "emptied": false
+     }
+    ],
     "air_valves": [],
     "pumps": [
      {
       "id": "PU-1",
-      "lowest_speed_pct": 0,
+      "lowest_speed_pct": 2,
       "reverse_flow": false
      }
     ],
     "turbines": [],
     "run": {
-     "time_step_s": 0.04991,
+     "time_step_s": 0.02495,
      "warnings": []
     }
    }
@@ -218,13 +242,13 @@
     "lowest_pressure_m": {
      "value": -10.1,
      "pipe": "P-1",
-     "chainage_m": 8227,
-     "time_s": 17.42
+     "chainage_m": 0,
+     "time_s": 89.11
     },
     "vapour_cavity": {
-     "litres": 3,
+     "litres": 5452,
      "pipe": "P-1",
-     "chainage_m": 8227
+     "chainage_m": 0
     },
     "checks": [
      {
@@ -235,12 +259,120 @@
      {
       "level": "fail",
       "title": "Minimum pressure below the limit",
-      "detail": "-10.1 m in P-1 at 8227.1 m (limit 3.0 m)."
+      "detail": "-10.1 m in P-1 at 0.0 m (limit 3.0 m)."
      },
      {
       "level": "fail",
       "title": "Column separation (vapour cavity)",
-      "detail": "Largest cavity 3 L in P-1 at 8227.1 m. The collapse can cause pressure peaks above the normal surge."
+      "detail": "Largest cavity 5452 L in P-1 at 0.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "fail",
+      "title": "Air vessel M0 empties",
+      "detail": "The usable water ran out. Increase its volume or its initial water volume (less gas or a lower pre-charge)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     },
+     {
+      "level": "warn",
+      "title": "Note",
+      "detail": "Surge vessel at M0 emptied (air could enter the pipe): it is too small or its initial water volume too low."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 3.5,
+      "gas_max_m3": 20,
+      "volume_m3": 20,
+      "emptied": true
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02495,
+     "warnings": [
+      "Surge vessel at M0 emptied (air could enter the pipe): it is too small or its initial water volume too low."
+     ]
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "END",
+     "elevation_m": 0,
+     "steady_pressure_m": 44.6,
+     "max_pressure_m": 44.6,
+     "min_pressure_m": -10.1
+    }
+   ]
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "END",
+    "device": "standpipe",
+    "values": {
+     "diameter_m": 30,
+     "bottom_m": 30,
+     "top_m": 60,
+     "connection_mm": 800
+    }
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 115.9,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 103.73
+    },
+    "lowest_pressure_m": {
+     "value": 4.8,
+     "pipe": "P-1",
+     "chainage_m": 472,
+     "time_s": 46.29
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 115.9 m in P-1 (85 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 4.8 m in P-1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 2.75–16.45 m³ of 20 m³ (start 3.50 m³); lowest water volume 3.55 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Standpipe END",
+      "detail": "Water level 44.46–44.60 m (bottom 30 m, top 60 m)."
      },
      {
       "level": "pass",
@@ -249,18 +381,26 @@
      }
     ],
     "slams": [],
-    "vessels": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 2.75,
+      "gas_max_m3": 16.45,
+      "volume_m3": 20,
+      "emptied": false
+     }
+    ],
     "air_valves": [],
     "pumps": [
      {
       "id": "PU-1",
-      "lowest_speed_pct": 0,
+      "lowest_speed_pct": 2,
       "reverse_flow": false
      }
     ],
     "turbines": [],
     "run": {
-     "time_step_s": 0.04991,
+     "time_step_s": 0.02495,
      "warnings": []
     }
    }
@@ -274,9 +414,119 @@
      "elevation_m": 0,
      "steady_pressure_m": 44.6,
      "max_pressure_m": 44.6,
-     "min_pressure_m": 2.1
+     "min_pressure_m": 44.4
     }
    ]
+  },
+  {
+   "cmd": "remove_device",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
+  },
+  {
+   "cmd": "add_device",
+   "ok": true,
+   "out": {
+    "node": "END",
+    "device": "standpipe",
+    "values": {
+     "diameter_m": 5,
+     "bottom_m": 30,
+     "top_m": 60,
+     "connection_mm": 800
+    }
+   }
+  },
+  {
+   "cmd": "run_analysis",
+   "ok": true,
+   "out": {
+    "highest_pressure_m": {
+     "value": 108.7,
+     "pipe": "P-1",
+     "chainage_m": 0,
+     "time_s": 104.4
+    },
+    "lowest_pressure_m": {
+     "value": 4.7,
+     "pipe": "P-1",
+     "chainage_m": 760,
+     "time_s": 46.01
+    },
+    "vapour_cavity": "none",
+    "checks": [
+     {
+      "level": "pass",
+      "title": "Maximum pressure within pipe class",
+      "detail": "Highest 108.7 m in P-1 (80 % of class)."
+     },
+     {
+      "level": "pass",
+      "title": "Minimum pressure above the limit",
+      "detail": "Lowest 4.7 m in P-1 (limit 3.0 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 2.89–16.49 m³ of 20 m³ (start 3.50 m³); lowest water volume 3.51 m³."
+     },
+     {
+      "level": "pass",
+      "title": "Standpipe END",
+      "detail": "Water level 39.88–44.60 m (bottom 30 m, top 60 m)."
+     },
+     {
+      "level": "pass",
+      "title": "Exact geometry",
+      "detail": "Wave speeds adjusted by at most 0.00 %; pipe lengths unchanged."
+     }
+    ],
+    "slams": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 2.89,
+      "gas_max_m3": 16.49,
+      "volume_m3": 20,
+      "emptied": false
+     }
+    ],
+    "air_valves": [],
+    "pumps": [
+     {
+      "id": "PU-1",
+      "lowest_speed_pct": 2,
+      "reverse_flow": false
+     }
+    ],
+    "turbines": [],
+    "run": {
+     "time_step_s": 0.02495,
+     "warnings": []
+    }
+   }
+  },
+  {
+   "cmd": "get_results",
+   "ok": true,
+   "out": [
+    {
+     "id": "END",
+     "elevation_m": 0,
+     "steady_pressure_m": 44.6,
+     "max_pressure_m": 44.6,
+     "min_pressure_m": 39.8
+    }
+   ]
+  },
+  {
+   "cmd": "remove_device",
+   "ok": true,
+   "out": {
+    "ok": true
+   }
   },
   {
    "cmd": "set_properties",
@@ -289,15 +539,15 @@
    "cmd": "add_node",
    "ok": true,
    "out": {
-    "id": "OUTLET"
+    "id": "OUT"
    }
   },
   {
-   "cmd": "add_pipe",
+   "cmd": "add_link",
    "ok": true,
    "out": {
-    "id": "OUT",
-    "length_m": 50
+    "id": "NRV-1",
+    "type": "valve"
    }
   },
   {
@@ -305,7 +555,7 @@
    "ok": true,
    "out": {
     "highest_pressure_m": {
-     "value": 83.5,
+     "value": 85.1,
      "pipe": "P-1",
      "chainage_m": 0,
      "time_s": 0
@@ -313,29 +563,34 @@
     "lowest_pressure_m": {
      "value": -10.1,
      "pipe": "P-1",
-     "chainage_m": 7850,
-     "time_s": 17.33
+     "chainage_m": 11869,
+     "time_s": 74.44
     },
     "vapour_cavity": {
-     "litres": 4,
+     "litres": 21,
      "pipe": "P-1",
-     "chainage_m": 7850
+     "chainage_m": 11869
     },
     "checks": [
      {
       "level": "pass",
       "title": "Maximum pressure within pipe class",
-      "detail": "Highest 83.5 m in P-1 (61 % of class)."
+      "detail": "Highest 85.1 m in P-1 (63 % of class)."
      },
      {
       "level": "fail",
       "title": "Minimum pressure below the limit",
-      "detail": "-10.1 m in P-1 at 7850.0 m (limit 3.0 m)."
+      "detail": "-10.1 m in P-1 at 11869.0 m (limit 3.0 m)."
      },
      {
       "level": "fail",
       "title": "Column separation (vapour cavity)",
-      "detail": "Largest cavity 4 L in P-1 at 7850.0 m. The collapse can cause pressure peaks above the normal surge."
+      "detail": "Largest cavity 21 L in P-1 at 11869.0 m. The collapse can cause pressure peaks above the normal surge."
+     },
+     {
+      "level": "pass",
+      "title": "Air vessel M0",
+      "detail": "Gas volume 3.50–16.36 m³ of 20 m³ (start 3.50 m³); lowest water volume 3.64 m³."
      },
      {
       "level": "pass",
@@ -344,18 +599,26 @@
      }
     ],
     "slams": [],
-    "vessels": [],
+    "vessels": [
+     {
+      "node": "M0",
+      "gas_min_m3": 3.5,
+      "gas_max_m3": 16.36,
+      "volume_m3": 20,
+      "emptied": false
+     }
+    ],
     "air_valves": [],
     "pumps": [
      {
       "id": "PU-1",
-      "lowest_speed_pct": 0,
+      "lowest_speed_pct": 2,
       "reverse_flow": false
      }
     ],
     "turbines": [],
     "run": {
-     "time_step_s": 0.04762,
+     "time_step_s": 0.02495,
      "warnings": []
     }
    }
@@ -367,11 +630,12 @@
     {
      "id": "END",
      "elevation_m": 0,
-     "steady_pressure_m": 40.2,
-     "max_pressure_m": 52.1,
-     "min_pressure_m": 21.1
+     "steady_pressure_m": 44.9,
+     "max_pressure_m": 44.9,
+     "min_pressure_m": -10.1
     }
    ]
   }
- ]
+ ],
+ "captures": []
 }

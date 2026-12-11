@@ -89,11 +89,11 @@ def run(net, T, record=(), stride=1):
                 pa = P[nd['a']]; pb = P[nd['b']]
                 hp = pb.H[0] - pa.H[-1]
                 nd['T_prev'] = 998*g*pa.Q[-1]*max(hp, 0)/nd['eta']/nd['w0'] + 0.02*nd['P0']/nd['w0']
-        if nd['kind'] == 'junc' and nd.get('demand') and nd['demand'][0] in ('orifice', 'orifice2'):
+        if nd['kind'] == 'junc' and nd.get('demand') and nd['demand'][0] in ('orifice', 'orifice2', 'oneway'):
             p = (inc[k]['in'] + inc[k]['out'])[0]
             Hn = p.H[-1] if p in inc[k]['in'] else p.H[0]
             zn = p.z[-1] if p in inc[k]['in'] else p.z[0]
-            if nd['demand'][0] == 'orifice2': zn = nd['demand'][2]
+            if nd['demand'][0] in ('orifice2', 'oneway'): zn = nd['demand'][2]
             nd['Cd'] = nd['demand'][1]/math.sqrt(max(Hn - zn, 1e-6))
     steps = int(round(T/dt))
     hist = {r: [] for r in record}; th = []
@@ -139,6 +139,7 @@ def run(net, T, record=(), stride=1):
                 def qdem(h):
                     if not dem: return 0.0
                     if dem[0] == 'fixed': return dem[1]
+                    if dem[0] == 'oneway': return nd['Cd']*math.sqrt(max(h - dem[2], 0.0))
                     if dem[0] == 'orifice2': d = h - dem[2]; return math.copysign(nd['Cd']*(dem[3](t) if len(dem) > 3 else 1.0)*math.sqrt(abs(d)), d)
                     return nd['Cd']*math.sqrt(max(h - zn, 0.0))
                 ves = nd.get('vessel')
@@ -152,7 +153,12 @@ def run(net, T, record=(), stride=1):
                         V = max(Vh + 0.5*q*dt, 1e-6); R = ves['Rout'] if q >= 0 else ves['Rin']
                         return ves['Cg']/V**nn - 10.33 + zn - R*q*abs(q) - h
                     return solve_dec(F, -2*Vh/dt + 1e-6, 20.0)
-                if (dem and dem[0] in ('orifice', 'orifice2')) or ves is not None:
+                tk = nd.get('tank')
+                if tk is not None:          # open tank at the node: level = head, level change = net inflow x dt / area
+                    qd = qdem(tk['H'])
+                    h = (tk['H'] + dt*(sc - qd)/tk['A'])/(1 + dt*sb/tk['A'])
+                    tk['H'] = h; tk['Hmin'] = min(tk.get('Hmin', h), h)
+                elif (dem and dem[0] in ('orifice', 'orifice2', 'oneway')) or ves is not None:
                     h = solve_dec(lambda h: sc - h*sb - qdem(h) + qves(h), zn - 60, max(sc/sb, zn) + 200)
                 else:
                     h = (sc - qdem(0))/sb

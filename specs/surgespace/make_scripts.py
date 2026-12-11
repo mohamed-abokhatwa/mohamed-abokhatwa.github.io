@@ -532,21 +532,27 @@ for (const law of ['area', 'gate', 'butterfly', 'globe']) for (const tc of [10, 
 table(rows);
 """
 
-S['boundaries'] = REF + """
-await ss.set_operations({ operations: TRIP });
+S['boundaries'] = REF + VESSEL + """
+// The station stops with the series vessel at the pump; only the downstream end changes.
 const rows = [];
 const go = async (label) => { const r = await ss.run_analysis({}); const e = (await ss.get_results({ what: 'nodes', ids: ['END'] }))[0];
-  rows.push({ downstream_end: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, end_min_m: e.min_pressure_m, end_max_m: e.max_pressure_m }); };
-await go('Fixed-level reservoir, 44.8 m');
-// The same end as a junction drawing a fixed 700 L/s: no reflection of the wave, and the demand keeps pulling.
+  rows.push({ downstream_end: label, max_m: r.highest_pressure_m.value, min_m: r.lowest_pressure_m.value, end_min_m: e.min_pressure_m }); };
+await go('Reservoir at 44.8 m');
+// The end as a junction drawing a fixed 700 L/s: the town keeps drawing whatever the pressure.
 await ss.set_properties({ type: 'node', ids: ['END'], values: { kind: 'junction' } });
 await ss.set_properties({ type: 'node', ids: ['END'], values: { demand_lps: 700 } });
-await go('Junction with a fixed 700 L/s demand');
-// The pipe carried on 50 m to a lower reservoir: the end node becomes a junction the wave passes through.
+await go('Junction drawing a fixed 700 L/s');
+// A tank whose level moves: an open standpipe at the end, with the 700 L/s drawn from it.
+for (const d of [30, 5]) {
+  await ss.add_device({ node: 'END', device: 'standpipe', values: { diameter_m: d, bottom_m: 30, top_m: 60, connection_mm: 800 } });
+  await go(`Tank ${d} m diameter`);
+  await ss.remove_device({ node: 'END', device: 'standpipe' });
+}
+// An inlet above the water: a non-return valve into a reservoir at the inlet level.
 await ss.set_properties({ type: 'node', ids: ['END'], values: { demand_lps: 0 } });
-await ss.add_node({ id: 'OUTLET', kind: 'reservoir', x: 12100, y: 0, elevation_m: 0, water_level_m: 40 });
-await ss.add_pipe({ id: 'OUT', from: 'END', to: 'OUTLET', diameter_mm: 800, length_m: 50, wavespeed_mps: 1050, roughness: 2.7 });
-await go('Reservoir 50 m beyond the end');
+await ss.add_node({ id: 'OUT', kind: 'reservoir', x: 12040, y: 0, elevation_m: 0, water_level_m: 44.8 });
+await ss.add_link({ kind: 'nrv', from: 'END', to: 'OUT', diameter_mm: 800 });
+await go('Inlet above the water');
 table(rows);
 """
 

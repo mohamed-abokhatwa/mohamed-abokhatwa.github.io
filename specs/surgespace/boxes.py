@@ -412,15 +412,16 @@ BOXES.update({
 
 'boundary-conditions-reservoir-tank': dict(
     script='boundaries',
-    lead=REF_LEAD + ' It trips the pump and changes only the downstream end: a fixed-level reservoir, a junction drawing a fixed demand, and a reservoir behind a 50 m pipe.',
+    lead=REF_LEAD + ' It stops the station with the series vessel at the pump and changes only the downstream end: a reservoir, a fixed demand, tanks of 30 m and 5 m and an inlet above the water.',
     steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
-           'A storage tank with a level that changes belongs to the daily-operation run; in the surge run SurgeSpace holds each tank at the level it has at the chosen hour.',
-           'For a tank that does move during the surge, use an open standpipe device with its diameter and levels.'],
-    cols=[('downstream_end', 'Downstream end', 0), MAX, MIN, ('end_min_m', 'End lowest (m)', 1), ('end_max_m', 'End highest (m)', 1)],
-    note=('A reservoir holds the end at 44.8 m and reflects the wave. A fixed demand in its place keeps pulling 700 L/s whatever the pressure, and drags the end down to +2.1 m: '
-          'a boundary that no real outlet behaves like.'),
-    hammer='A <em>Reservoir</em> for a large free surface, a <em>Tank</em> with its section for a small one, and pressure-dependent demands rather than fixed ones at the ends of the model.',
-    docs=[DOC_ELEM, TUT3],
+           'A storage tank node is held at the level of the chosen hour in the surge run; the open standpipe device is how a tank&rsquo;s level moves during the surge.',
+           'Select the end node after each case and open its graph to see the pressure, and the tank level where there is one.'],
+    cols=[('downstream_end', 'Downstream end', 0), MAX, MIN, ('end_min_m', 'End lowest (m)', 1)],
+    note=('The 30 m tank gives the reservoir&rsquo;s answer; the 5 m tank lowers the peak because its level falls. '
+          'The fixed demand and the inlet above the water both pull the far end of the main to vapour.'),
+    hammer='A reservoir, or a tank with its real cross-section; a check valve into a reservoir for an inlet above the water.',
+    calcs=[('storage-reservoir-volume', 'Storage reservoir volume'), ('water-hammer-joukowsky', 'Joukowsky surge')],
+    docs=[DOC_ELEM],
 ),
 
 'transient-analysis-scada': dict(

@@ -91,5 +91,23 @@ def control_valves():
     for c in cases: print('%-45s max %6.1f min %6.1f e12min %6.1f gas %5.2f' % (c['label'], c['max'], c['min'], c['e12_min'], c['gas_max']))
     print('net_moc locked', nm)
 
+def boundaries():
+    sys.path.insert(0, os.path.join(HERE, '..', '..', 'surge_data'))
+    import bnd_check
+    d = R('bnd-data'); rows = {r['case']: r for r in d['tables'][-1]}
+    rng = R('bnd-range')['tables'][-1]
+    chk = {str(e): bnd_check.run(e) for e in ('res', 'demand', 30, 10, 5, 'oneway')}
+    keys = ['res', 'demand', '30', '10', '5', 'oneway']
+    cases = []
+    for c, k in zip(d['captures'], keys):
+        r = rows[c['label']]; p = c['profile']; n = len(p['s']); step = max(1, n // 300)
+        tk = c['tanks'].get('END') if c.get('tanks') else None
+        cases.append(dict(label=c['label'], key=k, s=p['s'][::step], h0=p['h_steady'][::step], hx=p['h_max'][::step], hn=p['h_min'][::step],
+                          t=c['t'][::2], m0=c['nodes']['M0'][::2], end=c['nodes']['END'][::2], level=[round(x, 3) for x in tk['level'][::2]] if tk else None,
+                          max=r['max_m'], min=r['min_m'], at=r['at'], end_min=r['end_min'], gas=round(r['gas_max'], 2),
+                          level_min=r['level_min'], cav=r.get('cav') or 0, check=chk[k]))
+    W('boundaries', dict(cases=cases, range=rng))
+    for c in cases: print('%-45s max %6.1f min %6.1f end %6.2f lvl %s cav %s | check %s' % (c['label'], c['max'], c['min'], c['end_min'], c['level_min'], c['cav'], c['check']))
+
 if __name__ == '__main__':
     for n in (sys.argv[1:] or ['check_valve']): globals()[n.replace('-', '_')]()

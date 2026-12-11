@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'drawings-to-surge-model.html', title:'From Drawings to a Surge Model: Reading the Long Section and Checking Every Value', cat:'surge', thumb:'drawings-to-surge-model.webp', mins:10, tag:'Surge Analysis · Modelling · Quality' },
     { url:'hydropower-load-rejection-surge.html', title:'Hydropower Load Rejection: Gate Closure Time, Penstock Pressure, Overspeed and the Surge Shaft', cat:'surge', thumb:'hydropower-load-rejection-surge.webp', mins:10, tag:'Surge Analysis · Hydropower · Penstock' },
     { url:'swro-hp-pump-trip-surge.html', title:'SWRO High-Pressure Pump Trip and Start: Membrane Pressure Rates and the Permeate Line', cat:'surge', thumb:'swro-hp-pump-trip-surge.webp', mins:10, tag:'Surge Analysis · Desalination · SWRO' },
     { url:'looped-network-prv-transients.html', title:'Surge in Looped Distribution Networks: PRVs, Dead Ends and Demands', cat:'surge', thumb:'looped-network-prv-transients.webp', mins:10, tag:'Surge Analysis · Distribution Networks · PRV' },
@@ -1167,6 +1168,7 @@
     "domestic-hot-water-legionella-tall-buildings.html":"المياه الساخنة ومكافحة الليجيونيلا في المباني فائقة الارتفاع: نظام الحرارة والتدوير والتخزين",
     "domestic-water-tall-buildings.html":"إمداد المياه في المباني فائقة الارتفاع: الطلب وتقسيم الضغط وصمامات تخفيض الضغط وثمن الارتفاع",
     "drainage-stormwater-tall-buildings.html":"الصرف الصحي ومياه الأمطار في المباني الشاهقة: المواسير الرأسية والتهوية وأختام السيفونات والصرف السيفوني",
+    "drawings-to-surge-model.html":"من المخططات إلى نموذج الطرق المائي: قراءة المقطع الطولي والتحقق من كل قيمة",
     "engineering-decisions.html":"القرارات الهندسية في ظل عدم اليقين: إطار عمل لمشاريع البنية التحتية",
     "envision-sustainability.html":"نظام تقييم Envision: دمج الاستدامة في تصميم البنية التحتية",
     "firefighting-tall-buildings.html":"مكافحة الحريق في المباني فائقة الارتفاع: المناطق الضغطية والأعمدة الرأسية وتأثير المدخنة والتحكم في الدخان",

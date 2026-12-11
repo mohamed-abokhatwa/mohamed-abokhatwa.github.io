@@ -627,4 +627,17 @@ BOXES.update({
     docs=[DOC_ELEM],
 ),
 
+'drawings-to-surge-model': dict(
+    script='drawings',
+    lead=('The script builds the rising main of this article from its long section and pump curve as read, with the two air valves from the drawings, '
+          'then sizes the air vessel on a 50&nbsp;s run and on a 200&nbsp;s run and tests each vessel over 200&nbsp;s.'),
+    steps=['Paste the script in <strong>Tools &rarr; Script console&hellip;</strong> and run it.',
+           'To build the same model from the documents instead, download the CSV at the end of the article and drop it in <strong>AI &rarr; Model from documents</strong>; spreadsheets are read without AI.',
+           'Try the reading errors of section 4 by editing the points in the script: drop all but every fourth point, or change the tank level to 72.5&nbsp;m.'],
+    cols=[CASE, ('volume_m3', 'Vessel (m&sup3;)', 1), ('lowest_over_200_s_m', 'Lowest over 200 s (m)', 1), ('cavity_l', 'Vapour cavity (L)', 0)],
+    note=('The vessel sized on the short run leaves a vapour cavity; the run length has to cover the vessel&rsquo;s own swing.'),
+    calcs=[('surge-vessel-sizing', 'Surge vessel sizing')],
+    docs=[DOC_SURGE],
+),
+
 })

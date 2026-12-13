@@ -523,7 +523,7 @@ const envChart=new Chart(document.getElementById('envChart'),{
     {type:'line',label:'Minimum (m)',data:[],borderColor:'#1b4f72',backgroundColor:'#1b4f72',borderWidth:2,pointRadius:0}
   ]},
   options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',axis:'x',intersect:false},
-    scales:{x:{type:'linear',min:0,max:18,title:{display:true,text:'Chainage (km): main A 0–8, main B 8–18',font:TTL},...AX},y:{type:'linear',min:-15,max:140,title:{display:true,text:'Pressure head (m)',font:TTL},...AX}},
+    scales:{x:{type:'linear',min:0,max:18,title:{display:true,text:'Station (km): main A 0–8, main B 8–18',font:TTL},...AX},y:{type:'linear',min:-15,max:140,title:{display:true,text:'Pressure head (m)',font:TTL},...AX}},
     plugins:{legend:{labels:{font:LEGF,usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>`${c.dataset.label.replace(' (m)','')}: ${fmt1(c.parsed.y)} m at ${fmt1(c.parsed.x)} km`}},
       annotation:{annotations:{v:hl(VAP,'vapour','rgba(192,57,43,0.85)'),p:hl(PMIN,'+3.0 m','rgba(30,132,73,0.85)','start'),lim:hl(136,'136 m','rgba(107,79,158,0.85)','start'),
         st:{type:'line',xMin:8,xMax:8,borderColor:'#7f8c8d',borderWidth:1.2,borderDash:[3,3],label:{display:true,content:'booster',position:'start',font:LBL,color:'#fff',backgroundColor:'rgba(127,140,141,0.9)'}}}}}}

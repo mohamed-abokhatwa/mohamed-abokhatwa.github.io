@@ -566,7 +566,7 @@ const fmChart=new Chart(document.getElementById('fmChart'),{
     {type:'line',label:'Steady (m)',data:X.map((x,i)=>({x:x,y:STEADY[i]})),borderColor:'#7f8c8d',backgroundColor:'#7f8c8d',borderWidth:1.2,borderDash:[5,4],pointRadius:0}
   ]},
   options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',axis:'x',intersect:false},
-    scales:{x:{type:'linear',min:0,max:3,title:{display:true,text:'Chainage from the pump (km)',font:TTL},...AX},y:{type:'linear',min:-12,max:60,title:{display:true,text:'Pressure head (m)',font:TTL},...AX}},
+    scales:{x:{type:'linear',min:0,max:3,title:{display:true,text:'Station from the pump (km)',font:TTL},...AX},y:{type:'linear',min:-12,max:60,title:{display:true,text:'Pressure head (m)',font:TTL},...AX}},
     plugins:{legend:{labels:{font:LEGF,usePointStyle:true,boxWidth:8}},tooltip:{callbacks:{label:c=>`${c.dataset.label.replace(' (m)','')}: ${fmt1(c.parsed.y)} m at ${fmt2(c.parsed.x)} km`}},
       annotation:{annotations:{z:hl(0,'atmospheric','rgba(30,132,73,0.85)','start'),v:hl(VAP,'vapour','rgba(192,57,43,0.85)'),
         hp:{type:'line',xMin:1.8,xMax:1.8,borderColor:'#6b4f9e',borderWidth:1,borderDash:[3,3],label:{display:true,content:'high point',position:'start',font:LBL,color:'#fff',backgroundColor:'rgba(107,79,158,0.85)'}}}}}}

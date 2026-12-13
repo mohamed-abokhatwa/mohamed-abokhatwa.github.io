@@ -20,7 +20,7 @@ log((await ss.health_check({})).map((i) => i.level + ': ' + i.title).join('; '))
 // 2 · Run long enough: at least 2L/a times a few round trips, and past the last peak.
 const tla = 2 * 12000 / 1050;
 log('2L/a =', tla.toFixed(1), 's; run 150 s =', (150 / tla).toFixed(1), 'times 2L/a');
-// Chainage of each pipe's start, walking out from the first node of the line (M0).
+// Station of each pipe's start, walking out from the first node of the line (M0).
 const chain = async () => { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
   while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined && d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
   return Object.fromEntries(m.pipes.map((p) => [p.id, d[p.from] ?? 0])); };

@@ -145,7 +145,7 @@ new Chart(document.getElementById('pChart'),{plugins:[hl([[136,'#b91c1c','Class 
     {type:'line',label:'Lowest',data:P.hmin,borderColor:'#0f766e',borderWidth:2,pointRadius:0,yAxisID:'y'},
     {type:'bar',label:'Largest cavity, L',data:P.cav.map(v=>v>0?v:null),backgroundColor:'rgba(29,78,216,0.45)',barPercentage:1,categoryPercentage:1,yAxisID:'y2'}]},
   options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
-    scales:{x:{...AX,ticks:{...AX.ticks,maxTicksLimit:13,callback:function(v){const s=P.s[v];return s%1000<27?Math.round(s/1000):null;}},title:{display:true,text:'Chainage, km',font:TTL}},
+    scales:{x:{...AX,ticks:{...AX.ticks,maxTicksLimit:13,callback:function(v){const s=P.s[v];return s%1000<27?Math.round(s/1000):null;}},title:{display:true,text:'Station, km',font:TTL}},
       y:{...AX,min:-20,max:180,title:{display:true,text:'Pressure head, m',font:TTL}},
       y2:{type:'logarithmic',position:'right',min:1,max:10000,grid:{display:false},ticks:{font:{family:FF,size:11},callback:v=>[1,10,100,1000,10000].includes(v)?v:null},title:{display:true,text:'Cavity, L',font:TTL}}},
     plugins:{legend:LEG,tooltip:{callbacks:{title:(it)=>`${it[0].label} km`,label:(i)=>i.raw==null?null:`${i.dataset.label}: ${i.raw}`+(i.dataset.yAxisID==='y'?' m':'')}}}}});

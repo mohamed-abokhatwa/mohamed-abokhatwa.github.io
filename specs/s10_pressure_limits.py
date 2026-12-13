@@ -296,7 +296,7 @@ const envChart=new Chart(document.getElementById('envChart'),{
     {type:'line',label:'Minimum',data:[],borderColor:'#b9770e',backgroundColor:'#b9770e',borderWidth:2.4,pointRadius:0,order:1}
   ]},
   options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',axis:'x',intersect:false},
-    scales:{x:{type:'linear',min:0,max:12,title:{display:true,text:'Chainage from the pump station (km)',font:TTL},...AX},
+    scales:{x:{type:'linear',min:0,max:12,title:{display:true,text:'Station (km), pump station at 0',font:TTL},...AX},
             y:{type:'linear',title:{display:true,text:'Pressure head (m)',font:TTL},...AX}},
     plugins:{legend:{labels:{font:LEGF,usePointStyle:true,boxWidth:8,filter:(it,d)=>d.datasets[it.datasetIndex].data.length>0}},
       tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${sUnit.value==='bar'?fmt2(c.parsed.y)+' bar':fmt1(c.parsed.y)+' m'} at ${fmt1(c.parsed.x)} km`}},

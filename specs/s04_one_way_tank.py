@@ -325,7 +325,7 @@ let c1=new Chart(document.getElementById('profChart'),{
     {type:'scatter',label:'Tank water surface',data:[],backgroundColor:'#6b4f9e',borderColor:'#fff',borderWidth:2,pointRadius:7,pointStyle:'rectRot',order:1}
   ]},
   options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'nearest',intersect:false},
-    scales:{x:{type:'linear',min:0,max:6,title:TTL('Chainage (km)'),...AX},
+    scales:{x:{type:'linear',min:0,max:6,title:TTL('Station (km)'),...AX},
             y:{type:'linear',title:TTL('Elevation and head (m)'),...AX}},
     plugins:{legend:LEGF,
       tooltip:{callbacks:{label:c=>{

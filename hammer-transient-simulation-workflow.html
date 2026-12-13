@@ -347,7 +347,7 @@ log((await ss.health_check({})).map((i) =&gt; i.level + &#x27;: &#x27; + i.title
 // 2 · Run long enough: at least 2L/a times a few round trips, and past the last peak.
 const tla = 2 * 12000 / 1050;
 log(&#x27;2L/a =&#x27;, tla.toFixed(1), &#x27;s; run 150 s =&#x27;, (150 / tla).toFixed(1), &#x27;times 2L/a&#x27;);
-// Chainage of each pipe&#x27;s start, walking out from the first node of the line (M0).
+// Station of each pipe&#x27;s start, walking out from the first node of the line (M0).
 const chain = async () =&gt; { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
   while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined &amp;&amp; d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
   return Object.fromEntries(m.pipes.map((p) =&gt; [p.id, d[p.from] ?? 0])); };

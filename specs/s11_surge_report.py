@@ -18,7 +18,7 @@ BODY = r"""
   <thead><tr><th>Part</th><th>Contents</th><th>What the reviewer looks for</th></tr></thead>
   <tbody>
     <tr><td>Summary</td><td>System, governing event, recommended protection with sizes, key limits met, open items</td><td>One page; numbers match the body; open items are named</td></tr>
-    <tr><td>System description</td><td>Route, profile, pipe materials and classes, pumps, valves, reservoirs, operating modes</td><td>A profile drawing with chainages and elevations; the weakest component classes</td></tr>
+    <tr><td>System description</td><td>Route, profile, pipe materials and classes, pumps, valves, reservoirs, operating modes</td><td>A profile drawing with stations and elevations; the weakest component classes</td></tr>
     <tr><td>Criteria</td><td>Maximum and minimum limits and their sources: EN 805 terms, product standards, owner's limits</td><td>Each limit named and referenced, in EN 805 terms where they apply [5] (see <a href="surge-envelope-pipe-pressure-limits.html">the pipe's real limits</a>)</td></tr>
     <tr><td>Model basis</td><td>Software and version, network, wave speeds, friction, pump data, valve data, cavity model, time step, run duration</td><td>The data register and assumptions register; the model checks</td></tr>
     <tr><td>Scenarios</td><td>The matrix of events, operating points and protection states</td><td>Occasional and recurring events; protection out of service; the governing case justified</td></tr>
@@ -73,8 +73,8 @@ BODY = r"""
 <p>The envelope is the most important figure in the report and the one most often drawn badly. Three rules:</p>
 <ul class="clean">
   <li><strong>Plot pressure, or plot head together with the pipe profile.</strong> A minimum HGL of +20&nbsp;m tells the reader nothing on a line with a high point at +12&nbsp;m. A pressure envelope can be read directly against the limits.</li>
-  <li><strong>Show the whole line</strong>, with every high point, knee and device chainage marked, and the limits drawn on the same axes.</li>
-  <li><strong>Tabulate the extremes</strong> with their chainage, time and governing scenario, so the figure does not have to be read with a ruler.</li>
+  <li><strong>Show the whole line</strong>, with every high point, knee and device station marked, and the limits drawn on the same axes.</li>
+  <li><strong>Tabulate the extremes</strong> with their station, time and governing scenario, so the figure does not have to be read with a ruler.</li>
 </ul>
 <p>Here is the reference main of the surge series [6] laid on an undulating profile (high points of 10&nbsp;m at 2.5&nbsp;km and 12&nbsp;m at 7.2&nbsp;km), run three ways.</p>
 
@@ -140,7 +140,7 @@ BODY = r"""
         <option value="3" selected>7.2 km: second high point</option>
         <option value="0">0 km: pump and vessel</option>
       </select>
-      <div class="hint">Chainages of the report points in the model.</div>
+      <div class="hint">Stations of the report points in the model.</div>
     </div>
     <div class="ctrl">
       <label>Protection</label>
@@ -274,7 +274,7 @@ __CHECKS__
 """
 
 CHECKS = [  # (part, text, critical, ticked at start)
-    ('Basis', 'Profile drawing with chainages and elevations', True, False),
+    ('Basis', 'Profile drawing with stations and elevations', True, False),
     ('Basis', 'Pipe materials, classes and weakest components', False, True),
     ('Basis', 'Limits named with their sources', True, False),
     ('Model', 'Data register with sources', False, True),
@@ -286,7 +286,7 @@ CHECKS = [  # (part, text, critical, ticked at start)
     ('Scenarios', 'Recurring events (starts and stops)', False, False),
     ('Results', 'Pressure envelopes along the whole line', True, False),
     ('Results', 'Histories at high points and critical points', False, True),
-    ('Results', 'Extremes table with chainage, time and scenario', False, False),
+    ('Results', 'Extremes table with station, time and scenario', False, False),
     ('Results', 'No acceptance resting on a collapse peak', True, False),
     ('Devices', 'Vessel volume, gas volume and pressure', True, True),
     ('Devices', 'Connection size and losses', False, False),
@@ -324,7 +324,7 @@ const profChart=new Chart(document.getElementById('profChart'),{
     {type:'line',label:'Pipe profile',data:[],borderColor:'#5d4037',backgroundColor:'rgba(93,64,55,0.18)',fill:'start',borderWidth:1.6,pointRadius:0,order:4}
   ]},
   options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',axis:'x',intersect:false},
-    scales:{x:{type:'linear',min:0,max:12,title:{display:true,text:'Chainage from the pump station (km)',font:TTL},...AX},
+    scales:{x:{type:'linear',min:0,max:12,title:{display:true,text:'Station (km), pump station at 0',font:TTL},...AX},
             y:{type:'linear',title:{display:true,text:'',font:TTL},...AX}},
     plugins:{legend:{labels:{font:LEGF,usePointStyle:true,boxWidth:8,filter:(it,d)=>d.datasets[it.datasetIndex].data.length>0}},
       tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${sUnit.value==='bar'?fmt2(c.parsed.y)+' bar':fmt1(c.parsed.y)+' m'} at ${fmt1(c.parsed.x)} km`}},

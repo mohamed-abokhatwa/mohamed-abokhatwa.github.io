@@ -39,7 +39,7 @@ BODY = r"""
     <tr><td>Sump</td><td>reservoir, water level 100.0&nbsp;m; suction pipe 15&nbsp;m DN700</td></tr>
     <tr><td>Pumps</td><td>two in parallel, each: 98&nbsp;m at 0, 74&nbsp;m at 250&nbsp;L/s, 52&nbsp;m at 375&nbsp;L/s; 1,480&nbsp;rpm; efficiency 84&nbsp;%; inertia (pump and motor) 8.9&nbsp;kg&middot;m&sup2;; non-return valve on each</td></tr>
     <tr><td>Main</td><td>DN600 (600&nbsp;mm bore) ductile iron, a = 1,100&nbsp;m/s, roughness 0.1&nbsp;mm (Darcy&ndash;Weisbach), class 160&nbsp;m, 5.0&nbsp;km</td></tr>
-    <tr><td>Profile (chainage: pipe level)</td><td>0: 96; 500: 104; 900: 116; 1,200: 121; 1,900: 136; <strong>2,600: 146 (high point)</strong>; 3,200: 140; 3,800: 138; 4,400: 143; 5,000: 147&nbsp;m</td></tr>
+    <tr><td>Profile (station: pipe level)</td><td>0: 96; 500: 104; 900: 116; 1,200: 121; 1,900: 136; <strong>2,600: 146 (high point)</strong>; 3,200: 140; 3,800: 138; 4,400: 143; 5,000: 147&nbsp;m</td></tr>
     <tr><td>Tank</td><td>reservoir, water level 150.0&nbsp;m</td></tr>
     <tr><td>Vessel at the pump discharge</td><td>30&nbsp;m&sup3;, 15&nbsp;m&sup3; of gas at the running pressure, gas law exponent 1.2, connection 400&nbsp;mm, loss coefficient 0.5 out of the vessel and 2.5 into it</td></tr>
     <tr><td>Air valve at the high point</td><td>double-acting, 100&nbsp;mm inflow, 25&nbsp;mm outflow, discharge coefficient 0.6</td></tr>
@@ -88,7 +88,7 @@ BODY = r"""
   <li><strong>The vessel</strong> gas grows from 15 to __GAS__&nbsp;m&sup3; at __GT__&nbsp;s; the pump discharge stays above __PSDMIN__&nbsp;m, and nothing in the line rises above the running pressure.</li>
   <li><strong>The high point still drops to atmospheric</strong> and the air valve lets in __AIR__&nbsp;m&sup3; of air by __AT__&nbsp;s. The vessel holds the line near the pumps; 2.6&nbsp;km away, the column beyond the summit runs on towards the tank.</li>
   <li><strong>The air leaves through the 25&nbsp;mm outflow</strong> over four minutes. The last of it goes at __GONE__&nbsp;s, the valve closes with a surge of __SLAM__&nbsp;m, and the columns meeting at the summit pull the pressure just beyond it to __LMIN__&nbsp;m at __LT__&nbsp;s. That is the lowest pressure of the whole event.</li>
-  <li><strong>Without the vessel</strong> the column separates at CH&nbsp;1,900 within 5&nbsp;s and the pump discharge reaches __NVMAX__&nbsp;m on the return.</li>
+  <li><strong>Without the vessel</strong> the column separates at STA&nbsp;1+900 within 5&nbsp;s and the pump discharge reaches __NVMAX__&nbsp;m on the return.</li>
 </ul>
 
 <h2 id="band">4 &middot; How far the modelling choices move the answer</h2>
@@ -165,7 +165,7 @@ const O=(ymin,ymax,yl,u)=>({responsive:true,maintainAspectRatio:false,animation:
   plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} ${u} at ${i.parsed.x.toFixed(0)} s`}}}});
 new Chart(document.getElementById('pChart'),{type:'line',
   data:{datasets:[{label:'Pump discharge',data:XY('psd'),borderColor:'#c2410c',borderWidth:2,pointRadius:0},
-    {label:'High point (CH 2,600)',data:XY('hp'),borderColor:'#0f766e',borderWidth:2,pointRadius:0}]},
+    {label:'High point (STA 2+600)',data:XY('hp'),borderColor:'#0f766e',borderWidth:2,pointRadius:0}]},
   options:O(-5,80,'Pressure head, m','m')});
 new Chart(document.getElementById('vChart'),{type:'line',
   data:{datasets:[{label:'Gas in the vessel',data:XY('gas'),borderColor:'#7c3aed',borderWidth:2,pointRadius:0},

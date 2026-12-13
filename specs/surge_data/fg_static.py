@@ -121,12 +121,12 @@ out['M6'] = dict(q_full_lps=round(q_full * 1000, 1), travel=travel, two_L_a=roun
                                   for T in (240, 600)} for law in travel},
                  shutoff_hgl=105.0)
 
-# ---------------------------------------------------------------- M8 thrust at a 45 degree bend at the low point (CH 5,500, 12 m)
+# ---------------------------------------------------------------- M8 thrust at a 45 degree bend at the low point (STA 5+500, 12 m)
 DE = 0.842                      # EN 545 DN800 outside diameter
 A_DE = math.pi * DE ** 2 / 4
 th = math.radians(45)
 # pressure heads at the bend (m): working from the steady state; the two surge peaks from the SurgeSpace envelopes
-# (fieldguide.json, hmax at CH 5,500 less the 12 m pipe level); the test pressure from EN 805 with the surge estimated:
+# (fieldguide.json, hmax at STA 5+500 less the 12 m pipe level); the test pressure from EN 805 with the surge estimated:
 # MDPa = working + 200 kPa allowance, STP = the lower of 1.5 MDPa and MDPa + 500 kPa
 pw_bar = (66.61 - 12.0) * RHO * G / 1e5
 MDPa = pw_bar + 2.0

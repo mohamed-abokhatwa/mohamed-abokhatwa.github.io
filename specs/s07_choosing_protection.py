@@ -427,7 +427,7 @@ const envChart=new Chart(document.getElementById('envChart'),{
     {label:'',data:[],borderColor:'#7f8c8d',backgroundColor:'#7f8c8d',borderWidth:1.6,borderDash:[4,3],pointRadius:0,tension:0}
   ]},
   options:{responsive:true,maintainAspectRatio:false,
-    scales:{x:{type:'linear',min:0,max:12,title:TTL('Chainage from the pump (km)'),...AX},
+    scales:{x:{type:'linear',min:0,max:12,title:TTL('Station from the pump (km)'),...AX},
             y:{type:'linear',min:-20,max:200,title:TTL('Pressure head above the pipe (m)'),...AX}},
     plugins:{legend:{...LEG,labels:{...LEG.labels,filter:(it,d)=>d.datasets[it.datasetIndex].data.length>0}},
       annotation:{annotations:{
@@ -451,7 +451,7 @@ function updEnv(){
     ds[2].label='Minimum head'; ds[2].data=pts(KM,o.Hmin);
     ds[3].label='Steady HGL'; ds[3].data=pts(KM,D.hgl);
     ds[4].label='No protection, pump end'; ds[4].data=[];
-    envChart.options.scales.x.max=12; envChart.options.scales.x.title.text='Chainage from the pump (km)';
+    envChart.options.scales.x.max=12; envChart.options.scales.x.title.text='Station from the pump (km)';
     ann.per.display=false; ann.vap.label.position='start';
   }else{
     ds[0].label=cav?'Pump end, vapour cavity model':'Pump end'; ds[0].data=pts(D.t,o.H); ds[0].whole=cav;

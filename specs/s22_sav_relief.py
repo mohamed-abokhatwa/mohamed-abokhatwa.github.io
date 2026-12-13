@@ -152,7 +152,7 @@ new Chart(document.getElementById('pChart'),{type:'line',plugins:[hl([[200,'#b91
     {label:l+', highest',data:P(k).s.map((s,i)=>({x:s/1000,y:P(k).hmax[i]})),borderColor:c,borderWidth:2,pointRadius:0},
     {label:l+', lowest',data:P(k).s.map((s,i)=>({x:s/1000,y:P(k).hmin[i]})),borderColor:c,borderDash:[5,4],borderWidth:1.3,pointRadius:0}])},
   options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
-    scales:{x:{...AX,type:'linear',min:0,max:3,title:{display:true,text:'Chainage, km',font:TTL}},y:{...AX,min:-20,max:260,title:{display:true,text:'Pressure head, m',font:TTL}}},
+    scales:{x:{...AX,type:'linear',min:0,max:3,title:{display:true,text:'Station, km',font:TTL}},y:{...AX,min:-20,max:260,title:{display:true,text:'Pressure head, m',font:TTL}}},
     plugins:{legend:{...LEG,labels:{...LEG.labels,filter:(i)=>!i.text.endsWith('lowest')}},tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m at ${i.parsed.x.toFixed(2)} km`}}}}});
 new Chart(document.getElementById('sChart'),{type:'line',plugins:[hl([[200,'#b91c1c','Class 200 m'],[3,'#1d4ed8','3 m'],[-10.1,'#64748b','Vapour']])],
   data:{datasets:[

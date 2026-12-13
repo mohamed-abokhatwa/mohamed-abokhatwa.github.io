@@ -430,7 +430,7 @@ const env=new Chart(document.getElementById('envChart'),{type:'line',
     {label:'Minimum head',data:[],borderColor:'#1d4ed8',borderWidth:2,pointRadius:0},
     {label:'Air valves',data:[],showLine:false,pointStyle:'triangle',pointRadius:7,borderColor:'#0f766e',backgroundColor:'#0f766e'}]},
   options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,
-    scales:{x:{type:'linear',min:0,max:5000,...AX,title:{display:true,text:'Chainage, m',font:TTL}},y:{...AX,min:80,title:{display:true,text:'Head (elevation + pressure), m',font:TTL}}},
+    scales:{x:{type:'linear',min:0,max:5000,...AX,title:{display:true,text:'Station, m',font:TTL}},y:{...AX,min:80,title:{display:true,text:'Head (elevation + pressure), m',font:TTL}}},
     plugins:{legend:{labels:{font:LEGF}}}}});
 const his=new Chart(document.getElementById('hisChart'),{type:'line',
   data:{datasets:[{label:'Pump discharge',data:[],borderColor:'#c2410c',borderWidth:1.8,pointRadius:0,yAxisID:'y'},
@@ -440,7 +440,7 @@ const his=new Chart(document.getElementById('hisChart'),{type:'line',
     scales:{x:{type:'linear',min:0,max:60,...AX,title:{display:true,text:'Time, s',font:TTL}},y:{...AX,title:{display:true,text:'Pressure head, m',font:TTL}},
             y2:{...AX,position:'right',min:0,grid:{drawOnChartArea:false},title:{display:true,text:'Air, m³',font:TTL}}},
     plugins:{legend:{labels:{font:LEGF}}}}});
-// chainage of each air valve node in the planned model (the planner names the nodes it inserts J-1 to J-6)
+// station of each air valve node in the planned model (the planner names the nodes it inserts J-1 to J-6)
 const PLAN_S={'HP2600':2600,'PS-D':0,'J-2':450,'J-1':900,'J-4':1467,'J-3':2033,'J-5':3200,'J-6':4400};
 function upd(){const c=D.cases[+sCase.value];
   env.data.datasets[0].data=c.s.map((s,k)=>({x:s,y:c.z[k]}));env.data.datasets[1].data=c.s.map((s,k)=>({x:s,y:c.h0[k]}));

@@ -55,7 +55,7 @@ def ch_profile():
     notes += [(0.25, 89, 'HGL 85.1 m', 'start', 'water'), (11.9, 50, 'HGL 44.8 m', 'end', 'water')]
     return P.chart([dict(x=S_KM, y=H0, label='Hydraulic grade line, steady', color='water', width=2.4),
                     dict(x=S_KM, y=Z, label='Pipe', color='ink', width=2.2, fill_to=-20, fill_opacity=0.06)],
-                   (0, 12), (-20, 100), 'Chainage, km', 'Level, m', h=300, title='The one pipeline: long section and steady grade line',
+                   (0, 12), (-20, 100), 'Station, km', 'Level, m', h=300, title='The one pipeline: long section and steady grade line',
                    notes=notes)
 
 def ch_cost():
@@ -75,7 +75,7 @@ def ch_envelope():
                     dict(x=S_KM, y=hmin, label='Lowest head after a pump trip', color='danger', width=2.2),
                     dict(x=S_KM, y=Z, label='Pipe', color='ink', width=2.2),
                     dict(x=S_KM, y=vap, label='Vapour pressure at the pipe', color='grey', width=1.4, dash='5 4')],
-                   (0, 12), (-15, 100), 'Chainage, km', 'Head, m', h=320, title='Steady grade line and the minimum envelope of a pump trip',
+                   (0, 12), (-15, 100), 'Station, km', 'Head, m', h=320, title='Steady grade line and the minimum envelope of a pump trip',
                    bands=[dict(x=S_KM, ylo=[min(a, b) for a, b in zip(hmin, Z)], yhi=Z, color='danger', opacity=0.16)])
 
 def ch_jouk():
@@ -93,7 +93,7 @@ def ch_airvalves():
     return P.chart([dict(x=S_KM, y=p(TRIP), label='No air valves', color='grey', width=1.8),
                     dict(x=S_KM, y=p(AV1), label='DN200 in, DN200 out', color='fire', width=2.2),
                     dict(x=S_KM, y=p(AV2), label='DN200 in, DN50 out', color='water', width=2.2)],
-                   (0, 12), (-12, 22), 'Chainage, km', 'Lowest pressure head, m', h=300,
+                   (0, 12), (-12, 22), 'Station, km', 'Lowest pressure head, m', h=300,
                    hlines=[(0, 'Atmospheric', 'grey', '3 3'), (VAP, 'Vapour', 'danger', '5 3')],
                    vlines=[(3, 'HP1', 'grey', '2 3'), (8, 'HP2', 'grey', '2 3')], title='Lowest pressure along the line with air valves at the summits')
 
@@ -148,7 +148,7 @@ def build_body(web=True):
       '<a href="surge-course.html">surge course</a> on this site, so every case below can be compared with the articles there.</p>')
     A(tbl('The pipeline as data', ['Item', 'Data'], [
         ['Pipe', 'DN800 ductile iron, 12.0&nbsp;km, wave speed 1,050&nbsp;m/s, roughness 2.7&nbsp;mm (Darcy&ndash;Weisbach), pressure class 136&nbsp;m'],
-        ['Profile (chainage: pipe level)', '0: 0&nbsp;m; 3.0&nbsp;km: 30&nbsp;m (HP1); 5.5&nbsp;km: 12&nbsp;m (LP1); 8.0&nbsp;km: 38&nbsp;m (HP2); 12.0&nbsp;km: 25&nbsp;m'],
+        ['Profile (station: pipe level)', '0: 0&nbsp;m; 3.0&nbsp;km: 30&nbsp;m (HP1); 5.5&nbsp;km: 12&nbsp;m (LP1); 8.0&nbsp;km: 38&nbsp;m (HP2); 12.0&nbsp;km: 25&nbsp;m'],
         ['Pump', 'one pump, 80&nbsp;m at 700&nbsp;L/s, 100&nbsp;m at no flow, 1,480&nbsp;rpm, inertia 44&nbsp;kg&middot;m&sup2;, non-return valve; sump level 5&nbsp;m'],
         ['Delivery', 'end valve (loss coefficient 0.2 open) into a reservoir at 44.8&nbsp;m'],
         ['Steady state', 'Q = 698.7&nbsp;L/s, velocity 1.39&nbsp;m/s, head 85.1&nbsp;m at the pump, lowest pressure 19.8&nbsp;m (at the delivery end)'],

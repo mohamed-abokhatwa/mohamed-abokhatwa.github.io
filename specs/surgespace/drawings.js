@@ -1,4 +1,4 @@
-// Rising main built from its documents: the long section (chainage, pipe level) and the pump curve as read.
+// Rising main built from its documents: the long section (station, pipe level) and the pump curve as read.
 const LS = [[0,9],[500,16.5],[750,21.4],[1000,30],[1250,33.6],[1500,38],[1750,35.8],[2000,33],[2250,36.4],[2500,41.8],[2750,47.6],[3000,52.3],[3250,56.1],[3500,60],[3650,62.8],[3800,64],[3950,62.6],[4100,59.1],[4300,55.2],[4550,54.5],[4800,57],[5100,60.7],[5400,64.5],[5700,67.9],[6000,71.2],[6200,72]];
 await ss.new_model({ name: 'Rising main from the documents' });
 await ss.add_node({ id: 'SUMP', kind: 'reservoir', x: -60, y: 0, elevation_m: 9, water_level_m: 12 });

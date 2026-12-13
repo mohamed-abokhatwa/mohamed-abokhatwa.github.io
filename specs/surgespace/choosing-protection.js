@@ -14,7 +14,7 @@ await ss.set_run_settings({ duration_s: 150, min_pressure_m: 3, max_pressure_m: 
 const INSTANT = [{ kind: 'pump_trip', targets: ps.pumps, start_s: 1 }, { kind: 'valve_close', targets: [dv.id], start_s: 1, duration_s: 0.5 }];
 const TRIP = [{ kind: 'pump_trip', targets: ps.pumps, start_s: 1 }];
 await ss.set_operations({ operations: INSTANT });
-// Chainage of each pipe's start, walking out from the first node of the line (M0).
+// Station of each pipe's start, walking out from the first node of the line (M0).
 const chain = async () => { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
   while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined && d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
   return Object.fromEntries(m.pipes.map((p) => [p.id, d[p.from] ?? 0])); };

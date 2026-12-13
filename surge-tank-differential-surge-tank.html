@@ -215,7 +215,7 @@
 <div class="fig">
   <div class="fig-head">
     <div class="ftitle">Highest pressure head along the main after the valve closes</div>
-    <div class="fsub">SurgeSpace. Chainage from the reservoir; the surge tank stands at 4&nbsp;km and the valve at 4.5&nbsp;km.</div>
+    <div class="fsub">SurgeSpace. Station measured from the reservoir; the surge tank stands at 4&nbsp;km and the valve at 4.5&nbsp;km.</div>
   </div>
   <div class="chart-box" style="height:320px;"><canvas id="pChart"></canvas></div>
 </div>
@@ -434,7 +434,7 @@ new Chart(document.getElementById('pChart'),{type:'line',plugins:[hl([[160,'#b91
   data:{datasets:[['none','No surge tank','#94a3b8'],['plain','Plain tank, 4 m','#0f766e'],['diff','Differential tank','#c2410c']].map(([k,l,c])=>(
     {label:l,data:P(k).s.map((s,i)=>({x:s/1000,y:P(k).hmax[i]})),borderColor:c,borderWidth:2,pointRadius:0}))},
   options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
-    scales:{x:{...AX,type:'linear',min:0,max:4.5,title:{display:true,text:'Chainage, km',font:TTL}},y:{...AX,min:0,max:280,title:{display:true,text:'Highest pressure head, m',font:TTL}}},
+    scales:{x:{...AX,type:'linear',min:0,max:4.5,title:{display:true,text:'Station, km',font:TTL}},y:{...AX,min:0,max:280,title:{display:true,text:'Highest pressure head, m',font:TTL}}},
     plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m at ${i.parsed.x.toFixed(2)} km`}}}}});
 const XY=(t,v)=>t.map((x,i)=>({x:+(x/60).toFixed(3),y:v[i]}));
 new Chart(document.getElementById('lChart'),{type:'line',plugins:[hl([[100,'#1d4ed8','Reservoir 100 m']])],

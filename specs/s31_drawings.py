@@ -18,15 +18,15 @@ BODY = r"""
 <h2 id="pack">1 &middot; The documents</h2>
 <p>The main is a generic one of my own: a 6.2&nbsp;km DN500 ductile iron rising main (bore 504&nbsp;mm, PN16) from a sump at 12&nbsp;m to a tank with its top water level at 78&nbsp;m, two duty pumps of 150&nbsp;L/s. The document pack has three parts:</p>
 <ul class="clean">
-  <li><strong>The long-section table</strong>: chainage, ground level and pipe invert at 26 points, about every 250&nbsp;m and at every change of grade. The summit is at CH&nbsp;3,800 (invert 64.0&nbsp;m).</li>
+  <li><strong>The long-section table</strong>: station, ground level and pipe invert at 26 points, about every 250&nbsp;m and at every change of grade. The summit is at STA&nbsp;3+800, that is 3&nbsp;km plus 800&nbsp;m along the main from the pump station (invert 64.0&nbsp;m).</li>
   <li><strong>The pump data sheet</strong>: six points of the head curve per pump, from 112&nbsp;m at shut-off to 70&nbsp;m at 200&nbsp;L/s; 1,480&nbsp;rpm; pump and motor inertia 11&nbsp;kg&middot;m&sup2;.</li>
-  <li><strong>The design notes</strong> on the drawings: design flow 300&nbsp;L/s, pipe data, the water levels and two air valves (CH&nbsp;1,500 and CH&nbsp;3,800).</li>
+  <li><strong>The design notes</strong> on the drawings: design flow 300&nbsp;L/s, pipe data, the water levels and two air valves (STA&nbsp;1+500 and STA&nbsp;3+800).</li>
 </ul>
-<p>SurgeSpace reads spreadsheets with chainage/level or flow/head columns directly, without AI (<strong>AI &rarr; Model from documents</strong>, or <strong>Build from drawings</strong> on the start page); drawings and scanned sheets go to an AI model, and every value is listed with its source and a confidence before anything is built. The model here came out with 25 pipes, a wave speed of 1,128&nbsp;m/s for the cement-lined DI, the fitted pump curve (87.6&nbsp;m at 150&nbsp;L/s against 88&nbsp;m stated), and the two air valves where the drawings show them.</p>
+<p>SurgeSpace reads spreadsheets with station/level or flow/head columns directly, without AI (<strong>AI &rarr; Model from documents</strong>, or <strong>Build from drawings</strong> on the start page); drawings and scanned sheets go to an AI model, and every value is listed with its source and a confidence before anything is built. The model here came out with 25 pipes, a wave speed of 1,128&nbsp;m/s for the cement-lined DI, the fitted pump curve (87.6&nbsp;m at 150&nbsp;L/s against 88&nbsp;m stated), and the two air valves where the drawings show them.</p>
 <div class="fig">
   <div class="fig-head">
     <div class="ftitle">The long section, as tabulated and as read at 1,000&nbsp;m intervals</div>
-    <div class="fsub">Pipe invert. Reading only the drawing&rsquo;s grid lines straightens the line through CH&nbsp;3,000&ndash;5,000.</div>
+    <div class="fsub">Pipe invert. Reading only the drawing&rsquo;s grid lines straightens the line through STA&nbsp;3+000 to 5+000.</div>
   </div>
   <div class="chart-box" style="height:300px;"><canvas id="profChart"></canvas></div>
 </div>
@@ -57,12 +57,12 @@ __EROWS__
 <div class="fig">
   <div class="fig-head">
     <div class="ftitle">Lowest pressure along the true line with three vessels</div>
-    <div class="fsub">SurgeSpace, two-pump trip, 200&nbsp;s. At &minus;10.1&nbsp;m the water boils and the column separates; the air valves at CH&nbsp;1,500 and 3,800 hold their nodes near atmospheric.</div>
+    <div class="fsub">SurgeSpace, two-pump trip, 200&nbsp;s. At &minus;10.1&nbsp;m the water boils and the column separates; the air valves at STA&nbsp;1+500 and 3+800 hold their nodes near atmospheric.</div>
   </div>
   <div class="chart-box" style="height:330px;"><canvas id="minChart"></canvas></div>
 </div>
 <ul class="clean">
-  <li><strong>The sparse long section is the dangerous error.</strong> It passes every check, because the steady state hardly depends on the shape of the line between the grid points. The vessel it sizes is __SPV__&nbsp;m&sup3;, and on the true line the pressure falls to vapour along most of the main beyond CH&nbsp;1,000, with cavities of up to __SPCAV__&nbsp;L. Read the long-section table, or every change of grade on the drawing, never the grid.</li>
+  <li><strong>The sparse long section is the dangerous error.</strong> It passes every check, because the steady state hardly depends on the shape of the line between the grid points. The vessel it sizes is __SPV__&nbsp;m&sup3;, and on the true line the pressure falls to vapour along most of the main beyond STA&nbsp;1+000, with cavities of up to __SPCAV__&nbsp;L. Read the long-section table, or every change of grade on the drawing, never the grid.</li>
   <li><strong>The tank level decides the vessel by a factor of __TKF__.</strong> Reading the tank bottom (72.5&nbsp;m) as the water level lowers the whole grade line; the checks see only a 7&nbsp;% change in flow and pass it, and the vessel needed is __TKV__&nbsp;m&sup3;. Taken as an error it is a costly one; taken as the low-level case it is a case the study must run anyway, so the documents must give both the top and the bottom water level.</li>
   <li><strong>A pump curve in m&sup3;/h read as L/s</strong> is the one error the checks catch: the model passes __PUQ__&nbsp;L/s against 300&nbsp;L/s.</li>
   <li><strong>The wrong material</strong> (PE100 for ductile iron) changes the wave speed from 1,128 to __PEA__&nbsp;m/s. The checks pass; the vessel comes out __PEV__&nbsp;m&sup3; and leaves a small cavity at the summit of the true line.</li>
@@ -124,7 +124,7 @@ const AX={grid:{color:'#eef2f5'},ticks:{font:{family:FF,size:11}}};
 const TTL={family:FF,size:12,weight:'600'};
 const LEG={labels:{font:{family:FF,size:11.5},boxWidth:14}};
 const O=(ymin,ymax,yl)=>({responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'nearest',axis:'x',intersect:false},
-  scales:{x:{...AX,type:'linear',min:0,max:6200,title:{display:true,text:'Chainage, m',font:TTL}},y:{...AX,min:ymin,max:ymax,title:{display:true,text:yl,font:TTL}}},
+  scales:{x:{...AX,type:'linear',min:0,max:6200,title:{display:true,text:'Station, m',font:TTL}},y:{...AX,min:ymin,max:ymax,title:{display:true,text:yl,font:TTL}}},
   plugins:{legend:LEG,tooltip:{callbacks:{label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m at CH ${i.parsed.x.toFixed(0)}`}}}});
 new Chart(document.getElementById('profChart'),{type:'line',
   data:{datasets:[{label:'Long-section table (26 points)',data:D.LS.map(r=>({x:r[0],y:r[2]})),borderColor:'#0f766e',backgroundColor:'#0f766e',borderWidth:2,pointRadius:2.5},
@@ -139,7 +139,7 @@ new Chart(document.getElementById('minChart'),{type:'line',
     {label:'__V0__ m³ (sized on the __WD__ s run)',data:P(D.e55),borderColor:'#7c3aed',borderWidth:1.6,pointRadius:0}]},
   options:O(-12,40,'Lowest pressure head, m')});
 document.getElementById('csvBtn').addEventListener('click',()=>{
-  const rows=[['Chainage (m)','Ground level (m)','Invert level (m)'],...D.LS,[],['Flow per pump (L/s)','Head (m)'],...D.PC];
+  const rows=[['Station (m)','Ground level (m)','Invert level (m)'],...D.LS,[],['Flow per pump (L/s)','Head (m)'],...D.PC];
   const blob=new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});const mk=URL.createObjectURL.bind(URL);Object.assign(document.createElement('a'),{href:mk(blob),download:'rising-main-long-section.csv'}).click();});
 """
 

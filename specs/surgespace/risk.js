@@ -18,7 +18,7 @@ await ss.set_operations({ operations: INSTANT });
 // Concept-stage screening: the four numbers that put surge on the risk register before a model exists.
 const A = Math.PI * 0.8 ** 2 / 4, v = 0.7 / A, a = 1050, L = 12000;
 log('v =', v.toFixed(2), 'm/s; Joukowsky a·v/g =', (a * v / 9.81).toFixed(1), 'm; 2L/a =', (2 * L / a).toFixed(1), 's; steady head at the pump 85.0 m');
-// Chainage of each pipe's start, walking out from the first node of the line (M0).
+// Station of each pipe's start, walking out from the first node of the line (M0).
 const chain = async () => { const m = await ss.get_model(); const d = { M0: 0 }; let more = true;
   while (more) { more = false; for (const p of m.pipes) if (d[p.from] !== undefined && d[p.to] === undefined) { d[p.to] = d[p.from] + p.length_m; more = true; } }
   return Object.fromEntries(m.pipes.map((p) => [p.id, d[p.from] ?? 0])); };

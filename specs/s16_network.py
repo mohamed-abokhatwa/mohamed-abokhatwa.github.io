@@ -185,7 +185,7 @@ const envChart=new Chart(document.getElementById('envChart'),{
     {type:'line',label:'Comparison min',data:[],borderColor:'#9aa5ab',backgroundColor:'#9aa5ab',borderWidth:1.4,borderDash:[5,4],pointRadius:0,order:4}
   ]},
   options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'nearest',axis:'x',intersect:false},
-    scales:{x:{type:'linear',min:0,max:12,title:{display:true,text:'Chainage along the main (km)',font:TTL},...AX},y:{type:'linear',min:-5,max:130,title:{display:true,text:'Pressure head (m)',font:TTL},...AX}},
+    scales:{x:{type:'linear',min:0,max:12,title:{display:true,text:'Station along the main (km)',font:TTL},...AX},y:{type:'linear',min:-5,max:130,title:{display:true,text:'Pressure head (m)',font:TTL},...AX}},
     plugins:{legend:{labels:{font:LEGF,usePointStyle:true,boxWidth:8,filter:it=>it.datasetIndex<3}},tooltip:{filter:it=>it.datasetIndex<2,callbacks:{label:c=>`${c.dataset.label.replace(' (m)','')}: ${fmt1(c.parsed.y)} m at ${fmt1(c.parsed.x)} km`}},
       annotation:{annotations:{p:hl(PMIN,'+3.0 m','rgba(30,132,73,0.85)','start')}}}}
 });

@@ -283,7 +283,7 @@ BODY = r"""
   <li><strong>Set up each inertia as its own alternative and scenario</strong> (the six inertias of the tables, 25 to 1,600&nbsp;kg&middot;m&sup2;), changing nothing else, so the envelopes can be compared and the threshold bracketed.</li>
   <li><strong>Set the transient run options.</strong> Make the <strong>run duration</strong> several times 2L/a (150&nbsp;s here). Accept the <strong>time step</strong> computed from the shortest pipe and the wave speeds, and check that the <strong>wave speed adjustment tolerance</strong> has not moved any wave speed materially. Turn on <strong>vapour pressure / column separation</strong>, and keep the <strong>friction method</strong> the same in every run.</li>
   <li><strong>Read the time histories</strong> in the <strong>Transient Results Viewer</strong>: head and pump speed at the pump. A set that stops in about a second when you expected a slow rundown usually has its inertia in the wrong unit.</li>
-  <li><strong>Read the profile, not the pump.</strong> Plot the <strong>profile (path)</strong> with <strong>maximum and minimum head envelopes</strong>. Check the lowest head and its chainage against +3.0&nbsp;m and the maximum against 136&nbsp;m, and use the <strong>animation</strong> to see where the minimum forms.</li>
+  <li><strong>Read the profile, not the pump.</strong> Plot the <strong>profile (path)</strong> with <strong>maximum and minimum head envelopes</strong>. Check the lowest head and its station against +3.0&nbsp;m and the maximum against 136&nbsp;m, and use the <strong>animation</strong> to see where the minimum forms.</li>
   <li><strong>Test the sensitivity.</strong> Rerun the chosen inertia with neighbouring specific-speed characteristics, the lowest credible inertia and the wave speed range. If the minimum moves by more than your margin, the design is not yet robust.</li>
   <li><strong>Close the loop on site.</strong> In our practice a recorded trip after commissioning is the best check of the modelled inertia; see <a href="transient-analysis-scada.html">SCADA records in transient analysis</a>.</li>
 </ol>
@@ -429,7 +429,7 @@ const envChart=new Chart(document.getElementById('envChart'),{
   data:{datasets:envSets},
   options:{responsive:true,maintainAspectRatio:false,animation:false,
     interaction:{mode:'nearest',axis:'x',intersect:false},
-    scales:{x:{type:'linear',min:0,max:12,title:{display:true,text:'Chainage from the pump station (km)',font:TTL},...AX},
+    scales:{x:{type:'linear',min:0,max:12,title:{display:true,text:'Station (km), pump station at 0',font:TTL},...AX},
             y:{type:'linear',min:-20,max:90,title:{display:true,text:'Minimum pressure head (m)',font:TTL},...AX}},
     plugins:{legend:{labels:{font:LEGF,usePointStyle:true,boxWidth:8,filter:it=>it.datasetIndex<=2}},
       tooltip:{filter:it=>it.datasetIndex<=1,callbacks:{label:c=>`${c.dataset.label}: ${fmt1(c.parsed.y)} m at ${fmt1(c.parsed.x)} km`}},

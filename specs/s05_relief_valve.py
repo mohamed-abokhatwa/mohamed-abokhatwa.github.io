@@ -349,7 +349,7 @@ let c2=new Chart(document.getElementById('lineChart'),{
   ]},
   options:{responsive:true,maintainAspectRatio:false,animation:false,
     interaction:{mode:'nearest',axis:'x',intersect:false},
-    scales:{x:{type:'linear',min:0,max:12,title:{display:true,text:'Chainage from the pump (km)',...TT},...AX},
+    scales:{x:{type:'linear',min:0,max:12,title:{display:true,text:'Station from the pump (km)',...TT},...AX},
             y:{type:'linear',min:-25,max:200,title:{display:true,text:'Pressure head (m)',...TT},...AX,ticks:{stepSize:25,font:{family:'IBM Plex Sans',size:11}}}},
     plugins:{legend:{labels:{...LEG.labels,filter:(it,d)=>!(it.datasetIndex===3&&!d.datasets[3].data.length)}},
       tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${fmt1(c.parsed.y)} m at ${fmt1(c.parsed.x)} km`}},

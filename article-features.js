@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'your-pipeline-air-valves.html', title:'Your Pipeline, Breathing: Where the Air Valves Go and How Big', cat:'pipeline', thumb:'your-pipeline-air-valves.webp', mins:11, tag:'Pipeline Design · Air Valves · Your Main' },
     { url:'your-pipeline-thrust-blocks.html', title:'Your Pipeline, Held in Place: Thrust at Every Bend', cat:'pipeline', thumb:'your-pipeline-thrust-blocks.webp', mins:11, tag:'Pipeline Design · Thrust Restraint · Your Main' },
     { url:'your-pipeline-pump-trip.html', title:'Your Pipeline After a Power Failure: A Surge Check Written for Your Main', cat:'surge', thumb:'your-pipeline-pump-trip.webp', mins:15, tag:'Surge Analysis · Interactive · Your Main' },
     { url:'your-pipeline-steady-state.html', title:'Your Pipeline, Running: The Steady-State Check', cat:'pipeline', thumb:'your-pipeline-steady-state.webp', mins:14, tag:'Pipeline Design · Steady State · Your Main' },
@@ -1253,6 +1254,7 @@
     "water-treatment-building-systems.html":"معالجة المياه لأنظمة التكييف في المباني: ما يكلفه الاتساخ فعلًا والترشيح وعمر التآكل",
     "wave-speed-surge-analysis.html":"سرعة الموجة في تحليل المطرقة المائية: الرقم الذي يحدد ذروة الضغط ولا يكاد يغيّر خزان الحماية",
     "wet-well-vortex-design.html":"القاتل الصامت: تشكّل الدوامات والاضطراب الهيدروليكي في تصميم بئر السحب",
+    "your-pipeline-air-valves.html":"خطك يتنفس: أين توضع صمامات الهواء وما مقاسها",
     "your-pipeline-pump-trip.html":"خطك بعد انقطاع الكهرباء: فحص الطرق المائي مكتوب لخطك أنت",
     "your-pipeline-steady-state.html":"خطك وهو يعمل: فحص الحالة المستقرة",
     "your-pipeline-thrust-blocks.html":"خطك ثابت في مكانه: قوة الدفع عند كل كوع"};

@@ -20,3 +20,32 @@ crossing a system curve, beside a handheld flow meter display and a pressure gau
 high window, the buried main's route is visible as a straight strip of disturbed earth with marker posts
 crossing open country to a hilltop reservoir. Calm, even, slightly cool light, polished concrete floor,
 50 mm lens, shallow depth of field on the drawing sheet, realistic engineering detail, no readable text.
+
+## your-pipeline-thrust-blocks (Your Pipeline, Held in Place)
+An open trench in firm brown ground at a 45-degree horizontal bend on a DN800 ductile iron water main, seen from the
+trench edge in clear morning light. Fresh grey concrete thrust block cast hard against the undisturbed trench wall on
+the outside of the bend, timber formwork just stripped, the bend's flanges and bolts left clear of the concrete and
+wrapped in black polythene where the pipe enters the block. A steel tape measure lies across the block. The main runs
+on in both directions on a sand bed; a test end cap with a pressure gauge is visible further along. Realistic
+construction detail, 35 mm lens, slightly high angle, no people, no text.
+
+## your-pipeline-air-valves (Your Pipeline, Breathing)
+A precast concrete valve chamber with its cover lifted, at the crest of a gentle hill where a buried water main goes
+over a summit; long golden late-afternoon light across dry grass. Inside the chamber a large blue double-orifice
+combination air valve sits on a short flanged riser with an isolating gate valve below it, a drain at the chamber floor.
+In the background, a line of small marker posts follows the pipeline route down the slope to the next rise. Realistic
+utility detail, 28 mm lens, looking down into the chamber at a slant, no people, no text.
+
+## your-pipeline-part-flow (Your Pipeline at Part Flow)
+Inside a modern pumping station control room at night, a tall variable-speed drive cabinet with its door open, its
+display glowing with a speed reading, beside a large glass window looking down on three horizontal pumps in the hall
+below: one running, lit and steaming slightly in cool air, the other two still. A throttling butterfly valve with a
+large handwheel is visible on the discharge header. Cool blue room light with warm hall light below, 35 mm lens, calm
+mood, realistic industrial detail, no readable text.
+
+## your-pipeline-pressure-test (Your Pipeline on Test Day)
+A hydrostatic test in progress on a long exposed DN800 ductile iron main in an open trench, early morning with low mist.
+In the foreground, a welded steel test end cap braced against a temporary timber-and-steel thrust frame, with a
+glycerine-filled pressure gauge, a small petrol test pump, a calibrated water meter and a clipboard resting on a crate.
+The unbackfilled joints run away into the distance, each one dry. Soft cool light, 50 mm lens, shallow depth of field
+on the gauge, realistic construction detail, no people's faces, no readable text.

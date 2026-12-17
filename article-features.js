@@ -9,6 +9,8 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'your-pipeline-pump-trip.html', title:'Your Pipeline After a Power Failure: A Surge Check Written for Your Main', cat:'surge', thumb:'your-pipeline-pump-trip.webp', mins:15, tag:'Surge Analysis · Interactive · Your Main' },
+    { url:'your-pipeline-steady-state.html', title:'Your Pipeline, Running: The Steady-State Check', cat:'pipeline', thumb:'your-pipeline-steady-state.webp', mins:14, tag:'Pipeline Design · Steady State · Your Main' },
     { url:'surgespace-vs-hammer-pump-trip.html', title:'The Same Pump Trip in SurgeSpace and in HAMMER: Settings, Terms and What Should Match', cat:'surge', thumb:'surgespace-vs-hammer-pump-trip.webp', mins:10, tag:'Surge Analysis · SurgeSpace · HAMMER' },
     { url:'drawings-to-surge-model.html', title:'From Drawings to a Surge Model: Reading the Long Section and Checking Every Value', cat:'surge', thumb:'drawings-to-surge-model.webp', mins:10, tag:'Surge Analysis · Modelling · Quality' },
     { url:'hydropower-load-rejection-surge.html', title:'Hydropower Load Rejection: Gate Closure Time, Penstock Pressure, Overspeed and the Surge Shaft', cat:'surge', thumb:'hydropower-load-rejection-surge.webp', mins:10, tag:'Surge Analysis · Hydropower · Penstock' },
@@ -1249,7 +1251,9 @@
     "water-hammer-control-valve.html":"تأثير زمن إغلاق صمام التحكم على شدة المطرقة المائية",
     "water-treatment-building-systems.html":"معالجة المياه لأنظمة التكييف في المباني: ما يكلفه الاتساخ فعلًا والترشيح وعمر التآكل",
     "wave-speed-surge-analysis.html":"سرعة الموجة في تحليل المطرقة المائية: الرقم الذي يحدد ذروة الضغط ولا يكاد يغيّر خزان الحماية",
-    "wet-well-vortex-design.html":"القاتل الصامت: تشكّل الدوامات والاضطراب الهيدروليكي في تصميم بئر السحب"};
+    "wet-well-vortex-design.html":"القاتل الصامت: تشكّل الدوامات والاضطراب الهيدروليكي في تصميم بئر السحب",
+    "your-pipeline-pump-trip.html":"خطك بعد انقطاع الكهرباء: فحص الطرق المائي مكتوب لخطك أنت",
+    "your-pipeline-steady-state.html":"خطك وهو يعمل: فحص الحالة المستقرة"};
   /* AR_PAGES:END */
 
   /* CALC_PAGES:START */

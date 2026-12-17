@@ -17,7 +17,7 @@
   <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
   <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Pipeline After a Power Failure | Mohamed Abokhatwa</title>
+  <title>Your Pipeline, Running: The Steady-State Check | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
   <link rel="stylesheet" href="style.css?v=22">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
@@ -103,157 +103,46 @@
     .fig-head{position:relative;}
     .calc-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;font-size:12px;font-weight:600;color:var(--air);text-decoration:none;border:1px solid var(--border);border-radius:3px;padding:4px 11px;background:var(--sheet);transition:.18s;}
     .calc-link:hover{border-color:var(--air);background:var(--bg-2);}
-    /* your-pipeline page */
-    .article-yp{max-width:760px;}
-    .yp-live{transition:opacity .2s;}
-    .yp-card{border:1px solid var(--border);background:var(--sheet);border-radius:3px;margin:8px 0 40px;box-shadow:var(--shadow-glass);}
-    .yp-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:18px 22px 4px;}
-    .yp-eyebrow{display:block;font:500 11px var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--water);margin-bottom:4px;}
-    .yp-card-top b{font-family:var(--font-display);font-size:22px;letter-spacing:-.02em;color:var(--text-primary);}
-    .yp-card-btns{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
-    .yp-btn{font:600 14px var(--font-body);padding:9px 16px;border-radius:3px;border:1px solid var(--water);background:var(--water);color:var(--bg-3);cursor:pointer;}
-    .yp-btn:hover{filter:brightness(1.08);}
-    .yp-btn.ghost{background:transparent;color:var(--water);}
-    .yp-btn:disabled{opacity:.45;cursor:default;filter:none;}
-    .yp-link{font:600 13px var(--font-body);background:none;border:none;padding:4px 0;color:var(--water);cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
-    .yp-btn:focus-visible,.yp-link:focus-visible,.yp-scen:focus-visible{outline:2px solid var(--water);outline-offset:2px;}
-    .yp-card .yp-sketch{display:block;width:calc(100% - 44px);height:96px;margin:4px 22px 10px;}
-    .yp-chips{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);}
-    .yp-chips div{padding:11px 16px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
-    .yp-chips div:nth-child(3n){border-right:none;}
-    .yp-chips div:nth-last-child(-n+3){border-bottom:none;}
-    .yp-chips b{display:block;font:600 16px var(--font-mono);color:var(--text-primary);font-variant-numeric:tabular-nums;}
-    .yp-chips span{font-size:12px;color:var(--text-tertiary);}
-    @media(max-width:560px){.yp-chips{grid-template-columns:repeat(2,1fr);}.yp-chips div:nth-child(3n){border-right:1px solid var(--border);}.yp-chips div:nth-child(2n){border-right:none;}.yp-chips div:nth-last-child(-n+3){border-bottom:1px solid var(--border);}.yp-chips div:nth-last-child(-n+2){border-bottom:none;}}
-    .yp-run{margin:0;padding:9px 22px;border-top:1px solid var(--border);font:12px var(--font-mono);color:var(--text-secondary);background:var(--bg-2);}
-    .yp-run::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--water);margin-right:9px;animation:ypPulse 1s ease-in-out infinite;}
-    @keyframes ypPulse{50%{opacity:.25;}}
-    .yp-edit{border-top:1px solid var(--border);padding:20px 22px 22px;background:var(--bg-2);}
-    .yp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px;}
-    .yp-grid .wide{grid-column:1/-1;}
-    @media(max-width:620px){.yp-grid{grid-template-columns:1fr 1fr;}}
-    .yp-edit label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--text-secondary);}
-    .yp-edit input,.yp-edit select,.yp-edit textarea{font:14px var(--font-mono);padding:8px 10px;border:1px solid var(--border);border-radius:3px;background:var(--sheet);color:var(--text-primary);width:100%;box-sizing:border-box;}
-    .yp-edit input:focus,.yp-edit select:focus,.yp-edit textarea:focus{outline:2px solid var(--water);outline-offset:-1px;}
-    .yp-edit h4{font:600 14px var(--font-body);color:var(--text-primary);margin:20px 0 2px;}
-    .article-body .yp-hint{font-size:12.5px;color:var(--text-tertiary);margin:6px 0 0;line-height:1.5;}
-    .yp-prof-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:10px;}
-    @media(max-width:620px){.yp-prof-wrap{grid-template-columns:1fr;}}
-    .article-body table.yp-prof{background:none;border:none;font-size:13px;}
-    .article-body .yp-prof th{background:none;padding:0 6px 6px 0;font-size:11.5px;color:var(--text-tertiary);font-weight:600;}
-    .article-body .yp-prof td{border:none;padding:0 6px 6px 0;}
-    .yp-prof td:last-child{width:28px;}
-    .yp-x{width:26px;height:30px;border:1px solid var(--border);border-radius:3px;background:none;color:var(--text-tertiary);cursor:pointer;font-size:16px;line-height:1;}
-    .yp-x:hover{color:var(--danger);border-color:var(--danger);}
-    .yp-edit .yp-sketch{width:100%;height:150px;border:1px solid var(--border);border-radius:3px;background:var(--sheet);}
-    .yp-paste{margin-top:12px;font-size:13px;color:var(--text-secondary);}
-    .yp-paste summary{cursor:pointer;font-weight:600;color:var(--water);}
-    .yp-paste textarea{margin-top:8px;resize:vertical;}
-    .article-body ul.yp-err{list-style:none;padding:0;margin:14px 0 0;}
-    .article-body ul.yp-err li{font-size:13px;line-height:1.5;margin:0 0 4px;padding-left:16px;position:relative;}
-    .yp-err li::before{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border-radius:50%;}
-    .yp-err li.e{color:var(--danger);} .yp-err li.e::before{background:var(--danger);}
-    .yp-err li.w{color:var(--warning);} .yp-err li.w::before{background:var(--warning);}
-    .yp-actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px;}
-    .yp-actions .btn:disabled{opacity:.45;cursor:default;}
-    .article-body .yp-privacy{font-size:12.5px;color:var(--text-tertiary);margin:12px 0 0;}
-
-    .yp-fig{margin:26px 0;border:1px solid var(--border);border-radius:3px;background:var(--sheet);box-shadow:var(--shadow-glass);}
-    .yp-fig .fig-head{padding:16px 20px 2px;}
-    .yp-fig .ftitle{font-weight:700;font-size:15px;color:var(--text-primary);}
-    .yp-fig .fsub{font-size:12.5px;color:var(--text-secondary);margin-top:3px;line-height:1.5;}
-    .yp-fig svg.yc{display:block;width:100%;height:auto;padding:4px 8px 0;box-sizing:border-box;}
-    #cPredict{touch-action:none;}
-    .yp-leg{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 20px 14px;font-size:12px;color:var(--text-secondary);}
-    .yp-leg span{display:inline-flex;align-items:center;gap:7px;}
-    .yp-leg i{display:inline-block;width:20px;border-top:2.5px solid;}
-    .lg-steady{border-color:var(--text-tertiary)!important;border-top-style:dashed!important;} .lg-min{border-color:var(--water)!important;} .lg-max{border-color:var(--fire)!important;}
-    .lg-guess{border-color:var(--fire)!important;} .lg-pump{border-color:var(--fire)!important;} .lg-sum{border-color:var(--water)!important;}
-    .lg-pipe{border-color:var(--text-primary)!important;} .lg-hgl{border-color:var(--water)!important;}
-    .yp-fig-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--border);background:var(--bg-2);}
-    .yp-fig-foot small{font-size:12px;color:var(--text-tertiary);}
-
-    .yc-grid{stroke:var(--border);stroke-width:1;}
-    .yc-tick{font:10.5px var(--font-mono);fill:var(--text-tertiary);}
-    .yc-lab{font:12px var(--font-body);fill:var(--text-secondary);}
-    .yc-hl{font:10.5px var(--font-mono);fill:var(--text-tertiary);}
-    .yc-zero{stroke:var(--text-tertiary);stroke-dasharray:2 3;}
-    .yc-vap{stroke:var(--danger);stroke-dasharray:6 4;}
-    .yc-allow{stroke:var(--warning);stroke-dasharray:6 4;}
-    .yc-steady{fill:none;stroke:var(--text-tertiary);stroke-width:1.6;stroke-dasharray:5 4;}
-    .yc-min{fill:none;stroke:var(--water);stroke-width:2.2;stroke-linejoin:round;}
-    .yc-min-f{fill:var(--water);opacity:.12;}
-    .yc-max{fill:none;stroke:var(--fire);stroke-width:2.2;stroke-linejoin:round;}
-    .yc-guess{fill:none;stroke:var(--fire);stroke-width:2.5;stroke-linejoin:round;}
-    .yc-hit{fill:transparent;cursor:ns-resize;}
-    .yc-dot{fill:var(--sheet);stroke:var(--fire);stroke-width:2.5;}
-    .yc-h:focus{outline:none;} .yc-h:focus .yc-dot{stroke-width:4.5;}
-    .yc-h:hover .yc-dot{fill:var(--fire);}
-    .yc-h.done .yc-hit{cursor:default;} .yc-h.done .yc-dot{fill:var(--fire);}
-    .yc-cav{fill:var(--danger);} .yc-mk{font:600 10.5px var(--font-mono);fill:var(--danger);}
-    .yc-sum2{fill:var(--water);} .yc-mk2{font:600 10.5px var(--font-mono);fill:var(--water);}
-    .yc-pump{fill:none;stroke:var(--fire);stroke-width:1.6;stroke-linejoin:round;}
-    .yc-sumline{fill:none;stroke:var(--water);stroke-width:1.6;stroke-linejoin:round;}
-    .yc-play{stroke:var(--text-primary);stroke-width:1.5;}
-    .yc-pipe{fill:none;stroke:var(--text-primary);stroke-width:2;stroke-linejoin:round;}
-    .yc-sum{fill:var(--water);}
-    .yc-ground{fill:none;stroke:var(--text-primary);stroke-width:2;stroke-linejoin:round;}
-    .yc-ground-f{fill:var(--bg-4);}
-    .yc-hgl{fill:none;stroke:var(--water);stroke-width:2;}
-
-    .yp-reveal{margin-top:6px;}
-    .article-body .yp-score{font-size:18px;color:var(--text-primary);}
-    .article-body .yp-wait{color:var(--text-tertiary);font-style:italic;}
-    .callout ul{margin:6px 0 0;padding-left:0;list-style:none;}
-    .callout ul li{font-size:16px;margin:0 0 4px;}
-    b.ok{color:var(--success);} b.no{color:var(--danger);}
-    .yp-ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;padding:16px 20px;border-top:1px solid var(--border);background:var(--bg-2);}
-    .yp-ctrls label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
-    .yp-ctrls label span{color:var(--water);font-family:var(--font-mono);}
-    .yp-ctrls input[type=range]{width:100%;accent-color:var(--water);}
-    .yp-ctrls .chk{display:flex;gap:10px;align-items:center;justify-content:flex-start;margin-top:22px;}
-    .yp-ctrls .chk input{accent-color:var(--water);width:18px;height:18px;}
-    .article-body .yp-design{margin:0;padding:14px 20px;font-size:15px;border-top:1px solid var(--border);}
-    .yp-scens{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:22px 0;}
-    .yp-scen{text-align:start;padding:12px 14px;border:1px solid var(--border);border-radius:3px;background:var(--sheet);cursor:pointer;color:var(--text-primary);font:inherit;transition:border-color .15s;}
-    .yp-scen:hover{border-color:var(--danger);}
-    .yp-scen b{display:block;font-size:14px;}
-    .yp-scen span{display:block;font-size:12px;color:var(--text-tertiary);margin-top:2px;}
-    .yp-scen.all{border-color:var(--danger);background:var(--danger-w);}
-    .yp-scen.run{opacity:.55;cursor:progress;}
-    .yp-scen:disabled{opacity:.4;cursor:default;border-color:var(--border);}
-    .article-body td small{display:block;font-size:12px;color:var(--text-tertiary);}
-    .article-body tr.worst td{background:var(--danger-w);}
-    .yp-sheet{display:none;}
-    @media (prefers-reduced-motion: reduce){.yp-run::before{animation:none;}.yp-live{transition:none;}}
-    @media print{
-      body>*:not(.yp-print){display:none!important;}
-      .yp-print{display:block!important;}
-      .yp-sheet{display:block!important;color:#000;font:11pt/1.45 'IBM Plex Sans',sans-serif;}
-      .yp-sheet .sh-head{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px;}
-      .yp-sheet .sh-head b{display:block;font-size:16pt;}
-      .yp-sheet h3{font-size:11pt;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.06em;}
-      .yp-sheet table{width:100%;border-collapse:collapse;}
-      .yp-sheet th{text-align:left;width:28%;vertical-align:top;padding:3px 8px 3px 0;font-weight:600;}
-      .yp-sheet td{padding:3px 0;border-bottom:1px solid #ccc;}
-      .yp-sheet svg{width:100%;height:auto;}
-      .yp-sheet .sh-verdict{font-weight:700;margin:8px 0;}
-      .yp-sheet .sh-note{font-size:9pt;color:#333;}
-      .yp-sheet .yc-tick,.yp-sheet .yc-lab,.yp-sheet .yc-hl{fill:#333;} .yp-sheet .yc-grid{stroke:#ddd;}
-    }
   </style>
+  <link rel="stylesheet" href="yourpipe.css?v=1">
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-  <meta name="description" content="Describe your own pumping main and this surge article rewrites itself around it: the pump trip, the vapour cavities, the vessel and air valves it needs, and the scenario that breaks it. Computed in your browser.">
-  <meta property="og:title" content="Your Pipeline After a Power Failure | Mohamed Abokhatwa">
-  <meta property="og:description" content="Describe your own pumping main and this surge article rewrites itself around it: the pump trip, the vapour cavities, the vessel and air valves it needs, and the scenario that breaks it. Computed in your browser.">
+  <meta name="description" content="Describe your own pumping main and this article works out its steady state: the operating point, what a second pump really adds, the pressure class along the line, the energy bill and the economic diameter. Computed in your browser.">
+  <meta property="og:title" content="Your Pipeline, Running: The Steady-State Check | Mohamed Abokhatwa">
+  <meta property="og:description" content="Describe your own pumping main and this article works out its steady state: the operating point, what a second pump really adds, the pressure class along the line, the energy bill and the economic diameter. Computed in your browser.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://abokhatwa.com/your-pipeline.html">
+  <meta property="og:url" content="https://abokhatwa.com/your-pipeline-steady-state.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-your-pipeline-steady-state.jpg">
+  <meta property="og:image:alt" content="Pump curves for one, two and three pumps in parallel crossing the system curve of a pumping main, new and in service, with the preferred operating region marked">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Your Pipeline After a Power Failure | Mohamed Abokhatwa">
-  <meta name="twitter:description" content="Describe your own pumping main and this surge article rewrites itself around it: the pump trip, the vapour cavities, the vessel and air valves it needs, and the scenario that breaks it. Computed in your browser.">
-  <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://abokhatwa.com/your-pipeline.html">
+  <meta name="twitter:title" content="Your Pipeline, Running: The Steady-State Check | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="Describe your own pumping main and this article works out its steady state: the operating point, what a second pump really adds, the pressure class along the line, the energy bill and the economic diameter. Computed in your browser.">
+  <link rel="canonical" href="https://abokhatwa.com/your-pipeline-steady-state.html">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Your Pipeline, Running: The Steady-State Check",
+  "description": "An interactive steady-state article computed for the reader's own pumping main: operating point, parallel pumps, pressure class zoning, energy cost and economic diameter.",
+  "image": "https://abokhatwa.com/og-your-pipeline-steady-state.jpg",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "author": {
+    "@type": "Person",
+    "name": "Mohamed Abokhatwa",
+    "url": "https://abokhatwa.com/about.html"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Mohamed Abokhatwa"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://abokhatwa.com/your-pipeline-steady-state.html"
+  }
+}
+  </script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Your Pipeline, Running: The Steady-State Check", "item": "https://abokhatwa.com/your-pipeline-steady-state.html"}]}</script>
 </head>
 <body>
 <nav class="nav">
@@ -291,9 +180,9 @@
 
 <div class="article-hero">
   <a href="/" class="back">&#8592; All articles</a>
-  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Surge &amp; Transient Analysis</span></div>
-  <span class="tag">Surge Analysis &middot; Pump Trip &middot; Written for your main</span>
-  <h1>Your Pipeline After a Power Failure</h1>
+  <div class="breadcrumb"><a href="/">Articles</a><span class="breadcrumb-sep">›</span><span class="breadcrumb-current">Pipeline Design</span></div>
+  <span class="tag">Pipeline Design &middot; Steady State &middot; Written for your main</span>
+  <h1>Your Pipeline, Running: The Steady-State Check</h1>
   <div class="byline">
     <span>Mohamed Abokhatwa</span>
     <span style="color:var(--border-light)">|</span>
@@ -305,7 +194,8 @@
   </div>
 </div>
 
-<div class="article-yp article-body">
+<div class="article-yp">
+<div class="article-body">
 
 <p class="lead yp-live" id="tLead"></p>
 
@@ -361,87 +251,92 @@
   </div>
 </section>
 
-<h2 id="running">Your main, running</h2>
-<p class="yp-live" id="tSteady"></p>
-<figure class="yp-fig">
-  <div class="fig-head"><div class="ftitle">Profile and grade line</div><div class="fsub">Pipe level and hydraulic grade line at the running flow. The pressure head at any point is the gap between them.</div></div>
-  <svg class="yc" id="cProf" role="img" aria-label="Pipe profile and hydraulic grade line"></svg>
-  <div class="yp-leg" id="lProf"></div>
-</figure>
-<div class="tbl-wrap"><table id="tSteadyTbl"></table></div>
+<h2 id="where-the-head-goes">Where the head goes</h2>
+<p class="yp-live" id="tSplit"></p>
+<div class="yp-split" id="ypSplit"></div>
+<p class="yp-live" id="tSplit2"></p>
 
-<h2 id="the-trip">What a power failure asks of it</h2>
-<p>When the power fails, the motor loses its torque and the pump slows down on the energy stored in its rotating parts. The check valve shuts as soon as the pump can no longer hold the line, and the moving column has to stop. Two numbers decide how hard that is.</p>
-<p class="yp-live" id="tJouk"></p>
-<p class="yp-live" id="tStop"></p>
-
-<h2 id="guess">Before you look: draw your guess</h2>
-<p>Drag the points to where you think the <strong>lowest pressure</strong> will fall after the trip, at each point of the profile. They start on the pressure the main has while running. Then press <em>Show the answer</em>. What you read next depends on the guess you made.</p>
+<h2 id="second-pump">Guess first: start a second pump</h2>
+<p>Suppose the station has a second pump, identical to the first, and you start it in parallel. One pump gives your main the flow above. <strong>How much flow do two give?</strong> Set your guess, then press <em>Show the answer</em>.</p>
 <figure class="yp-fig">
-  <div class="fig-head"><div class="ftitle">Lowest pressure head after the trip: your guess</div><div class="fsub">With a keyboard: Tab to a point, then the up and down arrows.</div></div>
-  <svg class="yc" id="cPredict" role="group" aria-label="Your guess of the lowest pressure, with draggable points"></svg>
-  <div class="yp-leg" id="lPredict"></div>
+  <div class="yp-guessbox">
+    <label for="gPump">Two pumps give <span id="vGuess"></span></label>
+    <input type="range" id="gPump" min="100" max="200" step="1" value="160">
+    <div class="yp-gauge" id="gGauge" aria-hidden="true"></div>
+  </div>
   <div class="yp-fig-foot"><button type="button" class="yp-btn" id="bReveal">Show the answer</button><button type="button" class="yp-btn ghost" id="bAgain" hidden>Guess again</button></div>
 </figure>
 <div class="yp-live yp-reveal" id="tReveal" aria-live="polite"></div>
 
-<h2 id="what-happens">What happens</h2>
-<p class="yp-live" id="tResult"></p>
+<h2 id="operating-point">The operating point</h2>
+<p>A pump runs where its curve crosses the system curve: the head the main asks for at each flow. Change the number of pumps, the sump level and the roughness the pipe will reach in service, and watch the point move.</p>
 <figure class="yp-fig">
-  <div class="fig-head"><div class="ftitle">Pressure envelope after the trip</div><div class="fsub">Highest and lowest pressure head reached at every point, with no protection. Vapour pressure is the floor: below it the column breaks.</div></div>
-  <svg class="yc" id="cEnv" role="img" aria-label="Highest and lowest pressure along the main after the trip"></svg>
-  <div class="yp-leg" id="lEnv"></div>
-</figure>
-<div class="callout" id="tVerdict" aria-live="polite"></div>
-
-<h2 id="hear-it">Hear it</h2>
-<p>A pressure history is a sound waiting to happen. The button below plays the trip on your main as a tone, speeded up so the whole event fits in ten seconds. The pitch follows the pressure; a collapsing vapour cavity sounds as a crack. Headphones help.</p>
-<figure class="yp-fig">
-  <div class="fig-head"><div class="ftitle">Pressure against time</div><div class="fsub">At the pump and at the highest summit, no protection.</div></div>
-  <svg class="yc" id="cHist" role="img" aria-label="Pressure against time at the pump and at the summit"></svg>
-  <div class="yp-leg" id="lHist"></div>
-  <div class="yp-fig-foot"><button type="button" class="yp-btn" id="bHear">Play your main</button><small id="tHear" aria-live="polite"></small></div>
-</figure>
-
-<h2 id="protect">What would protect it</h2>
-<p>Two classic answers, each run on your main. A bladder vessel at the pump feeds the line while the pump runs down, so the column slows instead of stopping. Air valves at the summits let air in, so the pressure there cannot fall far below atmospheric.</p>
-<div class="yp-live" id="tProtect"></div>
-<h3>Your design</h3>
-<p>Set your own protection. It is run on your main each time you let go of a control, and the next section tries to break it.</p>
-<figure class="yp-fig">
+  <div class="fig-head"><div class="ftitle">Pump and system curves</div><div class="fsub">Shaded: the preferred operating region of each pump, 70 to 120&nbsp;% of its best-efficiency flow.</div></div>
+  <svg class="yc" id="cOp" role="img" aria-label="Pump curves, system curves and the operating point"></svg>
+  <div class="yp-leg" id="lOp"></div>
   <div class="yp-ctrls">
-    <div><label for="dV">Vessel volume <span id="vV"></span></label><input type="range" id="dV" min="0" max="800" step="5"></div>
-    <div><label for="dPre">Pre-charge <span id="vPre"></span></label><input type="range" id="dPre" min="2" max="120" step="1"></div>
-    <div><label class="chk"><input type="checkbox" id="dAir"> Air valves at every summit</label></div>
+    <div class="seg-wrap"><span>Pumps running</span><div class="yp-seg" id="sPumps" role="group" aria-label="Pumps running"><button type="button" data-n="1" aria-pressed="true">1</button><button type="button" data-n="2" aria-pressed="false">2</button><button type="button" data-n="3" aria-pressed="false">3</button></div></div>
+    <div><label for="sSump">Sump level <span id="vSump"></span></label><input type="range" id="sSump" min="-5" max="5" step="0.5" value="0"></div>
+    <div><label for="sAge">Roughness in service <span id="vAge"></span></label><input type="range" id="sAge" min="0" max="5" step="0.1" value="0"></div>
   </div>
-  <p class="yp-design" id="tDesign" aria-live="polite"></p>
+  <div class="yp-read" id="rOp"></div>
 </figure>
+<p class="yp-live" id="tOp"></p>
 
-<h2 id="break-it">Now try to break it</h2>
-<p>A surge study usually runs the design case and stops. Real mains fail on the case nobody ran: the vessel isolated for inspection, the pre-charge nobody checked, an air valve someone left shut. Run each one against your design.</p>
-<div class="yp-scens" id="ypScen"></div>
-<div class="tbl-wrap" id="tBreak"></div>
-<p class="yp-live" id="tWorst" aria-live="polite"></p>
+<h3>Five operating cases</h3>
+<p>A main runs over a range of conditions, and these five cases bracket it. The pressure check below takes the worst of them at every station.</p>
+<div class="tbl-wrap"><table id="tCases"></table></div>
+<p class="yp-live" id="tCases2"></p>
+
+<h2 id="pressure">Pressure along the line, and the pipe class it needs</h2>
+<p>Three conditions set the steady pressure a pipe must carry. Running, in any of the five cases. Dead-headed: the pumps running against a closed end valve, which puts the whole line at the shut-off head. And standing: pumps off, check valve shut, the delivery reservoir holding the line full. The highest of the three at each station is the design pressure, and it sets the pressure class.</p>
+<figure class="yp-fig">
+  <div class="fig-head"><div class="ftitle">Steady pressure head and pressure class</div><div class="fsub">The strip under the chart is the smallest standard class (PN, bar) that carries the design pressure at each station.</div></div>
+  <svg class="yc" id="cPr" role="img" aria-label="Pressure along the main and the pressure class needed"></svg>
+  <div class="yp-leg" id="lPr"></div>
+</figure>
+<p class="yp-live" id="tPr"></p>
+<div class="tbl-wrap"><table id="tZones"></table></div>
+<div class="callout key yp-live" id="tSurge"></div>
+
+<h2 id="energy">What it costs to run</h2>
+<p class="yp-live" id="tEnergy"></p>
+
+<h2 id="economic-diameter">The economic diameter</h2>
+<p>A larger bore costs more to lay and less to pump through, every hour for decades. The cheapest main over its life sits where the two balance. The costs below are typical installed figures, so put your own in: the answer moves with the price of power more than with anything else.</p>
+<figure class="yp-fig">
+  <div class="fig-head"><div class="ftitle">Life-cycle cost against bore</div><div class="fsub">Present value of the pipe, the pumping plant and the energy at the duty flow, for each standard internal diameter.</div></div>
+  <svg class="yc" id="cEco" role="img" aria-label="Life-cycle cost against pipe diameter"></svg>
+  <div class="yp-leg" id="lEco"></div>
+  <div class="yp-eco">
+    <label>Power price, USD/kWh <input id="eTar" inputmode="decimal" value="0.08"></label>
+    <label>Running hours a year <input id="eHrs" inputmode="decimal" value="6000"></label>
+    <label>Years <input id="eYrs" inputmode="decimal" value="30"></label>
+    <label>Discount rate, % <input id="eRate" inputmode="decimal" value="6"></label>
+    <label>Pipe installed, DN1000, USD/m <input id="eC" inputmode="decimal" value="1400"></label>
+    <label>Cost exponent on bore <input id="eB" inputmode="decimal" value="1.4"></label>
+    <label>Pumping plant, USD/kW <input id="eKw" inputmode="decimal" value="1000"></label>
+  </div>
+</figure>
+<p class="yp-live" id="tEco"></p>
+<div class="tbl-wrap"><table id="tEcoTbl"></table></div>
 
 <h2 id="take-it">Take it with you</h2>
-<p>One page with your pipeline, the results above and the worst scenario you found. It is made in your browser: choose <em>Save as PDF</em> in the print dialog.</p>
-<p><button type="button" class="yp-btn" id="bSheet">Print the screening sheet</button></p>
-<p>If your main needs protection, the next step is a full surge study with the real pump curves, valves and operating cases. <a href="#" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">Book a consultation</a> to go through your numbers.</p>
+<p>One page with your pipeline, the operating cases, the pressure classes and the economic bore. It is made in your browser: choose <em>Save as PDF</em> in the print dialog.</p>
+<p><button type="button" class="yp-btn" id="bSheet">Print the steady-state sheet</button></p>
+<div class="yp-next"><div><b>Next: the same main after a power failure</b><span>The pump trip, the vapour cavities, the protection it needs and the scenario that breaks it.</span></div><a class="yp-btn" href="your-pipeline-pump-trip.html">Open the trip article</a></div>
 
 <h2 id="limits">What this page can and cannot tell you</h2>
-<p>This is a screening. It tells you whether a main needs a surge study and which kind of protection it points to. The model behind it is deliberately simple:</p>
 <ul>
-  <li>one pipe of one bore and one wave speed, from a single pump to a reservoir, with an end valve (loss coefficient 0.2 open) and a station valve after the pump;</li>
-  <li>a pump curve through the duty point with a shut-off head 1.25 times the duty head, running down on its inertia after the trip;</li>
-  <li>an ideal check valve, which shuts the instant the flow would reverse, so check valve slam is not modelled;</li>
-  <li>Darcy-Weisbach friction with the Swamee-Jain factor taken at the local flow (quasi-steady friction);</li>
-  <li>vapour cavities at every computing point. The peak when a cavity collapses depends on the grid, so wherever the line reaches vapour the highest pressure is shown as a range from two grids;</li>
-  <li>a bladder vessel with a polytropic index of 1.2, and double-acting air valves with isothermal air.</li>
+  <li>One bore from one pump station to one reservoir, with a station valve and an end valve of loss coefficient 0.2 each.</li>
+  <li>Darcy-Weisbach friction with the Swamee-Jain factor. Roughness in service is added to the roughness you entered.</li>
+  <li>Identical pumps in parallel with a parabolic curve through the duty point and a shut-off head 1.25 times the duty head; the duty point is taken as the best-efficiency point, and efficiency falls off as a parabola either side. Motor efficiency 0.95. Use your pump supplier&rsquo;s curves for the real selection.</li>
+  <li>Pressure classes are steady only: PN&nbsp;6, 10, 16, 25 and 40 at 10.2&nbsp;m of water per bar. Surge comes on top, and most codes give a higher allowable for transients, so take the class here as the floor.</li>
+  <li>The costs are a straight power law of the bore. Real pipe prices step with wall thickness and class, so check the two bores either side of the optimum with real quotes.</li>
 </ul>
-<p>Branches, relief valves, surge tanks, several pump stations and pumps in parallel need a full model. Over 40&nbsp;km the page warns you that one bore and one station is a coarse picture.</p>
-<p>The solver is the method-of-characteristics program written to check SurgeSpace independently for the <a href="pipeline-checklist.html">field guide</a>, with every pipeline value made an input. On the field guide main it reproduces that check to the centimetre. A test script runs this page&rsquo;s browser code and the reference program side by side on random mains, with vessels, air valves, drive ramps and valve closures, and they agree to within a micrometre at every point and every saved time.</p>
-<p>More on each step: <a href="surge-vessel.html">surge vessels</a>, <a href="air-admission-networks.html">air valves</a>, <a href="pump-inertia-flywheel-surge.html">pump inertia and the flywheel</a>, and the <a href="pipeline-checklist.html">ten costly mistakes</a> on one pipeline.</p>
+<p>The model runs in your browser. A test script runs this page&rsquo;s code and a Python reference side by side on 40 random mains, five operating cases each, and they agree to the twelfth significant figure.</p>
 
+</div>
 </div>
 
 
@@ -498,8 +393,10 @@ function mcSubmit(e) {
 }
 </script>
 
-<script src="yourpipe-solver.js?v=1"></script>
-<script src="yourpipe-page.js?v=1"></script>
+<script src="yourpipe-solver.js?v=2"></script>
+<script src="yourpipe-core.js?v=1"></script>
+<script src="yourpipe-steady.js?v=1"></script>
+<script src="yourpipe-steady-page.js?v=1"></script>
 
 <!-- WhatsApp Button -->
 <a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">

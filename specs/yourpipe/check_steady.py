@@ -51,4 +51,4 @@ for P, js1 in zip(mains, js):
     if not ok or P is S.DEFAULT:
         print('ok ' if ok else 'BAD', f"L={P['L']/1000:g} km D={P['D']} Q={p['cases'][0]['Q']*1000:.1f} L/s zones={[(round(a), round(b), c) for a, b, c in p['zones']]} econ DN{p['e1']['best']}", f'|diff| {d:.1e}')
 print(f'{len(mains)} mains, 5 operating cases each, pressures at every station, PN zones, two sets of costs: worst relative difference {worst:.1e}')
-raise SystemExit(bad)
+if __name__ == "__main__": raise SystemExit(bad)

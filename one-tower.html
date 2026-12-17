@@ -25,21 +25,27 @@
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-  <meta name="description" content="An interactive coupled model of a whole tall building: change the height, floor plate, pressure class or climate and watch the domestic and fire pressure zones, the chilled-water cascade, the mechanical floors, the riser shafts, the cooling load, the tower makeup and the stack pressure all move together.">
+  <meta name="description" content="An interactive coupled model of the site's 1,006 m tower: change the height, the floor plate, the riser class or the climate and watch the mechanical floors, the domestic, fire and chilled-water zones, the stack pressure, the cooling load and the water it evaporates move together.">
   <meta property="og:title" content="One Tower: A Coupled Model of a Tall Building's MEP | Mohamed Abokhatwa">
-  <meta property="og:description" content="An interactive coupled model of a whole tall building: change the height, floor plate, pressure class or climate and watch the domestic and fire pressure zones, the chilled-water cascade, the mechanical floors, the riser shafts, the cooling load, the tower makeup and the stack pressure all move together.">
+  <meta property="og:description" content="An interactive coupled model of the site's 1,006 m tower: change the height, the floor plate, the riser class or the climate and watch the mechanical floors, the domestic, fire and chilled-water zones, the stack pressure, the cooling load and the water it evaporates move together.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://abokhatwa.com/one-tower.html">
   <meta property="og:image" content="https://abokhatwa.com/og-mechanical-floors-tall-buildings.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://abokhatwa.com/one-tower.html">
 <style>
+  :root{--ot-chw:#1f5f9e;--ot-stack:#6b4f9e;--ot-mech:#3d4a47;}
+  :root[data-theme="dark"]{--ot-chw:#86b6e8;--ot-stack:#b9a3e0;--ot-mech:#aab8b4;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ot-chw:#86b6e8;--ot-stack:#b9a3e0;--ot-mech:#aab8b4;}}
+
   .ot-hero{max-width:1180px;margin:0 auto;padding:130px 24px 34px;}
   .ot-hero .back{display:inline-flex;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:40px;}
   .ot-hero .back:hover{color:var(--text-primary);}
-  .ot-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:block;}
+  .ot-hero .tag{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:block;}
   .ot-hero h1{font-family:var(--font-display);font-size:clamp(44px,7vw,78px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:0 0 20px;}
   .ot-lede{font-size:19px;line-height:1.65;color:var(--text-secondary);max-width:72ch;margin:0;}
+  .ot-lede a{color:var(--accent);}
+
   .ot-wrap{max-width:1180px;margin:0 auto;padding:0 24px 110px;}
 
   .ot-controls{background:var(--bg-3);border:1px solid var(--border);border-radius:3px;padding:22px 24px 24px;margin-bottom:26px;}
@@ -49,48 +55,100 @@
   .ot-preset{font-family:inherit;font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:3px;
     border:1px solid var(--border-light);background:var(--bg-4);color:var(--text-secondary);cursor:pointer;transition:.18s;}
   .ot-preset:hover{color:var(--text-primary);border-color:var(--accent);}
+  .ot-preset:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   .ot-preset.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
-  .ot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px 22px;}
+  .ot-groups{display:grid;grid-template-columns:5fr 4fr 4fr;gap:0;}
+  .ot-group{padding:0 22px;border-left:1px solid var(--border);display:flex;flex-direction:column;gap:16px;min-width:0;}
+  .ot-group:first-child{padding-left:0;border-left:0;}
+  .ot-group:last-child{padding-right:0;}
+  .ot-gt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:-4px;}
   .ot-c label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:5px;}
-  .ot-c label b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600;}
+  .ot-c label b{color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;}
   .ot-c input[type=range]{width:100%;accent-color:var(--accent);}
   .ot-hint{display:block;font-size:11.5px;line-height:1.45;color:var(--text-tertiary);margin-top:4px;}
   .ot-hint a{color:var(--accent);}
 
   .ot-section-card{background:var(--bg-3);border:1px solid var(--border);border-radius:3px;overflow:hidden;margin-bottom:26px;}
   .ot-sec-head{padding:20px 24px 4px;}
-  .ot-sec-title{font-size:16px;font-weight:700;color:var(--text-primary);}
-  .ot-sec-sub{font-size:13px;color:var(--text-tertiary);margin-top:4px;line-height:1.55;max-width:80ch;}
-  .ot-svg-wrap{padding:10px 14px 4px;overflow-x:auto;}
-  .ot-svg-wrap svg{width:100%;min-width:640px;height:auto;display:block;}
-  .ot-verdict{padding:14px 24px 20px;font-size:14.5px;color:var(--text-secondary);line-height:1.6;border-top:1px solid var(--border);}
-  .ot-verdict b{color:var(--text-primary);}
+  .ot-sec-title{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--text-primary);letter-spacing:-.01em;}
+  .ot-sec-sub{font-size:13.5px;color:var(--text-tertiary);margin-top:6px;line-height:1.6;max-width:86ch;}
+  .ot-spec{display:flex;flex-wrap:wrap;margin:14px 24px 0;border:1px solid var(--border);border-radius:3px;}
+  .ot-spec div{flex:1 1 130px;padding:8px 12px;border-right:1px solid var(--border);}
+  .ot-spec div:last-child{border-right:0;}
+  .ot-spec span{display:block;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-tertiary);}
+  .ot-spec b{font-family:var(--font-mono);font-size:14px;font-weight:600;color:var(--text-primary);font-variant-numeric:tabular-nums;}
+  .ot-svg-wrap{padding:8px 14px 0;overflow-x:auto;}
+  .ot-svg-wrap svg{width:100%;min-width:760px;height:auto;display:block;}
+  .ot-legend{display:flex;flex-wrap:wrap;gap:6px 20px;padding:4px 24px 14px;font-size:12px;color:var(--text-tertiary);}
+  .ot-legend span{display:inline-flex;align-items:center;gap:7px;}
+  .ot-legend i{display:inline-block;width:18px;height:0;border-top:2px solid var(--ot-stack);}
+  .ot-legend i.lg-dash{border-top-style:dashed;}
+  .ot-legend i.lg-band{height:10px;border:0;background:var(--water-w);}
+  .ot-legend i.lg-sym{width:9px;height:9px;border:1.5px solid var(--text-secondary);background:var(--bg-3);}
+  .ot-legend i.lg-plant{width:10px;height:10px;border:0;background:var(--ot-chw);}
 
-  .ot-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(288px,1fr));gap:16px;margin-bottom:26px;}
+  #otSvg .tw-body{fill:var(--bg-2);stroke:var(--text-secondary);stroke-width:1.1;}
+  #otSvg .tw-floor{stroke:var(--rule);stroke-width:.6;}
+  #otSvg .tw-mech{fill:var(--ot-mech);}
+  #otSvg .tw-guide{stroke:var(--ot-mech);stroke-opacity:.38;stroke-width:1;stroke-dasharray:2 4;}
+  #otSvg .tw-ground{stroke:var(--text-secondary);stroke-width:1.4;}
+  #otSvg .tw-np{stroke:var(--ot-stack);stroke-width:1;stroke-dasharray:4 3;}
+  #otSvg .tw-ax{stroke:var(--rule);stroke-width:1;}
+  #otSvg .tw-limit{stroke:var(--text-tertiary);stroke-width:1;stroke-dasharray:3 3;opacity:.7;}
+  #otSvg .tw-window{fill:var(--water-w);}
+  #otSvg polyline{fill:none;stroke-width:1.8;stroke-linejoin:round;}
+  #otSvg .tw-stack{stroke:var(--ot-stack);}
+  #otSvg .tw-dash{stroke-dasharray:5 4;stroke-width:1.2;opacity:.75;}
+  #otSvg .tw-water{stroke:var(--water);}
+  #otSvg .tw-thin{stroke-width:1;opacity:.45;}
+  #otSvg .tw-fire{stroke:var(--fire);}
+  #otSvg .tw-chw{stroke:var(--ot-chw);}
+  #otSvg .tw-sym-water,#otSvg .tw-sym-fire,#otSvg .tw-sym-chw{fill:var(--bg-3);stroke-width:1.5;}
+  #otSvg .tw-sym-water{stroke:var(--water);} #otSvg .tw-sym-fire{stroke:var(--fire);} #otSvg .tw-sym-chw{stroke:var(--ot-chw);}
+  #otSvg .tw-plant{fill:var(--ot-chw);}
+  #otSvg text{font-family:var(--font-mono);}
+  #otSvg .tw-t{font-size:10.5px;fill:var(--text-tertiary);}
+  #otSvg .tw-small{font-size:9.5px;}
+  #otSvg .tw-strong{fill:var(--text-primary);font-weight:600;}
+  #otSvg .tw-h{font-family:var(--font-body);font-size:13px;font-weight:700;fill:var(--text-primary);}
+  #otSvg .tw-c-stack{fill:var(--ot-stack);} #otSvg .tw-c-water{fill:var(--water);} #otSvg .tw-c-fire{fill:var(--fire);}
+  #otSvg .tw-c-chw{fill:var(--ot-chw);}
+  #otSvg .tw-h.tw-c-chw,#otSvg .tw-h.tw-c-stack,#otSvg .tw-h.tw-c-water,#otSvg .tw-h.tw-c-fire{font-family:var(--font-body);}
+
+  .ot-find{margin:0;border-top:1px solid var(--border);}
+  .ot-f{display:grid;grid-template-columns:170px 1fr;gap:18px;padding:13px 24px;border-bottom:1px solid var(--border);}
+  .ot-f:last-child{border-bottom:0;}
+  .ot-f dt{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);padding-top:3px;}
+  .ot-f dd{margin:0;font-size:14.5px;line-height:1.62;color:var(--text-secondary);max-width:92ch;}
+  .ot-f dd b{color:var(--text-primary);font-weight:600;}
+
+  .ot-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:26px;}
   .ot-card{background:var(--bg-3);border:1px solid var(--border);border-radius:3px;padding:18px 20px 16px;display:flex;flex-direction:column;}
   .ot-card-h{display:flex;align-items:center;gap:9px;margin-bottom:13px;}
-  .ot-dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto;}
+  .ot-dot{width:9px;height:9px;border-radius:2px;flex:0 0 auto;}
   .ot-card-t{font-size:14.5px;font-weight:700;color:var(--text-primary);}
   .ot-rows{display:flex;flex-direction:column;gap:8px;flex:1;}
   .ot-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13.5px;}
   .ot-row span{color:var(--text-tertiary);}
-  .ot-row b{color:var(--text-primary);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;}
+  .ot-row b{color:var(--text-primary);font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;text-align:right;}
   .ot-row b small{font-weight:400;color:var(--text-tertiary);font-size:11.5px;margin-left:2px;}
   .ot-link{margin-top:14px;font-size:12.5px;color:var(--accent);text-decoration:none;display:inline-flex;gap:5px;}
   .ot-link:hover{text-decoration:underline;}
   .ot-flag{margin-top:11px;font-size:12px;line-height:1.5;padding:8px 10px;border-radius:3px;}
-  .ot-flag.warn{background:color-mix(in srgb, var(--warning) 13%, transparent);color:var(--warning);}
-  .ot-flag.bad{background:color-mix(in srgb, var(--danger) 13%, transparent);color:var(--danger);}
-  .ot-flag.good{background:color-mix(in srgb, var(--success) 13%, transparent);color:var(--success);}
+  .ot-flag.warn{background:var(--warning-w);color:var(--warning);}
+  .ot-flag.bad{background:var(--danger-w);color:var(--danger);}
+  .ot-flag.good{background:var(--success-w);color:var(--success);}
 
   .ot-energy{background:var(--bg-3);border:1px solid var(--border);border-radius:3px;padding:20px 24px 22px;margin-bottom:26px;}
   .ot-energy-head{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--text-tertiary);margin-bottom:16px;}
-  .ot-energy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;}
-  .ot-e{padding:2px 18px 2px 0;border-right:1px solid var(--border);}
-  .ot-e:last-child{border-right:none;}
-  .ot-e-k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);}
-  .ot-e-v{font-family:var(--font-display);font-size:27px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px;}
+  .ot-energy-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;}
+  .ot-e{padding:2px 14px 2px 0;margin-right:14px;border-right:1px solid var(--border);}
+  .ot-e:last-child{border-right:none;margin-right:0;}
+  .ot-e-k{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-tertiary);min-height:2.6em;}
+  .ot-e-v{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--text-primary);font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px;}
   .ot-e-v small{font-size:12px;font-weight:500;color:var(--text-tertiary);}
+  .ot-e-s{font-size:11.5px;color:var(--text-tertiary);margin-top:2px;}
+  .ot-e-tot .ot-e-v{color:var(--accent);}
   .ot-energy-note{font-size:13.5px;color:var(--text-tertiary);line-height:1.6;margin:16px 0 0;max-width:88ch;}
   .ot-energy-note b{color:var(--text-primary);}
 
@@ -98,11 +156,29 @@
   .ot-foot-note p{font-size:14px;line-height:1.7;color:var(--text-tertiary);margin:0 0 12px;max-width:92ch;}
   .ot-foot-note a{color:var(--accent);}
   .ot-foot-note strong{color:var(--text-secondary);}
+  @media(max-width:1000px){
+    .ot-groups{grid-template-columns:1fr 1fr;row-gap:22px;}
+    .ot-group:nth-child(3){padding-left:0;border-left:0;grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;column-gap:22px;}
+    .ot-group:nth-child(3) .ot-gt{grid-column:1 / -1;}
+    .ot-group:nth-child(2){padding-right:0;}
+    .ot-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .ot-energy-grid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px;}
+    .ot-e:nth-child(4n){border-right:none;margin-right:0;}
+  }
   @media(max-width:640px){
     .ot-hero{padding-top:110px;}
-    .ot-e{border-right:none;border-bottom:1px solid var(--border);padding:10px 0;}
-    .ot-e:last-child{border-bottom:none;}
+    .ot-groups,.ot-group:nth-child(3){grid-template-columns:1fr;display:flex;flex-direction:column;}
+    .ot-group{padding:0;border-left:0;}
+    .ot-cards{grid-template-columns:1fr;}
+    .ot-f{grid-template-columns:1fr;gap:4px;padding:12px 18px;}
+    .ot-energy-grid{grid-template-columns:1fr 1fr;}
+    .ot-e{border-right:none;margin-right:0;border-bottom:1px solid var(--border);padding:10px 0;}
+    .ot-e-k{min-height:0;}
+    .ot-spec div{flex-basis:45%;border-bottom:1px solid var(--border);}
   }
+  .ot-swipe{display:none;margin:12px 24px 0;font-size:12px;color:var(--text-tertiary);}
+  @media(max-width:780px){.ot-swipe{display:block;}}
+  @media (prefers-reduced-motion: reduce){.ot-preset{transition:none;}}
 </style>
 </head>
 <body>
@@ -141,9 +217,9 @@
 
 <div class="ot-hero">
   <a href="/" class="back">&#8592; All articles</a>
-  <span class="tag">Interactive &middot; Coupled model &middot; Tall-Building MEP</span>
+  <span class="tag">Interactive &middot; Coupled model &middot; Tall-building MEP</span>
   <h1>One Tower</h1>
-  <p class="ot-lede">Every interactive model on this site assumes its own private building. This page gives them one building to share. Change the height and watch the pressure zones, the mechanical floors, the riser shafts, the cooling plant, the water balance and the stack pressure all move together, because in a real tower they do.</p>
+  <p class="ot-lede">The tower on the <a href="/">home page</a>, 1,006&nbsp;m tall, at the end of a 700&nbsp;km main. Every other model on this site assumes its own private building; this page gives them one building to share. Move any slider and the mechanical floors, the risers, the stack, the cooling plant and the water account all move together, because in a real tower they do.</p>
 </div>
 
 <div class="ot-wrap">
@@ -152,35 +228,56 @@
   <div class="ot-controls" id="otControls">
     <div class="ot-ctrl-head">
       <span class="ot-ctrl-title">The building</span>
-      <div class="ot-presets">
-        <button class="ot-preset" data-preset="mega">Megatall, Gulf coast</button>
-        <button class="ot-preset" data-preset="inland">Same tower, inland</button>
-        <button class="ot-preset" data-preset="super">Supertall office</button>
-        <button class="ot-preset" data-preset="res">Slender residential</button>
+      <div class="ot-presets" role="group" aria-label="Presets">
+        <button class="ot-preset" data-preset="tower" aria-pressed="true">The 1,006&nbsp;m tower</button>
+        <button class="ot-preset" data-preset="coast" aria-pressed="false">Same tower on the coast</button>
+        <button class="ot-preset" data-preset="super" aria-pressed="false">Supertall office, 380&nbsp;m</button>
+        <button class="ot-preset" data-preset="res" aria-pressed="false">Slender residential, 300&nbsp;m</button>
       </div>
     </div>
-    <div class="ot-grid">
-      <div class="ot-c"><label>Tower height <b id="vH">600 m</b></label><input type="range" id="sH" min="100" max="1000" value="600" step="10"><span class="ot-hint">Height served by the risers.</span></div>
-      <div class="ot-c"><label>Floor to floor <b id="vFh">4.0 m</b></label><input type="range" id="sFh" min="3" max="5" value="4" step="0.1"><span class="ot-hint">Sets the floor count and the fa&ccedil;ade area per square metre of floor.</span></div>
-      <div class="ot-c"><label>Floor plate side <b id="vS">45 m</b></label><input type="range" id="sS" min="20" max="90" value="45" step="1"><span class="ot-hint">Square plate. The single most consequential number on this page.</span></div>
-      <div class="ot-c"><label>Occupant density <b id="vDen">18 m&sup2;/p</b></label><input type="range" id="sDen" min="8" max="40" value="18" step="1"><span class="ot-hint">Net area per person. Offices 10&ndash;14; residential 30&ndash;40.</span></div>
-      <div class="ot-c"><label>Riser pressure class <b id="vPN">PN16</b></label><input type="range" id="sPN" min="10" max="40" value="16" step="1"><span class="ot-hint">Domestic and chilled-water riser rating.</span></div>
-      <div class="ot-c"><label>Standpipe limit <b id="vPf">12 bar</b></label><input type="range" id="sPf" min="8" max="24" value="12" step="1"><span class="ot-hint">Maximum pressure at a hose valve.</span></div>
-      <div class="ot-c"><label>Winter outdoor temp <b id="vTo">&minus;5 &deg;C</b></label><input type="range" id="sTo" min="-25" max="20" value="-5" step="1"><span class="ot-hint">Drives stack effect. Set above indoor for the Gulf summer reversal.</span></div>
-      <div class="ot-c"><label>Internal gain <b id="vI">35 W/m&sup2;</b></label><input type="range" id="sI" min="15" max="80" value="35" step="1"><span class="ot-hint">Lighting, equipment and people.</span></div>
-      <div class="ot-c"><label>Glazing U-value <b id="vU">1.80</b></label><input type="range" id="sU" min="0.8" max="3" value="1.8" step="0.05"><span class="ot-hint">W/m&sup2;K for the whole fa&ccedil;ade.</span></div>
-      <div class="ot-c"><label>Delivered water energy <b id="vSec">6.1 kWh/m&sup3;</b></label><input type="range" id="sSec" min="0.5" max="12" value="6.1" step="0.1"><span class="ot-hint">From <a href="six-kilowatt-litre-water-energy-tall-buildings.html">the six-kilowatt litre</a>. Coast &asymp; 6, inland &asymp; 10.</span></div>
+    <div class="ot-groups">
+      <div class="ot-group" role="group" aria-label="Form">
+        <div class="ot-gt">Form</div>
+        <div class="ot-c"><label for="sH">Tower height <b id="vH">1,006 m</b></label><input type="range" id="sH" min="100" max="1100" value="1006" step="2"><span class="ot-hint">To the roof. The home-page tower is 1,006&nbsp;m.</span></div>
+        <div class="ot-c"><label for="sFh">Floor to floor <b id="vFh">4.0 m</b></label><input type="range" id="sFh" min="3" max="5" value="4" step="0.1"><span class="ot-hint">Sets the floor count and the fa&ccedil;ade per m&sup2; of floor.</span></div>
+        <div class="ot-c"><label for="sS">Plate side at ground <b id="vS">56 m</b></label><input type="range" id="sS" min="20" max="90" value="56" step="1"><span class="ot-hint">Square plate. The most consequential number on this page.</span></div>
+        <div class="ot-c"><label for="sTp">Taper <b id="vTp">0.64</b></label><input type="range" id="sTp" min="0.4" max="1" value="0.64" step="0.02"><span class="ot-hint">Top side over base side. The home-page tower tapers to 0.64.</span></div>
+        <div class="ot-c"><label for="sDen">Occupant density <b id="vDen">18 m&sup2;/p</b></label><input type="range" id="sDen" min="8" max="40" value="18" step="1"><span class="ot-hint">Net area per person. Offices 10&ndash;14; residential 30&ndash;40.</span></div>
+      </div>
+      <div class="ot-group" role="group" aria-label="Systems">
+        <div class="ot-gt">Systems</div>
+        <div class="ot-c"><label for="sPN">Riser pressure class <b id="vPN">PN16</b></label><input type="range" id="sPN" min="10" max="40" value="16" step="1"><span class="ot-hint">Domestic and chilled-water risers.</span></div>
+        <div class="ot-c"><label for="sPf">Standpipe limit <b id="vPf">12 bar</b></label><input type="range" id="sPf" min="8" max="24" value="12" step="1"><span class="ot-hint">Highest static pressure at a hose valve.</span></div>
+        <div class="ot-c"><label for="sI">Internal gain <b id="vI">35 W/m&sup2;</b></label><input type="range" id="sI" min="15" max="80" value="35" step="1"><span class="ot-hint">Lighting, equipment and people.</span></div>
+        <div class="ot-c"><label for="sU">Glazing U-value <b id="vU">1.80</b></label><input type="range" id="sU" min="0.8" max="3" value="1.8" step="0.05"><span class="ot-hint">W/m&sup2;K for the whole fa&ccedil;ade.</span></div>
+      </div>
+      <div class="ot-group" role="group" aria-label="Site and climate">
+        <div class="ot-gt">Site and climate</div>
+        <div class="ot-c"><label for="sTw">Winter design outdoor <b id="vTw">5 &deg;C</b></label><input type="range" id="sTw" min="-25" max="25" value="5" step="1"><span class="ot-hint">Drives the upward stack. Riyadh about 5&nbsp;&deg;C, the Gulf coast about 14.</span></div>
+        <div class="ot-c"><label for="sTs">Summer design outdoor <b id="vTs">46 &deg;C</b></label><input type="range" id="sTs" min="25" max="52" value="46" step="1"><span class="ot-hint">Drives the reversed stack, the envelope and the outdoor air.</span></div>
+        <div class="ot-c"><label for="sRH">Summer humidity <b id="vRH">10 %</b></label><input type="range" id="sRH" min="5" max="90" value="10" step="1"><span class="ot-hint">Coincident with the summer design. Inland about 10&nbsp;%, the Gulf coast about 45.</span></div>
+        <div class="ot-c"><label for="sEb">Water energy at the boundary <b id="vEb">7.0 kWh/m&sup3;</b></label><input type="range" id="sEb" min="0.5" max="12" value="7" step="0.1"><span class="ot-hint">Desalination 3.5 plus the main: 3.49 for the home-page route, about 0.2 on the coast. From <a href="six-kilowatt-litre-water-energy-tall-buildings.html">the six-kilowatt litre</a>.</span></div>
+      </div>
     </div>
   </div>
 
   <!-- ================= SECTION DRAWING ================= -->
   <div class="ot-section-card">
     <div class="ot-sec-head">
-      <div class="ot-sec-title">The same tower, zoned five ways</div>
-      <div class="ot-sec-sub">Each column breaks the height by a different constraint. The shortest column governs where the mechanical floors go, and it is almost never the one people expect.</div>
+      <div class="ot-sec-title">Every system breaks at the same mechanical floors</div>
+      <div class="ot-sec-sub">A riser can only break where there is room for a tank, a pump set or a heat exchanger. The shortest allowable zone sets the mechanical floors, and every other system has to break at those floors or skip whole ones. Dashed lines carry each mechanical floor across the sheet.</div>
     </div>
-    <div class="ot-svg-wrap"><svg id="otSvg" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Vertical section comparing the pressure zones of each system up the tower"></svg></div>
-    <div class="ot-verdict" id="otVerdict"></div>
+    <div class="ot-spec" id="otSpec"></div>
+    <p class="ot-swipe">Swipe the drawing sideways for the stack, water, fire and chilled-water lanes.</p>
+    <div class="ot-svg-wrap"><svg id="otSvg" viewBox="0 0 940 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Elevation of the tower with its mechanical floors, and the stack pressure, domestic water, fire standpipe and chilled-water pressures against height"></svg></div>
+    <div class="ot-legend">
+      <span><i class="lg-solid"></i>shafts broken at the mechanical floors</span>
+      <span><i class="lg-dash"></i>one continuous shaft</span>
+      <span><i class="lg-band"></i>tap window, 1.5 to 5 bar</span>
+      <span><i class="lg-sym"></i>break tank, pump set or heat exchanger</span>
+      <span><i class="lg-plant"></i>chiller plant</span>
+    </div>
+    <dl class="ot-find" id="otFind"></dl>
   </div>
 
   <!-- ================= SYSTEM CARDS ================= -->
@@ -194,8 +291,9 @@
   </div>
 
   <div class="ot-foot-note">
-    <p>Every relation on this page is the one used in the article it links to, with the same constants and the same stated assumptions. Nothing here is a new model: the only new thing is that they are all being fed the same building at the same time. That is also the point: a change to the floor plate is not a fa&ccedil;ade decision, and a change to the tapware pressure limit is not a plumbing decision.</p>
-    <p><strong>Where the numbers come from.</strong> Stack pressure from <a href="stack-effect-tall-buildings.html">stack effect</a>; pressure zoning from <a href="domestic-water-tall-buildings.html">domestic water</a> and <a href="firefighting-tall-buildings.html">firefighting</a>; the zone-height table and riser economics from <a href="mechanical-floors-tall-buildings.html">mechanical floors</a>; envelope and diversity from <a href="cooling-load-modelling-tall-buildings.html">cooling load</a>; static head and heat-exchanger cascade from <a href="chilled-water-pumps-tall-buildings.html">chilled-water pumps</a>; makeup from <a href="cooling-towers-heat-rejection-tall-buildings.html">cooling towers</a>; machine-room heat from <a href="vertical-transportation-mep-tall-buildings.html">lifts and MEP</a>; delivered water energy from <a href="six-kilowatt-litre-water-energy-tall-buildings.html">the six-kilowatt litre</a>.</p>
+    <p>Every relation on this page is the one used in the article it links to, with the same constants. The only new thing is that they are all fed the same building at the same time, which is why the floor plate ends up deciding the chilled-water plant and the tap pressure limit ends up deciding where the lettable floors go.</p>
+    <p><strong>Where the numbers come from.</strong> Stack pressure, the door force and shaft compartments from <a href="stack-effect-tall-buildings.html">stack effect</a>; pressure zoning from <a href="domestic-water-tall-buildings.html">domestic water</a> and <a href="firefighting-tall-buildings.html">firefighting</a>; the riser-area optimum and the riser sizes from <a href="mechanical-floors-tall-buildings.html">mechanical floors</a>; envelope and diversity from <a href="cooling-load-modelling-tall-buildings.html">cooling load</a>; outdoor-air enthalpy from <a href="outdoor-air-ventilation-tall-buildings.html">outdoor air</a>; static head, the riser bore and the heat-exchanger cascade from <a href="chilled-water-pumps-tall-buildings.html">chilled-water pumps</a>; makeup from <a href="cooling-towers-heat-rejection-tall-buildings.html">cooling towers</a>; machine-room heat from <a href="vertical-transportation-mep-tall-buildings.html">lifts and MEP</a>; water energy from <a href="six-kilowatt-litre-water-energy-tall-buildings.html">the six-kilowatt litre</a>.</p>
+    <p><strong>Assumptions stated once.</strong> Indoor 22&nbsp;&deg;C in winter and 24&nbsp;&deg;C in summer; outdoor air 10&nbsp;L/s a person, cooled to a 24&nbsp;&deg;C, 50&nbsp;% room and dried on coils leaving at 12&nbsp;&deg;C; chilled water at 8&nbsp;K rise and 3&nbsp;m/s, 1.2&nbsp;K per heat exchanger and 6.7&nbsp;&deg;C needed in the top zone; 4,000 full-load hours a year; lighting and equipment are the internal gain less 75&nbsp;W a person. Mechanical floors are spaced evenly with the last at the roof, and the shafts are taken as compartmented at each of them.</p>
   </div>
 </div>
 <!-- Newsletter Section -->
@@ -254,309 +352,412 @@ function mcSubmit(e) {
 <script>
 (function(){
 "use strict";
-var f0=function(v){return Math.round(v).toLocaleString('en-US');},
-    f1=function(v){return v.toFixed(1);},
-    f2=function(v){return v.toFixed(2);},
-    f3=function(v){return v.toFixed(3);};
-var BARM=0.0981, NET=0.75, EVAP=1.5, REJ=1.25, COP=5.5, HRS=4000;
+var $=function(id){return document.getElementById(id);};
+var NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+function f0(v){return NF.format(Math.round(v));}
+function fx(v,d){var s=v.toFixed(d);return s.charAt(0)==='-'?'&minus;'+s.slice(1):s;}
+function f1(v){return fx(v,1);} function f2(v){return fx(v,2);}
 
-var IDS=['H','Fh','S','Den','PN','Pf','To','I','U','Sec'];
-function el(id){return document.getElementById(id);}
-function val(k){return +el('s'+k).value;}
+/* constants: each is the one used in the article the card links to */
+var BARM=0.0981, NET=0.75, PMIN=1.5, PMAX=5.0;
+var KST=3460, K0=273.15, TIW=22, TIS=24, FDC=60, KDOOR=0.91*0.91*2.13/(2*(0.91-0.076)), FLIM=133;
+var SOLAR=500, SUNLIT=0.5, SHGC=0.25, QAIR=1.5, VDUCT=12, RF=1.8, KRISER=0.35, OAPP=10;
+var CP=4.187, DT=8, VCHW=3, TTOP=6.7, AP=1.2, WMIN=3.3;
+var REJ=1.25, COP=5.5, HRS=4000, MK=2.0, ETA=0.70;
+var CLASSES=[10,16,25,40];
+
+var IDS=['H','Fh','S','Tp','Den','PN','Pf','Tw','Ts','RH','I','U','Eb'];
+function read(){var p={};IDS.forEach(function(k){p[k]=+$('s'+k).value;});return p;}
+
+function pws(T){return 0.61094*Math.exp(17.625*T/(T+243.04));}
+function hum(T,rh){var pw=rh*pws(T);return 0.62198*pw/(101.325-pw);}
+function enth(T,w){return 1.006*T+w*(2501+1.86*T);}
+function specVol(T,w){return 0.287*(T+273.15)*(1+1.6078*w)/101.325;}
 
 /* ---------------- the coupled model ---------------- */
-function model(){
-  var H=val('H'), fh=val('Fh'), s=val('S'), den=val('Den'), PN=val('PN'),
-      Pf=val('Pf'), To=val('To'), I=val('I'), U=val('U'), sec=val('Sec');
-  var Ti=22, pmin=1.5, pmax=5.0, SOLAR=500, SUNLIT=0.5, SHGC=0.25,
-      q_air=1.5, v_duct=12, k_riser=0.35;
-  var r={};
-  r.H=H; r.sec=sec;
-  r.floors=Math.round(H/fh);
-  r.plate=s*s;
-  r.gfa=r.floors*r.plate;
-  r.occ=r.gfa*NET/den;
+function model(p){
+  var H=p.H, r={p:p}, i;
+  var nf=Math.floor(H/p.Fh+0.5), hs=H/nf, gfa=0, fac=0;
+  for(i=0;i<nf;i++){var s=p.S*(1-(1-p.Tp)*((i+0.5)*hs)/H); gfa+=s*s; fac+=4*s*hs;}
+  r.H=H; r.floors=nf; r.gfa=gfa; r.aAvg=gfa/nf; r.facRatio=fac/gfa; r.top=p.S*p.Tp;
+  r.occ=gfa*NET/p.Den;
 
-  /* stack effect — 3460(1/To - 1/Ti)h, neutral plane at mid-height */
-  r.dpTotal=Math.abs(3460*(1/(To+273.15)-1/(Ti+273.15))*H);
-  r.dpDoor=r.dpTotal/2;
-  var W=1.0,d=0.06,Fdc=60,Ad=W*2.1;
-  r.doorForce=Fdc+W*Ad*r.dpDoor/(2*(W-d));
-  r.reversed=(To>Ti);
+  /* pressure zoning: the height each system could run between breaks */
+  r.Zd=Math.max(1,p.PN-PMIN)/BARM; r.Zf=p.Pf/BARM; r.Zc=p.PN/BARM; r.Zt=(PMAX-PMIN)/BARM;
+  r.govern=Math.min(r.Zd,r.Zf,r.Zc);
+  r.governBy=(r.govern===r.Zf)?'fire standpipe':(r.govern===r.Zd)?'domestic riser':'chilled water';
+  r.mechZone=Math.ceil(H/r.govern-1e-9);
+  r.mechOpt=Math.max(1,Math.floor(nf*Math.sqrt(KRISER/(2*r.aAvg))+0.5));
+  r.mechN=Math.max(r.mechZone,r.mechOpt);
+  r.Hz=H/r.mechN;
+  r.mechPct=100*(r.mechN*r.aAvg+KRISER*nf*nf/(2*r.mechN))/gfa;
 
-  /* domestic water */
-  r.domZoneH=Math.max(1,PN-pmin)/BARM;
-  r.domZones=Math.ceil(H/r.domZoneH);
-  r.comfortH=Math.max(1,pmax-pmin)/BARM;
-  r.prvGroups=Math.ceil(H/r.comfortH);
-  var fx=r.occ*0.35, p=0.02, qf=0.15;
-  r.domQ=fx*p*qf+1.96*qf*Math.sqrt(fx*p*(1-p));
-  r.domDay=r.occ*0.22;
-  r.domE=(H/2+30)/(367*0.70);
-  r.domGWh=r.domDay*365*r.domE/1e6;
+  /* every break needs a mechanical floor: each system breaks at every k-th mechanical floor */
+  function sys(Z){var st=Math.max(1,Math.floor(Z/r.Hz+1e-9));return [st,Math.ceil(r.mechN/st-1e-9),Math.ceil(H/Z-1e-9)];}
+  var d=sys(r.Zd), f=sys(r.Zf), c=sys(r.Zc);
+  r.domStep=d[0]; r.domZones=d[1]; r.domIdeal=d[2];
+  r.fireStep=f[0]; r.fireZones=f[1]; r.fireIdeal=f[2];
+  r.chwStep=c[0]; r.chwStages=c[1]; r.chwIdeal=c[2];
+  r.prvGroups=Math.ceil(H/r.Zt-1e-9);
 
-  /* fire standpipe */
-  r.fireZoneH=Pf/BARM;
-  r.fireZones=Math.ceil(H/r.fireZoneH);
+  /* stack effect, both seasons; shafts compartmented at the mechanical floors */
+  r.gw=KST*(1/(p.Tw+K0)-1/(TIW+K0));
+  r.gs=KST*(1/(TIS+K0)-1/(p.Ts+K0));
+  r.season=Math.abs(r.gs)>Math.abs(r.gw)?'summer':'winter';
+  r.g=r.season==='summer'?r.gs:r.gw;
+  r.dpW=Math.abs(r.gw)*H; r.dpS=Math.abs(r.gs)*H;
+  r.doorOne=FDC+KDOOR*Math.abs(r.g)*H/2;
+  r.doorComp=FDC+KDOOR*Math.abs(r.g)*r.Hz/2;
+
+  /* outdoor air, against a 24 °C / 50 % room; DOAS coil leaving at 12 °C saturated */
+  var wo=hum(p.Ts,p.RH/100), wr=hum(24,0.5), ws=hum(12,1.0);
+  r.ho=enth(p.Ts,wo); r.hr=enth(24,wr);
+  r.qoa=r.occ*OAPP/1000;
+  var m=r.qoa/specVol(p.Ts,wo);
+  r.oaMW=m*Math.max(0,r.ho-r.hr)/1000;
+  r.condD=m*Math.max(0,wo-ws)*86.4;
+
+  /* cooling load: envelope and internal diversified across floors; outdoor air is not */
+  r.envW=r.facRatio*(p.U*Math.max(0,p.Ts-TIS)+SHGC*SOLAR*SUNLIT);
+  r.div=0.55+0.45/Math.sqrt(Math.max(nf/4,1));
+  r.connMW=(r.envW+p.I)*gfa/1e6+r.oaMW;
+  r.envMW=r.envW*gfa*r.div/1e6; r.intMW=p.I*gfa*r.div/1e6;
+  r.coolMW=r.envMW+r.intMW+r.oaMW;
+  r.coolWm2=r.coolMW*1e6/gfa;
 
   /* chilled water */
+  r.chwQ=r.coolMW*1000/(CP*DT);
+  r.chwD=1000*Math.sqrt(4*(r.chwQ/1000)/(Math.PI*VCHW));
   r.chwStatic=H*BARM;
-  r.chwZoneH=PN/BARM;
-  r.chwStages=Math.ceil(r.chwStatic/PN);
+  r.perPlant=Math.floor((TTOP-WMIN)/AP+1e-9)+1;
+  r.plants=Math.ceil(r.chwStages/r.perPlant-1e-9);
+  r.tCascade=TTOP-(r.chwStages-1)*AP;
 
-  /* the governing zone height — comfort window is broken by floor PRVs */
-  r.govern=Math.min(r.domZoneH, r.fireZoneH, r.chwZoneH);
-  r.governBy = (r.govern===r.fireZoneH)?'fire standpipe'
-             : (r.govern===r.domZoneH)?'domestic riser':'chilled water';
-  r.mechZone=Math.ceil(H/r.govern);
-  r.mechOpt=Math.max(1,Math.round(r.floors*Math.sqrt(k_riser/(2*r.plate))));
-  r.mechN=Math.max(r.mechOpt,r.mechZone);
-  r.mechLoss=r.mechN*r.plate + k_riser*r.floors*r.floors/(2*r.mechN);
-  r.mechPct=100*r.mechLoss/r.gfa;
+  /* air */
+  r.fpp=nf/r.mechN;
+  var airQ=r.fpp*r.aAvg*QAIR/1000;
+  r.riserCentral=RF*airQ/VDUCT;
+  r.oaFrac=r.qoa/(gfa*QAIR/1000);
+  r.riserDoas=RF*airQ*r.oaFrac/(VDUCT*0.667);
 
-  /* air risers */
-  r.floorsPerPlant=r.floors/Math.max(r.mechN,1);
-  r.airQ=r.floorsPerPlant*r.plate*q_air/1000;
-  r.riserCentral=1.8*r.airQ/v_duct;
-  r.riserDoas=1.8*r.airQ*0.10/(v_duct*0.667);
-
-  /* cooling load */
-  r.facRatio=4*fh/s;
-  r.envW=r.facRatio*(U*20+SHGC*SOLAR*SUNLIT);
-  r.intW=I;
-  r.totW=r.envW+r.intW;
-  r.envShare=100*r.envW/r.totW;
-  r.connMW=r.totW*r.gfa/1e6;
-  var nz=Math.max(r.floors/4,1);
-  r.div=0.55+(1-0.55)/Math.sqrt(nz);
-  r.coolMW=r.connMW*r.div;
-
-  /* heat rejection + water */
+  /* heat rejection and water */
   r.rejMW=r.coolMW*REJ;
-  r.mkH=2.0*r.rejMW;
-  r.mkD=r.mkH*24;
-  r.waterGWh=r.mkH*HRS*sec/1e6;
+  var mkH=MK*r.rejMW; r.mkD=mkH*24; r.mkY=mkH*HRS;
+  r.condPct=100*r.condD/r.mkD;
+  r.waterGWh=r.mkY*p.Eb/1e6;
+
+  /* domestic water */
+  var fxt=r.occ*0.35, pp=0.02, qf=0.15;
+  r.domQ=fxt*pp*qf+1.96*qf*Math.sqrt(fxt*pp*(1-pp));
+  r.domDay=r.occ*0.22;
+  r.eTop=H/(367*ETA); r.eAvg=(H/2+30)/(367*ETA);
+  r.tapTop=p.Eb+r.eTop;
+  r.domGWh=r.domDay*365*r.eAvg/1e6;
 
   /* lifts */
   r.lifts=Math.max(2,Math.ceil(r.occ/400));
-  r.liftKW=r.lifts*150*(1-0.80)*0.45;
+  r.liftKW=r.lifts*150*0.20*0.45;
 
-  /* energy roll-up */
+  /* energy */
   r.chillerGWh=r.coolMW/COP*HRS/1000;
-  r.fanGWh=r.airQ*r.mechN*1200/1000/0.65*HRS/1e6;
+  r.fanGWh=airQ*r.mechN*1200/1000/0.65*HRS/1e6;
   r.liftGWh=r.liftKW*HRS/1e6*2.2;
-  r.totalGWh=r.chillerGWh+r.fanGWh+r.domGWh+r.liftGWh;
+  r.plugGWh=Math.max(0,p.I-75*r.occ/gfa)*gfa*HRS/1e9;
+  r.totalGWh=r.chillerGWh+r.fanGWh+r.plugGWh+r.domGWh+r.liftGWh;
+  r.eui=r.totalGWh*1e6/gfa;
+  r.waterPct=100*r.waterGWh/r.chillerGWh;
   return r;
 }
 
-/* ---------------- the section drawing ---------------- */
-var COLS=[
-  {key:'dom',  name:'Domestic riser',  col:'#2E7DB8'},
-  {key:'fire', name:'Fire standpipe',  col:'#C0392B'},
-  {key:'chw',  name:'Chilled water',   col:'#1E8449'},
-  {key:'mech', name:'Mechanical floors',col:'#B9770E'},
-  {key:'prv',  name:'PRV groups',      col:'#6B4F9E'}
-];
+/* ---------------- the elevation ---------------- */
 function draw(r){
-  var W=900,Hh=520,top=44,bot=42,x0=132,colW=132,gap=20;
-  var hpx=Hh-top-bot;
-  var y=function(m){return top+hpx*(1-m/r.H);};
-  var o=[];
-  o.push('<defs><linearGradient id="stackg" x1="0" y1="0" x2="0" y2="1">'+
-    '<stop offset="0%" stop-color="#c0392b" stop-opacity=".30"/>'+
-    '<stop offset="50%" stop-color="#c0392b" stop-opacity="0"/>'+
-    '<stop offset="50%" stop-color="#2E7DB8" stop-opacity="0"/>'+
-    '<stop offset="100%" stop-color="#2E7DB8" stop-opacity=".30"/></linearGradient></defs>');
+  var p=r.p, H=r.H, N=r.mechN, Hz=r.Hz;
+  var VW=940, VH=640, T=84, B=58, hp=VH-T-B;
+  var y=function(m){return T+hp*(1-m/H);};
+  var o=[], L=function(s){o.push(s);};
+  var n1=function(v){return (+v).toFixed(1);};
+  var line=function(x1,y1,x2,y2,c,extra){L('<line x1="'+n1(x1)+'" y1="'+n1(y1)+'" x2="'+n1(x2)+'" y2="'+n1(y2)+'" class="'+c+'"'+(extra||'')+'/>');};
+  var text=function(x,yy,s,c,anchor){L('<text x="'+n1(x)+'" y="'+n1(yy)+'" class="'+c+'"'+(anchor?' text-anchor="'+anchor+'"':'')+'>'+s+'</text>');};
+  var poly=function(pts,c){L('<polyline points="'+pts.map(function(q){return n1(q[0])+','+n1(q[1]);}).join(' ')+'" class="'+c+'"/>');};
 
-  /* height axis */
-  o.push('<line x1="60" y1="'+top+'" x2="60" y2="'+(top+hpx)+'" stroke="#9aa4ad" stroke-width="1"/>');
-  var stepM=r.H>700?200:(r.H>300?100:50);
-  for(var m=0;m<=r.H+1;m+=stepM){
-    var yy=y(m);
-    o.push('<line x1="55" y1="'+yy.toFixed(1)+'" x2="60" y2="'+yy.toFixed(1)+'" stroke="#9aa4ad"/>');
-    o.push('<text x="50" y="'+(yy+3.5).toFixed(1)+'" text-anchor="end" font-family="DM Sans,sans-serif" font-size="10.5" fill="#7a848d">'+m+'</text>');
+  /* lanes */
+  var TX=184, BW=74;                              /* tower centre, half base width (px) */
+  var LN=[{k:'stack',x:296},{k:'dom',x:434},{k:'fire',x:572},{k:'chw',x:710}], LW=112;
+  var lane={}; LN.forEach(function(l){lane[l.k]=l.x;});
+  var half=function(m){return BW*(1-(1-p.Tp)*m/H);};
+
+  /* mechanical-floor guide lines across every lane */
+  for(var k=1;k<=N;k++){ var ym=y(k*Hz); line(TX+half(k*Hz)+4,ym,VW-14,ym,'tw-guide'); }
+
+  /* ground */
+  line(20,y(0),VW-14,y(0),'tw-ground');
+
+  /* tower body and floors */
+  L('<polygon points="'+[[TX-BW,y(0)],[TX-BW*p.Tp,y(H)],[TX+BW*p.Tp,y(H)],[TX+BW,y(0)]].map(function(q){return n1(q[0])+','+n1(q[1]);}).join(' ')+'" class="tw-body"/>');
+  var ppf=hp/r.floors, every=Math.max(1,Math.ceil(3/ppf));
+  for(var fl=every;fl<r.floors;fl+=every){ var mz=fl*H/r.floors, w=half(mz); line(TX-w+1,y(mz),TX+w-1,y(mz),'tw-floor'); }
+  /* mechanical floors: two storeys deep, numbered on the left with their level */
+  var labEvery=Math.max(1,Math.ceil(15/(hp/N)));
+  for(k=1;k<=N;k++){
+    var z=k*Hz, w2=half(z), bh=Math.max(3.2,2*ppf);
+    L('<rect x="'+n1(TX-w2)+'" y="'+n1(y(z))+'" width="'+n1(2*w2)+'" height="'+n1(Math.min(bh,y(0)-y(z)))+'" class="tw-mech"/>');
+    if(k%labEvery===0||k===N){ text(TX-BW-8,y(z)+3.5,(k===N?'Roof':'M'+k)+' +'+f1(z),'tw-t','end'); }
   }
-  o.push('<text x="24" y="'+(top+hpx/2)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11" fill="#7a848d" transform="rotate(-90 24 '+(top+hpx/2)+')">Height above grade (m)</text>');
+  text(TX-BW-8,y(0)-4,'&plusmn;0.0','tw-t','end');
+  /* neutral plane */
+  line(TX-half(H/2),y(H/2),TX+half(H/2),y(H/2),'tw-np');
+  text(TX,y(H/2)-5,'neutral plane','tw-t tw-small','middle');
+  text(TX,T-34,'Elevation','tw-h','middle');
+  text(TX,T-19,f0(r.floors)+' floors, '+N+' M','tw-t','middle');
 
-  /* stack pressure ribbon behind everything */
-  o.push('<rect x="66" y="'+top+'" width="52" height="'+hpx+'" fill="url(#stackg)" rx="3"/>');
-  o.push('<line x1="92" y1="'+(top+hpx/2).toFixed(1)+'" x2="118" y2="'+(top+hpx/2).toFixed(1)+'" stroke="#7a848d" stroke-width="1" stroke-dasharray="4 3"/>');
-  o.push('<text x="92" y="'+(top+hpx/2-6).toFixed(1)+'" font-family="DM Sans,sans-serif" font-size="9.5" fill="#7a848d">neutral plane</text>');
-  o.push('<text x="92" y="'+(top-8)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10.5" font-weight="600" fill="#7a848d">Stack &Delta;p</text>');
+  /* ---- stack: pressure across the shaft wall ---- */
+  var sx=lane.stack, sc=sx+LW/2, g=r.g, mx=Math.abs(g)*H/2||1, ksc=(LW/2-6)/mx;
+  line(sc,y(0),sc,y(H),'tw-ax');
+  var cont=[[sc+ksc*g*(0-H/2),y(0)],[sc+ksc*g*(H-H/2),y(H)]];
+  poly(cont,'tw-stack tw-dash');
+  for(k=0;k<N;k++){ var a=k*Hz, b=(k+1)*Hz, mid=(a+b)/2; poly([[sc+ksc*g*(a-mid),y(a)],[sc+ksc*g*(b-mid),y(b)]],'tw-stack'); }
+  text(sc,T-34,'Stack','tw-h tw-c-stack','middle');
+  text(sc,T-19,(r.season==='summer'?'summer':'winter')+', door '+f0(r.doorComp)+' N','tw-t','middle');
+  text(sx+4,y(0)+16,'&minus;'+f0(mx),'tw-t tw-small','start');
+  text(sx+LW-4,y(0)+16,'+'+f0(mx),'tw-t tw-small','end');
+  text(sc,y(0)+30,'door &Delta;p, Pa','tw-t tw-small','middle');
 
-  var zoneOf={dom:r.domZoneH, fire:r.fireZoneH, chw:r.chwZoneH, mech:r.H/r.mechN, prv:r.comfortH};
-  var cntOf ={dom:r.domZones, fire:r.fireZones, chw:r.chwStages, mech:r.mechN, prv:r.prvGroups};
+  /* helper: a pressure lane, 0..pmax bar */
+  function plane(x0,pmax,lim,limLabel){
+    var px=function(bar){return x0+(LW-8)*bar/pmax;};
+    line(x0,y(0),x0,y(H),'tw-ax');
+    line(px(lim),y(0),px(lim),y(H),'tw-limit');
+    text(x0,y(0)+16,'0','tw-t tw-small','start');
+    text(px(lim),y(0)+16,limLabel,'tw-t tw-small','middle');
+    return px;
+  }
+  function sym(x,yy,cls){L('<rect x="'+n1(x-4)+'" y="'+n1(yy-4)+'" width="8" height="8" class="'+cls+'"/>');}
 
-  COLS.forEach(function(c,i){
-    var x=x0+i*(colW+gap), zh=zoneOf[c.key], n=cntOf[c.key];
-    var isGov=(c.key==='mech');
-    o.push('<rect x="'+x+'" y="'+top+'" width="'+colW+'" height="'+hpx+'" fill="'+c.col+'" fill-opacity="'+(isGov?0.14:0.07)+'" stroke="'+c.col+'" stroke-opacity=".45" stroke-width="1" rx="4"/>');
-    for(var k=1;k<n;k++){
-      var m2=Math.min(k*zh,r.H); if(m2>=r.H) break;
-      var yy=y(m2);
-      o.push('<line x1="'+x+'" y1="'+yy.toFixed(1)+'" x2="'+(x+colW)+'" y2="'+yy.toFixed(1)+'" stroke="'+c.col+'" stroke-width="1.6" stroke-opacity=".85"/>');
-    }
-    if(n<=14){
-      for(var k2=0;k2<n;k2++){
-        var a=k2*zh, b=Math.min((k2+1)*zh,r.H);
-        if(a>=r.H) break;
-        var ym=(y(a)+y(b))/2;
-        if(y(a)-y(b)>15) o.push('<text x="'+(x+colW/2)+'" y="'+(ym+3.5).toFixed(1)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10.5" fill="'+c.col+'" font-weight="600">'+(k2+1)+'</text>');
-      }
-    }
-    o.push('<text x="'+(x+colW/2)+'" y="'+(top-22)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="11.5" font-weight="700" fill="'+c.col+'">'+c.name+'</text>');
-    o.push('<text x="'+(x+colW/2)+'" y="'+(top-8)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10.5" fill="#7a848d">'+n+' &times; '+f0(Math.min(zh,r.H))+' m</text>');
-    o.push('<text x="'+(x+colW/2)+'" y="'+(top+hpx+20)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="10.5" fill="#7a848d">'+(isGov?'governed by '+r.governBy:'')+'</text>');
-  });
-  document.getElementById('otSvg').innerHTML=o.join('');
+  /* ---- domestic water ---- */
+  var dx=lane.dom, dmax=Math.max(p.PN,6)*1.08, dpx=plane(dx,dmax,p.PN,'PN'+p.PN);
+  L('<rect x="'+n1(dpx(PMIN))+'" y="'+n1(y(H))+'" width="'+n1(dpx(PMAX)-dpx(PMIN))+'" height="'+n1(y(0)-y(H))+'" class="tw-window"/>');
+  var Ld=r.domStep*Hz;
+  for(k=0;k<r.domZones;k++){
+    var zb=k*Ld, zt=Math.min(H,(k+1)*Ld);
+    poly([[dpx(PMIN),y(zt)],[dpx(PMIN+BARM*(zt-zb)),y(zb)]],'tw-water tw-thin');
+    for(var gt=zt;gt>zb+0.01;gt-=r.Zt){ var gb=Math.max(zb,gt-r.Zt); poly([[dpx(PMIN),y(gt)],[dpx(PMIN+BARM*(gt-gb)),y(gb)]],'tw-water'); }
+    if(k>0) sym(dx,y(zb),'tw-sym-water');
+  }
+  text(dx+LW/2,T-34,'Domestic water','tw-h tw-c-water','middle');
+  text(dx+LW/2,T-19,r.domZones+' zones, '+r.prvGroups+' PRV','tw-t','middle');
+  text(dx+LW/2,y(0)+30,'bar at the tap','tw-t tw-small','middle');
+
+  /* ---- fire standpipe ---- */
+  var fxl=lane.fire, fpx=plane(fxl,p.Pf*1.12,p.Pf,p.Pf+' bar'), Lf=r.fireStep*Hz;
+  for(k=0;k<r.fireZones;k++){
+    var fb=k*Lf, ft=Math.min(H,(k+1)*Lf);
+    poly([[fpx(0),y(ft)],[fpx(BARM*(ft-fb)),y(fb)]],'tw-fire');
+    if(k>0) sym(fxl,y(fb),'tw-sym-fire');
+  }
+  text(fxl+LW/2,T-34,'Fire standpipe','tw-h tw-c-fire','middle');
+  text(fxl+LW/2,T-19,r.fireZones+' zones','tw-t','middle');
+  text(fxl+LW/2,y(0)+30,'bar at a valve','tw-t tw-small','middle');
+
+  /* ---- chilled water ---- */
+  var cx=lane.chw, cpx=plane(cx,p.PN*1.12,p.PN,'PN'+p.PN), Lc=r.chwStep*Hz;
+  for(k=0;k<r.chwStages;k++){
+    var cb=k*Lc, ct=Math.min(H,(k+1)*Lc);
+    poly([[cpx(0),y(ct)],[cpx(BARM*(ct-cb)),y(cb)]],'tw-chw');
+    var pl=Math.floor(k/r.perPlant), first=pl*r.perPlant, served=Math.min(r.perPlant,r.chwStages-first);
+    var tSup=TTOP-(served-1)*AP+(k-first)*AP;
+    if(y(cb)-y(ct)>13) text(cx+LW+4,(y(cb)+y(ct))/2+3.5,f1(tSup)+'&deg;','tw-t tw-c-chw','start');
+    if(k===first){ L('<rect x="'+n1(cx-5)+'" y="'+n1(y(cb)-5)+'" width="10" height="10" class="tw-plant"/>'); }
+    else sym(cx,y(cb),'tw-sym-chw');
+  }
+  text(cx+LW/2,T-34,'Chilled water','tw-h tw-c-chw','middle');
+  text(cx+LW/2,T-19,r.chwStages+' stages, '+r.plants+' plant'+(r.plants>1?'s':''),'tw-t','middle');
+  text(cx+LW/2,y(0)+30,'bar, &deg;C supply','tw-t tw-small','middle');
+
+  $('otSvg').innerHTML=o.join('');
 }
 
 /* ---------------- cards ---------------- */
 function row(k,v,u){return '<div class="ot-row"><span>'+k+'</span><b>'+v+(u?' <small>'+u+'</small>':'')+'</b></div>';}
-function card(col,title,rows,link,linkText,flag){
-  return '<div class="ot-card"><div class="ot-card-h"><span class="ot-dot" style="background:'+col+'"></span>'+
+function card(tok,title,rows,link,linkText,flag){
+  return '<div class="ot-card"><div class="ot-card-h"><span class="ot-dot" style="background:var('+tok+')"></span>'+
     '<span class="ot-card-t">'+title+'</span></div><div class="ot-rows">'+rows+'</div>'+
     (flag?'<div class="ot-flag '+flag[0]+'">'+flag[1]+'</div>':'')+
     '<a class="ot-link" href="'+link+'">'+linkText+' &#8594;</a></div>';
 }
+function every(st){return st===1?'every mechanical floor':st===2?'every second mechanical floor':'every '+st+'th mechanical floor';}
+function plantLevels(r){var s=[];for(var q=0;q<r.plants;q++){var mfl=q*r.perPlant*r.chwStep;s.push(mfl===0?'ground':'M'+mfl);}return s;}
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
+
 function render(r){
-  var c=[];
-  c.push(card('#5B6670','The building',
-    row('Floors','<b>'+f0(r.floors)+'</b>')+row('Gross floor area',f0(r.gfa),'m&sup2;')+
-    row('Occupants',f0(r.occ))+row('Fa&ccedil;ade per m&sup2; floor',f3(r.facRatio),'m&sup2;/m&sup2;'),
+  var p=r.p, c=[];
+  c.push(card('--ink-3','The building',
+    row('Floors',f0(r.floors))+row('Gross floor area',f0(r.gfa),'m&sup2;')+
+    row('Occupants',f0(r.occ))+row('Plate side, base to top',f0(p.S)+' &rarr; '+f0(r.top),'m')+
+    row('Fa&ccedil;ade per m&sup2; of floor',f2(r.facRatio),'m&sup2;'),
     'mechanical-floors-tall-buildings.html','Mechanical floors'));
 
-  c.push(card('#C0392B','Stack effect',
-    row('Total &Delta;p, ground to top',f0(r.dpTotal),'Pa')+
-    row('At a lobby door',f0(r.dpDoor),'Pa')+
-    row('Force on that door',f0(r.doorForce),'N')+
-    row('Neutral plane',f0(r.H/2),'m'),
-    'stack-effect-tall-buildings.html','Stack effect',
-    r.reversed?['warn','Outdoor is warmer than indoor: the stack reverses and the pressure gradient inverts.']
-    : (r.doorForce>133?['bad','Over the 133 N code limit: the door will not open. Vestibules or shaft compartmentation required.']
-      : (r.doorForce>110?['warn','Approaching the 133 N limit at design conditions.']:null))));
+  c.push(card('--ot-mech','Mechanical floors',
+    row('Mechanical floors',r.mechN)+row('Spacing',f0(r.Hz),'m')+
+    row('Set by','<b>'+(r.mechN>r.mechZone?'riser area':r.governBy)+'</b>')+
+    row('Riser-area optimum',r.mechOpt)+row('Lettable area lost',f1(r.mechPct),'%'),
+    'mechanical-floors-tall-buildings.html','Mechanical floors',
+    r.mechN>r.mechOpt?['warn','Pressure sets the count at '+f1(r.mechN/r.mechOpt)+' times the riser-area optimum.']:null));
 
-  c.push(card('#2E7DB8','Domestic water',
-    row('Riser zones',f0(r.domZones))+
-    row('Zone height',f0(r.domZoneH),'m')+
+  c.push(card('--water','Domestic water',
+    row('Zones',r.domZones+(r.domZones>r.domIdeal?' <small>('+r.domIdeal+' if free to break)</small>':''))+
+    row('Breaks at',every(r.domStep))+
+    row('Floor PRV groups',r.prvGroups)+
     row('Peak demand',f1(r.domQ),'L/s')+
-    row('Pumping energy',f2(r.domE),'kWh/m&sup3;'),
+    row('Lift to the top floor',f2(r.eTop),'kWh/m&sup3;'),
     'domestic-water-tall-buildings.html','Domestic water',
-    ['good',f0(r.prvGroups)+' floor PRV groups keep the taps inside the comfort window.']));
+    ['good',r.prvGroups+' floor PRV groups hold every tap between 1.5 and 5 bar.']));
 
-  c.push(card('#C0392B','Fire standpipe',
-    row('Standpipe zones',f0(r.fireZones))+
-    row('Zone height',f0(r.fireZoneH),'m')+
-    row('Static at the lowest valve',f1(Math.min(r.fireZoneH,r.H)*BARM),'bar')+
-    row('Pump stages',f0(r.fireZones)),
+  c.push(card('--fire','Fire standpipe',
+    row('Zones',r.fireZones)+row('Breaks at',every(r.fireStep))+
+    row('Zone height used',f0(r.fireStep*r.Hz),'m')+
+    row('Static at the lowest valve',f1(r.fireStep*r.Hz*BARM)+' of '+p.Pf,'bar'),
     'firefighting-tall-buildings.html','Firefighting'));
 
-  c.push(card('#1E8449','Chilled water',
+  var cflag=r.tCascade<WMIN
+    ?['bad','One plant would have to supply '+f1(r.tCascade)+' &deg;C, below the 3.3 &deg;C limit for plain water. Each plant feeds at most '+r.perPlant+' stages, so plants sit at '+list(plantLevels(r))+'.']
+    :(r.chwStages>1?['warn',r.chwStages+' stages in cascade: the plant supplies '+f1(r.tCascade)+' &deg;C to give 6.7 &deg;C at the top.']:null);
+  c.push(card('--ot-chw','Chilled water',
     row('Static at the base',f1(r.chwStatic),'bar')+
-    row('Heat-exchanger stages',f0(r.chwStages))+
-    row('Zone height at rating',f0(r.chwZoneH),'m')+
-    row('Riser cross-section',f1(r.riserCentral),'m&sup2;'),
-    'chilled-water-pumps-tall-buildings.html','Chilled-water pumps',
-    r.chwStages>1?['warn',f0(r.chwStages)+' cascade stages: each one costs an approach and a pump set.']:null));
+    row('Heat-exchanger stages',r.chwStages+(r.chwStages>r.chwIdeal?' <small>('+r.chwIdeal+' if free to break)</small>':''))+
+    row('Chiller plants',r.plants)+
+    row('Flow at the base',f0(r.chwQ),'L/s')+
+    row('Riser bore at 3 m/s',f0(r.chwD),'mm'),
+    'chilled-water-pumps-tall-buildings.html','Chilled-water pumps',cflag));
 
-  c.push(card('#B9770E','Mechanical floors',
-    row('Floors required',f0(r.mechN))+
-    row('Governed by','<b>'+r.governBy+'</b>')+
-    row('Area-optimal count',f0(r.mechOpt))+
-    row('Lettable area lost',f1(r.mechPct),'%'),
-    'mechanical-floors-tall-buildings.html','Mechanical floors',
-    r.mechN>r.mechOpt?['warn','Pressure zoning, not area economics, is setting the count, by a factor of '+f1(r.mechN/r.mechOpt)+'.']:null));
+  var sflag=r.doorOne<=FLIM?['good','Under the 133 N limit even in one continuous shaft.']
+    :(r.doorComp<=FLIM?['good','Compartmenting the shafts at the '+r.mechN+' mechanical floors brings the door from '+f0(r.doorOne)+' N to '+f0(r.doorComp)+' N, inside 133 N.']
+    :['bad','Over 133 N even with the shafts broken at every mechanical floor: vestibules or pressurisation are needed.']);
+  c.push(card('--ot-stack','Stack effect',
+    row('Winter, ground to top',f0(r.dpW),'Pa')+row('Summer, reversed',f0(r.dpS),'Pa')+
+    row('Stronger season',r.season)+
+    row('Door force, one shaft',f0(r.doorOne),'N')+
+    row('Door force, compartmented',f0(r.doorComp),'N'),
+    'stack-effect-tall-buildings.html','Stack effect',sflag));
 
-  c.push(card('#6B4F9E','Air distribution',
-    row('Floors per plant',f0(r.floorsPerPlant))+
+  c.push(card('--air','Outdoor air',
+    row('Outdoor air, 10 L/s a person',f0(r.qoa),'m&sup3;/s')+
+    row('Outdoor enthalpy',f0(r.ho),'kJ/kg')+
+    row('Load to bring it to the room',f1(r.oaMW),'MW')+
+    row('Condensate at design',f0(r.condD),'m&sup3;/day'),
+    'outdoor-air-ventilation-tall-buildings.html','Outdoor air',
+    r.condD>0?['good','The coils wring '+f0(r.condD)+' m&sup3; a day out of the air: '+f0(r.condPct)+' % of the cooling-tower makeup.']:['warn','The air is too dry to give any condensate back.']));
+
+  c.push(card('--air','Air distribution',
+    row('Floors served per mechanical floor',f0(r.fpp))+
+    row('Outdoor air in the supply',f0(100*r.oaFrac),'%')+
     row('Central all-air riser',f1(r.riserCentral),'m&sup2;')+
-    row('Floor-by-floor / DOAS',f1(r.riserDoas),'m&sup2;')+
-    row('Saved by going DOAS',f1(r.riserCentral-r.riserDoas),'m&sup2;'),
-    'outdoor-air-ventilation-tall-buildings.html','Outdoor air'));
+    row('Outdoor-air-only riser',f1(r.riserDoas),'m&sup2;')+
+    row('Saved per shaft by DOAS',f1(r.riserCentral-r.riserDoas),'m&sup2;'),
+    'mechanical-floors-tall-buildings.html','Riser economics'));
 
-  c.push(card('#1B4F72','Cooling load',
-    row('Envelope',f0(r.envW),'W/m&sup2;')+
-    row('Internal',f0(r.intW),'W/m&sup2;')+
-    row('Connected',f1(r.connMW),'MW')+
-    row('Simultaneous (&times;'+f2(r.div)+')','<b>'+f1(r.coolMW)+'</b>','MW'),
+  var sh=[['envelope',r.envMW],['internal gains',r.intMW],['outdoor air',r.oaMW]].sort(function(a,b){return b[1]-a[1];});
+  c.push(card('--ot-chw','Cooling load',
+    row('Envelope',f1(r.envMW),'MW')+row('Internal',f1(r.intMW),'MW')+row('Outdoor air',f1(r.oaMW),'MW')+
+    row('Simultaneous','<b>'+f1(r.coolMW)+'</b>','MW')+row('Per m&sup2; of floor',f0(r.coolWm2),'W/m&sup2;'),
     'cooling-load-modelling-tall-buildings.html','Cooling load',
-    [r.envShare>=58?'bad':(r.envShare>=45?'warn':'good'),
-     'Envelope is '+f0(r.envShare)+' % of the load: '+(r.envShare>=58?'an envelope-driven tower.':(r.envShare>=45?'balanced.':'an internally-driven tower.'))]));
+    ['warn','The largest term is '+sh[0][0]+', '+f0(100*sh[0][1]/r.coolMW)+' % of the load. Floor diversity &times;'+f2(r.div)+' applies to envelope and internal gains; the outdoor air arrives on every floor at once.']));
 
-  c.push(card('#5EAADD','Heat rejection &amp; water',
+  c.push(card('--water','Heat rejection',
     row('Heat rejected',f1(r.rejMW),'MW')+
-    row('Tower makeup',f0(r.mkD),'m&sup3;/day')+
-    row('Annual makeup',f0(r.mkH*HRS),'m&sup3;')+
-    row('Energy inside that water',f2(r.waterGWh),'GWh/yr'),
+    row('Makeup at design',f0(r.mkD),'m&sup3;/day')+
+    row('Makeup a year',f0(r.mkY),'m&sup3;')+
+    row('Condensate offset',f0(r.condPct),'%')+
+    row('Energy in the makeup',f2(r.waterGWh),'GWh/yr'),
     'cooling-towers-heat-rejection-tall-buildings.html','Cooling towers'));
 
-  c.push(card('#8A6D3B','Lifts',
-    row('Lifts',f0(r.lifts))+
+  c.push(card('--water','Water energy',
+    row('At the site boundary',f1(p.Eb),'kWh/m&sup3;')+
+    row('Lift to the top floor',f2(r.eTop),'kWh/m&sup3;')+
+    row('At the top tap','<b>'+f1(r.tapTop)+'</b>','kWh/m&sup3;')+
+    row('Domestic pumping a year',f2(r.domGWh),'GWh'),
+    'six-kilowatt-litre-water-energy-tall-buildings.html','The six-kilowatt litre'));
+
+  c.push(card('--ink-3','Lifts',
+    row('Lifts, one per 400 people',f0(r.lifts))+
     row('Machine-room heat',f0(r.liftKW),'kW')+
-    row('Cooling for it',f1(r.liftKW/3.517),'TR')+
-    row('Piston pressure at 10 m/s',f0(0.5*1.2*1.2*Math.pow(10*0.6/0.4,2)),'Pa'),
+    row('Cooling for it',f0(r.liftKW/3.517),'TR')+
+    row('Energy a year',f2(r.liftGWh),'GWh'),
     'vertical-transportation-mep-tall-buildings.html','Lifts &amp; MEP'));
+  $('otCards').innerHTML=c.join('');
 
-  document.getElementById('otCards').innerHTML=c.join('');
+  /* spec strip */
+  $('otSpec').innerHTML=[
+    ['Height',f0(r.H)+' m'],['Floors',f0(r.floors)],['Floor area',f0(r.gfa/1000)+'k m&sup2;'],
+    ['Mechanical floors',r.mechN+' at '+f0(r.Hz)+' m'],['Cooling',f1(r.coolMW)+' MW'],['Top tap',f1(r.tapTop)+' kWh/m&sup3;']
+  ].map(function(q){return '<div><span>'+q[0]+'</span><b>'+q[1]+'</b></div>';}).join('');
 
-  /* verdict under the drawing */
-  document.getElementById('otVerdict').innerHTML=
-    'The shortest column is the <b>'+r.governBy+'</b> at <b>'+f0(r.govern)+'&nbsp;m</b>, so the tower needs <b>'+
-    f0(r.mechZone)+' pressure breaks</b>, against '+f0(r.mechOpt)+
-    ' that the riser-area economics alone would justify. '+
-    (r.prvGroups>r.mechN
-      ? 'The tap comfort window is shorter still, at '+f0(r.comfortH)+'&nbsp;m, which is exactly why it is broken with '+f0(r.prvGroups)+' floor PRV groups instead of being allowed to demand '+f0(r.prvGroups)+' mechanical floors.'
-      : 'At this pressure class the comfort window is no longer the binding constraint.');
+  /* findings */
+  var F=[];
+  F.push(['Governs', r.mechN>r.mechZone
+    ? 'Riser area sets the count here: '+r.mechN+' mechanical floors, more than the '+r.mechZone+' that pressure alone would need.'
+    : 'The <b>'+r.governBy+'</b> can run '+f0(r.govern)+'&nbsp;m between breaks, the shortest of the three, so the tower needs <b>'+r.mechN+' mechanical floors</b>, '+f0(r.Hz)+'&nbsp;m apart. The riser-area trade-off alone would ask for '+r.mechOpt+'.']);
+  var lost=[];
+  if(r.domZones>r.domIdeal) lost.push({n:'domestic water',Z:r.Zd,st:r.domStep,got:r.domZones,ideal:r.domIdeal,u:'zones'});
+  if(r.chwStages>r.chwIdeal) lost.push({n:'chilled water',Z:r.Zc,st:r.chwStep,got:r.chwStages,ideal:r.chwIdeal,u:'heat-exchanger stages'});
+  if(lost.length){
+    var cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1);};
+    var need=Math.max(2*r.Hz*BARM+PMIN,2*r.Hz*BARM), cls=CLASSES.filter(function(q){return q>=need;})[0];
+    var allOne=lost.every(function(q){return q.st===1;});
+    F.push(['Shared floors', cap(lost.map(function(q,i){return q.n+(i?' ':' could run ')+f0(q.Z)+'&nbsp;m'+(i?'':' between breaks');}).join(' and '))+
+      ', but a break needs a mechanical floor, so '+((lost.length>1&&lost[0].st===lost[1].st)
+        ? 'both break at '+every(lost[0].st)+': '+lost.map(function(q){return '<b>'+q.got+'</b> '+(q.u==='zones'?'domestic zones':q.u)+' instead of '+q.ideal;}).join(', and ')
+        : lost.map(function(q){return (lost.length>1?q.n+' breaks at ':'it breaks at ')+every(q.st)+': <b>'+q.got+'</b> '+q.u+' instead of '+q.ideal;}).join('; '))+'.'+
+      (allOne&&cls&&cls>p.PN?' A PN'+cls+' riser would let '+(lost.length>1?'them':'it')+' skip every second mechanical floor.':'')]);
+  }
+  F.push(['Chilled water', r.tCascade<WMIN
+    ? r.chwStages+' heat-exchanger stages at 1.2&nbsp;K each would need the plant at <b>'+f1(r.tCascade)+'&nbsp;&deg;C</b> to deliver 6.7&nbsp;&deg;C at the top. Plain water stops at 3.3&nbsp;&deg;C, so one plant feeds at most '+r.perPlant+' stages and the tower needs <b>'+r.plants+' chiller plants</b>, at '+list(plantLevels(r))+'.'
+    : 'One plant at '+f1(r.tCascade)+'&nbsp;&deg;C feeds all '+r.chwStages+' stage'+(r.chwStages>1?'s':'')+' and still delivers 6.7&nbsp;&deg;C at the top.']);
+  F.push(['Stack', (r.season==='summer'
+      ? 'In summer the stack runs backwards, and here it is the stronger season: '+f0(r.dpS)+'&nbsp;Pa from ground to top, against '+f0(r.dpW)+'&nbsp;Pa in winter.'
+      : 'Winter sets the stack: '+f0(r.dpW)+'&nbsp;Pa from ground to top, against '+f0(r.dpS)+'&nbsp;Pa reversed in summer.')+
+    ' One continuous shaft would put '+f0(r.doorOne)+'&nbsp;N on a stair door; broken at the mechanical floors it is <b>'+f0(r.doorComp)+'&nbsp;N</b>'+(r.doorComp<=FLIM?', inside the 133&nbsp;N limit.':', still over 133&nbsp;N.')]);
+  F.push(['Water', 'The cooling towers evaporate '+f0(r.mkD)+'&nbsp;m&sup3; a day at design. That water arrived at '+f1(p.Eb)+'&nbsp;kWh/m&sup3;, so it carries <b>'+f2(r.waterGWh)+'&nbsp;GWh a year</b>, '+f0(r.waterPct)+'&nbsp;% of what the chillers use. '+
+    (r.condD>0?'The outdoor-air coils give back '+f0(r.condD)+'&nbsp;m&sup3; a day of condensate, '+f0(r.condPct)+'&nbsp;% of the makeup.':'This air is too dry to give any condensate back.')]);
+  $('otFind').innerHTML=F.map(function(q){return '<div class="ot-f"><dt>'+q[0]+'</dt><dd>'+q[1]+'</dd></div>';}).join('');
 
   /* energy strip */
-  var E=[['Chillers',r.chillerGWh],['Air movement',r.fanGWh],['Water pumping',r.domGWh],['Lifts',r.liftGWh]];
-  var g=E.map(function(e){return '<div class="ot-e"><div class="ot-e-k">'+e[0]+'</div><div class="ot-e-v">'+f2(e[1])+'<small> GWh</small></div></div>';});
-  g.push('<div class="ot-e"><div class="ot-e-k">Building total</div><div class="ot-e-v">'+f1(r.totalGWh)+'<small> GWh</small></div></div>');
-  g.push('<div class="ot-e"><div class="ot-e-k">Embodied in evaporated water</div><div class="ot-e-v">'+f2(r.waterGWh)+'<small> GWh</small></div></div>');
-  document.getElementById('otEnergy').innerHTML=g.join('');
-  document.getElementById('otEnergyNote').innerHTML=
-    'The water the cooling towers evaporate carries embodied energy equal to <b>'+f1(100*r.waterGWh/r.chillerGWh)+
-    '&nbsp;% of what the chillers themselves consume</b>: a term that appears on no building energy model. '+
-    'Drag the delivered water energy from 6 to 10&nbsp;kWh/m&sup3; to move the tower from the coast to the interior and watch it climb.';
+  var E=[['Chillers',r.chillerGWh],['Air movement',r.fanGWh],['Lighting and equipment',r.plugGWh],['Water pumping',r.domGWh],['Lifts',r.liftGWh]];
+  var gg=E.map(function(e){return '<div class="ot-e"><div class="ot-e-k">'+e[0]+'</div><div class="ot-e-v">'+f1(e[1])+'<small> GWh</small></div></div>';});
+  gg.push('<div class="ot-e ot-e-tot"><div class="ot-e-k">Building total</div><div class="ot-e-v">'+f0(r.totalGWh)+'<small> GWh</small></div><div class="ot-e-s">'+f0(r.eui)+' kWh/m&sup2; a year</div></div>');
+  gg.push('<div class="ot-e"><div class="ot-e-k">In the evaporated water</div><div class="ot-e-v">'+f2(r.waterGWh)+'<small> GWh</small></div><div class="ot-e-s">not on the meter</div></div>');
+  $('otEnergy').innerHTML=gg.join('');
+  $('otEnergyNote').innerHTML='Lighting and equipment are '+f0(100*r.plugGWh/r.totalGWh)+'&nbsp;% of the total; everything this page couples sits in the other '+f0(100-100*r.plugGWh/r.totalGWh)+
+    '&nbsp;%. The last figure is the energy that went into making and moving the water the towers evaporate: it is paid at the desalination plant and the pumping stations, so it appears on no building energy model.';
 }
 
 /* ---------------- presets ---------------- */
 var PRE={
-  mega:  {H:600,Fh:4.0,S:45,Den:18,PN:16,Pf:12,To:-5,I:35,U:1.8,Sec:6.1},
-  inland:{H:600,Fh:4.0,S:45,Den:18,PN:16,Pf:12,To:2, I:35,U:1.8,Sec:10.1},
-  super: {H:380,Fh:3.9,S:52,Den:12,PN:16,Pf:12,To:-8,I:45,U:1.6,Sec:6.1},
-  res:   {H:300,Fh:3.2,S:28,Den:35,PN:16,Pf:12,To:-3,I:22,U:2.2,Sec:6.1}
+  tower:{H:1006,Fh:4.0,S:56,Tp:0.64,Den:18,PN:16,Pf:12,Tw:5, Ts:46,RH:10,I:35,U:1.8,Eb:7.0},
+  coast:{H:1006,Fh:4.0,S:56,Tp:0.64,Den:18,PN:16,Pf:12,Tw:14,Ts:43,RH:45,I:35,U:1.8,Eb:3.7},
+  super:{H:380, Fh:3.9,S:52,Tp:0.80,Den:12,PN:16,Pf:12,Tw:14,Ts:43,RH:45,I:45,U:1.6,Eb:3.7},
+  res:  {H:300, Fh:3.2,S:28,Tp:1.00,Den:35,PN:16,Pf:12,Tw:14,Ts:43,RH:45,I:22,U:2.2,Eb:3.7}
 };
+function labels(p){
+  $('vH').textContent=f0(p.H)+' m'; $('vFh').textContent=p.Fh.toFixed(1)+' m'; $('vS').textContent=p.S+' m';
+  $('vTp').textContent=p.Tp.toFixed(2); $('vDen').innerHTML=p.Den+' m&sup2;/p';
+  $('vPN').textContent='PN'+p.PN; $('vPf').textContent=p.Pf+' bar';
+  $('vTw').innerHTML=fx(p.Tw,0)+' &deg;C'; $('vTs').innerHTML=p.Ts+' &deg;C'; $('vRH').textContent=p.RH+' %';
+  $('vI').innerHTML=p.I+' W/m&sup2;'; $('vU').textContent=p.U.toFixed(2); $('vEb').innerHTML=p.Eb.toFixed(1)+' kWh/m&sup3;';
+}
+function update(){ var p=read(); labels(p); var r=model(p); draw(r); render(r); window.__ot=r; }
 function applyPreset(k){
   var p=PRE[k]; if(!p) return;
-  IDS.forEach(function(id){ if(p[id]!==undefined) el('s'+id).value=p[id]; });
-  [].forEach.call(document.querySelectorAll('.ot-preset'),function(b){b.classList.toggle('on',b.dataset.preset===k);});
+  IDS.forEach(function(id){ $('s'+id).value=p[id]; });
+  [].forEach.call(document.querySelectorAll('.ot-preset'),function(b){var on=b.dataset.preset===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
   update();
 }
-
-/* ---------------- wiring ---------------- */
-function labels(){
-  el('vH').textContent=val('H')+' m';
-  el('vFh').textContent=f1(val('Fh'))+' m';
-  el('vS').textContent=val('S')+' m';
-  el('vDen').innerHTML=val('Den')+' m&sup2;/p';
-  el('vPN').textContent='PN'+val('PN');
-  el('vPf').textContent=val('Pf')+' bar';
-  el('vTo').innerHTML=(val('To')<0?'&minus;'+Math.abs(val('To')):val('To'))+' &deg;C';
-  el('vI').innerHTML=val('I')+' W/m&sup2;';
-  el('vU').textContent=f2(val('U'));
-  el('vSec').innerHTML=f1(val('Sec'))+' kWh/m&sup3;';
-}
-function update(){ labels(); var r=model(); draw(r); render(r); window.__ot=r; }
-IDS.forEach(function(id){ el('s'+id).addEventListener('input',function(){
-  [].forEach.call(document.querySelectorAll('.ot-preset'),function(b){b.classList.remove('on');});
+IDS.forEach(function(id){ $('s'+id).addEventListener('input',function(){
+  [].forEach.call(document.querySelectorAll('.ot-preset'),function(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');});
   update();
 }); });
-[].forEach.call(document.querySelectorAll('.ot-preset'),function(b){
-  b.addEventListener('click',function(){applyPreset(b.dataset.preset);});
-});
-applyPreset('mega');
-window.addEventListener('resize',function(){ if(window.__ot) draw(window.__ot); });
+[].forEach.call(document.querySelectorAll('.ot-preset'),function(b){ b.addEventListener('click',function(){applyPreset(b.dataset.preset);}); });
+window.__otModel=model; window.__otPre=PRE;
+applyPreset('tower');
 })();
 </script>
 <!-- WhatsApp Button -->

@@ -39,9 +39,18 @@ def pdf(url, out):
         sys.exit('zenodo: PDF for %s failed' % url)
 
 def keywords(page):
+    # the article's topic tag in the registry, e.g. 'Surge Analysis · Pump Trip · Written for your main', plus its hashtags
+    reg = open(os.path.join(ROOT, 'article-features.js'), encoding='utf-8').read()
+    m = re.search(r"url:'%s'[^}]*?tag:'([^']*)'" % re.escape(page), reg)
+    tag = re.sub(r'\\u([0-9a-fA-F]{4})', lambda x: chr(int(x.group(1), 16)), m.group(1)) if m else ''
+    ks = [k.strip() for k in re.split(r'[\u00b7|]', tag) if k.strip() and 'your main' not in k.lower()]
     s = open(os.path.join(ROOT, page), encoding='utf-8').read()
-    k = re.search(r'<meta name="keywords" content="([^"]*)"', s)
-    return [x.strip() for x in html.unescape(k.group(1)).split(',') if x.strip()][:12] if k else []
+    ks += [re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', h) for h in re.findall(r'#([A-Z][A-Za-z0-9]+)', re.sub(r'<[^>]+>', ' ', s.split('class="article-body"', 1)[-1]))]
+    out = []
+    for k in ks + ['water engineering', 'hydraulics']:
+        if k.lower() not in [o.lower() for o in out]:
+            out.append(k)
+    return out[:12]
 
 def meta(a, orcid):
     creator = {'name': 'Abokhatwa, Mohamed', 'affiliation': 'Independent engineer, abokhatwa.com'}
@@ -52,7 +61,7 @@ def meta(a, orcid):
         'upload_type': 'publication', 'publication_type': 'technicalnote', 'title': a['title'], 'creators': [creator],
         'description': '<p>%s</p><p>The interactive version, with live calculations and charts, is at <a href="%s">%s</a>.</p>' % (html.escape(a['desc']), url, url),
         'access_right': 'open', 'license': 'cc-by-nc-4.0', 'publication_date': a['date'], 'language': 'eng',
-        'keywords': keywords(a['url']) or ['water engineering', 'hydraulics'],
+        'keywords': keywords(a['url']),
         'related_identifiers': [{'identifier': url, 'relation': 'isIdenticalTo', 'scheme': 'url', 'resource_type': 'publication-technicalnote'}],
         'notes': 'Published on abokhatwa.com. Free to use in teaching, study and other non-commercial work, with credit.'}}
 

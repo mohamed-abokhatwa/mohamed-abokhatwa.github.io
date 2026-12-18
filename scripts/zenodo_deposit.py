@@ -14,6 +14,7 @@ Usage:
   python3 scripts/zenodo_deposit.py --publish [page.html ...]   # deposit and publish; with no pages, every article without a DOI
   python3 scripts/zenodo_deposit.py --add-orcid                 # add the ORCID iD to records already published without it
   python3 scripts/zenodo_deposit.py --clean-drafts              # delete unpublished drafts left by an interrupted run
+  python3 scripts/zenodo_deposit.py --new-version page.html ... # reprint and publish a new version of a deposited article
 A published Zenodo record cannot be deleted, so --publish is required to publish; without it the deposits stay as drafts."""
 import json, os, re, subprocess, sys, tempfile, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,8 +36,13 @@ def api(method, url, token, data=None, file=None, ctype='application/json'):
     return json.loads(body) if body.strip() else {}
 
 def pdf(url, out):
-    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=15000',
-                    '--run-all-compositor-stages-before-draw', '--print-to-pdf=' + out, url], capture_output=True, timeout=180)
+    # Wait for the page's own calculations (Web Workers) to finish: print_pdf.cjs does that through Playwright.
+    # Without node/Playwright fall back to headless Chrome, which prints the Your Pipeline pages half computed.
+    r = subprocess.run(['node', os.path.join(ROOT, 'scripts', 'print_pdf.cjs'), url, out], capture_output=True, timeout=420)
+    if r.returncode != 0:
+        print('zenodo: print_pdf.cjs failed (%s), falling back to headless Chrome' % r.stderr.decode().strip()[:200])
+        subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=15000',
+                        '--run-all-compositor-stages-before-draw', '--print-to-pdf=' + out, url], capture_output=True, timeout=180)
     if not os.path.exists(out) or os.path.getsize(out) < 20000:
         sys.exit('zenodo: PDF for %s failed' % url)
 
@@ -83,6 +89,31 @@ def add_orcid(token, orcid, base):
         api('POST', base + '/deposit/depositions/%s/actions/publish' % rid, token, {})
         print('%s  ORCID added' % page)
 
+def new_version(token, pages, base, tmp):
+    """Publish a new version of each page's record with a fresh PDF; the concept DOI keeps resolving, dois.tsv gets the new one."""
+    rows = [l.rstrip('\n').split('\t') for l in open(DOIS, encoding='utf-8') if '\t' in l]
+    for row in rows:
+        if row[0] not in pages:
+            continue
+        rid = row[1].rsplit('.', 1)[1]
+        f = os.path.join(tmp, row[0][:-5] + '.pdf'); pdf(SITE + row[0], f)
+        d = api('POST', base + '/deposit/depositions/%s/actions/newversion' % rid, token, {})
+        draft = api('GET', d['links']['latest_draft'], token)
+        for old in draft.get('files', []):
+            api('DELETE', draft['links']['files'] + '/' + old['id'], token)
+        api('PUT', draft['links']['bucket'] + '/' + os.path.basename(f), token, file=f)
+        m = draft['metadata']
+        keep = {k: m[k] for k in ('upload_type', 'publication_type', 'title', 'creators', 'description', 'access_right', 'license',
+                                  'publication_date', 'language', 'keywords', 'related_identifiers', 'notes') if k in m}
+        api('PUT', draft['links']['self'], token, {'metadata': keep})
+        r = api('POST', draft['links']['publish'], token, {})
+        row[1] = r.get('doi') or r['metadata']['doi']
+        if len(row) > 2:
+            row[2] = r['links'].get('record_html', r['links'].get('html', row[2]))
+        print('%s  new version, DOI %s' % (row[0], row[1]))
+    with open(DOIS, 'w', encoding='utf-8') as fh:
+        fh.writelines('\t'.join(r) + '\n' for r in rows)
+
 def clean_drafts(token, base):
     for d in api('GET', base + '/deposit/depositions?status=draft&size=100', token):
         if not d.get('submitted'):
@@ -95,7 +126,7 @@ def main():
     base = 'https://sandbox.zenodo.org/api' if sandbox else 'https://zenodo.org/api'
     done = dict(l.rstrip('\n').split('\t')[:2] for l in open(DOIS, encoding='utf-8') if '\t' in l) if os.path.exists(DOIS) else {}
     todo = [a for a in articles() if (a['url'] in args if args else a['url'] not in done)]
-    if not todo and not ('--add-orcid' in sys.argv or '--clean-drafts' in sys.argv):
+    if not todo and not ('--add-orcid' in sys.argv or '--clean-drafts' in sys.argv or '--new-version' in sys.argv):
         print('zenodo: nothing to deposit'); return
     tokf = os.path.join(CFG, 'zenodo_sandbox_token' if sandbox else 'zenodo_token')
     token = '' if dry else open(tokf).read().strip()
@@ -105,6 +136,8 @@ def main():
     if '--clean-drafts' in sys.argv:
         clean_drafts(token, base); return
     tmp = tempfile.mkdtemp(prefix='zenodo-')
+    if '--new-version' in sys.argv:
+        new_version(token, args, base, tmp); return
     for a in todo:
         f = os.path.join(tmp, a['url'][:-5] + '.pdf'); pdf(SITE + a['url'], f); m = meta(a, orcid)
         if dry:

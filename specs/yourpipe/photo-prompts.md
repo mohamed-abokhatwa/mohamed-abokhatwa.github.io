@@ -56,3 +56,9 @@ hatch onto still, clear water. In the foreground, at the inlet chamber, a water-
 small glass sample vial beside a handheld colorimeter showing a pale pink DPD chlorine test, and a stainless sample tap
 on the DN800 inlet pipe. Quiet, cool blue-green tones, mirror-like water surface, 35 mm lens, shallow depth of field on
 the vial, realistic detail, no faces, no readable text.
+
+## your-pipeline-materials (Your Pipeline in Another Material)
+A pipe storage yard in soft overcast light with five large pipe ends stacked side by side on timber bearers, seen
+end-on so their walls and bores are clear: cement-lined ductile iron, epoxy-lined steel, pale green GRP, blue PVC-O and
+black PE100 with its noticeably thicker wall. Each pipe of the same nominal size, the plastic ones visibly smaller inside.
+Gravel ground, a few lifting slings, 50 mm lens at pipe-centre height, realistic industrial detail, no people, no text.

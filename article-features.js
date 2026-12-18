@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'your-pipeline-materials.html', title:'Your Pipeline in Another Material: Surge, Bore and the Energy Bill', cat:'pipeline', thumb:'your-pipeline-materials.webp', mins:9, tag:'Pipeline Design · Pipe Material · Your Main' },
     { url:'your-pipeline-water-age.html', title:'Your Pipeline, Standing Still: Water Age and Chlorine', cat:'pipeline', thumb:'your-pipeline-water-age.webp', mins:9, tag:'Pipeline Design · Water Quality · Your Main' },
     { url:'your-pipeline-pressure-test.html', title:'Your Pipeline on Test Day: Sections, Pressures and the Water It May Lose', cat:'pipeline', thumb:'your-pipeline-pressure-test.webp', mins:10, tag:'Pipeline Design · Pressure Testing · Your Main' },
     { url:'your-pipeline-part-flow.html', title:'Your Pipeline at Part Flow: Throttle, Drive or Switch Off?', cat:'pumps', thumb:'your-pipeline-part-flow.webp', mins:10, tag:'Pumps · Variable Speed · Your Main' },
@@ -1258,6 +1259,7 @@
     "wave-speed-surge-analysis.html":"سرعة الموجة في تحليل المطرقة المائية: الرقم الذي يحدد ذروة الضغط ولا يكاد يغيّر خزان الحماية",
     "wet-well-vortex-design.html":"القاتل الصامت: تشكّل الدوامات والاضطراب الهيدروليكي في تصميم بئر السحب",
     "your-pipeline-air-valves.html":"خطك يتنفس: أين توضع صمامات الهواء وما مقاسها",
+    "your-pipeline-materials.html":"خطك بمادة أخرى: الطرق المائي والقطر الداخلي وفاتورة الطاقة",
     "your-pipeline-part-flow.html":"خطك عند تدفق جزئي: خنق أم محرك متغير السرعة أم إيقاف وتشغيل؟",
     "your-pipeline-pressure-test.html":"خطك يوم الاختبار: المقاطع والضغوط والمياه المسموح بفقدها",
     "your-pipeline-pump-trip.html":"خطك بعد انقطاع الكهرباء: فحص الطرق المائي مكتوب لخطك أنت",

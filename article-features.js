@@ -1432,6 +1432,31 @@
     injectCalcLinks();
     injectNextInTopic();
     injectInlineSignup();
+    injectCiteBox();
+  }
+
+
+  /* Cite-this-article box with the licence, built from the citation_* tags that scripts/scholar_tags.py writes. */
+  function injectCiteBox() {
+    var body = document.querySelector('.article-body'), mt = function (n) { var m = document.querySelector('meta[name="' + n + '"]'); return m ? m.content : ''; };
+    var title = mt('citation_title'), date = mt('citation_publication_date'), url = mt('citation_fulltext_html_url'), doi = mt('citation_doi');
+    if (!body || !title || !date || document.getElementById('citeBox')) return;
+    var ar = document.documentElement.lang === 'ar', p = date.split('/'), months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    if (ar) return;
+    var ref = 'Abokhatwa, M. (' + p[0] + ', ' + months[+p[1] - 1] + ' ' + (+p[2]) + '). ' + title + '. abokhatwa.com. ' + (doi ? 'https://doi.org/' + doi : url);
+    var box = document.createElement('aside'); box.id = 'citeBox'; box.className = 'cite-box'; box.setAttribute('aria-label', 'Cite this article');
+    box.innerHTML = '<div class="cite-head"><b>Cite this article</b><button type="button" class="cite-copy">Copy</button></div><p class="cite-ref"></p>' +
+      '<p class="cite-lic">Free to use in teaching, study and other non-commercial work, with credit: <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. For commercial use, <a href="about.html">get in touch</a>.</p>';
+    box.querySelector('.cite-ref').textContent = ref;
+    box.querySelector('.cite-copy').onclick = function () { var b = this; (navigator.clipboard ? navigator.clipboard.writeText(ref) : Promise.reject()).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }, function () {}); };
+    if (!document.getElementById('citeBoxCss')) { var st = document.createElement('style'); st.id = 'citeBoxCss';
+      st.textContent = '.cite-box{margin:3rem 0 1rem;padding:16px 20px;border:1px solid var(--border);border-radius:3px;background:var(--bg-2,transparent);}' +
+        '.cite-box .cite-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-size:14px;color:var(--text-primary);}' +
+        '.cite-box .cite-copy{font:inherit;font-size:12px;padding:4px 12px;border:1px solid var(--border);border-radius:3px;background:transparent;color:var(--text-secondary);cursor:pointer;}' +
+        '.cite-box .cite-copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}' +
+        '.article-body .cite-box p{font-size:14px;line-height:1.6;margin:0 0 6px;}.article-body .cite-box .cite-ref{color:var(--text-primary);overflow-wrap:anywhere;}.article-body .cite-box .cite-lic{color:var(--text-tertiary);margin:0;}';
+      document.head.appendChild(st); }
+    body.appendChild(box);
   }
 
   if (document.readyState === 'loading') {

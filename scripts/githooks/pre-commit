@@ -16,6 +16,8 @@ if command -v python3 >/dev/null 2>&1; then
   python3 "$root/scripts/seo_build.py" --check || exit 1
   python3 "$root/scripts/build_ar.py" --check || exit 1
   python3 "$root/scripts/gen_surge_course.py" --check || exit 1
+  python3 "$root/scripts/build_feed.py" --check || exit 1
+  python3 "$root/scripts/scholar_tags.py" --check || exit 1
 else
   echo "pre-commit: python3 not found — skipping article-count check." >&2
 fi

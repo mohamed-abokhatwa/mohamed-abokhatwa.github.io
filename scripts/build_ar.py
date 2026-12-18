@@ -135,6 +135,7 @@ def build_ar(en_name, en, sec):
     ar_name = en_name[:-5] + '-ar.html'
     url, ar_url = BASE + en_name, BASE + ar_name
     s = en
+    s = re.sub(r'\n? *<!-- scholar -->.*?<!-- /scholar -->', '', s, count=1, flags=re.S)  # Scholar tags stay on the English page
     s = s.replace('<html lang="en">', '<html lang="ar" dir="rtl" data-translation-of="%s">' % en_name, 1)
     t = sec['title']
     s = re.sub(r'<title>.*?</title>', lambda m: '<title>%s | محمد أبوخطوة</title>' % html.escape(t, quote=False), s, count=1, flags=re.S)

@@ -9,6 +9,7 @@
      1.  ARTICLES DATA
      ───────────────────────────────────────────────────────────── */
   var ARTICLES = [
+    { url:'your-pipeline-water-age.html', title:'Your Pipeline, Standing Still: Water Age and Chlorine', cat:'pipeline', thumb:'your-pipeline-water-age.webp', mins:9, tag:'Pipeline Design · Water Quality · Your Main' },
     { url:'your-pipeline-pressure-test.html', title:'Your Pipeline on Test Day: Sections, Pressures and the Water It May Lose', cat:'pipeline', thumb:'your-pipeline-pressure-test.webp', mins:10, tag:'Pipeline Design · Pressure Testing · Your Main' },
     { url:'your-pipeline-part-flow.html', title:'Your Pipeline at Part Flow: Throttle, Drive or Switch Off?', cat:'pumps', thumb:'your-pipeline-part-flow.webp', mins:10, tag:'Pumps · Variable Speed · Your Main' },
     { url:'your-pipeline-air-valves.html', title:'Your Pipeline, Breathing: Where the Air Valves Go and How Big', cat:'pipeline', thumb:'your-pipeline-air-valves.webp', mins:11, tag:'Pipeline Design · Air Valves · Your Main' },
@@ -1261,7 +1262,8 @@
     "your-pipeline-pressure-test.html":"خطك يوم الاختبار: المقاطع والضغوط والمياه المسموح بفقدها",
     "your-pipeline-pump-trip.html":"خطك بعد انقطاع الكهرباء: فحص الطرق المائي مكتوب لخطك أنت",
     "your-pipeline-steady-state.html":"خطك وهو يعمل: فحص الحالة المستقرة",
-    "your-pipeline-thrust-blocks.html":"خطك ثابت في مكانه: قوة الدفع عند كل كوع"};
+    "your-pipeline-thrust-blocks.html":"خطك ثابت في مكانه: قوة الدفع عند كل كوع",
+    "your-pipeline-water-age.html":"خطك وهو متوقف: عمر المياه والكلور المتبقي"};
   /* AR_PAGES:END */
 
   /* CALC_PAGES:START */

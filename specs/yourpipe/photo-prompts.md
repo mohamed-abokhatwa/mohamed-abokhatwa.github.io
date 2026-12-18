@@ -49,3 +49,10 @@ In the foreground, a welded steel test end cap braced against a temporary timber
 glycerine-filled pressure gauge, a small petrol test pump, a calibrated water meter and a clipboard resting on a crate.
 The unbackfilled joints run away into the distance, each one dry. Soft cool light, 50 mm lens, shallow depth of field
 on the gauge, realistic construction detail, no people's faces, no readable text.
+
+## your-pipeline-water-age (Your Pipeline, Standing Still)
+Inside a covered concrete water reservoir at the end of a long transmission main, soft daylight falling through a roof
+hatch onto still, clear water. In the foreground, at the inlet chamber, a water-quality technician's gloved hand holds a
+small glass sample vial beside a handheld colorimeter showing a pale pink DPD chlorine test, and a stainless sample tap
+on the DN800 inlet pipe. Quiet, cool blue-green tones, mirror-like water surface, 35 mm lens, shallow depth of field on
+the vial, realistic detail, no faces, no readable text.

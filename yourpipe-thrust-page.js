@@ -77,7 +77,7 @@ function sheet() {
     '<h3>Fittings</h3><table>' + R.rows.map(function (r) { return '<tr><th>' + name(r).replace(/&deg;/g, '°') + '</th><td>test ' + n0(r.stp) + ' m, thrust ' + n1(r.T) + ' kN, ' + block(r).replace(/&nbsp;/g, ' ').replace('&sup3;', '³').replace('&sup2;', '²') + '</td></tr>'; }).join('') + '</table>' +
     '<div class="sh-chart">' + $('cTh').outerHTML.replace('id="cTh"', '') + '</div>' +
     '<p class="sh-note">A screening of thrust and block size from steady pressures, a surge allowance and the EN 805 test pressure; the bearing value and the block design are for the engineer of record. Computed in the reader&rsquo;s browser; nothing was sent anywhere.</p>';
-  window.print();
+  YP.printSheet();
 }
 function refresh() {
   extra = loadBends();

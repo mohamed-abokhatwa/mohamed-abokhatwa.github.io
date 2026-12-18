@@ -52,7 +52,7 @@ function sheet() {
     '<h3>Materials</h3><table>' + rows().map(function (r) { return '<tr><th>' + r.name + '</th><td>bore ' + n0(r.D * 1000) + ' mm, ' + n2(r.v) + ' m/s, friction ' + n1(r.hf) + ' m, a v/g ' + n0(r.dH) + ' m, ' + n0(r.kw) + ' kW, USD ' + n0(r.cost) + ' a year</td></tr>'; }).join('') + '</table>' +
     '<div class="sh-chart">' + $('cMat').outerHTML.replace('id="cMat"', '') + '</div>' +
     '<p class="sh-note">Screening with typical wave speeds, roughness and bores; check against the pipe you would buy. Computed in the reader&rsquo;s browser; nothing was sent anywhere.</p>';
-  window.print();
+  YP.printSheet();
 }
 function redraw() { drawChart(); texts(); }
 function refresh() { P = toP(main); YP.cardSummary(); lead(); drawGuess(); redraw(); }

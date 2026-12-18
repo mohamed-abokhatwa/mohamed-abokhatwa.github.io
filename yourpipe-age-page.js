@@ -53,7 +53,7 @@ function sheet() {
     '<h3>At the reservoir</h3><table>' + [1, 0.5, 0.25, 0.1].map(function (f) { var b = R({ frac: f }); return '<tr><th>' + n0(f * 100) + ' % flow</th><td>age ' + n1(b.t_end) + ' h, chlorine ' + n2(b.c_end) + ' mg/L, dose for target ' + n2(b.dose) + ' mg/L</td></tr>'; }).join('') + '</table>' +
     '<div class="sh-chart">' + $('cAge').outerHTML.replace('id="cAge"', '') + '</div>' +
     '<p class="sh-note">Plug-flow screening with first-order chlorine decay; calibrate the rates on your own water. Computed in the reader&rsquo;s browser; nothing was sent anywhere.</p>';
-  window.print();
+  YP.printSheet();
 }
 function redraw() { drawChart(); texts(); }
 function refresh() { P = toP(main); YP.cardSummary(); lead(); drawGuess(); redraw(); }

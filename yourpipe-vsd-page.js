@@ -63,7 +63,7 @@ function sheet() {
     '<h3>Pump and main</h3><table><tr><th>Duty</th><td>' + n0(m.q) + ' L/s at ' + n1(m.hd) + ' m, ' + n0(m.eff) + ' %</td></tr><tr><th>Main</th><td>DN' + n0(m.dn) + ' ' + matProse(m) + ', ' + km(P.L) + ' km, static ' + n1(P.h_res - P.h_sump) + ' m</td></tr></table>' +
     '<h3>Energy per m³</h3><table>' + rows + '</table><div class="sh-chart">' + $('cV').outerHTML.replace('id="cV"', '') + '</div>' +
     '<p class="sh-note">Affinity-law screening with a parabolic pump curve; check against the pump supplier&rsquo;s curves at reduced speed. Computed in the reader&rsquo;s browser; nothing was sent anywhere.</p>';
-  window.print();
+  YP.printSheet();
 }
 function refresh() { P = toP(main); YP.cardSummary(); lead(); drawGuess(); drawChart(); readE(); texts(); }
 function init() {

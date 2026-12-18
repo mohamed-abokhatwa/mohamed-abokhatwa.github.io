@@ -309,7 +309,7 @@ function sheet() {
     '<h3>Pipeline</h3>' + tbl(rows) + '<h3>Results</h3>' + tbl(res) + '<div class="sh-chart">' + $('cEnv').outerHTML.replace('id="cEnv"', '') + '</div>' +
     '<p class="sh-verdict">' + (v ? (v.ok ? 'Unprotected, the main passes both tests.' : 'Unprotected, the main needs surge protection.') : '') + '</p>' +
     '<p class="sh-note">A screening on a single-bore model with one pump station, quasi-steady friction, an ideal check valve and discrete vapour cavities. It shows whether a main needs a surge study and what kind of protection it points to. It is not a design: a full study with the real pump data, valves, branches and operating cases must follow. Computed in the reader&rsquo;s browser; nothing was sent anywhere.</p>';
-  window.print();
+  YP.printSheet();
 }
 
 /* ---------------- refresh everything ---------------- */

@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""zenodo_deposit.py: give articles a DOI on Zenodo (CERN's open repository) and record it in specs/dois.tsv.
+
+Each article is printed to PDF from the live site with headless Chrome and deposited as an open-access technical note
+under CC BY-NC 4.0, linked back to its page. Zenodo passes the record to Google Scholar, OpenAIRE and, with an ORCID,
+to the author's ORCID profile. Afterwards run scripts/scholar_tags.py so the pages carry citation_doi.
+
+Setup (once, by the site owner): create a Zenodo personal access token with deposit:write and deposit:actions, and save it
+in ~/.config/abokhatwa/zenodo_token (chmod 600). Optional: your ORCID iD in ~/.config/abokhatwa/orcid.
+
+Usage:
+  python3 scripts/zenodo_deposit.py --dry-run [page.html ...]   # make the PDFs and show the metadata, send nothing
+  python3 scripts/zenodo_deposit.py --sandbox page.html         # try it on sandbox.zenodo.org (needs a sandbox token)
+  python3 scripts/zenodo_deposit.py --publish [page.html ...]   # deposit and publish; with no pages, every article without a DOI
+A published Zenodo record cannot be deleted, so --publish is required to publish; without it the deposits stay as drafts."""
+import json, os, re, subprocess, sys, tempfile, html
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from build_feed import articles, ROOT, SITE
+CFG = os.path.expanduser('~/.config/abokhatwa')
+CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+DOIS = os.path.join(ROOT, 'specs', 'dois.tsv')
+
+def api(method, url, token, data=None, file=None, ctype='application/json'):
+    cmd = ['curl', '-s', '-X', method, '-H', 'Authorization: Bearer ' + token, '-w', '\n%{http_code}']
+    if file:
+        cmd += ['-H', 'Content-Type: application/octet-stream', '--upload-file', file]
+    elif data is not None:
+        cmd += ['-H', 'Content-Type: ' + ctype, '--data-binary', '@-']
+    r = subprocess.run(cmd + [url], input=json.dumps(data).encode() if data is not None and not file else None, capture_output=True)
+    body, _, code = r.stdout.decode().rpartition('\n')
+    if not code.startswith('2'):
+        sys.exit('zenodo: %s %s -> HTTP %s %s' % (method, url, code, body[:400]))
+    return json.loads(body) if body.strip() else {}
+
+def pdf(url, out):
+    subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer', '--virtual-time-budget=15000',
+                    '--run-all-compositor-stages-before-draw', '--print-to-pdf=' + out, url], capture_output=True, timeout=180)
+    if not os.path.exists(out) or os.path.getsize(out) < 20000:
+        sys.exit('zenodo: PDF for %s failed' % url)
+
+def keywords(page):
+    s = open(os.path.join(ROOT, page), encoding='utf-8').read()
+    k = re.search(r'<meta name="keywords" content="([^"]*)"', s)
+    return [x.strip() for x in html.unescape(k.group(1)).split(',') if x.strip()][:12] if k else []
+
+def meta(a, orcid):
+    creator = {'name': 'Abokhatwa, Mohamed', 'affiliation': 'Independent engineer, abokhatwa.com'}
+    if orcid:
+        creator['orcid'] = orcid
+    url = SITE + a['url']
+    return {'metadata': {
+        'upload_type': 'publication', 'publication_type': 'technicalnote', 'title': a['title'], 'creators': [creator],
+        'description': '<p>%s</p><p>The interactive version, with live calculations and charts, is at <a href="%s">%s</a>.</p>' % (html.escape(a['desc']), url, url),
+        'access_right': 'open', 'license': 'cc-by-nc-4.0', 'publication_date': a['date'], 'language': 'eng',
+        'keywords': keywords(a['url']) or ['water engineering', 'hydraulics'],
+        'related_identifiers': [{'identifier': url, 'relation': 'isIdenticalTo', 'scheme': 'url', 'resource_type': 'publication-technicalnote'}],
+        'notes': 'Published on abokhatwa.com. Free to use in teaching, study and other non-commercial work, with credit.'}}
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    dry, sandbox, publish = '--dry-run' in sys.argv, '--sandbox' in sys.argv, '--publish' in sys.argv
+    base = 'https://sandbox.zenodo.org/api' if sandbox else 'https://zenodo.org/api'
+    done = dict(l.rstrip('\n').split('\t')[:2] for l in open(DOIS, encoding='utf-8') if '\t' in l) if os.path.exists(DOIS) else {}
+    todo = [a for a in articles() if (a['url'] in args if args else a['url'] not in done)]
+    if not todo:
+        print('zenodo: nothing to deposit'); return
+    tokf = os.path.join(CFG, 'zenodo_sandbox_token' if sandbox else 'zenodo_token')
+    token = '' if dry else open(tokf).read().strip()
+    orcid = open(os.path.join(CFG, 'orcid')).read().strip() if os.path.exists(os.path.join(CFG, 'orcid')) else ''
+    tmp = tempfile.mkdtemp(prefix='zenodo-')
+    for a in todo:
+        f = os.path.join(tmp, a['url'][:-5] + '.pdf'); pdf(SITE + a['url'], f); m = meta(a, orcid)
+        if dry:
+            print('%s  %d KB  %s' % (a['url'], os.path.getsize(f) // 1024, json.dumps(m['metadata'])[:300])); continue
+        d = api('POST', base + '/deposit/depositions', token, m)
+        api('PUT', d['links']['bucket'] + '/' + os.path.basename(f), token, file=f)
+        if not publish:
+            print('%s  draft %s' % (a['url'], d['links']['html'])); continue
+        r = api('POST', d['links']['publish'], token, {})
+        doi = r.get('doi') or r['metadata']['doi']
+        if not sandbox:
+            with open(DOIS, 'a', encoding='utf-8') as fh:
+                fh.write('%s\t%s\t%s\n' % (a['url'], doi, r['links'].get('record_html', r['links'].get('html', ''))))
+        print('%s  DOI %s' % (a['url'], doi))
+    print('PDFs in', tmp)
+
+if __name__ == '__main__':
+    main()

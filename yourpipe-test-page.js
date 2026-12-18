@@ -53,7 +53,7 @@ function sheet() {
     '<h3>Sections</h3><table>' + R.sections.map(function (s, k) { return '<tr><th>' + (k + 1) + ': ' + sta(s.a) + ' to ' + sta(s.b) + '</th><td>level ' + n1(s.H) + ' m, gauge ' + n1(s.p_low / 10.2) + ' bar low end, ' + n1(s.p_high / 10.2) + ' bar high end, ' + n0(s.vol) + ' m³, make-up ' + n0(s.makeup) + ' L' + (s.ok ? '' : ', NOT IN ONE GO') + '</td></tr>'; }).join('') + '</table>' +
     '<div class="sh-chart">' + $('cTest').outerHTML.replace('id="cTest"', '') + '</div>' +
     '<p class="sh-note">A screening of test sections and pressures; the test procedure and acceptance follow the contract and its standard. Computed in the reader&rsquo;s browser; nothing was sent anywhere.</p>';
-  window.print();
+  YP.printSheet();
 }
 function redraw() { compute(); drawChart(); texts(); if (guess != null) drawGuess(); }
 function refresh() { compute(); YP.cardSummary(); lead(); drawGuess(); drawChart(); texts(); }

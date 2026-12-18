@@ -178,7 +178,7 @@ function sheet() {
     '<h3>Economic bore</h3>' + tbl([['Cheapest over life', 'DN' + best + ' at ' + E.tariff + ' USD/kWh, ' + n0(E.hours) + ' h/yr, ' + n0(E.years) + ' years, ' + n1(E.rate * 100) + ' %']]) +
     '<div class="sh-chart">' + $('cPr').outerHTML.replace('id="cPr"', '') + '</div>' +
     '<p class="sh-note">A screening on a single-bore model with identical pumps on a parabolic curve, Swamee-Jain friction and steady pressures only; surge comes on top. Use the pump supplier&rsquo;s curves and real pipe prices for design. Computed in the reader&rsquo;s browser; nothing was sent anywhere.</p>';
-  window.print();
+  YP.printSheet();
 }
 
 /* ---------------- refresh ---------------- */

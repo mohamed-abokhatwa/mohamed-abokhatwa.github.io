@@ -201,7 +201,8 @@ function bindEditor() {
 function T(id, html) { var e = $(id); if (e) e.innerHTML = html; }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 var onChange = function () {};
-window.YP = { $: $, S: S, main: function () { return main; }, save: save, onChange: function (f) { onChange = f; },
+function printSheet() { var h = document.documentElement; h.classList.add('yp-sheet-mode'); window.addEventListener('afterprint', function off() { h.classList.remove('yp-sheet-mode'); window.removeEventListener('afterprint', off); }); window.print(); }
+window.YP = { printSheet: printSheet, $: $, S: S, main: function () { return main; }, save: save, onChange: function (f) { onChange = f; },
   G: G,
   RHO: RHO,
   HB: HB,

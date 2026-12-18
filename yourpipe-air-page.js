@@ -63,7 +63,7 @@ function sheet() {
     '<h3>Valves</h3><table>' + R.valves.map(function (v) { return '<tr><th>' + sta(v.s) + ', ' + v.why + '</th><td>' + dnTxt(v.dn) + ' (in ' + n0(v.d_in * 1000) + ' mm, out ' + n0(v.d_out * 1000) + ' mm)</td></tr>'; }).join('') + '</table>' +
     '<div class="sh-chart">' + $('cAir').outerHTML.replace('id="cAir"', '') + '</div>' +
     '<p class="sh-note">A screening of air valve positions and large-orifice sizes for filling and gravity draining; confirm sizes against the valve maker&rsquo;s curves. Computed in the reader&rsquo;s browser; nothing was sent anywhere.</p>';
-  window.print();
+  YP.printSheet();
 }
 function redraw() { compute(); drawChart(); texts(); }
 function refresh() { compute(); YP.cardSummary(); lead(); drawGuess(); drawChart(); texts(); }

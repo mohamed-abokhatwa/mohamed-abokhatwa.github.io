@@ -122,8 +122,9 @@ b.ok{color:var(--success);} b.no{color:var(--danger);}
 .yp-sheet{display:none;}
 @media (prefers-reduced-motion: reduce){.yp-run::before{animation:none;}.yp-live{transition:none;}}
 @media print{
-  body>*:not(.yp-print){display:none!important;}
-  .yp-print{display:block!important;}
+  html.yp-sheet-mode body>*:not(.yp-print){display:none!important;}
+  html.yp-sheet-mode .yp-print{display:block!important;}
+  html:not(.yp-sheet-mode) .yp-print{display:none!important;}
   .yp-sheet{display:block!important;color:#000;font:11pt/1.45 'IBM Plex Sans',sans-serif;}
   .yp-sheet .sh-head{display:flex;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px;}
   .yp-sheet .sh-head b{display:block;font-size:16pt;}

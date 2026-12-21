@@ -904,7 +904,7 @@ p strong{color:var(--text-primary); font-weight:600;}
       <input type="search" id="article-search" aria-label="Search articles" placeholder="Search articles…" autocomplete="off" oninput="filterArticles()">
     </div>
   </div>
-  <div id="no-results">No articles found. Try a different search or category.</div>
+  <div id="no-results" role="status" data-msg="No articles found. Try a different search or category."></div>
 
   <div class="articles-grid" id="articlesGrid">
 
@@ -2992,11 +2992,13 @@ function filterArticles() {
       }
     });
     noRes.style.display = visible === 0 ? 'block' : 'none';
+    noRes.textContent = visible === 0 ? noRes.getAttribute('data-msg') : '';   // written only when shown, so page-text readers do not report it
   } else {
     // Default mode: remove filtering class, restore Show-More
     grid.classList.remove('filtering');
     cards.forEach(function(card) { card.classList.remove('f-hide'); });
     noRes.style.display = 'none';
+    noRes.textContent = '';
     // Only restore show-more if articles haven't been revealed yet
     var anyVisible = document.querySelectorAll('.hidden-article.visible').length;
     if (wrap && anyVisible === 0) wrap.style.display = '';

@@ -899,7 +899,7 @@ p strong{color:var(--text-primary); font-weight:600;}
       <input type="search" id="article-search" aria-label="البحث في المقالات" placeholder="البحث في المقالات…" autocomplete="off" oninput="filterArticles()">
     </div>
   </div>
-  <div id="no-results">لا توجد مقالات. جرّب كلمة أخرى أو فئة مختلفة.</div>
+  <div id="no-results" role="status" data-msg="لا توجد مقالات. جرّب كلمة أخرى أو فئة مختلفة."></div>
 
   <div class="articles-grid" id="articlesGrid">
 
@@ -2543,10 +2543,12 @@ function filterArticles() {
       else { card.classList.add('f-hide'); }
     });
     noRes.style.display = visible === 0 ? 'block' : 'none';
+    noRes.textContent = visible === 0 ? noRes.getAttribute('data-msg') : '';
   } else {
     grid.classList.remove('filtering');
     cards.forEach(function(card) { card.classList.remove('f-hide'); });
     noRes.style.display = 'none';
+    noRes.textContent = '';
     var anyVisible = document.querySelectorAll('.hidden-article.visible').length;
     if (wrap && anyVisible === 0) wrap.style.display = '';
   }

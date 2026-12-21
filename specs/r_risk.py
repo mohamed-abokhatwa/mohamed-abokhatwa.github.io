@@ -5,7 +5,7 @@ BODY = r"""
 <p class="lead">Surge analysis is risk management before it is hydraulics: it decides the pipe class, the space at the pump station and the profile while those are still cheap to change. Four hand numbers and three runs on the series reference main are enough to show it. The hand numbers say on day one that the line will reach vapour. The runs say the unprotected peak, <strong>154&ndash;190&nbsp;m</strong> depending on the model, is above the 136&nbsp;m pipe class, and that a 20&nbsp;m&sup3; vessel brings the line to <strong>116.9&nbsp;m and +4.9&nbsp;m</strong>. All of it fits in a concept report, weeks before the pipe is ordered.</p>
 
 <h2 id="four">1 &middot; Four numbers at concept stage</h2>
-<p>For the reference main (12&nbsp;km of DN800 ductile iron, 700&nbsp;L/s, 85.0&nbsp;m at the pump, a = 1,050&nbsp;m/s):</p>
+<p>For the reference main (12&nbsp;km of DN800 ductile iron laid level, 700&nbsp;L/s, 85.0&nbsp;m at the pump, a = 1,050&nbsp;m/s). Its roughness, 2.7&nbsp;mm, is high for ductile iron and closer to an aged main, so friction takes 40.2&nbsp;m between the pump and the reservoir at 44.8&nbsp;m. Less friction means a larger surge: at 1.6&nbsp;mm the protected peak in the <a href="surge-sensitivity-uncertainty.html">sensitivity runs</a> is 124.3&nbsp;m instead of 116.9&nbsp;m.</p>
 <div class="tbl-wrap"><table>
   <caption>Concept-stage screening of the reference main</caption>
   <thead><tr><th>Number</th><th>Value</th><th>What it says</th></tr></thead>

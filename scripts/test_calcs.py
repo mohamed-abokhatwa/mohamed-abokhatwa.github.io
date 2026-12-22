@@ -9,6 +9,7 @@ units, where the first result must be the same quantity converted.
   python3 scripts/test_calcs.py --write-defaults refresh the worked examples in calc_defaults.json
 """
 import datetime, json, math, os, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_calc_pages as gen
 
@@ -125,6 +126,11 @@ C = [
  ('hws', {}, {'hws-r-vol': (2, .001), 'hws-r-kw': (2000 * 4.187 * 45 / 7200, .002)}),
  ('lt', {}, {'lt-r-hc': (100 * 300 * .8 * 13 * 4 / 120 / 1000, .001), 'lt-r-int': (30, .001)}),
  ('fab', {}, {'fab-r-ah': (1.25 * (12 + .25), .002)}),
+ # the reference main of the surge practice series: SurgeSpace and the series code give a 20 m3 vessel with 3.5 m3 of gas
+ ('sv', {'sv-Q': 2520, 'sv-D': 800, 'sv-L': 12000, 'sv-eps': 2.7, 'sv-suc': 5, 'sv-hs': 44.8, 'sv-pmax': 13.3},
+        {'sv-r-vol': (20, .11), 'sv-r-gas': (3.5, .15), 'sv-calc-bare': 'vapour'}),
+ # a short main with a high allowable pressure and little flow needs no vessel
+ ('sv', {'sv-Q': 60, 'sv-L': 300, 'sv-pmax': 16}, {'sv-r-vol': (0, 0)}),
 ] + [('hu', {'hu-lu': k, 'hu-sys': sy}, {'hu-r-q': (v / 15.850323, .003)}) for sy in HUNTER for k, v in HUNTER[sy].items()]
 
 UNIT_F = {'m': 3.28084, 'mm': .0393701, 'm³': 264.172, 'm³/h': 4.402868, 'L/s': 15.850323, 'm³/s': 22.824465, 'm³/d': .000264172, 'm/s': 3.28084,
@@ -154,11 +160,18 @@ def close(a, b, tol, text):
 def tests():
     bad = []
     names = {cid.split('-')[1] for cid in gen.PAGES}
-    todo = names - {c[0] for c in C} - {'sv'}
+    todo = names - {c[0] for c in C}
     if todo:
         bad.append('no test for: ' + ', '.join(sorted(todo)))
     cases = [{'fn': 'calc' + c[0].upper(), 'set': c[1]} for c in C]
-    si, us = run(cases), run([dict(c, us=True) for c in cases])
+    # six node processes side by side: the simulated vessel cases take most of the time
+    todo = cases + [dict(c, us=True) for c in cases]
+    order = [i for i, c in enumerate(todo) if c['fn'] == 'calcSV'] + [i for i, c in enumerate(todo) if c['fn'] != 'calcSV']
+    parts = [order[k::6] for k in range(6)]; res = [None] * len(todo)
+    with ThreadPoolExecutor(6) as ex:
+        for idx, out in zip(parts, ex.map(lambda ix: run([todo[i] for i in ix]), parts)):
+            for i, r in zip(idx, out): res[i] = r
+    si, us = res[:len(cases)], res[len(cases):]
     n = 0
     for (cid, inp, exp), r, u in zip(C, si, us):
         for rid, e in exp.items():

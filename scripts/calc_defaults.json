@@ -979,7 +979,7 @@
   {
    "id": "calc-sv",
    "title": "Surge Vessel: Pre-charge & Volume",
-   "desc": "Hydropneumatic vessel sizing using ideal gas law (Boyle's Law)",
+   "desc": "Air vessel sized by simulating the pump trip along your main",
    "cat": "Transient Analysis & Surge Protection",
    "inputs": [
     {
@@ -990,7 +990,7 @@
      "type": "INPUT"
     },
     {
-     "label": "Pipe Diameter D",
+     "label": "Pipe Diameter D (inside)",
      "value": "400",
      "unit": "mm",
      "id": "sv-D",
@@ -998,7 +998,7 @@
     },
     {
      "label": "Pipe Length L",
-     "value": "1000",
+     "value": "3000",
      "unit": "m",
      "id": "sv-L",
      "type": "INPUT"
@@ -1011,30 +1011,68 @@
      "type": "INPUT"
     },
     {
-     "label": "Min Pressure at Vessel",
-     "value": "3",
-     "unit": "bar(g)",
-     "id": "sv-pmin",
+     "label": "Pipe Roughness",
+     "value": "0.5",
+     "unit": "mm",
+     "id": "sv-eps",
      "type": "INPUT"
     },
     {
-     "label": "Max Allowable Pressure",
-     "value": "8",
+     "label": "Suction Level above Pump",
+     "value": "0",
+     "unit": "m",
+     "id": "sv-suc",
+     "type": "INPUT"
+    },
+    {
+     "label": "Delivery Level above Pump",
+     "value": "40",
+     "unit": "m",
+     "id": "sv-hs",
+     "type": "INPUT"
+    },
+    {
+     "label": "Allowable Pressure",
+     "value": "10",
      "unit": "bar(g)",
      "id": "sv-pmax",
+     "type": "INPUT"
+    },
+    {
+     "label": "High Point: height above Pump",
+     "value": "0",
+     "unit": "m",
+     "id": "sv-zp",
+     "type": "INPUT"
+    },
+    {
+     "label": "High Point: distance from Pump",
+     "value": "0",
+     "unit": "m",
+     "id": "sv-xp",
+     "type": "INPUT"
+    },
+    {
+     "label": "Lowest Pressure to Hold",
+     "value": "0.3",
+     "unit": "bar(g)",
+     "id": "sv-pmin",
      "type": "INPUT"
     }
    ],
    "results": [
     {
      "label": "Vessel Sizing Results",
-     "primary": "0.22m³",
+     "primary": "2.75m³",
      "sec": [
-      "Pre-charge P₀: 2.6 bar(g)",
-      "Gas volume (idle): 0.09 m³",
-      "Max water fill: 59.93%"
+      "Smallest that passes: 2.1 m³",
+      "Pre-charge, vessel empty: 0.76 bar(g)",
+      "Gas while pumping: 0.85 m³ (31%)",
+      "Gas at its largest: 1.94 m³ (71%)",
+      "Lowest pressure: 1.18 bar(g)",
+      "Highest pressure: 8.88 bar(g)"
      ],
-     "pill": "Preliminary estimate only (0.22 m³, pre-charge 2.6 bar(g)): size air vessels with a full transient (water-hammer) model; this first-pass figure may understate the required volume."
+     "pill": "✓ Every point stays between 1.18 bar(g) and 8.88 bar(g) after the pump trip. Confirm with the real profile before ordering."
     }
    ]
   },

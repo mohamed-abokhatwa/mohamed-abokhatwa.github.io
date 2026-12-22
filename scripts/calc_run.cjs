@@ -13,7 +13,8 @@ const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1
 const main = scripts.find(s => s.includes('const RHO'));
 if (!main) throw new Error('calculator script not found');
 const root = path.join(__dirname, '..');
-const extra = ['yourpipe-solver.js', 'surge-vessel-tool.js'].map(f => path.join(root, f)).filter(f => fs.existsSync(f)).map(f => fs.readFileSync(f, 'utf8'));
+const vessel = require(path.join(root, 'surge-vessel-tool.js'));   /* loaded once, shared by every case */
+const code = new vm.Script(main);
 
 function page() {
   const els = {}, inputs = [], qty = [];
@@ -43,7 +44,7 @@ function page() {
   const win = { document: doc, localStorage: { getItem: () => null, setItem() {} }, location: { hash: '' }, console, addEventListener() {}, setTimeout: f => f(), clearTimeout() {} };
   win.window = win; win.self = win;
   const ctx = vm.createContext(win);
-  extra.forEach(s => vm.runInContext(s, ctx)); vm.runInContext(main, ctx);
+  win.YPVessel = vessel; code.runInContext(ctx);
   return { ctx, els, written };
 }
 const out = req.cases.map(c => {

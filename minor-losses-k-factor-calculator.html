@@ -209,6 +209,14 @@
       margin-top: 8px;
     }
     .pill-ok     { background: var(--success-w); color: var(--success); }
+    .sv-chart svg { width: 100%; height: auto; display: block; margin-top: 14px; }
+    .sv-chart text { font: 11px var(--font-mono); fill: var(--text-tertiary); }
+    .sv-chart path { fill: none; stroke-width: 2; }
+    .sv-hi { stroke: var(--fire); } .sv-lo { stroke: var(--accent); }
+    .sv-chart .sv-bare { stroke: var(--text-tertiary); stroke-width: 1.3; stroke-dasharray: 5 4; }
+    .sv-ax { stroke: var(--border); } .sv-lim { stroke: var(--danger); stroke-width: 1; stroke-dasharray: 2 3; }
+    .sv-key { font-size: 12.5px; color: var(--text-tertiary); margin: 4px 0 14px; }
+    .sv-key .k-hi { color: var(--fire); } .sv-key .k-lo { color: var(--accent); }
     .pill-warn   { background: var(--warning-w); color: var(--warning); }
     .pill-warning{ background: var(--warning-w); color: var(--warning); }
     .pill-danger { background: var(--danger-w); color: var(--danger); }
@@ -1140,49 +1148,74 @@ function calcWS() {
 }
 
 /* ══════════════════════════════
-   CALC 3 — Surge Vessel
+   CALC 3 — Surge Vessel (simulated: surge-vessel-tool.js in vessel-worker.js)
 ══════════════════════════════ */
+var SV = { gen: 0, worker: null, timer: null, seen: false };
+var SV_BAR = 998.2 * 9.80665 / 1e5;   /* bar per metre of water */
+function svInput() {
+  return { Q: SIV('sv-Q') / 3600, D: SIV('sv-D') / 1000, L: SIV('sv-L'), a: SIV('sv-a'), eps: SIV('sv-eps') / 1000, suc: SIV('sv-suc'), hs: SIV('sv-hs'),
+    zp: SIV('sv-zp'), xp: SIV('sv-xp'), pmin: SIV('sv-pmin') / SV_BAR, pmax: SIV('sv-pmax') / SV_BAR };
+}
 function calcSV() {
-  var Q    = SIV('sv-Q')    || 0;
-  var D    = SIV('sv-D')    || 0;
-  var L    = SIV('sv-L')    || 0;
-  var a    = SIV('sv-a')    || 0;
-  var Pmin = SIV('sv-pmin') || 0;
-  var Pmax = SIV('sv-pmax') || 0;
-  var SF   = 0.9; // standard industry practice
-
-  // Intermediate calculations
-  var D_m  = D / 1000;
-  var A    = Math.PI * D_m * D_m / 4;
-  var V    = A > 0 ? (Q / 3600) / A : 0;
-  var Tc   = (a > 0 && L > 0) ? 2 * L / a : 0;
-  var Vw   = (Q / 3600) * Tc / 2; // surge volume ≈ avg flow × half wave period
-
-  // Display intermediate values
-  document.getElementById('sv-calc-v').textContent  = VU(V,'m/s',2);
-  document.getElementById('sv-calc-tc').textContent = fmt(Tc, 1) + ' s';
-  document.getElementById('sv-calc-vw').textContent = VU(Vw,'m³',2);
-
-  var Patm   = 1.013;
-  var Pmin_a = Pmin + Patm;
-  var Pmax_a = Pmax + Patm;
-  var P0_a   = SF * Pmin_a;
-  var P0_g   = P0_a - Patm;
-
-  if (Pmax_a <= P0_a || Vw <= 0) {
-    setPrimary('sv-r-vol','–','m³'); return;
+  if (window.YPVessel) { svShow(window.YPVessel.size(svInput()), svInput()); return; }
+  var card = document.getElementById('calc-sv');
+  /* on the page with every calculator, wait until this card is near the screen */
+  if (!SV.seen && !document.body.classList.contains('calc-single') && 'IntersectionObserver' in window && !(document.activeElement && card.contains(document.activeElement))) {
+    if (!SV.io) { SV.io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { SV.io.disconnect(); SV.seen = true; calcSV(); } }, { rootMargin: '300px' }); SV.io.observe(card); }
+    return;
   }
-
-  var V_vessel  = Pmax_a * Vw / (Pmax_a - P0_a);
-  var V_gas     = V_vessel - Vw;
-  var fillRatio = Vw / V_vessel * 100;
-
-  setPrimary('sv-r-vol', V_vessel, 'm³');
-  setText('sv-r-p0',    'Pre-charge P₀: ' + VU(P0_g,'bar_g'));
-  setText('sv-r-gas',   'Gas volume (idle): ' + VU(V_gas,'m³'));
-  setText('sv-r-ratio', 'Max water fill: ' + fmt(fillRatio) + '%');
-
-  setPill('sv-pill', 'pill-warn', 'Preliminary estimate only (' + VU(V_vessel,'m³') + ', pre-charge ' + VU(P0_g,'bar_g') + '): size air vessels with a full transient (water-hammer) model; this first-pass figure may understate the required volume.');
+  SV.seen = true;
+  clearTimeout(SV.timer); var g = ++SV.gen;
+  setPill('sv-pill', 'pill-info', 'Simulating the pump trip…');
+  SV.timer = setTimeout(function () {
+    var i = svInput();
+    if (SV.busy && SV.worker) { SV.worker.terminate(); SV.worker = null; }
+    if (!SV.worker) SV.worker = new Worker('vessel-worker.js?v=1');
+    SV.busy = true;
+    SV.worker.onmessage = function (e) { if (e.data.id !== SV.gen) return; SV.busy = false; svShow(e.data.r, i); };
+    SV.worker.onerror = function () { SV.busy = false; setPill('sv-pill', 'pill-danger', 'The simulation could not start. Reload the page and try again.'); };
+    SV.worker.postMessage({ id: g, i: i });
+  }, 350);
+}
+function svP(m) { return VU(m * SV_BAR, 'bar_g', 2); }
+function svShow(r, i) {
+  var none = function () { setPrimary('sv-r-vol', NaN, 'm³'); setText('sv-r-vmin', 'Smallest that passes: –'); setText('sv-r-p0', 'Pre-charge, vessel empty: –'); setText('sv-r-gas', 'Gas while pumping: –'); setText('sv-r-ratio', 'Gas at its largest: –'); setText('sv-r-min', 'Lowest pressure: –'); setText('sv-r-max', 'Highest pressure: –'); };
+  setText('sv-calc-v', r.v ? VU(r.v, 'm/s', 2) : '–'); setText('sv-calc-tc', r.Tc ? fmt(r.Tc, 1) + ' s' : '–');
+  setText('sv-calc-bare', r.bare ? (r.bare.cav > 1e-4 ? 'vapour' : svP(r.bare.min)) : '–');
+  if (r.error) { none(); setPill('sv-pill', 'pill-danger', r.error); svChart(null); return; }
+  if (r.fail) { none(); setPill('sv-pill', 'pill-danger', 'Even 1,000 m³ at the pump does not meet these limits. The main needs protection along the line, a higher pressure class or a different route.'); svChart(r, i); return; }
+  if (r.none) {
+    setPrimary('sv-r-vol', 0, 'm³'); setText('sv-r-vmin', 'No vessel is needed for these limits'); setText('sv-r-p0', 'Pre-charge, vessel empty: not needed'); setText('sv-r-gas', 'Gas while pumping: not needed'); setText('sv-r-ratio', 'Gas at its largest: not needed');
+    setText('sv-r-min', 'Lowest pressure: ' + svP(r.bare.min)); setText('sv-r-max', 'Highest pressure: ' + svP(r.bare.max));
+    setPill('sv-pill', 'pill-ok', '✓ The main stays inside both limits after a pump trip without a vessel'); svChart(r, i); return;
+  }
+  setPrimary('sv-r-vol', r.V, 'm³');
+  setText('sv-r-vmin', 'Smallest that passes: ' + VU(r.Vmin, 'm³', r.Vmin < 10 ? 2 : 1));
+  setText('sv-r-p0', 'Pre-charge, vessel empty: ' + svP(r.pre));
+  setText('sv-r-gas', 'Gas while pumping: ' + VU(r.gas0, 'm³', 2) + ' (' + fmt(100 * r.gas0 / r.V, 0) + '%)');
+  setText('sv-r-ratio', 'Gas at its largest: ' + VU(r.gasMax, 'm³', 2) + ' (' + fmt(100 * r.gasMax / r.V, 0) + '%)');
+  setText('sv-r-min', 'Lowest pressure: ' + svP(r.min)); setText('sv-r-max', 'Highest pressure: ' + svP(r.max));
+  setPill('sv-pill', 'pill-ok', '✓ Every point stays between ' + svP(r.min) + ' and ' + svP(r.max) + ' after the pump trip. Confirm with the real profile before ordering.');
+  svChart(r, i);
+}
+/* pressure along the main: with the vessel (solid) and without it (dashed) */
+function svChart(r, i) {
+  var el = document.getElementById('sv-chart'); if (!el) return;
+  if (!r || !r.x) { el.innerHTML = ''; return; }
+  var W = 640, H = 230, l = 52, rt = 12, t = 14, b = 40, cap = -9.9, k;
+  var sets = [r.bareMin, r.bareMax].concat(r.pmin ? [r.pmin, r.pmax] : []), y1 = i.pmax, y0 = -12;
+  sets.forEach(function (s) { for (k = 0; k < s.length; k++) y1 = Math.max(y1, s[k]); }); y1 *= 1.06;
+  var X = function (x) { return l + (W - l - rt) * x / i.L; }, Y = function (y) { return t + (H - t - b) * (y1 - y) / (y1 - y0); };
+  var path = function (s) { var d = ''; for (k = 0; k < s.length; k++) d += (k ? 'L' : 'M') + X(r.x[k]).toFixed(1) + ' ' + Y(Math.max(cap, s[k])).toFixed(1); return d; };
+  var hl = function (v, c, lab) { return '<line class="' + c + '" x1="' + l + '" x2="' + (W - rt) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '"/><text x="' + (W - rt - 4) + '" y="' + (Y(v) - 5).toFixed(1) + '" text-anchor="end">' + lab + '</text>'; };
+  var dv = function (v) { var u = UDEF('bar_g'); return SYS === 'us' ? fmt(v * SV_BAR * u.f, 0) : fmt(v * SV_BAR, 1); }, ax = '';
+  for (k = 0; k <= 4; k++) { var v = y1 * k / 4; ax += '<text x="' + (l - 7) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + dv(v) + '</text>'; }
+  for (k = 0; k <= 4; k++) ax += '<text x="' + X(i.L * k / 4).toFixed(1) + '" y="' + (H - b + 17) + '" text-anchor="' + (k === 4 ? 'end' : 'middle') + '">' + VU(i.L * k / 4, 'm', 0) + '</text>';
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Lowest and highest pressure along the main after a pump trip, with and without the vessel">' + ax +
+    '<text x="' + l + '" y="' + (H - 6) + '">Distance from the pump</text><line class="sv-ax" x1="' + l + '" x2="' + (W - rt) + '" y1="' + Y(0) + '" y2="' + Y(0) + '"/>' +
+    hl(i.pmax, 'sv-lim', 'allowable') + '<path class="sv-bare" d="' + path(r.bareMin) + '"/><path class="sv-bare" d="' + path(r.bareMax) + '"/>' +
+    (r.pmin ? '<path class="sv-hi" d="' + path(r.pmax) + '"/><path class="sv-lo" d="' + path(r.pmin) + '"/>' : '') + '</svg>' +
+    '<p class="sv-key">Pressure (' + (SYS === 'us' ? 'psig' : 'bar(g)') + ') after the trip. ' + (r.pmin ? '<b class="k-hi">Highest</b> and <b class="k-lo">lowest</b> with the vessel; d' : 'D') + 'ashed: without a vessel.</p>';
 }
 
 /* ══════════════════════════════
@@ -2165,7 +2198,7 @@ window.addEventListener('DOMContentLoaded', function() {
     "Barlow's Formula: Pipe Pressure Rating": {ref:"Hoop stress & wall thickness · AWWA C200 / ASME B31", art:"pipeline-design.html"},
     "Water Hammer Surge: Joukowsky": {ref:"Joukowsky head rise · instantaneous closure (upper bound)", art:"surge-transients.html"},
     "Wave Speed (Celerity)": {ref:"Pressure-wave celerity · fluid + pipe-wall elasticity", art:"surge-transients.html"},
-    "Surge Vessel: Pre-charge & Volume": {ref:"Air-vessel sizing · Boyle's gas law (PVⁿ = const)", art:"surge-vessel.html"},
+    "Surge Vessel: Pre-charge & Volume": {ref:"Method of characteristics pump-trip simulation · gas law pV^1.2 = constant", art:"surge-vessel.html"},
     "Pipeline Period & Critical Time": {ref:"Critical time T_c = 2L/a · rapid vs slow closure", art:"surge-transients.html"},
     "Slow-Closure Surge: Michaud": {ref:"Gradual closure ΔH = 2LV/gT vs Joukowsky bound", art:"control-valve-transients-hammer.html"},
     "Air Valve Sizing": {ref:"Air release / vacuum · filling & draining · AWWA C512", art:"air-valves-pipeline-safety.html"},

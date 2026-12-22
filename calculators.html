@@ -558,14 +558,14 @@
         </div>
       </div>
       <div class="field">
-        <label>Pump Efficiency η_p</label>
+        <label>Pump Efficiency</label>
         <div class="field-wrap">
           <input type="number" id="pp-ep" value="78" step="1" min="10" max="98" oninput="calcPP()">
           <span class="unit">%</span>
         </div>
       </div>
       <div class="field">
-        <label>Motor Efficiency η_m</label>
+        <label>Motor Efficiency</label>
         <div class="field-wrap">
           <input type="number" id="pp-em" value="93" step="1" min="50" max="99" oninput="calcPP()">
           <span class="unit">%</span>
@@ -890,8 +890,8 @@
     <div class="input-grid g2">
       <div class="field"><label>Flow Rate Q</label><div class="field-wrap"><input type="number" id="pe-Q" value="500" step="10" min="1" oninput="calcPE()"><span class="unit">m³/h</span></div></div>
       <div class="field"><label>Total Head H</label><div class="field-wrap"><input type="number" id="pe-H" value="80" step="1" min="0" oninput="calcPE()"><span class="unit">m</span></div></div>
-      <div class="field"><label>Pump Efficiency η_p</label><div class="field-wrap"><input type="number" id="pe-ep" value="78" step="1" min="10" max="98" oninput="calcPE()"><span class="unit">%</span></div></div>
-      <div class="field"><label>Motor Efficiency η_m</label><div class="field-wrap"><input type="number" id="pe-em" value="93" step="1" min="50" max="99" oninput="calcPE()"><span class="unit">%</span></div></div>
+      <div class="field"><label>Pump Efficiency</label><div class="field-wrap"><input type="number" id="pe-ep" value="78" step="1" min="10" max="98" oninput="calcPE()"><span class="unit">%</span></div></div>
+      <div class="field"><label>Motor Efficiency</label><div class="field-wrap"><input type="number" id="pe-em" value="93" step="1" min="50" max="99" oninput="calcPE()"><span class="unit">%</span></div></div>
       <div class="field"><label>Operating Hours</label><div class="field-wrap"><input type="number" id="pe-hr" value="20" step="1" min="0" max="24" oninput="calcPE()"><span class="unit">h/day</span></div></div>
       <div class="field"><label>Operating Days</label><div class="field-wrap"><input type="number" id="pe-day" value="350" step="5" min="1" max="366" oninput="calcPE()"><span class="unit">d/yr</span></div></div>
       <div class="field"><label>Energy Tariff</label><div class="field-wrap"><input type="number" id="pe-tar" value="0.18" step="0.01" min="0" oninput="calcPE()"><span class="unit">SAR/kWh</span></div></div>
@@ -1093,9 +1093,12 @@
     <div class="formula-box" id="ns-f">
       Nq = N × √Q / H^(3/4) &nbsp;[metric, rpm · m³/s · m]<br>
       ─────────────────────────────<br>
-      Nq &lt; 20  → Radial centrifugal (high head)<br>
-      Nq 20–60 → Mixed flow<br>
-      Nq &gt; 60  → Axial / propeller (high Q, low head)<br>
+      Q at best efficiency, H per stage<br>
+      Nq 12–35 → Radial centrifugal (high head)<br>
+      Nq 35–80 → Radial to mixed-flow impellers<br>
+      Nq 80–160 → Mixed flow<br>
+      Nq &gt; 160 → Axial / propeller (high Q, low head)<br>
+      Bands overlap; source: KSB Centrifugal Pump Lexicon<br>
       Dimensionless: Ns = ω√Q / (gH)^(3/4)
     </div>
     <button class="diagram-toggle" onclick="toggleDiagram('ns-diag',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l4-4 14 14-4 4z"/><path d="M7 7l2 2M10 6l2 2M13 9l2 2"/></svg> Show Diagram</button>
@@ -1106,11 +1109,11 @@
         <line x1="40" y1="155" x2="40" y2="135" stroke="#9ca3af"/>
         <text x="40" y="162" text-anchor="middle" font-size="9" fill="#9ca3af">0</text>
         <line x1="160" y1="155" x2="160" y2="135" stroke="#9ca3af"/>
-        <text x="160" y="162" text-anchor="middle" font-size="9" fill="#9ca3af">20</text>
+        <text x="160" y="162" text-anchor="middle" font-size="9" fill="#9ca3af">80</text>
         <line x1="310" y1="155" x2="310" y2="135" stroke="#9ca3af"/>
-        <text x="310" y="162" text-anchor="middle" font-size="9" fill="#9ca3af">60</text>
+        <text x="310" y="162" text-anchor="middle" font-size="9" fill="#9ca3af">160</text>
         <line x1="460" y1="155" x2="460" y2="135" stroke="#9ca3af"/>
-        <text x="460" y="162" text-anchor="middle" font-size="9" fill="#9ca3af">120</text>
+        <text x="460" y="162" text-anchor="middle" font-size="9" fill="#9ca3af">400</text>
         <text x="280" y="172" text-anchor="middle" font-size="9" fill="#9ca3af">Nq (metric)</text>
         <rect x="40" y="32" width="120" height="108" fill="#dbeafe" stroke="#0071e3" stroke-width="1" rx="4"/>
         <text x="100" y="53" text-anchor="middle" font-size="10" font-weight="700" fill="#0071e3">Radial</text>
@@ -1127,7 +1130,7 @@
         <text x="385" y="75" text-anchor="middle" font-size="10" font-weight="700" fill="#ff9500">Axial / Propeller</text>
         <text x="385" y="89" text-anchor="middle" font-size="9" fill="#ff9500">Low head</text>
         <text x="385" y="103" text-anchor="middle" font-size="9" fill="#ff9500">Very high Q</text>
-        <text x="280" y="135" text-anchor="middle" font-size="9" fill="#8e8e93">Nq &lt; 20  radial  ·  20–60  mixed  ·  &gt; 60  axial</text>
+        <text x="280" y="135" text-anchor="middle" font-size="9" fill="#8e8e93">below 80 radial and transition  ·  80–160 mixed  ·  above 160 axial</text>
       </svg>
     </div>
     <a class="art-link" href="reading-pump-curves.html">Read the article <span>&middot; Reading pump curves properly</span> &#8594;</a>
@@ -1590,7 +1593,7 @@
         </div>
       </div>
       <div class="field" style="grid-column:1/-1">
-        <label>Pipe Roughness ε</label>
+        <label>Pipe Roughness</label>
         <div class="field-wrap">
           <select id="dw-eps" onchange="calcDW()">
             <option value="0.0015">0.0015 mm: PVC / HDPE</option>
@@ -1784,7 +1787,7 @@
     <div class="input-grid g2">
       <div class="field"><label>Reynolds Number Re</label><div class="field-wrap"><input type="number" id="cw-Re" value="500000" step="10000" min="1" oninput="calcCW()"><span class="unit">–</span></div></div>
       <div class="field"><label>Pipe Diameter D</label><div class="field-wrap"><input type="number" id="cw-D" value="400" step="25" min="1" oninput="calcCW()"><span class="unit">mm</span></div></div>
-      <div class="field"><label>Roughness ε</label><div class="field-wrap"><select id="cw-eps" onchange="document.getElementById('cw-epsv').value=this.value;calcCW()">
+      <div class="field"><label>Roughness</label><div class="field-wrap"><select id="cw-eps" onchange="document.getElementById('cw-epsv').value=this.value;calcCW()">
         <option value="0.0015">0.0015: HDPE / PVC (smooth)</option>
         <option value="0.045" selected>0.045: New steel / DI</option>
         <option value="0.15">0.15: Galvanized / coated</option>
@@ -1792,7 +1795,7 @@
         <option value="0.6">0.6: Concrete (smooth)</option>
         <option value="3.0">3.0: Riveted / old tuberculated</option>
       </select></div></div>
-      <div class="field"><label>…or custom ε</label><div class="field-wrap"><input type="number" id="cw-epsv" value="0.045" step="0.001" min="0" oninput="calcCW()"><span class="unit">mm</span></div></div>
+      <div class="field"><label>Or your own roughness</label><div class="field-wrap"><input type="number" id="cw-epsv" value="0.045" step="0.001" min="0" oninput="calcCW()"><span class="unit">mm</span></div></div>
     </div>
     <div class="result-box">
       <div class="result-label">Friction Factor</div>
@@ -3014,7 +3017,8 @@
         <div class="field-wrap">
           <select id="moc-n" onchange="calcMOC()">
             <option value="0.013">0.013: Concrete lined</option>
-            <option value="0.016" selected>0.016: Earth (good condition)</option>
+            <option value="0.016" selected>0.016: Earth, clean, newly finished</option>
+            <option value="0.022">0.022: Earth, clean, weathered</option>
             <option value="0.025">0.025: Earth (vegetated)</option>
             <option value="0.030">0.030: Rock / rough bed</option>
           </select>
@@ -3270,7 +3274,7 @@
     <div class="input-grid g2">
       <div class="field"><label>Max-Day Demand</label><div class="field-wrap"><input type="number" id="bs-mdd" value="18750" step="100" min="0" oninput="calcBS()"><span class="unit">m³/d</span></div></div>
       <div class="field"><label>Balancing Storage</label><div class="field-wrap"><input type="number" id="bs-bal" value="25" step="1" min="0" max="100" oninput="calcBS()"><span class="unit">% MDD</span></div></div>
-      <div class="field"><label>Emergency Supply</label><div class="field-wrap"><input type="number" id="bs-emh" value="8" step="1" min="0" oninput="calcBS()"><span class="unit">h @ avg</span></div></div>
+      <div class="field"><label>Emergency Supply (at max day)</label><div class="field-wrap"><input type="number" id="bs-emh" value="8" step="1" min="0" oninput="calcBS()"><span class="unit">h</span></div></div>
       <div class="field"><label>Fire Flow</label><div class="field-wrap"><input type="number" id="bs-ff" value="0" step="5" min="0" oninput="calcBS()"><span class="unit">L/s</span></div></div>
       <div class="field"><label>Fire Duration</label><div class="field-wrap"><input type="number" id="bs-fd" value="2" step="0.5" min="0" oninput="calcBS()"><span class="unit">h</span></div></div>
     </div>
@@ -3466,10 +3470,11 @@
         <label>Required CT (target)</label>
         <div class="field-wrap">
           <select id="cl-CT" onchange="calcCL()">
-            <option value="6">6 mg·min/L: Virus 4-log (WHO/EPA)</option>
+            <option value="6">6 mg·min/L: Virus 4-log, 10 °C, pH 6 to 9</option>
             <option value="20">20 mg·min/L: General disinfection</option>
-            <option value="45">45 mg·min/L: Giardia 1-log (20°C)</option>
-            <option value="165" selected>165 mg·min/L: Giardia 3-log (20°C)</option>
+            <option value="45">45 mg·min/L: Giardia 1-log, 10 °C, pH 7.5</option>
+            <option value="72">72 mg·min/L: Giardia 3-log, 20 °C, pH 7.5</option>
+            <option value="165" selected>165 mg·min/L: Giardia 3-log, 10 °C, pH 8</option>
           </select>
         </div>
       </div>
@@ -3806,7 +3811,7 @@
         </div>
       </div>
       <div class="field">
-        <label>Pump Efficiency η</label>
+        <label>Pump Efficiency</label>
         <div class="field-wrap">
           <input type="number" id="epd-eta" value="75" step="5" min="10" max="100" oninput="calcEPD()">
           <span class="unit">%</span>
@@ -4512,11 +4517,12 @@ function calcCLR(){
 }
 function calcFAN(){
   var Q=SIV('fan-Q'), dp=SIV('fan-dp'), eff=SIV('fan-eff')/100;
-  var kw= eff>0? (Q/3600)*dp/eff/1000:0; var motor=kw/0.9;
+  var kw= eff>0? (Q/3600)*dp/eff/1000:0; var ms=[0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315];
+  var motor=ms.find(function(x){return x>=kw*1.1;});
   setPrimary('fan-r-kw', kw, 'kW');
   setText('fan-r-air','Airflow: '+VU(Q,'air_m3h',0));
   setText('fan-r-dp','Static pressure: '+VU(dp,'Pa',0));
-  setText('fan-r-motor','Suggested motor: '+VU(motor,'kW',1));
+  setText('fan-r-motor','Standard motor: '+(motor?VU(motor,'kW',motor<10?2:1):'above 315 kW'));
   if(eff*100<55) setPill('fan-pill','pill-warn','Low fan efficiency: review selection');
   else setPill('fan-pill','pill-ok','✓ Efficiency '+fmt(eff*100,0)+'%');
 }
@@ -4592,14 +4598,15 @@ function huInterp(fu, t){
 function calcHU(){
   var lu=SIV('hu-lu');
   var sys=(document.getElementById('hu-sys')||{}).value||'ft';
-  var FT=[[1,3],[5,6.5],[10,8],[20,14],[30,18],[40,21],[50,24],[60,26],[80,31],[100,35],[150,44],[200,51],[300,65],[400,76],[500,86],[750,108],[1000,127],[1500,159],[2000,186],[3000,232],[5000,300]];
-  var FV=[[5,15],[10,27],[20,35],[30,41],[40,46],[50,51],[60,55],[80,62],[100,68],[150,81],[200,92],[300,109],[400,124],[500,137],[750,165],[1000,189],[1500,226],[2000,256],[3000,308],[5000,380]];
+  /* IPC Appendix E, Table E103.3(3). The two columns meet at 1000 WSFU. */
+  var FT=[[1,3],[2,5],[3,6.5],[4,8],[5,9.4],[6,10.7],[7,11.8],[8,12.8],[9,13.7],[10,14.6],[12,16],[14,17],[16,18],[18,18.8],[20,19.6],[25,21.5],[30,23.3],[35,24.9],[40,26.3],[45,27.7],[50,29.1],[60,32],[70,35],[80,38],[90,41],[100,43.5],[120,48],[140,52.5],[160,57],[180,61],[200,65],[225,70],[250,75],[275,80],[300,85],[400,105],[500,124],[750,170],[1000,208],[1250,239],[1500,269],[1750,297],[2000,325],[2500,380],[3000,433],[4000,525],[5000,593]];
+  var FV=[[5,15],[6,17.4],[7,19.8],[8,22.2],[9,24.6],[10,27],[12,28.6],[14,30.2],[16,31.8],[18,33.4],[20,35],[25,38],[30,42],[35,44],[40,46],[45,48],[50,50],[60,54],[70,58],[80,61.2],[90,64.3],[100,67.5],[120,73],[140,77],[160,81],[180,85.5],[200,90],[225,95.5],[250,101],[275,104.5],[300,108],[400,127],[500,143],[750,177],[1000,208],[1250,239],[1500,269],[1750,297],[2000,325],[2500,380],[3000,433],[4000,525],[5000,593]];
   var gpm=huInterp(lu, sys==='fv'?FV:FT);
   var Lps=gpm/15.850323, m3h=Lps*3.6;
   setPrimary('hu-r-q', Lps, 'L/s');
   setText('hu-r-m3h','= '+VU(m3h,'m³/h',1));
   setText('hu-r-lu','Fixture units: '+fmt(lu,0)+' WSFU · '+(sys==='fv'?'flush valves':'flush tanks'));
-  setText('hu-r-note','Hunter curve ('+(sys==='fv'?'flushometer':'gravity tank')+'): verify vs code table');
+  setText('hu-r-note','IPC Table E103.3(3), '+(sys==='fv'?'flushometer valves':'flush tanks')+': '+fmt(gpm,1)+' US gpm');
   setPill('hu-pill','pill-info','Probable simultaneous demand (Hunter method)');
 }
 function calcHWS(){
@@ -5054,7 +5061,7 @@ function mocShapeChange() {
 function calcDW() {
   var D   = parseFloat(SIV('dw-D')) / 1000;    // mm → m
   var L   = parseFloat(SIV('dw-L'));            // m
-  var Qls = parseFloat(SIV('dw-Q')) / 1000;    // L/s → m³/s
+  var Qls = parseFloat(SIV('dw-Q')) / 3600;    // m³/h → m³/s
   var T   = parseFloat(SIV('dw-T'));            // °C
   var e   = parseFloat(SIV('dw-eps')) / 1000;  // mm → m
   if (!D || !L || !Qls || D <= 0 || L <= 0 || Qls <= 0) return;
@@ -5153,12 +5160,14 @@ function calcNS() {
   setPrimary('ns-r-Nq', Nq, '');
   setText('ns-r-ns', 'Nₛ (US units, gpm·ft) = ' + fmt(Ns, 0));
   var type, cls;
-  if (Nq < 15) { type = 'Radial-flow centrifugal: high head, low Q'; cls = 'pill-ok'; }
-  else if (Nq < 45) { type = 'Mixed-flow centrifugal'; cls = 'pill-ok'; }
-  else if (Nq < 100) { type = 'Mixed-flow / axial pump'; cls = 'pill-warning'; }
-  else { type = 'Axial/propeller pump: low head, very high Q'; cls = 'pill-warning'; }
+  /* bands as in the KSB Centrifugal Pump Lexicon: radial to about 35, radial/mixed overlap to 80, mixed to 160, axial above */
+  if (Nq < 12) { type = 'Very low for a centrifugal pump: consider multistage'; cls = 'pill-warning'; }
+  else if (Nq < 35) { type = 'Radial-flow centrifugal'; cls = 'pill-ok'; }
+  else if (Nq < 80) { type = 'Radial to mixed-flow impeller'; cls = 'pill-ok'; }
+  else if (Nq < 160) { type = 'Mixed-flow pump'; cls = 'pill-ok'; }
+  else { type = 'Axial-flow (propeller) pump'; cls = 'pill-ok'; }
   setText('ns-r-type', type);
-  setText('ns-r-eff', 'Typical efficiency range: ' + (Nq < 15 ? '70–80%' : Nq < 45 ? '80–87%' : Nq < 100 ? '85–90%' : '85–92%'));
+  setText('ns-r-eff', 'Use the best-efficiency flow and the head per stage');
   setPill('ns-pill', cls, 'Nq = ' + fmt(Nq, 1) + ' – ' + type);
 }
 
@@ -5780,7 +5789,7 @@ window.addEventListener('DOMContentLoaded', function() {
     "Generator / Transformer Sizing": {ref:"kVA = connected kW × demand factor / pf, plus spare · next standard rating", art:"mep-course/module-4-electrical.html"},
     "Sprinkler Demand": {ref:"Design density × area of operation + hose allowance · NFPA 13 / EN 12845", art:"firefighting-tall-buildings.html"},
     "Fire Pump & Storage": {ref:"NFPA 20 pump envelope: 150% flow, churn at most 140% of rated head · storage = flow × duration", art:"firefighting-tall-buildings.html"},
-    "Hunter Fixture-Unit Demand": {ref:"Hunter's curves for flush tanks and flush valves · probable simultaneous demand (IPC / UPC)", art:"domestic-water-tall-buildings.html"},
+    "Hunter Fixture-Unit Demand": {ref:"Hunter demand table for flush tanks and flushometer valves · IPC Appendix E, Table E103.3(3)", art:"domestic-water-tall-buildings.html"},
     "Hot-Water Storage": {ref:"Storage as a share of daily demand · heater sized for 2 h recovery", art:"domestic-hot-water-legionella-tall-buildings.html"},
     "Lift Traffic (HC & interval)": {ref:"Five-minute handling capacity HC = 300 × P × N / (RTT × population), P = 80% of car capacity · CIBSE Guide D", art:"vertical-transportation-mep-tall-buildings.html"},
     "Fire-Alarm Battery": {ref:"Ah = (standby current × hours + alarm current × minutes / 60) × 1.25 · BS 5839-1 / NFPA 72", art:"mep-course/module-5-fa-elv.html"}

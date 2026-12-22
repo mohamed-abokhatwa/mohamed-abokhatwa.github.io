@@ -1,6 +1,6 @@
 {
- "_how": "Read from calculators.html in a browser at SI units: for every .calc-card, each .field label/value/unit and each .result-box label/primary/secondaries/pill. Regenerate after changing a calculator's defaults or formulas.",
- "read_on": "2026-12-03",
+ "_how": "Written by scripts/test_calcs.py --write-defaults from calculators.html at SI units. Run it after changing a default or a formula, then gen_calc_pages.py.",
+ "read_on": "2026-12-22",
  "calcs": [
   {
    "id": "calc-pp",
@@ -23,14 +23,14 @@
      "type": "INPUT"
     },
     {
-     "label": "Pump Efficiency η_p",
+     "label": "Pump Efficiency",
      "value": "78",
      "unit": "%",
      "id": "pp-ep",
      "type": "INPUT"
     },
     {
-     "label": "Motor Efficiency η_m",
+     "label": "Motor Efficiency",
      "value": "93",
      "unit": "%",
      "id": "pp-em",
@@ -204,14 +204,14 @@
      "type": "INPUT"
     },
     {
-     "label": "Pump Efficiency η_p",
+     "label": "Pump Efficiency",
      "value": "78",
      "unit": "%",
      "id": "pe-ep",
      "type": "INPUT"
     },
     {
-     "label": "Motor Efficiency η_m",
+     "label": "Motor Efficiency",
      "value": "93",
      "unit": "%",
      "id": "pe-em",
@@ -341,11 +341,11 @@
      "label": "Specific Speed Result",
      "primary": "20.62",
      "sec": [
-      "Mixed-flow centrifugal",
-      "Typical efficiency range: 80–87%",
+      "Radial-flow centrifugal",
+      "Use the best-efficiency flow and the head per stage",
       "Nₛ (US units, gpm·ft) = 1,065"
      ],
-     "pill": "Nq = 20.6 – Mixed-flow centrifugal"
+     "pill": "Nq = 20.6 – Radial-flow centrifugal"
     }
    ]
   },
@@ -536,7 +536,7 @@
      "type": "INPUT"
     },
     {
-     "label": "Pipe Roughness ε",
+     "label": "Pipe Roughness",
      "value": "0.046 mm: Commercial Steel",
      "unit": "",
      "id": "dw-eps",
@@ -546,14 +546,14 @@
    "results": [
     {
      "label": "Friction Loss (Darcy-Weisbach)",
-     "primary": "26.85m",
+     "primary": "2.31m",
      "sec": [
-      "Pressure drop: 2.6339 bar  (263.4 kPa)",
-      "Friction factor f: 0.01331",
-      "Re: 1,565,260  ·  V: 3.979 m/s",
+      "Pressure drop: 0.2271 bar  (22.7 kPa)",
+      "Friction factor f: 0.014872",
+      "Re: 434,795  ·  V: 1.105 m/s",
       "Turbulent flow (Swamee-Jain)"
      ],
-     "pill": "Turbulent flow (Swamee-Jain)  |  Re = 1,565,260"
+     "pill": "Turbulent flow (Swamee-Jain)  |  Re = 434,795"
     }
    ]
   },
@@ -583,13 +583,6 @@
      "unit": "",
      "id": "th-fit",
      "type": "SELECT"
-    },
-    {
-     "label": "Custom Bend Angle θ",
-     "value": "30",
-     "unit": "°",
-     "id": "th-ang",
-     "type": "INPUT"
     },
     {
      "label": "Soil Bearing Capacity",
@@ -633,14 +626,14 @@
      "type": "INPUT"
     },
     {
-     "label": "Roughness ε",
+     "label": "Roughness",
      "value": "0.045: New steel / DI",
      "unit": "",
      "id": "cw-eps",
      "type": "SELECT"
     },
     {
-     "label": "…or custom ε",
+     "label": "Or your own roughness",
      "value": "0.045",
      "unit": "mm",
      "id": "cw-epsv",
@@ -673,13 +666,6 @@
      "unit": "",
      "id": "bl-mat",
      "type": "SELECT"
-    },
-    {
-     "label": "Custom SMYS",
-     "value": "300",
-     "unit": "MPa",
-     "id": "bl-smys-custom",
-     "type": "INPUT"
     },
     {
      "label": "Outside Diameter OD",
@@ -1300,7 +1286,7 @@
     },
     {
      "label": "Manning's n",
-     "value": "0.016: Earth (good condition)",
+     "value": "0.016: Earth, clean, newly finished",
      "unit": "",
      "id": "moc-n",
      "type": "SELECT"
@@ -1317,13 +1303,6 @@
      "value": "1.0",
      "unit": "m",
      "id": "moc-y",
-     "type": "INPUT"
-    },
-    {
-     "label": "Side Slope z (H:V)",
-     "value": "1.5",
-     "unit": "m/m",
-     "id": "moc-z",
      "type": "INPUT"
     },
     {
@@ -1466,9 +1445,9 @@
      "type": "INPUT"
     },
     {
-     "label": "Emergency Supply",
+     "label": "Emergency Supply (at max day)",
      "value": "8",
-     "unit": "h @ avg",
+     "unit": "h",
      "id": "bs-emh",
      "type": "INPUT"
     },
@@ -1600,7 +1579,7 @@
     },
     {
      "label": "Required CT (target)",
-     "value": "165 mg·min/L: Giardia 3-log (20°C)",
+     "value": "165 mg·min/L: Giardia 3-log, 10 °C, pH 8",
      "unit": "",
      "id": "cl-CT",
      "type": "SELECT"
@@ -1818,7 +1797,7 @@
      "type": "INPUT"
     },
     {
-     "label": "Pump Efficiency η",
+     "label": "Pump Efficiency",
      "value": "75",
      "unit": "%",
      "id": "epd-eta",
@@ -1970,7 +1949,7 @@
      "sec": [
       "Airflow: 10,000 m³/h",
       "Static pressure: 500 Pa",
-      "Suggested motor: 2.4 kW"
+      "Standard motor: 3 kW"
      ],
      "pill": "✓ Efficiency 65%"
     }
@@ -2260,11 +2239,11 @@
    "results": [
     {
      "label": "Design Flow",
-     "primary": "3.22L/s",
+     "primary": "4.1L/s",
      "sec": [
-      "= 11.6 m³/h",
+      "= 14.8 m³/h",
       "Fixture units: 200 WSFU · flush tanks",
-      "Hunter curve (gravity tank): verify vs code table"
+      "IPC Table E103.3(3), flush tanks: 65 US gpm"
      ],
      "pill": "Probable simultaneous demand (Hunter method)"
     }

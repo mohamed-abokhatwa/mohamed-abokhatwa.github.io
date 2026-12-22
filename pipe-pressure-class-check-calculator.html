@@ -871,11 +871,12 @@ function calcCLR(){
 }
 function calcFAN(){
   var Q=SIV('fan-Q'), dp=SIV('fan-dp'), eff=SIV('fan-eff')/100;
-  var kw= eff>0? (Q/3600)*dp/eff/1000:0; var motor=kw/0.9;
+  var kw= eff>0? (Q/3600)*dp/eff/1000:0; var ms=[0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315];
+  var motor=ms.find(function(x){return x>=kw*1.1;});
   setPrimary('fan-r-kw', kw, 'kW');
   setText('fan-r-air','Airflow: '+VU(Q,'air_m3h',0));
   setText('fan-r-dp','Static pressure: '+VU(dp,'Pa',0));
-  setText('fan-r-motor','Suggested motor: '+VU(motor,'kW',1));
+  setText('fan-r-motor','Standard motor: '+(motor?VU(motor,'kW',motor<10?2:1):'above 315 kW'));
   if(eff*100<55) setPill('fan-pill','pill-warn','Low fan efficiency: review selection');
   else setPill('fan-pill','pill-ok','✓ Efficiency '+fmt(eff*100,0)+'%');
 }
@@ -951,14 +952,15 @@ function huInterp(fu, t){
 function calcHU(){
   var lu=SIV('hu-lu');
   var sys=(document.getElementById('hu-sys')||{}).value||'ft';
-  var FT=[[1,3],[5,6.5],[10,8],[20,14],[30,18],[40,21],[50,24],[60,26],[80,31],[100,35],[150,44],[200,51],[300,65],[400,76],[500,86],[750,108],[1000,127],[1500,159],[2000,186],[3000,232],[5000,300]];
-  var FV=[[5,15],[10,27],[20,35],[30,41],[40,46],[50,51],[60,55],[80,62],[100,68],[150,81],[200,92],[300,109],[400,124],[500,137],[750,165],[1000,189],[1500,226],[2000,256],[3000,308],[5000,380]];
+  /* IPC Appendix E, Table E103.3(3). The two columns meet at 1000 WSFU. */
+  var FT=[[1,3],[2,5],[3,6.5],[4,8],[5,9.4],[6,10.7],[7,11.8],[8,12.8],[9,13.7],[10,14.6],[12,16],[14,17],[16,18],[18,18.8],[20,19.6],[25,21.5],[30,23.3],[35,24.9],[40,26.3],[45,27.7],[50,29.1],[60,32],[70,35],[80,38],[90,41],[100,43.5],[120,48],[140,52.5],[160,57],[180,61],[200,65],[225,70],[250,75],[275,80],[300,85],[400,105],[500,124],[750,170],[1000,208],[1250,239],[1500,269],[1750,297],[2000,325],[2500,380],[3000,433],[4000,525],[5000,593]];
+  var FV=[[5,15],[6,17.4],[7,19.8],[8,22.2],[9,24.6],[10,27],[12,28.6],[14,30.2],[16,31.8],[18,33.4],[20,35],[25,38],[30,42],[35,44],[40,46],[45,48],[50,50],[60,54],[70,58],[80,61.2],[90,64.3],[100,67.5],[120,73],[140,77],[160,81],[180,85.5],[200,90],[225,95.5],[250,101],[275,104.5],[300,108],[400,127],[500,143],[750,177],[1000,208],[1250,239],[1500,269],[1750,297],[2000,325],[2500,380],[3000,433],[4000,525],[5000,593]];
   var gpm=huInterp(lu, sys==='fv'?FV:FT);
   var Lps=gpm/15.850323, m3h=Lps*3.6;
   setPrimary('hu-r-q', Lps, 'L/s');
   setText('hu-r-m3h','= '+VU(m3h,'m³/h',1));
   setText('hu-r-lu','Fixture units: '+fmt(lu,0)+' WSFU · '+(sys==='fv'?'flush valves':'flush tanks'));
-  setText('hu-r-note','Hunter curve ('+(sys==='fv'?'flushometer':'gravity tank')+'): verify vs code table');
+  setText('hu-r-note','IPC Table E103.3(3), '+(sys==='fv'?'flushometer valves':'flush tanks')+': '+fmt(gpm,1)+' US gpm');
   setPill('hu-pill','pill-info','Probable simultaneous demand (Hunter method)');
 }
 function calcHWS(){
@@ -1413,7 +1415,7 @@ function mocShapeChange() {
 function calcDW() {
   var D   = parseFloat(SIV('dw-D')) / 1000;    // mm → m
   var L   = parseFloat(SIV('dw-L'));            // m
-  var Qls = parseFloat(SIV('dw-Q')) / 1000;    // L/s → m³/s
+  var Qls = parseFloat(SIV('dw-Q')) / 3600;    // m³/h → m³/s
   var T   = parseFloat(SIV('dw-T'));            // °C
   var e   = parseFloat(SIV('dw-eps')) / 1000;  // mm → m
   if (!D || !L || !Qls || D <= 0 || L <= 0 || Qls <= 0) return;
@@ -1512,12 +1514,14 @@ function calcNS() {
   setPrimary('ns-r-Nq', Nq, '');
   setText('ns-r-ns', 'Nₛ (US units, gpm·ft) = ' + fmt(Ns, 0));
   var type, cls;
-  if (Nq < 15) { type = 'Radial-flow centrifugal: high head, low Q'; cls = 'pill-ok'; }
-  else if (Nq < 45) { type = 'Mixed-flow centrifugal'; cls = 'pill-ok'; }
-  else if (Nq < 100) { type = 'Mixed-flow / axial pump'; cls = 'pill-warning'; }
-  else { type = 'Axial/propeller pump: low head, very high Q'; cls = 'pill-warning'; }
+  /* bands as in the KSB Centrifugal Pump Lexicon: radial to about 35, radial/mixed overlap to 80, mixed to 160, axial above */
+  if (Nq < 12) { type = 'Very low for a centrifugal pump: consider multistage'; cls = 'pill-warning'; }
+  else if (Nq < 35) { type = 'Radial-flow centrifugal'; cls = 'pill-ok'; }
+  else if (Nq < 80) { type = 'Radial to mixed-flow impeller'; cls = 'pill-ok'; }
+  else if (Nq < 160) { type = 'Mixed-flow pump'; cls = 'pill-ok'; }
+  else { type = 'Axial-flow (propeller) pump'; cls = 'pill-ok'; }
   setText('ns-r-type', type);
-  setText('ns-r-eff', 'Typical efficiency range: ' + (Nq < 15 ? '70–80%' : Nq < 45 ? '80–87%' : Nq < 100 ? '85–90%' : '85–92%'));
+  setText('ns-r-eff', 'Use the best-efficiency flow and the head per stage');
   setPill('ns-pill', cls, 'Nq = ' + fmt(Nq, 1) + ' – ' + type);
 }
 
@@ -2146,7 +2150,7 @@ window.addEventListener('DOMContentLoaded', function() {
     "Generator / Transformer Sizing": {ref:"kVA = connected kW × demand factor / pf, plus spare · next standard rating", art:"mep-course/module-4-electrical.html"},
     "Sprinkler Demand": {ref:"Design density × area of operation + hose allowance · NFPA 13 / EN 12845", art:"firefighting-tall-buildings.html"},
     "Fire Pump & Storage": {ref:"NFPA 20 pump envelope: 150% flow, churn at most 140% of rated head · storage = flow × duration", art:"firefighting-tall-buildings.html"},
-    "Hunter Fixture-Unit Demand": {ref:"Hunter's curves for flush tanks and flush valves · probable simultaneous demand (IPC / UPC)", art:"domestic-water-tall-buildings.html"},
+    "Hunter Fixture-Unit Demand": {ref:"Hunter demand table for flush tanks and flushometer valves · IPC Appendix E, Table E103.3(3)", art:"domestic-water-tall-buildings.html"},
     "Hot-Water Storage": {ref:"Storage as a share of daily demand · heater sized for 2 h recovery", art:"domestic-hot-water-legionella-tall-buildings.html"},
     "Lift Traffic (HC & interval)": {ref:"Five-minute handling capacity HC = 300 × P × N / (RTT × population), P = 80% of car capacity · CIBSE Guide D", art:"vertical-transportation-mep-tall-buildings.html"},
     "Fire-Alarm Battery": {ref:"Ah = (standby current × hours + alarm current × minutes / 60) × 1.25 · BS 5839-1 / NFPA 72", art:"mep-course/module-5-fa-elv.html"}

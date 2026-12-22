@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bentley HAMMER Tutorial: Transient Simulation Step by Step | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -47,7 +47,7 @@
   </style>
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-  <meta name="description" content="A Bentley HAMMER tutorial for your first transient run: pump shutdown set-up, wave speed, calculation options, initial conditions from a steady or EPS run, and reading the envelope along the profile. Downloadable as a PDF.">
+  <meta name="description" content="Your first transient run in Bentley HAMMER: pump shutdown, wave speed, calculation options, starting conditions and how to read the envelope. PDF included.">
   <meta property="og:title" content="Bentley HAMMER Tutorial: Transient Simulation Step by Step | Mohamed Abokhatwa">
   <meta property="og:description" content="A step-by-step Bentley HAMMER workflow for computing a transient simulation: pump shutdown setup, wave speed, calculation options, EPS initialization, profiles, and reading the transient envelope.">
   <meta property="og:type" content="website">
@@ -159,6 +159,7 @@
 </div>
 
 <div class="article-body">
+<!-- in-short --><aside class="in-short" aria-label="In short"><p class="is-q">How do you run a transient simulation in Bentley HAMMER?</p><p>Start from a working steady model and reduce it to an equivalent skeleton. Set the pump to shut down, enter its inertia and specific speed, and give every pipe a wave speed. Choose the run duration and report points, start from a time step with the pump on, define the profile, then validate and compute. Read the minimum and maximum envelope first.</p></aside><!-- /in-short -->
 <h2>Introduction</h2>
 <p>Most engineers can build a steady-state water model. Far fewer are comfortable taking that same model and asking the harder question: <strong>what happens in the seconds after a pump trips?</strong> A steady-state or EPS run only shows you the system "before" and "after". It never reveals the violent pressure waves that travel through the pipeline in between. That gap is exactly what <strong>Bentley HAMMER</strong> exists to fill.</p>
 <p>This article walks through the complete workflow for computing your first transient simulation, using a classic <strong>emergency pump shutdown</strong> scenario on a transmission main. We start with an existing water model and prepare it, step by step, for transient analysis, covering every input that actually matters and explaining <em>why</em> it matters, not just where to click.</p>

@@ -17,9 +17,9 @@
   <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
   <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chiller Plant Design: Configurations, Design Pitfalls & Installation Problems | Mohamed Abokhatwa</title>
+  <title>Chiller Plant Design: Configurations, Sizing, Low Delta-T | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -105,7 +105,7 @@
   </style>
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-  <meta name="description" content="Chiller plant design end to end: chiller types and plant configurations (constant primary, primary–secondary, variable primary flow, series counterflow), the design pitfalls (sizing and staging, part-load efficiency and the Low Delta-T Syndrome) and the installation and execution problems that wreck real plants. Three interactive charts, worked numbers and references.">
+  <meta name="description" content="Chiller plant design guide: primary-secondary or variable primary flow, how many chillers, part-load staging, low delta-T syndrome and installation faults.">
   <meta property="og:title" content="Chiller Plant Design: Configurations, Design Pitfalls & Installation Problems | Mohamed Abokhatwa">
   <meta property="og:description" content="Chiller types and plant configurations, staging and part-load efficiency, the Low Delta-T Syndrome, variable-speed pumping, and the installation mistakes that wreck real plants, in three interactive charts.">
   <meta property="og:type" content="website">
@@ -160,7 +160,7 @@
     <meta name="DC.rights" content="CC BY-NC 4.0">
     <link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
     <!-- /scholar -->
-  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Chiller Plant Design: Configurations, Design Pitfalls & Installation Problems", "item": "https://abokhatwa.com/chiller-plant-design.html"}]}</script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Chiller Plant Design: Configurations, Sizing, Low Delta-T", "item": "https://abokhatwa.com/chiller-plant-design.html"}]}</script>
 </head>
 <body>
 <nav class="nav">
@@ -215,6 +215,7 @@
 
 <div class="article-body">
 <p class="lead">A chiller plant is the single largest energy consumer in most large buildings, and it is where the widest gap opens between the design on paper and the plant that actually runs. The chillers themselves are reliable, well-engineered machines; what goes wrong is everything around them: how they are configured, how they are staged, the water temperatures they are fed, and how they were piped and commissioned. This is a tour of the whole plant: the configurations you can choose, the design pitfalls that quietly waste energy for twenty years, and the installation problems that show up on day one.</p>
+<!-- in-short --><aside class="in-short" aria-label="In short"><p class="is-q">How do you design a chiller plant?</p><p>Start from an honest load with diversity. Split it into several chillers with one spare, so the plant can follow part load near its best efficiency. Choose the piping: variable primary flow, or primary-secondary with a decoupler. Then protect the temperature difference, because flow = kW&nbsp;/&nbsp;(4.187&nbsp;&times;&nbsp;&Delta;T): 1,000&nbsp;kW needs <strong>43&nbsp;L/s at 5.5&nbsp;&deg;C</strong> and twice that if the difference falls by half.</p></aside><!-- /in-short -->
 
 <h2 id="system">1 · The plant is a system, not a chiller</h2>
 <p>A central chilled-water plant is a loop of loops. Chillers make cold water; <strong>primary (evaporator) pumps</strong> push it through the chillers; <strong>secondary (distribution) pumps</strong> send it up the building to the air-handling coils; and on the hot side, <strong>condenser pumps</strong> and <strong>cooling towers</strong> reject the heat to atmosphere. Get any one of those wrong and the chillers, however good, cannot deliver. This article is the plant-level companion to the source-to-terminal walk-through in the <a href="mep-course/module-1-hvac.html">HVAC module of the MEP course</a>; here we go deep on the plant room itself.</p>

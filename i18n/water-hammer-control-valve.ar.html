@@ -149,7 +149,7 @@
   <li>احسب الفترة الحرجة للخط: <strong class="ltr">T<sub>c</sub> = 2L / a</strong></li>
   <li>احسب الحدّ الأعلى لارتفاع الضغط وفق جوكوفسكي: <strong class="ltr">ΔP<sub>J</sub> = ρ · a · V₀</strong></li>
   <li>قارن زمن الإغلاق بـ T<sub>c</sub>: <strong class="ltr">ΔP = ΔP<sub>J</sub> · min(1, T<sub>c</sub> / t<sub>v</sub>)</strong></li>
-  <li>تحقّق من أقصى ضغط في المنظومة مقابل الضغط الاسمي للأنبوب: <strong class="ltr">P<sub>max</sub> = P<sub>static</sub> + ΔP ≤ 1.5 × PN</strong></li>
+  <li>تحقّق من أقصى ضغط في المنظومة مقابل الضغط الاسمي للأنبوب: <strong class="ltr">P<sub>max</sub> = P<sub>static</sub> + ΔP ≤ PN</strong>، أو الضغط الأعلى الذي يسمح به المُصنِّع شاملًا المطرقة <span class="ltr">(PMA)</span></li>
 </ol>
 
 <hr class="article-divider">
@@ -383,7 +383,7 @@
 <h3>8.5 قراءة غلاف الضغط في HAMMER</h3>
 
 <ul class="checklist">
-  <li><span class="check-icon">✓</span><div><strong>أقصى ضغط (الغلاف الأحمر)</strong> يجب ألّا يتجاوز 1.5 × الضغط الاسمي PN للأنبوب في أي نقطة على الخط. حدّد موضع قمة الضغط، وهو عادةً أمام الصمام مباشرة، لكن الانعكاسات قد تضخّم الضغط عند نقاط مرتفعة وسطية.</div></li>
+  <li><span class="check-icon">✓</span><div><strong>أقصى ضغط (الغلاف الأحمر)</strong> يجب ألّا يتجاوز الضغط المسموح به للأنبوب شاملًا المطرقة المائية في أي نقطة على الخط. حدّد موضع قمة الضغط، وهو عادةً أمام الصمام مباشرة، لكن الانعكاسات قد تضخّم الضغط عند نقاط مرتفعة وسطية.</div></li>
   <li><span class="check-icon">✓</span><div><strong>أدنى ضغط (الغلاف الأزرق)</strong> يجب أن يبقى فوق −10 m (ضغط البخار عند 20°C) في كل النقاط. وانخفاض الضغط دون ذلك عند نقطة مرتفعة يدلّ على انفصال العمود المائي، وقد يكون أشدّ تدميرًا من موجة الضغط الموجبة حين يلتحم العمودان.</div></li>
   <li><span class="check-icon">✓</span><div><strong>مواضع تغيّر فئة الضغط</strong> على طول الخط (مثل مقاطع PN 16 إلى PN 10) يجب تحديدها على المقطع الطولي. وتأكّد أن غلاف أقصى ضغط لا يتجاوز الضغط الاسمي لكل مقطع على حدة.</div></li>
   <li><span class="check-icon">✓</span><div><strong>رسوم التاريخ الزمني</strong> عند عقدة الصمام وعند العُقد الوسطية الحرجة تؤكّد مدة حدث المطرقة، وهل تتخامد تذبذبات الضغط بالاحتكاك تخامدًا كافيًا قبل الحدث العابر التالي.</div></li>
@@ -404,7 +404,7 @@
     <tr><td>منحنى خصائص الصمام</td><td>استخدم دائمًا منحنى Cv من المصنّع في HAMMER، لا منحنى خطيًا مفترضًا</td><td>صمامات الفراشة غير خطية جدًا: نحو 70% من التدفق يمرّ خلال آخر 30% من المشوار</td></tr>
     <tr><td>سيناريو انقطاع الكهرباء</td><td>قيّم زمن الإغلاق بالنابض الراجع منفصلًا عن زمن الإغلاق بالمحرّك</td><td>مشغّلات النابض الآمنة تغلق عادةً أسرع بثلاثة إلى خمسة أضعاف من التشغيل بالمحرّك</td></tr>
     <tr><td>متى تلزم محاكاة MOC</td><td>اشترط HAMMER عندما <span class="ltr">L &gt; 1,000 m</span> أو في أي منظومة فيها نقاط مرتفعة أو فروع أو أجهزة حماية</td><td>تفقد الصيغ التحليلية دقتها؛ وطريقة الخطوط المميِّزة وحدها تحلّ الانعكاسات وانفصال العمود المائي وتفاعل الأجهزة</td></tr>
-    <tr><td>حدّ أقصى الضغط</td><td><span class="ltr">P<sub>max</sub> ≤ 1.5 × PN</span> (سماح الجريان العابر وفق EN 805 / AWWA M11)</td><td>يُسمح بضغط المطرقة المؤقّت حتى 1.5 × PN للأحداث غير المتكرّرة</td></tr>
+    <tr><td>حدّ أقصى الضغط</td><td><span class="ltr">P<sub>max</sub> ≤ PMA</span> لأضعف مكوّن على الخط (EN 805)</td><td>يشمل PMA ضغط المطرقة ويختلف باختلاف المنتج. استخدم PN إذا لم يُذكر. ويعطي AWWA M11 الأنابيب الفولاذية سماحًا منفصلًا لإجهاد الجريان العابر</td></tr>
     <tr><td>حدّ أدنى الضغط</td><td><span class="ltr">P<sub>min</sub> &gt; −10 m</span> عند كل النقاط المرتفعة على الخط</td><td>انفصال العمود المائي تحت ضغط البخار يُنتج موجات ارتطام عند الالتحام تفوق الموجة الموجبة شدةً</td></tr>
   </tbody>
 </table>
@@ -457,9 +457,9 @@ baseOpts('Pressure (bar)') ⟹ baseOpts('الضغط (bar)')
 `RAPID CLOSURE (t_v = ${fmt1(tv)} s ≤ T_c = ${fmt1(tc)} s). Full Joukowsky Pressure: ΔP = ${fmt1(dpj)} bar` ⟹ `إغلاق سريع (\u2066t_v = ${fmt1(tv)} s ≤ T_c = ${fmt1(tc)} s\u2069): يتحقّق ضغط جوكوفسكي كاملًا، \u2066ΔP = ${fmt1(dpj)} bar\u2069`
 `✓ SLOW CLOSURE (t_v = ${fmt1(tv)} s > T_c = ${fmt1(tc)} s): Attenuation Factor = ${(tc/tv).toFixed(3)} → ΔP = ${fmt1(dp)} bar` ⟹ `إغلاق بطيء (\u2066t_v = ${fmt1(tv)} s > T_c = ${fmt1(tc)} s\u2069): معامل التخفيف \u2066${(tc/tv).toFixed(3)}\u2069، \u2066ΔP = ${fmt1(dp)} bar\u2069`
 'PN RATING EXCEEDED: ' ⟹ 'تجاوز الضغط الاسمي: '
-`P_max = ${fmt1(pmax)} bar exceeds 1.5 × PN${pn} = ${fmt1(pnLimit)} bar. Increase closure time or upgrade pipe pressure class.` ⟹ `\u2066P_max = ${fmt1(pmax)} bar\u2069 أعلى من \u20661.5 × PN${pn} = ${fmt1(pnLimit)} bar\u2069. أطِل زمن الإغلاق أو ارفع فئة ضغط الأنبوب.`
+`P_max = ${fmt1(pmax)} bar is above PN${pn}. Increase the closure time, choose a higher class, or show that the pipe maker allows this pressure with surge included (PMA).` ⟹ `\u2066P_max = ${fmt1(pmax)} bar\u2069 أعلى من \u2066PN${pn}\u2069. أطِل زمن الإغلاق، أو اختر فئة ضغط أعلى، أو أثبت أن المُصنِّع يسمح بهذا الضغط شاملًا المطرقة \u2066(PMA)\u2069.`
 'PN RATING ADEQUATE: ' ⟹ 'الضغط الاسمي كافٍ: '
-`P_max = ${fmt1(pmax)} bar is within 1.5 × PN${pn} = ${fmt1(pnLimit)} bar. Margin = ${fmt1(pnLimit-pmax)} bar.` ⟹ `\u2066P_max = ${fmt1(pmax)} bar\u2069 ضمن \u20661.5 × PN${pn} = ${fmt1(pnLimit)} bar\u2069. الهامش \u2066${fmt1(pnLimit-pmax)} bar\u2069.`
+`P_max = ${fmt1(pmax)} bar is within PN${pn}. Margin = ${fmt1(pnLimit-pmax)} bar.` ⟹ `\u2066P_max = ${fmt1(pmax)} bar\u2069 ضمن \u2066PN${pn}\u2069. الهامش \u2066${fmt1(pnLimit-pmax)} bar\u2069.`
 | Current: t_v = ⟹ | الحالي: t_v =
 <!--@source-->
 1c1b439d42c4

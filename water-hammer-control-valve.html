@@ -33,10 +33,10 @@
   <meta name="twitter:title" content="Control Valve Closure Time & Water Hammer | Mohamed Abokhatwa">
   <meta name="twitter:description" content="How control valve closure time directly drives water hammer pressure surges: engineering analysis, Joukowsky equation, and closure time optimization for safe pipeline operation.">
   <meta name="twitter:image" content="https://abokhatwa.com/og-water-hammer-control-valve.jpg">
-  <title>Control Valve Closure Time &amp; Water Hammer | Mohamed Abokhatwa</title>
-  <meta name="description" content="How control valve closure time directly drives water hammer pressure surges: engineering analysis, Joukowsky equation, and closure time optimization for…">
+  <title>Water Hammer and Valve Closure Time: Formula, Calculator | Mohamed Abokhatwa</title>
+  <meta name="description" content="How long should a valve take to close? The 2L/a rule, the Joukowsky equation, a slow-closure formula, a worked 2 km example and an interactive calculator.">
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -238,7 +238,7 @@
     <meta name="DC.rights" content="CC BY-NC 4.0">
     <link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
     <!-- /scholar -->
-  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Surge & Transients", "item": "https://abokhatwa.com/surge-transients.html"}, {"@type": "ListItem", "position": 3, "name": "Control Valve Closure Time & Water Hammer", "item": "https://abokhatwa.com/water-hammer-control-valve.html"}]}</script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Surge & Transients", "item": "https://abokhatwa.com/surge-transients.html"}, {"@type": "ListItem", "position": 3, "name": "Water Hammer and Valve Closure Time: Formula, Calculator", "item": "https://abokhatwa.com/water-hammer-control-valve.html"}]}</script>
 </head>
 <body>
 
@@ -291,6 +291,7 @@
 </div>
 
 <div class="article-body">
+<!-- in-short --><aside class="in-short" aria-label="In short"><p class="is-q">How long should a control valve take to close?</p><p>Longer than the critical time 2L/a, and at least five times that as a first choice. On the 2&nbsp;km steel main below 2L/a is 4&nbsp;s: closing within 4&nbsp;s adds <strong>15&nbsp;bar</strong>, closing over 20&nbsp;s about <strong>3&nbsp;bar</strong>. Confirm it with the real valve curve, because on a long line most of the flow is cut in the last part of the stroke.</p></aside><!-- /in-short -->
 
 <div class="callout">
   <strong style="display:block;margin-bottom:6px;font-size:13px;color:var(--accent);font-weight:500;">Article Overview</strong>
@@ -419,7 +420,7 @@ When a control valve begins to close, the cross-sectional area available to flow
   <li>Calculate the pipeline critical period: <strong>T<sub>c</sub> = 2L / a</strong></li>
   <li>Compute the Joukowsky upper-bound pressure rise: <strong>ΔP<sub>J</sub> = ρ · a · V₀</strong></li>
   <li>Compare closure time against T<sub>c</sub>: <strong>ΔP = ΔP<sub>J</sub> · min(1, T<sub>c</sub> / t<sub>v</sub>)</strong></li>
-  <li>Check maximum system pressure against pipe PN rating: <strong>P<sub>max</sub> = P<sub>static</sub> + ΔP ≤ 1.5 × PN</strong></li>
+  <li>Check maximum system pressure against pipe PN rating: <strong>P<sub>max</sub> = P<sub>static</sub> + ΔP ≤ PN</strong>, or the higher pressure the pipe maker allows with surge included (PMA)</li>
 </ol>
 
 <hr class="article-divider">
@@ -653,7 +654,7 @@ While the analytical formulas provide invaluable first-pass design estimates, fi
 <h3>8.5 Reading the HAMMER Pressure Envelope</h3>
 
 <ul class="checklist">
-  <li><span class="check-icon">✓</span><div><strong>Maximum pressure (red envelope)</strong> must not exceed 1.5 × PN rating of the pipe at any point along the pipeline. Identify the location of peak pressure, typically immediately upstream of the valve, but reflections can amplify pressure at intermediate high points.</div></li>
+  <li><span class="check-icon">✓</span><div><strong>Maximum pressure (red envelope)</strong> must not exceed the pressure the pipe is allowed with surge included at any point along the pipeline. Identify the location of peak pressure, typically immediately upstream of the valve, but reflections can amplify pressure at intermediate high points.</div></li>
   <li><span class="check-icon">✓</span><div><strong>Minimum pressure (blue envelope)</strong> must remain above −10 m (vapour pressure at 20°C) at all points. Pressure falling below this at a high point indicates column separation: potentially more destructive than the positive surge wave when the columns rejoin.</div></li>
   <li><span class="check-icon">✓</span><div><strong>Pressure class transitions</strong> along the pipeline (e.g., PN 16 to PN 10 sections) must be identified on the profile overlay. Ensure the maximum pressure envelope does not exceed the PN rating of each pipe section independently.</div></li>
   <li><span class="check-icon">✓</span><div><strong>Time-history plots</strong> at the valve node and at critical intermediate nodes confirm the duration of the surge event and whether pressure oscillations are adequately damped by friction before the next transient event.</div></li>
@@ -674,7 +675,7 @@ While the analytical formulas provide invaluable first-pass design estimates, fi
     <tr><td>Valve characteristic curve</td><td>Always use manufacturer Cv curve in HAMMER, not assumed linear</td><td>Butterfly valves are highly non-linear: ~70% of flow passes through the last 30% of travel</td></tr>
     <tr><td>Power failure scenario</td><td>Evaluate spring-return closure time separately from motorised closure time</td><td>Fail-safe spring actuators typically close 3–5× faster than motorised operation</td></tr>
     <tr><td>MOC simulation trigger</td><td>Require HAMMER for L &gt; 1,000 m or any system with high points, branches, or surge devices</td><td>Analytical formulas lose accuracy; only MOC resolves reflections, column separation, and device interaction</td></tr>
-    <tr><td>Maximum pressure limit</td><td>P<sub>max</sub> ≤ 1.5 × PN (transient allowance per EN 805 / AWWA M11)</td><td>Temporary surge pressure permitted up to 1.5× PN for infrequent events</td></tr>
+    <tr><td>Maximum pressure limit</td><td>P<sub>max</sub> ≤ PMA of the weakest component (EN 805)</td><td>PMA includes surge and depends on the product. Use PN when it is not stated. AWWA M11 gives steel pipe a separate allowance for transient stress</td></tr>
     <tr><td>Minimum pressure limit</td><td>P<sub>min</sub> &gt; −10 m at all pipeline high points</td><td>Column separation below vapour pressure causes rejoining impact waves exceeding the positive surge in severity</td></tr>
   </tbody>
 </table>
@@ -907,13 +908,13 @@ function update(){
 
   // PN check
   const pnEl=document.getElementById('pn-check'), pnT=document.getElementById('pn-check-title'), pnB=document.getElementById('pn-check-body');
-  const pnLimit=pn*1.5;
+  const pnLimit=pn;
   if(pmax>pnLimit){
     pnEl.className='danger-box'; pnT.textContent='PN RATING EXCEEDED: ';
-    pnB.textContent=`P_max = ${fmt1(pmax)} bar exceeds 1.5 × PN${pn} = ${fmt1(pnLimit)} bar. Increase closure time or upgrade pipe pressure class.`;
+    pnB.textContent=`P_max = ${fmt1(pmax)} bar is above PN${pn}. Increase the closure time, choose a higher class, or show that the pipe maker allows this pressure with surge included (PMA).`;
   } else {
     pnEl.className='callout'; pnT.textContent='PN RATING ADEQUATE: ';
-    pnB.textContent=`P_max = ${fmt1(pmax)} bar is within 1.5 × PN${pn} = ${fmt1(pnLimit)} bar. Margin = ${fmt1(pnLimit-pmax)} bar.`;
+    pnB.textContent=`P_max = ${fmt1(pmax)} bar is within PN${pn}. Margin = ${fmt1(pnLimit-pmax)} bar.`;
   }
 
   // Chart 1: ΔP vs closure time

@@ -17,9 +17,9 @@
   <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
   <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pressure Management and DMAs: Leakage, Bursts and PRV Control | Mohamed Abokhatwa</title>
+  <title>Pressure Management and DMA Design: PRVs and Leakage | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -105,7 +105,7 @@
   </style>
   <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
   <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-  <meta name="description" content="Pressure management in district metered areas: the FAVAD leakage-pressure law, how lower pressure slows new bursts, minimum night flow, and the three PRV control modes: fixed outlet, time-modulated and flow-modulated.">
+  <meta name="description" content="How pressure management and district metered areas cut leakage: the N1 leakage law, minimum night flow, DMA size, and fixed, time or flow-modulated PRVs.">
   <meta property="og:title" content="Pressure Management and DMAs: Leakage, Bursts and PRV Control | Mohamed Abokhatwa">
   <meta property="og:description" content="Pressure is the master variable for leakage. The FAVAD/N1 law, DMAs and minimum night flow, and flow-modulated PRV control: the engineering of Non-Revenue Water, in three interactive charts.">
   <meta property="og:type" content="website">
@@ -160,7 +160,7 @@
     <meta name="DC.rights" content="CC BY-NC 4.0">
     <link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
     <!-- /scholar -->
-  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Pipeline Design", "item": "https://abokhatwa.com/pipeline-design.html"}, {"@type": "ListItem", "position": 3, "name": "Pressure Management and DMAs: Leakage, Bursts and PRV Control", "item": "https://abokhatwa.com/pressure-management-dma.html"}]}</script>
+  <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Pipeline Design", "item": "https://abokhatwa.com/pipeline-design.html"}, {"@type": "ListItem", "position": 3, "name": "Pressure Management and DMA Design: PRVs and Leakage", "item": "https://abokhatwa.com/pressure-management-dma.html"}]}</script>
 </head>
 <body>
 <nav class="nav">
@@ -215,6 +215,7 @@
 
 <div class="article-body">
 <p class="lead">A new distribution network leaks the day it is commissioned, and leaks more every year after. You cannot dig up every joint, and you cannot hear most of the loss. But there is one variable that controls how fast water escapes a pipe through every crack and loose fitting at once (pressure) and one way to see where the loss is hiding without opening the ground: divide the network into measured zones and listen to it at three in the morning. This is the engineering of leakage control: pressure management and the District Metered Area.</p>
+<!-- in-short --><aside class="in-short" aria-label="In short"><p class="is-q">How much does lower pressure reduce leakage?</p><p>Leakage changes with pressure to the power N<sub>1</sub>, usually between 0.5 and 1.5. With N<sub>1</sub>&nbsp;=&nbsp;1, lowering the average pressure from 55&nbsp;m to 38&nbsp;m removes about <strong>31&nbsp;% of the leakage</strong>. A district metered area of roughly 500 to 3,000 connections, with a metered inlet and a pressure reducing valve, is the usual way to do it.</p></aside><!-- /in-short -->
 
 <h2 id="why">1 · Pressure is the master variable</h2>
 <p>Most of what a water utility loses is not dramatic. The visible burst that floods a street is a small fraction; the bulk of <strong>Non-Revenue Water (NRW)</strong> is background leakage: a constant weep from thousands of joints, fittings and hairline cracks, none big enough to surface<sup class="cite">[1]</sup>. Three things make all of it worse, and pressure drives every one:</p>
@@ -234,7 +235,7 @@
 
 <div class="eq">\[ \frac{L_1}{L_0} = \left(\frac{P_1}{P_0}\right)^{N_1} \]</div>
 
-<p>where \(L\) is leakage, \(P\) is the average zone pressure, and the exponent \(N_1\) typically runs from <strong>0.5</strong> (round holes in rigid metal) through <strong>~1.0</strong> for a mixed network, to <strong>1.5</strong> and above where flexible pipe and background leakage dominate<sup class="cite">[3]</sup>. The practical consequence is large: with \(N_1 = 1.0\), a <strong>15&nbsp;m cut from a 55&nbsp;m average pressure</strong> (about 31%) removes <strong>about a third of the leakage</strong>, and with a higher \(N_1\) the saving is greater still. Pressure management is the single most cost-effective leakage intervention there is.</p>
+<p>where \(L\) is leakage, \(P\) is the average zone pressure, and the exponent \(N_1\) typically runs from <strong>0.5</strong> (round holes in rigid metal) through <strong>~1.0</strong> for a mixed network, to <strong>1.5</strong> and above where flexible pipe and background leakage dominate<sup class="cite">[3]</sup>. The practical consequence is large: with \(N_1 = 1.0\), a <strong>17&nbsp;m cut from a 55&nbsp;m average pressure</strong> (about 31%) removes <strong>about 31% of the leakage</strong>, and with a higher \(N_1\) the saving is greater still. Pressure management is the single most cost-effective leakage intervention there is.</p>
 
 <h2 id="int-favad">3 · Interactive: leakage vs. pressure</h2>
 <p>This is the FAVAD curve: leakage as a share of its value at today's pressure. Drag the managed pressure down and read how much leakage goes with it; change \(N_1\) to see how the gain depends on what your network is made of. The shaded band is the minimum service pressure you must never drop the critical point below.</p>

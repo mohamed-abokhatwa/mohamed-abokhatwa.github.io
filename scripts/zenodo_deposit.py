@@ -16,7 +16,7 @@ Usage:
   python3 scripts/zenodo_deposit.py --clean-drafts              # delete unpublished drafts left by an interrupted run
   python3 scripts/zenodo_deposit.py --new-version page.html ... # reprint and publish a new version of a deposited article
 A published Zenodo record cannot be deleted, so --publish is required to publish; without it the deposits stay as drafts."""
-import json, os, re, subprocess, sys, tempfile, html
+import json, os, re, subprocess, sys, tempfile, time, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_feed import articles, ROOT, SITE
 CFG = os.path.expanduser('~/.config/abokhatwa')
@@ -29,8 +29,12 @@ def api(method, url, token, data=None, file=None, ctype='application/json'):
         cmd += ['-H', 'Content-Type: application/octet-stream', '--upload-file', file]
     elif data is not None:
         cmd += ['-H', 'Content-Type: ' + ctype, '--data-binary', '@-']
-    r = subprocess.run(cmd + [url], input=json.dumps(data).encode() if data is not None and not file else None, capture_output=True)
-    body, _, code = r.stdout.decode().rpartition('\n')
+    for wait in (5, 15, 30, 0):   # Zenodo's gateway sometimes times out; only reads and file uploads are safe to repeat
+        r = subprocess.run(cmd + [url], input=json.dumps(data).encode() if data is not None and not file else None, capture_output=True)
+        body, _, code = r.stdout.decode().rpartition('\n')
+        if code.startswith('2') or not wait or not (file or method == 'GET') or code[:1] not in ('5', '0'):
+            break
+        print('zenodo: HTTP %s on %s, trying again in %d s' % (code, method, wait), flush=True); time.sleep(wait)
     if not code.startswith('2'):
         sys.exit('zenodo: %s %s -> HTTP %s %s' % (method, url, code, body[:400]))
     return json.loads(body) if body.strip() else {}
@@ -105,6 +109,9 @@ def new_version(token, pages, base, tmp):
         m = draft['metadata']
         keep = {k: m[k] for k in ('upload_type', 'publication_type', 'title', 'creators', 'description', 'access_right', 'license',
                                   'publication_date', 'language', 'keywords', 'related_identifiers', 'notes') if k in m}
+        art = next((x for x in articles() if x['url'] == row[0]), None)
+        if art:   # the page may have been corrected, so the description comes from it and not from the old record
+            keep['description'] = meta(art, '')['metadata']['description']
         api('PUT', draft['links']['self'], token, {'metadata': keep})
         r = api('POST', draft['links']['publish'], token, {})
         row[1] = r.get('doi') or r['metadata']['doi']

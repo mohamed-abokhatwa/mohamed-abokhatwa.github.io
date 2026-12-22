@@ -90,6 +90,7 @@ def build():
 {chr(10).join(rows)}
     </ol>
 {exr}
+    <div id="check-{len(mods_html) + 1}" data-quiz="surge" data-module="{len(mods_html)}"></div>
   </section>''')
     hours = round(n_min / 60)
     title = 'Surge Analysis Course: Water Hammer from First Principles to a Checked Design'
@@ -151,15 +152,18 @@ def build():
   <a href="surge-transients.html" class="back">&#8592; Surge &amp; Transients</a>
   <div class="sc-kicker">Free course &middot; self-paced</div>
   <h1>Surge Analysis: Water Hammer from First Principles to a Checked Design</h1>
-  <p>The surge articles of this site in the order to read them. Each module ends with a SurgeSpace exercise: a script you paste into the program, with the numbers it should print, so you can check your model against the article.</p>
+  <p>The surge articles of this site in the order to read them. Each module ends with a SurgeSpace exercise: a script you paste into the program, with the numbers it should print, so you can check your model against the article, and with five questions. Pass all seven modules and you can print a certificate of completion.</p>
   <div class="sc-facts"><div><b>{len(mods_html)}</b><span>modules</span></div><div><b>{n_art}</b><span>articles</span></div><div><b>{hours}</b><span>hours of reading</span></div></div>
 </header>
 <div class="sc-how"><p>Read a module, then run its exercise in <a href="https://surgespace.engspace.app/">SurgeSpace</a> (the free plan runs every exercise). Every article also carries its own exercise near the end, under <em>Run it in SurgeSpace</em>, with the matching steps in Bentley HAMMER and links to the calculators for the hand checks.</p></div>
 <main class="sc-body">
+<div data-progress="surge"></div>
 {chr(10).join(mods_html)}
 </main>
 '''
-    out = head + '</head>\n<body>\n' + shell[shell.index('<nav class="nav">'):nav_end] + '\n' + body + '\n' + shell[foot:]
+    tail = shell[foot:]; i = tail.rindex('<script src="theme.js')
+    tail = tail[:i] + '<script src="course-quiz-data.js?v=1"></script>\n<script src="course-quiz.js?v=1"></script>\n' + tail[i:]
+    out = head + '  <link rel="stylesheet" href="course-quiz.css?v=1">\n</head>\n<body>\n' + shell[shell.index('<nav class="nav">'):nav_end] + '\n' + body + '\n' + tail
     return active(out), n_art
 
 def build_hub(n_art, n_mod):
@@ -180,6 +184,7 @@ def build_hub(n_art, n_mod):
     .co-k{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
     .co-body h2{font-family:var(--font-display);font-size:24px;letter-spacing:-.02em;line-height:1.25;}
     .co-body p{font-size:15px;color:var(--text-secondary);line-height:1.65;flex:1;}
+    .co-more{grid-column:1/-1;font-size:15px;color:var(--text-secondary);line-height:1.7;} .co-more a{color:var(--accent);font-weight:600;}
     .co-go{font-weight:600;color:var(--accent);font-size:14px;}
     @media(max-width:860px){.co-grid{grid-template-columns:1fr;}.co-hero{padding:100px 20px 32px;}}
   </style>"""
@@ -192,7 +197,7 @@ def build_hub(n_art, n_mod):
     body = f"""
 <header class="co-hero">
   <h1>Courses</h1>
-  <p>Two free, self-paced courses built from the articles of this site, in the order to read them, with worked numbers and interactive charts.</p>
+  <p>Two free, self-paced courses built from the articles of this site, in the order to read them, with worked numbers and interactive charts. Each module ends with a short check, and passing all seven gives you a certificate of completion.</p>
 </header>
 <main class="co-grid">
   <a href="surge-course.html" class="co-card">
@@ -209,6 +214,7 @@ def build_hub(n_art, n_mod):
       <p>HVAC, plumbing, fire, electrical, ELV/BMS and vertical transport for super-tall towers, from first principles to real design, with every key figure tied to a code.</p>
       <span class="co-go">Open the MEP course &rarr;</span></div>
   </a>
+  <p class="co-more">Practise on real numbers: <a href="my-project.html">My Project</a> works out your own pumped main, <a href="one-tower.html">One Tower</a> couples every system of a 1,006 m building, and the <a href="calculators.html">calculators</a> cover the steps in between.</p>
 </main>
 """
     return active(head + '</head>\n<body>\n' + shell[shell.index('<nav class="nav">'):nav_end] + '\n' + body + '\n' + shell[foot:])

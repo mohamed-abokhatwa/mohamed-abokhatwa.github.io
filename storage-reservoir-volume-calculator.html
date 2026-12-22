@@ -233,6 +233,9 @@
       transition: background .15s, color .15s, border-color .15s;
     }
     .calc-act:hover { background: var(--bg-4, var(--bg-4)); color: var(--text-primary, var(--text-primary)); }
+    .calc-act.act-proj { border-color: var(--accent); color: var(--accent); }
+    .cp-msg { font-size: 13px; color: var(--text-secondary); margin: 10px 0 0; }
+    .cp-msg a { color: var(--accent); font-weight: 600; }
     .calc-act svg { width: 14px; height: 14px; flex-shrink: 0; }
     .calc-act.done { color: var(--success); border-color: var(--success); }
     [data-theme="dark"] .calc-act { border-color: rgba(255,255,255,0.14);}
@@ -1102,7 +1105,7 @@ function calcSV() {
   SV.timer = setTimeout(function () {
     var i = svInput();
     if (SV.busy && SV.worker) { SV.worker.terminate(); SV.worker = null; }
-    if (!SV.worker) SV.worker = new Worker('vessel-worker.js?v=1');
+    if (!SV.worker) SV.worker = new Worker('vessel-worker.js?v=2');
     SV.busy = true;
     SV.worker.onmessage = function (e) { if (e.data.id !== SV.gen) return; SV.busy = false; svShow(e.data.r, i); };
     SV.worker.onerror = function () { SV.busy = false; setPill('sv-pill', 'pill-danger', 'The simulation could not start. Reload the page and try again.'); };
@@ -2263,12 +2266,14 @@ window.addEventListener('DOMContentLoaded', function() {
   }
   function resetCard(card){
     card.querySelectorAll('input,select').forEach(function(el){
-      if(el.id && DEFAULTS[el.id]!==undefined) el.value=DEFAULTS[el.id];
+      if(!el.id || DEFAULTS[el.id]===undefined) return;
+      var d=UDEF(el.dataset.udim);
+      el.value = (d && SYS==='us') ? roundDisp(parseFloat(DEFAULTS[el.id])*d.f) : DEFAULTS[el.id];   /* the defaults are SI */
     });
     recompute(card);
   }
   function shareCard(card){
-    var parts=[];
+    var parts=['u='+SYS];
     card.querySelectorAll('input,select').forEach(function(el){
       if(el.id) parts.push(encodeURIComponent(el.id)+'='+encodeURIComponent(el.value));
     });
@@ -2281,6 +2286,7 @@ window.addEventListener('DOMContentLoaded', function() {
   function applyURL(){
     var h=(location.hash||'').replace(/^#/,'');
     if(!h || h.indexOf('=')<0) return;
+    var lu=/(?:^|&)u=(si|us)(?:&|$)/.exec(h); setUnits(lu?lu[1]:'si');   /* the numbers in a link belong to the units it was made in */
     var touched=[];
     h.split('&').forEach(function(kv){
       var i=kv.indexOf('='); if(i<0) return;
@@ -2360,12 +2366,14 @@ window.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  function init(){ enhance(); captureDefaults(); applyURL(); buildToolbar(); trackUse(); }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
-  else init();
+  function init(){ enhance(); captureDefaults(); buildToolbar(); trackUse(); }
+  /* a shared link is read after the unit system has started (window listeners run after document ones) */
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',init); window.addEventListener('DOMContentLoaded',applyURL); }
+  else { init(); applyURL(); }
 })();
 </script>
 
+<script src="calc-project.js?v=1"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

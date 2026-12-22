@@ -78,6 +78,7 @@ HUBS = [
     ('one-tower.html', 'One Tower: the 1,006 m water route, from sea intake to the top of a megatall tower'),
     ('mep-course/', 'MEP for megatall buildings: a self-paced course'),
     ('calculators.html', 'All engineering calculators on one page'),
+    ('my-project.html', 'My Project: describe a pumped main once and print its full calculation report'),
 ]
 
 

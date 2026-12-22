@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Project: Pipeline Calculations and Report | Mohamed Abokhatwa</title>
+  <meta name="description" content="Describe a pumped main once and get its hydraulics, energy, surge, vessel size and air valves, fill the calculators with it, and print one calculation report. Free, kept in your browser.">
+  <link rel="canonical" href="https://abokhatwa.com/my-project.html">
+  <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="My Project: one pipeline, every result, one report">
+  <meta property="og:description" content="Describe a pumped main once and get its hydraulics, energy, surge, vessel size and air valves, fill the calculators with it, and print one calculation report. Free, kept in your browser.">
+  <meta property="og:url" content="https://abokhatwa.com/my-project.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-cover.jpg?v=3">
+  <link rel="stylesheet" href="yourpipe.css?v=9">
+  <style>
+    .co-hero{padding:120px 24px 40px;max-width:var(--max-w);margin:0 auto;border-bottom:1px solid var(--border);}
+    .co-hero h1{font-family:var(--font-display);font-size:clamp(30px,4.6vw,50px);font-weight:700;letter-spacing:-.03em;margin-bottom:12px;}
+    .co-hero p{font-size:17px;color:var(--text-secondary);max-width:640px;line-height:1.7;}
+    .mp{max-width:860px;margin:0 auto;padding:36px 24px 110px;}
+    .mp h2{font-family:var(--font-display);font-size:25px;letter-spacing:-.02em;margin:44px 0 10px;}
+    .mp>p,.mp .mp-sub{color:var(--text-secondary);font-size:16px;line-height:1.65;margin:0 0 14px;max-width:680px;}
+    .mp a{color:var(--accent);}
+    .mp-form{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px;border:1px solid var(--border);border-radius:3px;background:var(--sheet);padding:20px 22px;}
+    .mp-form label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--text-secondary);}
+    .mp-form .wide{grid-column:1/-1;} .mp-form .two{grid-column:span 2;}
+    .mp-form input,.mp-form textarea{font:14px var(--font-body);padding:9px 10px;border:1px solid var(--border);border-radius:3px;background:var(--bg-2);color:var(--text-primary);width:100%;box-sizing:border-box;}
+    .mp-form input:focus,.mp-form textarea:focus{outline:2px solid var(--water);outline-offset:-1px;}
+    .mp-ex{border:1px solid var(--border);border-left:3px solid var(--fire);border-radius:3px;background:var(--sheet);padding:12px 16px;font-size:14.5px;color:var(--text-secondary);margin:0 0 18px;}
+    .mp-tw{overflow-x:auto;border:1px solid var(--border);border-radius:3px;background:var(--sheet);}
+    #mpTable{margin:0;width:100%;border-collapse:collapse;font-size:14.5px;}
+    #mpTable td{padding:9px 16px;border-top:1px solid var(--border);vertical-align:top;color:var(--text-secondary);} #mpTable td:nth-child(2){color:var(--text-primary);font-variant-numeric:tabular-nums;} #mpTable td:last-child{text-align:right;white-space:nowrap;}
+    #mpTable .mp-g th{text-align:left;padding:16px 16px 8px;font:500 11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--water);background:var(--bg-2);border-top:1px solid var(--border);}
+    #mpTable tbody:first-child .mp-g th{border-top:0;}
+    .mp-wait{color:var(--text-tertiary);font-style:italic;}
+    .mp .badge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:3px;} .mp .badge.good{background:var(--success-w);color:var(--success);} .mp .badge.bad{background:var(--danger-w);color:var(--danger);}
+    .mp-items{list-style:none;margin:0;padding:0;border:1px solid var(--border);border-radius:3px;background:var(--sheet);}
+    .mp-items li{display:flex;gap:16px;align-items:center;padding:12px 16px;border-top:1px solid var(--border);} .mp-items li:first-child{border-top:0;} .mp-items li>div{flex:1;min-width:0;}
+    .mp-items b{display:block;font-size:15px;} .mp-items span,.mp-none{font-size:13.5px;color:var(--text-tertiary);} .mp-items em{font:500 11px var(--font-mono);color:var(--water);} .mp-items .on{background:var(--bg-2);}
+    .mp-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;} .mp-links a{font-size:13px;font-weight:600;border:1px solid var(--border);border-radius:3px;padding:6px 12px;background:var(--sheet);text-decoration:none;} .mp-links a:hover{border-color:var(--accent);}
+    .mp-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;} .mp-act label.yp-btn{display:inline-block;} .mp-act input[type=file]{position:absolute;opacity:0;width:1px;height:1px;} .mp-act input[type=file]:focus-visible+label{outline:2px solid var(--water);outline-offset:2px;}
+    .mp .yp-hint,.mp .yp-privacy{font-size:12.5px;color:var(--text-tertiary);margin:6px 0 0;} .mp ul.yp-err{list-style:none;padding:0;margin:14px 0 0;} .mp ul.yp-err li{font-size:13px;margin:0 0 4px;padding-left:16px;position:relative;}
+    @media(max-width:640px){.mp-form{grid-template-columns:1fr;padding:16px;}.mp-form .two{grid-column:auto;}#mpTable tr:not(.mp-g){display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--border);padding:9px 14px;gap:2px 10px;}#mpTable td{border:0;padding:0;}#mpTable td:nth-child(2){grid-column:1/-1;grid-row:2;}#mpTable .mp-g,#mpTable .mp-g th{display:block;}}
+    @media print{.yp-sheet .sh-res td:last-child{text-align:right;font-size:9pt;}.yp-sheet .sh-res .mp-g th{padding-top:9px;width:auto;}.yp-sheet tr,.yp-sheet .sh-calc,.yp-sheet .sh-fig{break-inside:avoid;}.yp-sheet .sh-calc{border-top:1px solid #ccc;padding:6px 0;}.yp-sheet .sh-calc>div{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;font-size:9.5pt;}.yp-sheet h3{break-after:avoid;}.yp-sheet .sh-head>div:last-child{text-align:right;}
+      .yp-sheet svg.yc{display:block;} .yp-sheet .yc-pipe{stroke:#000;fill:none;} .yp-sheet .yc-max,.yp-sheet .yc-min{stroke:#555;fill:none;stroke-width:1.4;} .yp-sheet .yc-steady{stroke:#777;fill:none;} .yp-sheet .yc-cap{stroke:#000;fill:none;stroke-width:1.6;stroke-dasharray:1.5 3;}
+      .yp-sheet table{break-inside:auto!important;page-break-inside:auto!important;border:0!important;margin:0 0 6px!important;} .yp-sheet th,.yp-sheet td{border:0!important;border-bottom:1px solid #ddd!important;padding:3px 8px 2px 0!important;color:#000!important;font:9.6pt/1.4 'IBM Plex Sans',sans-serif!important;letter-spacing:0!important;text-transform:none!important;background:none!important;} .yp-sheet th{font-weight:600!important;} .yp-sheet h3{margin:14px 0 4px!important;}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"My Project: pipeline calculations and report","url":"https://abokhatwa.com/my-project.html","description":"Describe a pumped main once and get its hydraulics, energy, surge, vessel size and air valves, fill the calculators with it, and print one calculation report. Free, kept in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"All","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Mohamed Abokhatwa","url":"https://abokhatwa.com/about.html"}}
+  </script>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="one-tower.html">One Tower</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
+      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
+      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">Planet</a></li>
+      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<header class="co-hero">
+  <h1>My Project</h1>
+  <p>Describe your pumped main once. This page works out its hydraulics, energy, surge and protection, the calculators can fill themselves from it, and everything prints as one calculation report.</p>
+</header>
+<main class="mp">
+<p class="mp-ex" id="mpEx" hidden>You are looking at an example main. Press &ldquo;Describe your pipeline&rdquo; to enter your own; every number below follows it.</p>
+<section class="yp-card" id="yp-start" aria-label="The pipeline of this project">
+  <div class="yp-card-top">
+    <div><span class="yp-eyebrow">Pipeline</span><b id="ypName"></b></div>
+    <div class="yp-card-btns">
+      <button type="button" class="yp-btn" id="ypEditBtn" aria-expanded="false" aria-controls="ypEdit">Describe your pipeline</button>
+      <button type="button" class="yp-link" id="ypOwn" hidden>Back to the example main</button>
+    </div>
+  </div>
+  <svg id="ypCardSketch" class="yp-sketch" role="img" aria-label="Profile of the pipeline, summits marked"></svg>
+  <div class="yp-chips" id="ypChips"></div>
+  <p class="yp-run" id="ypRun" role="status" hidden></p>
+  <div id="ypEdit" class="yp-edit" hidden>
+    <form id="ypForm" novalidate>
+      <div class="yp-grid">
+        <label class="wide">Name <input name="name" maxlength="60" placeholder="Transmission main, phase 2" autocomplete="off"></label>
+        <label>Internal diameter, mm <input name="dn" inputmode="decimal" autocomplete="off"></label>
+        <label>Material <select name="mat"></select></label>
+        <label>Wave speed, m/s <input name="a" inputmode="decimal" autocomplete="off"></label>
+        <label>Roughness, mm <input name="eps" inputmode="decimal" autocomplete="off"></label>
+        <label>Duty flow, L/s <input name="q" inputmode="decimal" autocomplete="off"></label>
+        <label>Duty head, m <input name="hd" inputmode="decimal" autocomplete="off"></label>
+        <label>Sump level, m <input name="sump" inputmode="decimal" autocomplete="off"></label>
+        <label>Delivery level, m <input name="res" inputmode="decimal" autocomplete="off"></label>
+        <label>Allowable pressure, m <input name="allow" inputmode="decimal" autocomplete="off"></label>
+        <label>Pump speed, rpm <input name="rpm" inputmode="decimal" autocomplete="off"></label>
+        <label>Pump efficiency, % <input name="eff" inputmode="decimal" autocomplete="off"></label>
+        <label>Pump and motor inertia, kg&middot;m&sup2; <input name="inertia" inputmode="decimal" placeholder="estimate it" autocomplete="off"></label>
+      </div>
+      <p class="yp-hint" id="ypNeed"></p>
+      <p class="yp-hint" id="ypInEst"></p>
+      <h4>Profile</h4>
+      <p class="yp-hint">Station from the pump and the pipe level at each change of grade. Write stations as 3+800 or 3800. Levels are absolute, the same datum as the sump and the delivery level.</p>
+      <div class="yp-prof-wrap">
+        <table class="yp-prof"><thead><tr><th>Station, m</th><th>Pipe level, m</th><th></th></tr></thead><tbody id="ypProf"></tbody></table>
+        <svg id="ypSketch" class="yp-sketch" role="img" aria-label="Sketch of the profile as entered"></svg>
+      </div>
+      <button type="button" class="yp-link" id="ypAddPt">Add a point</button>
+      <details class="yp-paste"><summary>Paste the profile from a spreadsheet</summary>
+        <textarea id="ypPaste" rows="5" placeholder="Two columns, station and level:&#10;0+000   102.5&#10;0+850   118.0&#10;2+400   109.2"></textarea>
+        <p class="yp-hint" id="ypPasteMsg"></p>
+      </details>
+      <ul class="yp-err" id="ypErr"></ul>
+      <div class="yp-actions">
+        <button type="submit" class="btn btn-primary" id="ypSave">Save and calculate</button>
+        <button type="button" class="yp-link" id="ypCancel">Cancel</button>
+        <button type="button" class="yp-link" id="ypReset">Use the example main</button>
+      </div>
+      <p class="yp-privacy">Your pipeline stays in this browser. Nothing you type here is sent anywhere: the whole analysis runs on your device.</p>
+    </form>
+  </div>
+</section>
+<h2 id="results">Results</h2>
+<div class="mp-tw"><table id="mpTable" class="no-mobile-table"></table></div>
+<figure class="yp-fig"><div class="fig-head"><div class="ftitle">Heads along the main</div><div class="fsub">While running, and the highest and lowest after every pump fails at once.</div></div>
+  <svg class="yc" id="mpEnv" role="img" aria-label="Pipe profile, running grade line, and the highest and lowest heads after a pump trip"></svg><div class="yp-leg" id="mpLeg"></div></figure>
+<p>Look closer at the same pipeline: <a href="your-pipeline-pump-trip.html">the pump trip and its protection</a>, <a href="your-pipeline-steady-state.html">pumps and economic diameter</a>, <a href="your-pipeline-air-valves.html">air valves</a>, <a href="your-pipeline-thrust-blocks.html">thrust blocks</a>, <a href="your-pipeline-pressure-test.html">the pressure test</a>, <a href="your-pipeline-part-flow.html">part flow</a>, <a href="your-pipeline-water-age.html">water age</a> and <a href="your-pipeline-materials.html">pipe materials</a>.</p>
+
+<h2 id="calculations">Calculations in this project</h2>
+<ul class="mp-items" id="mpCalcs"></ul>
+<div class="mp-links"><a href="system-head-curve-calculator.html">System curve</a><a href="darcy-weisbach-calculator.html">Friction</a><a href="pump-energy-cost-calculator.html">Energy cost</a><a href="water-hammer-joukowsky-calculator.html">Water hammer</a><a href="pipe-pressure-class-check-calculator.html">Pressure class</a><a href="thrust-block-calculator.html">Thrust block</a><a href="economic-pipe-diameter-calculator.html">Economic diameter</a><a href="air-valve-sizing-calculator.html">Air valve</a><a href="calculators.html">All calculators</a></div>
+
+<h2 id="report">Report</h2>
+<p>These details go on the title block of the report.</p>
+<div class="mp-form">
+  <label class="two">Project or client <input id="mp-client" maxlength="120" autocomplete="off"></label>
+  <label>Document number <input id="mp-doc" maxlength="60" autocomplete="off"></label>
+  <label>Prepared by <input id="mp-by" maxlength="80" autocomplete="off"></label>
+  <label>Checked by <input id="mp-chk" maxlength="80" autocomplete="off"></label>
+  <label>Revision <input id="mp-rev" maxlength="10" autocomplete="off"></label>
+  <label>Date <input id="mp-date" type="date"></label>
+  <label class="wide">Notes <textarea id="mp-notes" rows="3" maxlength="600"></textarea></label>
+</div>
+<div class="mp-act" style="margin-top:16px"><button type="button" class="yp-btn" id="mpPrint" disabled>Preparing the report&hellip;</button></div>
+
+<h2 id="projects">Keep and share</h2>
+<p>The project is saved in this browser as you work and is never sent anywhere. Download the project file to back it up, move it to another computer or give it to a colleague.</p>
+<div class="mp-act"><button type="button" class="yp-btn ghost" id="mpDown">Download project file</button>
+  <input type="file" id="mpUp" accept=".json,application/json"><label class="yp-btn ghost" for="mpUp">Open project file</label>
+  <button type="button" class="yp-link" id="mpNew">Start a new project</button></div>
+<p class="yp-hint" id="mpMsg" role="status"></p>
+<div id="mpListWrap" hidden><h2>Saved in this browser</h2><ul class="mp-items" id="mpList"></ul></div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<script src="yourpipe-solver.js?v=2"></script>
+<script src="yourpipe-core.js?v=3"></script>
+<script src="my-project.js?v=1"></script>
+<script src="theme.js?v=14"></script>
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<style>
+.fab-glass, .fab-consult {
+  position:fixed; bottom:2rem; z-index:9999;
+  display:flex; align-items:center; gap:.6rem;
+  background:var(--sheet-2);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--text-primary); padding:.85rem 1.6rem;
+  border-radius:3px; font-weight:600;
+  font-size:.9rem; cursor:pointer;
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 8px 32px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.4);
+  text-decoration:none;
+  
+  transition:transform .2s, box-shadow .2s;
+}
+.fab-glass:hover, .fab-consult:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 40px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.fab-wa { left:2rem; }
+.fab-consult { right:2rem; }
+@media(max-width:600px){
+  .fab-glass-text, .fab-text { display:none; }
+  .fab-glass, .fab-consult {
+    width:52px; height:52px;
+    padding:0; border-radius:50%;
+    justify-content:center;
+  }
+}
+</style>
+
+<div class="yp-print yp-sheet" id="ypSheet"></div>
+</body>
+</html>

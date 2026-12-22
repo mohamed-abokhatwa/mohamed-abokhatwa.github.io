@@ -128,6 +128,7 @@ function cardSummary() {
     [n0(main.allow) + ' m', 'allowable']
   ].map(function (c) { return '<div><b>' + c[0] + '</b><span>' + c[1] + '</span></div>'; }).join('');
   $('ypOwn').hidden = isDefault();
+  if (!$('ypProjLink') && !$('mpTable')) { var pl = document.createElement('a'); pl.id = 'ypProjLink'; pl.className = 'yp-link'; pl.href = 'my-project.html'; pl.textContent = 'My Project: full report'; document.querySelector('.yp-card-btns').appendChild(pl); }
   if ($('ypEdit').hidden) $('ypEditBtn').textContent = editLabel();
   profSketch($('ypCardSketch'), main);
 }

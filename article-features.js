@@ -545,7 +545,7 @@
       /* ── Back-to-top button ── */
       '#back-to-top{',
       '  position:fixed;',
-      '  bottom:2rem;',
+      '  bottom:calc(var(--dock-h, 0px) + 1rem);',
       '  left:50%;',
       '  transform:translateX(-50%) translateY(10px);',
       '  width:44px;',

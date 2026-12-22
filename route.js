@@ -371,7 +371,7 @@ function draw(){
   /* view labels */
   ctx.font='500 9px "IBM Plex Mono", monospace'; ctx.textAlign='left';
   ctx.fillStyle=rgba(pal.ink3,0.9);
-  var mainLbl=['THE MAIN  -  CH 0-'+L_KM+' km  -  REACH '+(rIdx+1)+' OF '+REACH.length,
+  var mainLbl=['THE MAIN  -  STA 0-'+L_KM+' km  -  REACH '+(rIdx+1)+' OF '+REACH.length,
                'THE MAIN  -  REACH '+(rIdx+1)+'/'+REACH.length, 'THE MAIN'];
   var room=split-4-ax0-10, li=0;
   while(li<mainLbl.length-1 && ctx.measureText(mainLbl[li]).width>room) li++;

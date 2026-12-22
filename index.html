@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohamed Abokhatwa | Water Engineering</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="style.css?v=24">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -40,7 +40,7 @@
    thing sits in the middle instead of drifting right. */
 :root{--rt-comp:1474px; --rt-pad:max(26px, calc((100vw - var(--rt-comp)) / 2));}
 .rt-sheet{
-  position:fixed; left:0; right:0; bottom:0; height:var(--rt-rail-h); z-index:50;
+  position:fixed; left:0; right:0; bottom:var(--dock-h); height:var(--rt-rail-h); z-index:50;
   border-top:1px solid var(--rule); background:var(--sheet-2);
 }
 .rt-sheet canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
@@ -52,27 +52,16 @@
    where the drawing band and its instrument are. While the drawing is showing
    they shrink to icons and pair up on the right, clear of both the band and the
    instrument; they return to labelled buttons in the corners once it retires. */
-.fab-glass, .fab-consult{transition:transform .18s, border-color .18s,
-  bottom .38s ease, inset-inline-end .38s ease, width .28s ease;}
-@media (min-width:1041px){
-  html.rt-band .fab-glass, html.rt-band .fab-consult{
-    bottom:calc(var(--rt-rail-h) + 14px);
-    width:48px; height:48px; padding:0 !important; justify-content:center;
-  }
-  html.rt-band .fab-glass-text, html.rt-band .fab-text{display:none;}
-  html.rt-band .fab-consult{inset-inline-end:var(--rt-pad) !important;}
-  html.rt-band .fab-wa{
-    inset-inline-start:auto !important;
-    inset-inline-end:calc(var(--rt-pad) + 60px) !important;
-  }
-}
-
-@media (prefers-reduced-motion:reduce){ .rt-sheet,.rt-cluster{transition:none;} }
-
+.rt-go{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:26px 0 24px; max-width:720px;}
+.rt-go a{display:block; padding:13px 16px 14px; border:1px solid var(--border); border-radius:3px; background:var(--sheet); text-decoration:none; transition:border-color .18s, background .18s;}
+.rt-go a b{display:block; font-family:var(--font-display); font-size:18px; font-weight:700; letter-spacing:-.015em; color:var(--text-primary);}
+.rt-go a span{display:block; margin-top:3px; font-size:13px; line-height:1.4; color:var(--text-secondary);}
+.rt-go a:hover,.rt-go a:focus-visible{border-color:var(--accent);}
+.rt-go a:first-child{background:var(--accent); border-color:var(--accent);} .rt-go a:first-child b,.rt-go a:first-child span{color:var(--sheet);}
 
 /* -- instrument ---------------------------------------------- */
 .rt-cluster{
-  position:fixed; z-index:55; bottom:calc(var(--rt-rail-h) + 18px);
+  position:fixed; z-index:55; bottom:calc(var(--rt-rail-h) + var(--dock-h) + 18px);
   inset-inline-start:var(--rt-pad);
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; width:400px;
   background:var(--rule); border:1px solid var(--rule); border-radius:3px;
@@ -95,7 +84,7 @@
 
 /* Clearance for the fixed drawing band. With JS the band retires at the archive,
    so the page only needs a comfortable tail; without JS it never retires. */
-body{padding-bottom:calc(var(--rt-rail-h) + 130px);}
+body.rt-home{padding-bottom:calc(var(--dock-h) + var(--rt-rail-h) + 130px);}
 html.rt-live body{padding-bottom:72px;}
 :root{--rt-lane:430px;}
 .rt-page{position:relative; z-index:2; max-width:var(--rt-comp); margin-inline:auto;
@@ -184,19 +173,19 @@ p strong{color:var(--text-primary); font-weight:600;}
 @media (max-width:1240px){ :root{--rt-lane:394px;} .rt-cluster{width:344px;} }
 @media (max-width:1040px){
   :root{--rt-rail-h:232px; --rt-lane:0px;}
-  .rt-cluster{inset-inline:20px; width:auto; bottom:calc(var(--rt-rail-h) + 12px);}
+  .rt-cluster{inset-inline:20px; width:auto; bottom:calc(var(--rt-rail-h) + var(--dock-h) + 12px);}
   .rt-page{padding:0 24px;}
-  body{padding-bottom:calc(var(--rt-rail-h) + 130px);}
+  body.rt-home{padding-bottom:calc(var(--dock-h) + var(--rt-rail-h) + 130px);}
   .rt-two,.rt-ledger{grid-template-columns:1fr;}
 }
 @media (max-width:640px){
   :root{--rt-rail-h:196px;}
-  body{font-size:16px; padding-bottom:calc(var(--rt-rail-h) + 58px);}
+  body.rt-home{font-size:16px; padding-bottom:calc(var(--dock-h) + var(--rt-rail-h) + 58px);}
   .nav{padding:0 14px;} .nav-mark span{display:none;}
   .nav-links a{display:none;} .nav-links a:first-child{display:block; font-size:10.5px;}
   section{padding:54px 0;} .rt-hero{padding-top:86px;}
   .rt-dock > a{grid-template-columns:74px 1fr;}
-  .rt-cluster{left:0; right:0; bottom:var(--rt-rail-h); grid-template-columns:auto 1fr 1fr;
+  .rt-cluster{left:0; right:0; bottom:calc(var(--rt-rail-h) + var(--dock-h)); grid-template-columns:auto 1fr 1fr;
     border-radius:0; border-left:0; border-right:0; border-bottom:0;}
   .rt-cl-head{grid-column:auto; padding:7px 11px; gap:6px;}
   .rt-cl-head .rt-e{font-size:19px;} .rt-cl-head .rt-ph{font-size:8px; padding:2px 5px;}
@@ -228,7 +217,7 @@ p strong{color:var(--text-primary); font-weight:600;}
     .cat-card-arrow { display: none; }
 
     /* the archive grid */
-    .articles-section { padding: 0; }
+    .articles-section { padding: 34px 0 0; }
     .articles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 20px; }
     .article-card { display: flex; flex-direction: column-reverse; background: var(--sheet); border: 1px solid var(--border); border-radius: 3px; overflow: hidden; text-decoration: none; transition: border-color .18s, transform .18s, box-shadow .18s; }
     .article-card:hover { border-color: var(--text-tertiary); transform: translateY(-2px); box-shadow: var(--shadow); }
@@ -290,7 +279,6 @@ p strong{color:var(--text-primary); font-weight:600;}
       .cl-row .k br { display: none; }
       .cl-row .v { font-size: 13px; }
       .cl-bar, .cl-foot, .el-cluster .cl-row:nth-child(n+6) { display: none; }
-      .fab-glass, .fab-consult { bottom: 5rem; }
     }
     @media (max-width: 430px) { .cat-grid { grid-template-columns: 1fr; } }
   
@@ -437,9 +425,24 @@ p strong{color:var(--text-primary); font-weight:600;}
     .articles-grid.filtering .article-card.f-hide { display: none !important; }
 
     #no-results { display:none; padding:60px 0; text-align:center; color:var(--text-tertiary); font-size:16px; }
+/* phones: the same route in about half the scrolling. Second paragraphs and card notes stay on larger screens. */
+@media (max-width:640px){
+  :root{--rt-rail-h:176px;}
+  body.rt-home section{padding:38px 0;} body.rt-home .rt-hero{padding-top:78px;}
+  .rt-go{gap:8px; margin:18px 0 16px;} .rt-go a{padding:12px 8px; text-align:center;} .rt-go a b{font-size:16px;} .rt-go a span{display:none;}
+  .rt-note,.rt-more,.rt-dock .rt-txt p,.app-note{display:none;}
+  .rt-dock{margin-bottom:8px;} .rt-dock .rt-txt{padding:11px 14px 12px;} .rt-dock .rt-txt h3{margin:0;}
+  .rt-cl-cell .rt-k,.rt-cl-cell .rt-v{white-space:nowrap;} .rt-cl-cell .rt-k{letter-spacing:.03em;}
+  .app-panel{padding:18px 16px;} .app-lede{font-size:15px; line-height:1.55; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;}
+  .app-stats > div{padding:10px 12px;} .app-stats b{font-size:18px;} .app-id{margin-bottom:12px;} .app-id img{width:48px; height:48px;}
+  .cat-section{margin:20px 0 16px;} .cat-grid{grid-template-columns:1fr 1fr !important;} .cat-card-icon{display:none;}
+  .feature-strip{gap:8px;} .feature-card{padding:14px 16px;} .feature-card p{display:none;} .feature-card h3{font-size:16.5px; margin:2px 0 0;}
+  .articles-grid{gap:8px;} .article-card{flex-direction:row-reverse; justify-content:flex-end;} .card-thumb{flex:0 0 104px; aspect-ratio:auto; border-bottom:0;}
+  .card-body{padding:11px 13px;} .article-card-excerpt{display:none;} .article-card-title{font-size:15px; margin-bottom:6px;}
+}
   </style>
 </head>
-<body class="rt">
+<body class="rt-home rt">
 
 <nav class="nav">
   <div class="nav-inner">
@@ -447,14 +450,10 @@ p strong{color:var(--text-primary); font-weight:600;}
     <ul class="nav-links" id="navLinks">
       <li><a href="/" class="active">Articles</a></li>
       <li><a href="calculators.html">Calculators</a></li>
-      <li><a href="one-tower.html">One Tower</a></li>
       <li><a href="courses.html">Courses</a></li>
+      <li><a href="/#software" title="Engineering Workspace, SurgeSpace and Planet of Engineers">Software</a></li>
       <li><a href="services.html">Services</a></li>
       <li><a href="about.html">About</a></li>
-      <li><a href="https://engspace.app" target="_blank" rel="noopener" title="Engineering Workspace">Workspace</a></li>
-      <li><a href="https://surgespace.engspace.app" target="_blank" rel="noopener" title="SurgeSpace: water hammer and surge analysis">SurgeSpace</a></li>
-      <li><a href="/#app" title="Planet of Engineers: free app for engineers and students, on iPhone and Android">Planet</a></li>
-      <li><a href="https://www.linkedin.com/in/abokhatwa" target="_blank">LinkedIn</a></li>
       <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
     </ul>
     <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -497,6 +496,11 @@ p strong{color:var(--text-primary); font-weight:600;}
     <span class="rt-p">STA 0+000</span><span class="rt-ln"></span><span class="rt-nm">Shoreline &middot; the intake</span>
   </div>
   <h1 class="rt-reveal" style="animation-delay:.12s">Seven hundred kilometres out.<br>Then <em>a kilometre</em> up.</h1>
+  <div class="rt-go rt-reveal" style="animation-delay:.18s">
+    <a href="calculators.html" data-go="calculators"><b>Calculate</b><span>49 calculators, and your own pipeline</span></a>
+    <a href="courses.html" data-go="courses"><b>Learn</b><span>two free courses, 120 articles</span></a>
+    <a href="services.html" data-go="services"><b>Hire me</b><span>design, review and surge studies</span></a>
+  </div>
   <p class="rt-deck rt-reveal" style="animation-delay:.22s">
     Follow one litre from the sea to the top of the tower and you cross every discipline
     I have worked in. It is one route, and the drawing below carries the whole of it: seven hundred
@@ -513,37 +517,7 @@ p strong{color:var(--text-primary); font-weight:600;}
     <div><b data-count data-cats="all" data-fmt="num">120</b><span>articles</span></div>
     <div><b>22</b><span>years</span></div>
   </div>
-</div>  <div style="margin-top:32px;">
-<a href="mep-course/" class="course-promo">
-    <div class="course-promo-text">
-      <span class="course-promo-eyebrow">New · Self-study course</span>
-      <h2>MEP Engineering for Megatall Buildings</h2>
-      <p>From first principles to real design: HVAC, plumbing, fire, electrical, ELV/BMS and vertical transport for super-tall towers. Interactive graphs, original schematics, worked numbers, and every key figure tied to a code.</p>
-      <span class="btn btn-primary">Explore the 7 modules →</span>
-    </div>
-    <div class="course-promo-art" aria-hidden="true">
-      <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20 78V18l12-10 12 10v60"/><path d="M8 78V40l12-8M44 32l12 8v38"/>
-        <path d="M26 26h0M32 26h0M38 26h0M26 36h0M32 36h0M38 36h0M26 46h0M32 46h0M38 46h0M26 56h0M32 56h0M38 56h0"/>
-        <path d="M4 78h56"/>
-      </svg>
-    </div>
-  </a>
-<a href="surge-course.html" class="course-promo" style="margin-top:16px;">
-    <div class="course-promo-text">
-      <span class="course-promo-eyebrow">New · Self-study course</span>
-      <h2>Surge Analysis: Water Hammer from First Principles to a Checked Design</h2>
-      <p>Wave speed, pump trips, surge vessels, air valves, control valves, field tests and the surge report, for water and wastewater pipelines. Every module ends with a SurgeSpace exercise and the numbers it should print.</p>
-      <span class="btn btn-primary">Start the surge course →</span>
-    </div>
-    <div class="course-promo-art" aria-hidden="true">
-      <svg viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 60h56"/><path d="M4 50c8-20 14 18 22 0s14 18 22 0 8-10 12-6"/>
-        <rect x="8" y="14" width="12" height="26" rx="6"/><path d="M14 40v20"/>
-      </svg>
-    </div>
-  </a>
-  </div>
+</div>
 </section>
 
 <div class="rt-band"><div class="rt-wrap">
@@ -589,7 +563,7 @@ p strong{color:var(--text-primary); font-weight:600;}
     and the profile is also what decides where the air collects, where the pressure has to be broken,
     and where a pump trip will tear the column apart.
   </p>
-  <p>
+  <p class="rt-more">
     Above ground it is the same water and a different question entirely. That is the whole argument
     for keeping both halves of this work on one site: they are not two specialisms, they are the same
     litre at two scales.
@@ -724,7 +698,7 @@ p strong{color:var(--text-primary); font-weight:600;}
 </div></section>
 
 
-<section data-at="el:1008"><div class="rt-wrap-wide">
+<section id="software" data-at="el:1008"><div class="rt-wrap-wide">
   <div class="rt-tag"><span class="rt-p">SOFTWARE</span><span class="rt-ln"></span><span class="rt-nm">Engineering Workspace &middot; engspace.app</span></div>
   <h2>The check that runs before<br>anything leaves the office.</h2>
   <div class="app-panel">
@@ -803,7 +777,7 @@ p strong{color:var(--text-primary); font-weight:600;}
 <section class="rt-sect-mostread" data-at="el:1009.8"><div class="rt-wrap-wide">
   <div class="rt-tag"><span class="rt-p">MOST READ</span><span class="rt-ln"></span><span class="rt-nm">What engineers come back for</span></div>
   <h2>The pages engineers<br>read most.</h2>
-  <p class="app-note" style="margin:0 0 6px;">Ranked by readers in the siteRanked by engaged readers over the last twelve months.rsquo;s analytics.</p>
+  <p class="app-note" style="margin:0 0 6px;">Ranked by engaged readers over the last twelve months.</p>
   <ol class="mr-list" data-track-src="home_most_read">
       <li><a href="calculators.html"><span class="mr-n">01</span><span class="mr-t">Engineering calculators</span><span class="mr-m">49 tools, one page each</span><span class="mr-k">Tools</span></a></li>
       <li><a href="surge-vessel.html"><span class="mr-n">02</span><span class="mr-t">Sizing the Hydropneumatic Surge Vessel in Water Transmission Pipelines</span><span class="mr-m">37 min read</span><span class="mr-k">Surge</span></a></li>
@@ -873,6 +847,38 @@ p strong{color:var(--text-primary); font-weight:600;}
   </div>
 </div>
 <div class="feature-strip">
+  <a class="feature-card" href="mep-course/">
+    <span class="feature-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M3 21h18"/><path d="M12 4V2"/></svg></span>
+    <span>
+      <span class="fk">Course</span>
+      <h3>MEP Engineering for Megatall Buildings</h3>
+      <p>Seven modules on HVAC, plumbing, fire, electrical, controls and lifts for super-tall towers, with interactive graphs and worked numbers.</p>
+    </span>
+  </a>
+  <a class="feature-card" href="surge-course.html">
+    <span class="feature-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c3-9 5-9 7 0s4 9 6 0 4-6 7-3"/></svg></span>
+    <span>
+      <span class="fk">Course</span>
+      <h3>Surge Analysis, to a Checked Design</h3>
+      <p>Wave speed, pump trips, vessels, air valves and field tests for pipelines. Every module ends with an exercise and the numbers it should print.</p>
+    </span>
+  </a>
+  <a class="feature-card" href="my-project.html">
+    <span class="feature-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M8 16l3-4 2 2 3-4"/></svg></span>
+    <span>
+      <span class="fk">Your pipeline</span>
+      <h3>My Project</h3>
+      <p>Describe your pumped main once: hydraulics, energy, surge, vessel size and air valves, printed as one calculation report.</p>
+    </span>
+  </a>
+  <a class="feature-card" href="calculators.html">
+    <span class="feature-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>
+    <span>
+      <span class="fk">Tools</span>
+      <h3>49 Engineering Calculators</h3>
+      <p>Pumps, pipelines, surge, treatment and building services, in SI or US units, each with its formula.</p>
+    </span>
+  </a>
   <a class="feature-card" href="one-tower.html">
     <span class="feature-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M3 21h18"/><path d="M7 9h10M7 13h10M7 17h10"/></svg></span>
     <span>
@@ -3136,7 +3142,7 @@ function mcSubmit(e) {
   else run();
 })();
 </script>
-<script src="route.js?v=28"></script>
+<script src="route.js?v=29"></script>
 <script src="theme.js?v=14"></script>
 </body>
 </html>

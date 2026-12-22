@@ -13,6 +13,8 @@ the live calculators in a browser (see the README note in that file's
 "_how" key). Nothing in an example is typed by hand.
 """
 import html, json, re, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import page_dates  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'calculators.html')
@@ -293,7 +295,7 @@ def main(check=False):
     outputs = dict(pages)
     outputs['article-features.js'] = af
     outputs['calculators.html'] = src
-    outputs['sitemap.xml'] = sm
+    outputs['sitemap.xml'] = page_dates.stamp(sm)
     stale = [f for f, c in outputs.items() if not os.path.exists(os.path.join(ROOT, f)) or read(os.path.join(ROOT, f)) != c]
     if check:
         if stale:

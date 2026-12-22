@@ -27,6 +27,7 @@ import glob, hashlib, html, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_build import with_breadcrumb  # noqa: E402
+import page_dates  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://abokhatwa.com/'
@@ -264,7 +265,7 @@ def main(check=False):
         names.append(ar_name)
         idx = index_ar(idx, en_name, ar_name, sec)
     af = ar_pages_js(read('article-features.js'), entries, ar_titles(idx))
-    for n, c in (('article-features.js', af), ('index-ar.html', idx), ('sitemap.xml', sitemap(read('sitemap.xml'), names))):
+    for n, c in (('article-features.js', af), ('index-ar.html', idx), ('sitemap.xml', page_dates.stamp(sitemap(read('sitemap.xml'), names)))):
         if read(n) != c:
             out[n] = c
     for w in warn:

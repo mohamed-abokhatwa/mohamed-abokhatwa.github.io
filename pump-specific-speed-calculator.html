@@ -1613,17 +1613,27 @@ function calcCL() {
   var demand = parseFloat(SIV('cl-demand'));  // mg/L chlorine demand
   var T      = parseFloat(SIV('cl-T'));       // min contact time
   var eff    = parseFloat(SIV('cl-eff')) / 100; // T10/T as fraction
-  var CTreq  = parseFloat(SIV('cl-CT'));     // mg·min/L required
+  var target = document.getElementById('cl-CT').value;
+  // Free chlorine CT tables (USEPA, 40 CFR 141.74): the Giardia CT rises with the residual. Rows end at 0.4, 0.6 ... 3.0 mg/L.
+  var GIARDIA = {
+    '45':  [42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55],
+    '72':  [62, 64, 66, 67, 69, 70, 72, 74, 75, 77, 78, 80, 81, 83],
+    '165': [149, 153, 158, 162, 166, 170, 174, 179, 182, 186, 190, 194, 197, 201]
+  }[target];
   if (!Q || !dose || !T || Q <= 0 || T <= 0) return;
   var residual = Math.max(0, dose - (demand || 0));                     // mg/L residual
   var rateKgH  = Q * dose / 1000;                                       // kg/h
   var T10      = T * eff;                                                // effective contact time
   var CT_ach   = residual * T10;                                        // mg/L·min achieved
+  var row      = Math.min(13, Math.max(0, Math.ceil((residual - 0.4) / 0.2 - 1e-6)));   // the table row at or above the residual
+  var CTreq    = GIARDIA ? GIARDIA[row] : target === '6' ? 6 : 15;
   setPrimary('cl-r-rate', rateKgH, 'kg/h');
   setText('cl-r-res', 'Residual C = ' + fmt(residual, 2) + ' mg/L  (dose − demand = ' + fmt(dose, 1) + ' − ' + fmt(demand || 0, 1) + ')');
   setText('cl-r-CT', 'CT achieved = ' + fmt(CT_ach, 1) + ' mg·min/L  (T₁₀ = ' + fmt(T10, 1) + ' min)');
-  setText('cl-r-CTreq', 'CT required = ' + fmt(CTreq, 0) + ' mg·min/L');
+  setText('cl-r-CTreq', 'CT required = ' + fmt(CTreq, 0) + ' mg·min/L' + (GIARDIA ? '  (at this residual)' : ''));
   if (CT_ach < CTreq) setPill('cl-pill', 'pill-danger', 'CT deficit: achieved ' + fmt(CT_ach, 1) + ' < required ' + fmt(CTreq, 0) + ' mg·min/L');
+  else if (GIARDIA && residual > 3.0001) setPill('cl-pill', 'pill-warning', 'Residual above 3 mg/L: outside the CT table, so the required CT may be higher than ' + fmt(CTreq, 0) + ' mg·min/L');
+  else if (target === '20' && residual < 0.4999) setPill('cl-pill', 'pill-danger', 'Residual ' + fmt(residual, 2) + ' mg/L is below the WHO minimum of 0.5 mg/L');
   else setPill('cl-pill', 'pill-ok', '✓ CT satisfied: ' + fmt(CT_ach, 1) + ' ≥ ' + fmt(CTreq, 0) + ' mg·min/L');
 }
 

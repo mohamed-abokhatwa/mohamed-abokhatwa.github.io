@@ -17,6 +17,7 @@ if command -v python3 >/dev/null 2>&1; then
     python3 "$root/scripts/test_quizzes.py" || { echo "pre-commit: a course quiz has a wrong answer or reference, commit aborted." >&2; exit 1; }
     python3 "$root/scripts/test_anywhere.py" || { echo "pre-commit: Pipeline Anywhere gives a wrong design, commit aborted." >&2; exit 1; }
     python3 "$root/scripts/test_never_sleeps.py" 240 || { echo "pre-commit: The Pipeline That Never Sleeps changed or cannot be solved, commit aborted." >&2; exit 1; }
+    python3 "$root/scripts/test_new_tools.py" || { echo "pre-commit: the Model Doctor or the nameplate gives a wrong answer, commit aborted." >&2; exit 1; }
     python3 "$root/scripts/build_excel.py" --check || { echo "pre-commit: the Excel workbook no longer matches the calculators, commit aborted." >&2; exit 1; }
   else
     echo "pre-commit: node not found, skipping the calculator checks." >&2

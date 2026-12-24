@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAMMER Model Doctor | Mohamed Abokhatwa</title>
+  <meta name="description" content="Free check of a Bentley HAMMER surge model in your browser: wave speed, vapour pressure, pump inertia, air valves, vessels, time step and results.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HAMMER Model Doctor | Mohamed Abokhatwa">
+  <meta property="og:description" content="Free check of a Bentley HAMMER surge model in your browser: wave speed, vapour pressure, pump inertia, air valves, vessels, time step and results.">
+  <meta property="og:url" content="https://abokhatwa.com/hammer-doctor.html">
+  <meta property="og:image" content="https://abokhatwa.com/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HAMMER Model Doctor | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="Free check of a Bentley HAMMER surge model in your browser: wave speed, vapour pressure, pump inertia, air valves, vessels, time step and results.">
+  <link rel="canonical" href="https://abokhatwa.com/hammer-doctor.html">
+  <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <style>
+    .ip { max-width: var(--max-w); margin: 0 auto; padding: 150px 24px 80px; }
+    .ip h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.03em; font-size: clamp(36px, 6vw, 68px); line-height: 1.03; margin: 0 0 22px; text-wrap: balance; }
+    .ip .lead { font-size: 19px; line-height: 1.6; color: var(--text-secondary); max-width: 60ch; margin: 0; }
+    .ip h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.02em; font-size: 28px; line-height: 1.2; margin: 64px 0 18px; }
+    .ip p, .ip li { line-height: 1.65; color: var(--text-secondary); } .ip b { color: var(--text-primary); font-weight: 600; } .ip a:not(.ip-btn) { color: var(--accent-light); }
+    .ip ul, .ip ol { padding-left: 20px; margin: 0; max-width: 68ch; } .ip li { margin: 0 0 8px; }
+    .ip-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 600 15px var(--font-body); cursor: pointer; text-decoration: none; }
+    .ip-btn:focus-visible, .ip button:focus-visible, .ip input:focus-visible, .ip textarea:focus-visible { outline: 2px solid var(--fire); outline-offset: 2px; }
+    .ip-act { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 30px; } .ip-note { font-size: 14px; margin: 0; }
+    .ip-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+    .ip-scroll { overflow-x: auto; } .ip table { width: 100%; border-collapse: collapse; } .ip th, .ip td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--border); font-size: 15px; vertical-align: top; } .ip th { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+
+    .hd-drop { display: block; margin-top: 38px; border: 2px dashed var(--border); border-radius: var(--radius); background: var(--sheet); padding: 34px 26px; } .hd-drop.over { border-color: var(--accent); background: var(--sheet-2); }
+    .hd-drop p { margin: 0 0 18px; max-width: 62ch; } .hd-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; } .hd-drop input:focus-visible + label { outline: 2px solid var(--fire); outline-offset: 2px; }
+    .hd-ghost { min-height: 48px; padding: 0 20px; border: 1px solid var(--border); border-radius: var(--radius); background: transparent; color: var(--text-primary); font: 600 15px var(--font-body); cursor: pointer; } .hd-ghost:hover { border-color: var(--accent); }
+    .hd-msg { min-height: 1.6em; margin: 14px 0 0 !important; font-size: 15px; } .hd-msg.bad { color: var(--danger) !important; }
+    #hdOut { scroll-margin-top: 80px; } #hdOut h2 { margin-bottom: 6px; overflow-wrap: anywhere; }
+    .hd-runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 10px; margin: 22px 0; } .hd-runs button { text-align: left; padding: 13px 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--sheet); color: var(--text-primary); cursor: pointer; font-family: var(--font-body); min-width: 0; } .hd-runs button[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .hd-runs b { display: block; font-size: 15px; overflow-wrap: anywhere; } .hd-runs small { display: block; margin-top: 3px; font-size: 13px; color: var(--text-secondary); }
+    .hd-count { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0 0 24px; } .hd-count div { border: 1px solid var(--border); border-radius: var(--radius); background: var(--sheet); padding: 12px 16px; } .hd-count b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 34px; line-height: 1.1; } .hd-count span { font-size: 14px; color: var(--text-secondary); }
+    .hd-count .fix b { color: var(--danger); } .hd-count .look b { color: var(--fire); } .hd-count .ok b { color: var(--accent); }
+    .hd-chart { border: 1px solid var(--border); border-radius: var(--radius); background: var(--sheet); padding: 14px 12px 12px; } .hd-chart svg { display: block; max-width: 100%; } .hd-chart text { font: 12px var(--font-mono); fill: var(--text-secondary); } .hd-chart path { fill: none; stroke-width: 2; stroke-linejoin: round; } .hd-chart .gr { stroke: var(--border-light); }
+    .hd-chart .pi { stroke: var(--text-primary); stroke-width: 2.6; } .hd-chart .hi { stroke: var(--fire); } .hd-chart .lo { stroke: var(--accent); } .hd-chart .st { stroke: var(--text-tertiary); stroke-dasharray: 5 5; } .hd-chart path.neg { fill: var(--danger); fill-opacity: .28; stroke: none; }
+    .hd-key { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 10px 4px 0; font-size: 14px; color: var(--text-secondary); } .hd-key span::before { content: ''; display: inline-block; width: 18px; height: 3px; margin-right: 7px; vertical-align: 4px; background: var(--text-primary); } .hd-key .hi::before { background: var(--fire); } .hd-key .lo::before { background: var(--accent); } .hd-key .st::before { background: var(--text-tertiary); } .hd-key .neg::before { height: 11px; vertical-align: 0; background: var(--danger); opacity: .35; } .hd-key em { font-style: normal; }
+    .hd-pn { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 30px 0 4px; } .hd-pn select { min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--sheet); color: var(--text-primary); font: 500 15px var(--font-body); }
+    .ip .hd-list { list-style: none; padding: 0; max-width: none; margin-top: 14px; } .ip .hd-list li { display: grid; grid-template-columns: 92px 1fr; gap: 16px; margin: 0; padding: 18px 0; border-top: 1px solid var(--border); } .hd-list h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; } .hd-list p { margin: 0; max-width: 74ch; overflow-wrap: anywhere; } .hd-list .why { margin-top: 6px; color: var(--text-tertiary); }
+    .hd-tag { justify-self: start; align-self: start; padding: 3px 10px; border: 1px solid currentColor; border-radius: var(--radius); font-size: 13px; font-weight: 600; } .fix .hd-tag { color: var(--danger); } .look .hd-tag { color: var(--fire); } .ask .hd-tag { color: var(--text-secondary); } .ok .hd-tag { color: var(--accent); }
+    @media (max-width: 720px) { .ip { padding-top: 110px; } .ip .hd-list li { grid-template-columns: 1fr; gap: 8px; } .hd-count { grid-template-columns: 1fr 1fr; } .hd-drop { padding: 24px 18px; } }
+    @media print { nav, footer, .hd-drop, .hd-pn, .ip-act, .ip > .lead, .ip > h1, .hd-after, .hd-runs button[aria-pressed=false], [class*=dock] { display: none !important; } .ip { padding: 0; } .hd-list li { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li class="nav-sub"><details><summary>Live tools</summary><div class="nav-pop"><div><em>Tools for your work</em><a href="hammer-doctor.html" class="active"><b>HAMMER Model Doctor</b><small>Drop in a surge model, see what to fix</small></a><a href="pipeline-anywhere.html"><b>Pipeline Anywhere</b><small>Draw a route on the map, get a first design</small></a><a href="my-project.html"><b>My Project</b><small>Your pumped main in one calculation report</small></a><a href="pump-nameplate.html"><b>The Living Nameplate</b><small>A QR sticker that tells you if a pump is wearing</small></a><a href="ai-calculators.html"><b>Calculators for ChatGPT and Claude</b><small>And a second engineer that checks your report</small></a><a href="excel-functions.html"><b>Calculators in Excel</b><small>47 functions in one workbook, no macros</small></a><a href="signed-check.html"><b>Checked and Signed</b><small>Have Mohamed check your work</small></a></div><div><em>Explore</em><a href="water-atlas.html"><b>The Saudi Water Atlas</b><small>Seven long pipelines on one scale</small></a><a href="famous-towers.html"><b>Famous Towers, Cut Open</b><small>The hidden floors of eleven towers</small></a><a href="one-tower.html"><b>One Tower</b><small>Every system of a 1,006 m tower, coupled</small></a><a href="never-sleeps.html"><b>The Pipeline That Never Sleeps</b><small>A new fault every three hours: can you find it?</small></a><a href="ai-exam.html"><b>The Engineering Exam for AI</b><small>100 questions, and every answer it gave</small></a><a href="break-the-tower.html"><b>Break My Tower</b><small>Find a mistake, get your name on the wall</small></a></div></div></details></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="/#software" title="Engineering Workspace, SurgeSpace and Planet of Engineers">Software</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+document.getElementById('navToggle').addEventListener('click', function() {
+  var open = document.getElementById('navLinks').classList.toggle('open');
+  this.setAttribute('aria-expanded', open);
+});
+</script>
+
+<main class="ip">
+<h1>HAMMER Model Doctor</h1>
+  <p class="lead">Give it your Bentley HAMMER model. It checks the inputs and the results the way a surge reviewer does, and tells you what to fix. The files stay on your computer.</p>
+  <div class="hd-drop" id="hdDrop">
+    <p><b>Choose these from your model folder.</b> The file that ends in <b>.wtg.sqlite</b> is the model. The files that end in <b>.hut</b> are the results, one for each run. You can choose them all together.</p>
+    <div class="ip-act" style="margin-top:0"><input type="file" id="hdFile" multiple accept=".sqlite,.hut"><label for="hdFile" class="ip-btn">Choose files</label><button type="button" class="hd-ghost" id="hdSample">Try the sample</button></div>
+    <p class="hd-msg" id="hdMsg" role="status"></p>
+  </div>
+  <section id="hdOut" hidden>
+    <h2 id="hdTitle"></h2>
+    <p id="hdFacts" style="margin:0"></p>
+    <div class="hd-runs" id="hdRuns"></div>
+    <div class="hd-count" id="hdCount"></div>
+    <div class="hd-chart"><div id="hdChart"></div><div class="hd-key" id="hdKey"></div></div>
+    <div class="hd-pn"><label for="hdPN">Pipe class</label><select id="hdPN"><option value="">Not chosen</option><option value="6">PN 6</option><option value="10">PN 10</option><option value="12.5">PN 12.5</option><option value="16">PN 16</option><option value="20">PN 20</option><option value="25">PN 25</option><option value="32">PN 32</option><option value="40">PN 40</option></select></div>
+    <ul class="hd-list" id="hdList"></ul>
+    <div class="ip-act"><a class="ip-btn" href="signed-check.html">Have Mohamed check this model</a><button type="button" class="hd-ghost" id="hdPrint">Print this review</button></div>
+  </section>
+  <div class="hd-after">
+  <h2>What it checks</h2>
+  <ul>
+    <li><b>Inputs:</b> wave speed against the pipe material, vapour pressure against the site level, pump inertia, check valves, air valve sizes and high points without a valve.</li>
+    <li><b>The run:</b> time step, very short pipes, run time and the warnings HAMMER leaves in its log.</li>
+    <li><b>Results:</b> broken water column, pressure below zero, highest pressure against your pipe class, water left in the vessels and air left in the pipe.</li>
+  </ul>
+  <h2>What it cannot do</h2>
+  <ul>
+    <li>It does not run the surge again. It reads what HAMMER calculated.</li>
+    <li>It cannot see what is missing from the model, such as a branch or a valve that was never drawn.</li>
+    <li>It reads logs in SI units. It was tested on files from HAMMER 10. Other versions may differ.</li>
+  </ul>
+  <p class="ip-note" style="margin-top:34px">This is an independent tool. HAMMER is a product of Bentley Systems, which has no part in this page. The sample is a made-up main, solved with the surge calculation on this site.</p>
+  </div>
+  <script src="hammer-doctor-core.js?v=1"></script>
+  <script src="hammer-doctor.js?v=1"></script>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<script src="theme.js?v=15"></script>
+</body>
+</html>

@@ -144,6 +144,7 @@ FIELDS.forEach(function (f) { var e = $('mp-' + f); e.value = info[f] || ''; e.a
 Y.onChange(function () { Y.cardSummary(); analyse(); });
 Y.bindEditor(); Y.cardSummary(); $('ypOwn').hidden = true; calcList(); list(); analyse();
 var card = Y.cardSummary; $('ypForm').addEventListener('submit', function () { $('ypOwn').hidden = true; });
+$('mpCheck').onclick = function () { if (!R.st) return; var h = document.createElement('div'), tx = function (s) { h.innerHTML = s; return h.textContent.replace(/\u00a0/g, ' ').trim(); }, m = R.m; try { sessionStorage.setItem('yp-check-v1', JSON.stringify({ kind: 'pipeline', from: 'My Project', text: (m.name || 'Pipeline') + '\nLength ' + n0(R.P.L) + ' m, DN' + m.dn + ', wave speed ' + m.a + ' m/s, allowable ' + m.allow + ' m\n' + groups().map(function (g) { return g[0] + '\n' + g[1].map(function (r) { return '- ' + tx(r[0]) + ': ' + tx(r[1]) + (r[2] ? ' (' + tx(r[2]) + ')' : ''); }).join('\n'); }).join('\n') })); } catch (e) {} };
 $('mpPrint').onclick = function () { report(); if (window.gtag) gtag('event', 'project_report', { calcs: calcs.length }); Y.printSheet(); };
 $('mpDown').onclick = function () {
   var b = new Blob([JSON.stringify({ kind: 'abokhatwa-project', version: 1, main: Y.main(), info: info, calcs: calcs }, null, 1)], { type: 'application/json' }), a = document.createElement('a');

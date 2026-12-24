@@ -23,7 +23,7 @@ def build(shell):
     .ex-g { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 0 0 14px; } .ex-g button { aspect-ratio: 1; min-width: 0; padding: 0; border: 2px solid var(--accent); border-radius: 2px; background: var(--accent); cursor: pointer; }
     .ex-g button.n { background: transparent; border-color: var(--danger); } .ex-g button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--sheet), 0 0 0 4px var(--text-primary); }
     .ex-key { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; font-size: 14px; color: var(--text-secondary); } .ex-key i { display: inline-block; width: 13px; height: 13px; border: 2px solid var(--accent); border-radius: 2px; background: var(--accent); margin-right: 7px; vertical-align: -2px; } .ex-key i.n { background: transparent; border-color: var(--danger); }
-    .ex-q { margin-top: 22px; border: 1px solid var(--border-light); border-radius: var(--radius); background: var(--sheet); padding: 22px 24px; min-height: 190px; } .ex-q p { margin: 0; max-width: 80ch; } .ex-q dl { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 16px 0 0; } .ex-q dt { font-size: 13px; color: var(--text-secondary); } .ex-q dd { margin: 2px 0 0; font-size: 20px; }
+    .ex-q { scroll-margin: 100px; margin-top: 22px; border: 1px solid var(--border-light); border-radius: var(--radius); background: var(--sheet); padding: 22px 24px; min-height: 190px; } .ex-q p { margin: 0; max-width: 80ch; } .ex-q dl { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 16px 0 0; } .ex-q dt { font-size: 13px; color: var(--text-secondary); } .ex-q dd { margin: 2px 0 0; font-size: 20px; }
     @media (max-width: 720px) { .ip { padding-top: 110px; } }
 """
     main = f"""
@@ -54,7 +54,7 @@ function show(i) {
   [['Right answer', Q[i][2]]].concat(T.map(function (t) { return [t[0], t[1][i]]; })).forEach(function (r) { var d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = r[0]; b.className = 'ip-num'; b.textContent = r[1] + (r[1] === 'no answer' ? '' : ' ' + Q[i][3]); d.appendChild(a); d.appendChild(b); $('exA').appendChild(d); });
   document.querySelectorAll('.ex-g button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.q === i); });
 }
-document.querySelector('.ex').addEventListener('click', function (e) { if (e.target.dataset && e.target.dataset.q) show(+e.target.dataset.q); });
+document.querySelector('.ex').addEventListener('click', function (e) { if (e.target.dataset && e.target.dataset.q) { show(+e.target.dataset.q); document.querySelector('.ex-q').scrollIntoView({ block: 'nearest' }); } });
 var first = document.querySelector('.ex-g button.n'); show(first ? +first.dataset.q : 0);
 })();
 """

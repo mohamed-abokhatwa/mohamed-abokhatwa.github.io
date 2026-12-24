@@ -41,7 +41,7 @@
     .ai-addr code { flex: 1; min-width: 0; padding: 15px 16px; font-family: var(--font-mono); font-size: 16px; color: var(--text-primary); overflow-wrap: anywhere; }
     .ai-addr button { border: 0; padding: 0 20px; min-height: 48px; min-width: 128px; font: 600 14px var(--font-body); background: var(--accent); color: var(--on-accent); cursor: pointer; }
     .ai-addr button:focus-visible { outline: 2px solid var(--fire); outline-offset: -4px; }
-    .ai-note { font-size: 14px; margin: 12px 0 0; }
+    .ai-note { font-size: 14px; margin: 12px 0 0; } .ai-note a, .ai-good a { color: var(--accent-light); }
     .ai-chat { border: 1px solid var(--border); border-radius: var(--radius); background: var(--sheet); }
     .ai-chat > div { display: grid; grid-template-columns: 130px 1fr; gap: 6px 24px; padding: 20px 22px; border-top: 1px solid var(--border); } .ai-chat > div:first-child { border-top: 0; }
     .ai-chat .who { font-size: 14px; font-weight: 600; color: var(--text-primary); } .ai-chat p { margin: 0 0 10px; } .ai-chat p:last-child { margin: 0; }
@@ -97,6 +97,15 @@ document.getElementById('navToggle').addEventListener('click', function() {
   </div>
   <p class="ai-note">From a test with Claude on 24 December 2026, shortened. Claude chose the 1.2 surge allowance itself and said so in its answer.</p>
 
+  <h2 id="review">Give it a design report to check</h2>
+  <p style="max-width:68ch;margin:0 0 20px">Share your report and ask: <b>Check this design report like a strict reviewer.</b> The assistant recalculates the main numbers, says what does not agree, and lists what the report forgot to state.</p>
+  <div class="ai-chat">
+    <div><span class="who">The report</span><p>A sample with four mistakes put in on purpose. Main of 450 mm, 6,500 m, 850 m³/h, C = 140. Friction loss 18.6 m. Total head 79 m. Motor 250 kW. Surge 9.5 bar. Working pressure 7.7 bar, so PN 16 is adequate. NPSH available 6.1 m.</p></div>
+    <div class="run"><span class="who">Recalculated</span><dl><div><dt>Friction loss</dt><dd>24.8 m, not 18.6</dd></div><div><dt>Surge pressure rise</dt><dd>16.3 bar, not 9.5</dd></div><div><dt>Standard motor</dt><dd>315 kW, not 250</dd></div><div><dt>PN 16</dt><dd>not adequate</dd></div><div><dt>NPSH available</dt><dd>cannot be checked</dd></div></dl></div>
+    <div><span class="who">Claude answers</span><div><p>&ldquo;I would return this report for revision. The friction loss doesn&rsquo;t reproduce, which affects the pump head and motor. The surge section does not support PN 16.&rdquo;</p><p>It found all four mistakes. It also said that 6.1 m of NPSH shows nothing, because no suction level, pipework or temperature is given.</p></div></div>
+  </div>
+  <p class="ai-note">From a test with Claude on 24 December 2026, shortened. This checks a few numbers and is not a design review. <a href="services.html">Want a real engineer to check it?</a></p>
+
   <h2>Connect it once</h2>
   <div class="ai-two">
     <div><h3>Claude</h3><ol><li>Open <b>Connectors</b> and choose <b>Add</b>, then <b>Add custom connector</b>.</li><li>Paste the address above and choose <b>Continue</b>.</li><li>Keep <b>No sign-in</b> and choose <b>Add</b>.</li></ol><p class="ai-note">The free plan allows one custom connector. On Team and Enterprise plans an owner adds it.</p></div>
@@ -125,6 +134,8 @@ document.getElementById('navToggle').addEventListener('click', function() {
   <h2>Good to know</h2>
   <ul class="ai-good">
     <li>Metric or US units: say which you want.</li>
+    <li>In my <a href="ai-exam.html">exam of 100 questions</a>, Claude got every answer right with and without the calculators. What they add is a link to check each one.</li>
+    <li>For a report, the assistant is told to send only numbers, never the text or any names.</li>
     <li>If you leave a value out, the calculator uses an example value and the assistant is told to name it. Check those first.</li>
     <li>The surge vessel calculator simulates a pump trip, so the assistant gives you a link that opens it here with your values filled in.</li>
     <li>The service receives only the calculator inputs the assistant sends. It does not save them.</li>

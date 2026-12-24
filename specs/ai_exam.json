@@ -1,0 +1,1033 @@
+{
+"title": "The engineering exam for AI",
+"desc": "100 checked engineering questions, answered by Claude with and without calculators. Every question, right answer and AI answer is shown.",
+"lead": "100 questions on pipes, pumps, surge, channels, storage and building services, each with a checked answer. Claude answered them twice, alone and with the calculators on this site. It got every question right both times.",
+"method": [
+"Date: 24 December 2026. Model: Claude Sonnet 5.6. One run each way, in papers of ten questions, each in a new conversation.",
+"Alone, it had no tools at all. With the calculators, it could look up and run the ones on this site.",
+"Every right answer was worked out twice before the exam. 20 of the questions need several steps.",
+"An answer is right if it is within 2 % of the checked one. A motor size must be exact.",
+"Some papers came back numbered 1 to 10 because of an example line I wrote. Those were marked in order, the same way for both runs."
+],
+"findings": [
+"When a question gives every value and names the method, Claude does the arithmetic correctly by itself. Its furthest answer was 0.34 % away.",
+"The calculators did not change the score. What they add is a link that opens each calculation with its values, so you can check it yourself.",
+"Real work is harder than an exam: values are missing and reports contain mistakes. This exam does not measure that."
+],
+"questions": [
+{
+"kind": "one step",
+"about": "FLOW_VELOCITY",
+"q": "Water flows full at 735 m³/h in a pipe of 387 mm inside diameter. What is the velocity?",
+"unit": "m/s",
+"a": 1.7356934593725162,
+"n": 1
+},
+{
+"kind": "one step",
+"about": "WEIR_RECT",
+"q": "The head over a rectangular weir 4.2 m wide is 0.41 m. Use Q = 1.84 b H^1.5 in m³/s. What is the flow?",
+"unit": "L/s",
+"a": 2028.817108382123,
+"n": 2
+},
+{
+"kind": "one step",
+"about": "VOLTAGE_DROP",
+"q": "A three-phase copper cable of 120 mm² carries 236 A over 145 m at 400 V. Use resistance only, with a resistivity of 0.0225 Ω·mm²/m. What is the voltage drop in per cent?",
+"unit": "%",
+"a": 2.778317748515952,
+"n": 3
+},
+{
+"kind": "one step",
+"about": "DUTY_FLOW",
+"q": "A pump curve is H = H0 - a Q², with 71 m at zero flow and 52 m at 640 m³/h. The system has 22 m static head and 18.5 m of friction at 600 m³/h, with friction proportional to Q². At what flow does the pump run?",
+"unit": "m³/h",
+"a": 707.9177116060202,
+"n": 4
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A pump lifts 285 m³/h by 52 m through 3900 m of 260 mm pipe with Hazen-Williams C = 140. Use h = 10.67 L Q^1.852 / (C^1.852 D^4.87). Pump efficiency 76 %. Choose the smallest standard IEC motor that is at least 10 % above the shaft power. Give the motor rating. Take water density 1000 kg/m³ and g = 9.81 m/s².",
+"unit": "kW",
+"a": 110,
+"n": 5
+},
+{
+"kind": "one step",
+"about": "NPSH_AVAILABLE",
+"q": "Find the NPSH available. Water at 18 °C, site altitude 1450 m, water level 1.6 m relative to the pump centreline (negative means below the pump), flow 95 m³/h in a suction pipe of 150 mm, 9 m long, Hazen-Williams C = 140. Use standard atmospheric pressure at the altitude. Take water density 1000 kg/m³ and g = 9.81 m/s².",
+"unit": "m",
+"a": 9.9381127795947,
+"n": 6
+},
+{
+"kind": "one step",
+"about": "THRUST_FORCE",
+"q": "What is the thrust at a 45° bend of 621 mm diameter under 16 bar? Ignore the velocity term.",
+"unit": "kN",
+"a": 370.90502795252667,
+"n": 7
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A town of 61000 people uses 230 litres a person a day at the tap. Losses are 15 % of the water put into the network and the maximum day factor is 1.5. The reservoir holds 25 % of the maximum day for balancing, 8 average hours of the maximum day for emergency, and 50 L/s for 2 hours for fire. What is its volume?",
+"unit": "m³",
+"a": 14802.647058823532,
+"n": 8
+},
+{
+"kind": "one step",
+"about": "PIPE_DEFLECTION",
+"q": "Find the deflection of a buried flexible pipe by the modified Iowa equation, 100 DL K P / (0.149 PS + 0.061 E'). Cover 1.6 m, soil 18 kN/m³, traffic load 38 kPa, pipe stiffness PS = 240 kPa, soil modulus E' = 6.9 MPa, lag factor DL = 1.25, bedding constant K = 0.1.",
+"unit": "%",
+"a": 1.8284938466254983,
+"n": 9
+},
+{
+"kind": "one step",
+"about": "MAX_DAY_DEMAND",
+"q": "A town of 83500 people uses 215 litres a person a day at the tap. Losses are 22 % of the water put into the network. The maximum day factor is 1.6. What is the maximum day demand to be supplied?",
+"unit": "m³/day",
+"a": 36825.64102564102,
+"n": 10
+},
+{
+"kind": "one step",
+"about": "HEADLOSS_DW",
+"q": "Use Darcy-Weisbach with the Swamee-Jain friction factor. Flow 1340 m³/h, inside diameter 583 mm, length 7250 m, roughness 0.26 mm, water at 25 °C (kinematic viscosity 9.048e-07 m²/s). What is the friction loss?",
+"unit": "m",
+"a": 20.93042082519508,
+"n": 11
+},
+{
+"kind": "one step",
+"about": "ECONOMIC_DIAMETER",
+"q": "Find the pipe diameter with the lowest yearly cost. Flow 380 m³/h, constant Darcy friction factor 0.018, energy 0.21 per kWh, pump and motor efficiency together 72 %, 5400 running hours a year, interest 9 %, life 20 years, and a pipe price of 1.7 per metre per mm of diameter. Yearly cost is the friction energy plus the pipe price times the capital recovery factor. Take water density 1000 kg/m³.",
+"unit": "mm",
+"a": 299.767729152693,
+"n": 12
+},
+{
+"kind": "one step",
+"about": "FIRE_STORAGE",
+"q": "A fire pump delivers 94.6 L/s for 90 minutes. What storage volume is needed?",
+"unit": "m³",
+"a": 510.84,
+"n": 13
+},
+{
+"kind": "one step",
+"about": "AFFINITY_HEAD",
+"q": "A pump gives 57 m at 1485 rpm. What head does it give at 1230 rpm by the affinity laws?",
+"unit": "m",
+"a": 39.104989286807466,
+"n": 14
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A pump delivers 3400 US gallons a minute at 165 feet with an efficiency of 82 %. What is the brake horsepower for water?",
+"unit": "hp",
+"a": 173.07354997250255,
+"n": 15
+},
+{
+"kind": "one step",
+"about": "AFFINITY_POWER",
+"q": "A pump takes 37.5 kW at 2950 rpm. What power does it take at 2380 rpm by the affinity laws?",
+"unit": "kW",
+"a": 19.692284021248526,
+"n": 16
+},
+{
+"kind": "one step",
+"about": "FLOTATION_SAFETY",
+"q": "An empty buried pipe has 1420 mm outside diameter and weighs 5.6 kN/m. Cover is 1.15 m of soil with a saturated weight of 18.6 kN/m³ and the water table is at the ground. The resistance is the pipe weight plus the submerged soil prism directly above the pipe, width × cover. What is the safety factor against flotation? Take water 9.81 kN/m³.",
+"unit": "-",
+"a": 1.284387037627518,
+"n": 17
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A 90° bend of 508 mm diameter is tested at 21 bar. The soil can take 150 kPa and the safety factor is 1.5. What bearing area must the thrust block have? Ignore the velocity term.",
+"unit": "m²",
+"a": 6.019377748402729,
+"n": 18
+},
+{
+"kind": "one step",
+"about": "MANNING_PIPE",
+"q": "A gravity pipe of 296 mm inside diameter runs just full at a slope of 8.5 m per km with Manning n = 0.011. What does it carry?",
+"unit": "L/s",
+"a": 101.65870217933966,
+"n": 19
+},
+{
+"kind": "one step",
+"about": "CHEMICAL_DOSE",
+"q": "A plant treats 3640 m³/h and doses 18.5 mg/L of pure chemical. How much is used in 24 hours?",
+"unit": "kg/day",
+"a": 1616.16,
+"n": 20
+},
+{
+"kind": "one step",
+"about": "BAR_TO_M",
+"q": "A gauge reads 13.7 bar. How many metres of water is that? Take 1 m of water = 0.0980665 bar.",
+"unit": "m",
+"a": 139.70112117797615,
+"n": 21
+},
+{
+"kind": "one step",
+"about": "VOLTAGE_DROP",
+"q": "A three-phase copper cable of 16 mm² carries 41 A over 210 m at 415 V. Use resistance only, with a resistivity of 0.0225 Ω·mm²/m. What is the voltage drop in per cent?",
+"unit": "%",
+"a": 5.05333648638977,
+"n": 22
+},
+{
+"kind": "one step",
+"about": "HEADLOSS_DW",
+"q": "Use Darcy-Weisbach with the Swamee-Jain friction factor. Flow 96 m³/h, inside diameter 154 mm, length 930 m, roughness 0.15 mm, water at 15 °C (kinematic viscosity 1.152e-06 m²/s). What is the friction loss?",
+"unit": "m",
+"a": 13.340800605003531,
+"n": 23
+},
+{
+"kind": "one step",
+"about": "SURGE_RISE",
+"q": "Water flows at 1960 m³/h in a pipe of 685 mm inside diameter and stops at once. The wave speed is 1035 m/s. What is the Joukowsky pressure rise? Take water density 1000 kg/m³.",
+"unit": "bar",
+"a": 15.290542563978137,
+"n": 24
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A gravity pipe must carry 410 L/s flowing just full at a slope of 1.8 m per km with Manning n = 0.013. What is the smallest inside diameter?",
+"unit": "mm",
+"a": 711.2387352308817,
+"n": 25
+},
+{
+"kind": "one step",
+"about": "WAVE_SPEED",
+"q": "Find the pressure wave speed a = sqrt(K/ρ) / sqrt(1 + K D / (E e)) with K = 2.1 GPa and ρ = 1000 kg/m³. Pipe diameter 450 mm, wall 26.7 mm, E = 0.9 GPa.",
+"unit": "m/s",
+"a": 228.2011987859256,
+"n": 26
+},
+{
+"kind": "one step",
+"about": "MANNING_CHANNEL",
+"q": "A trapezoidal channel has a bottom width of 3.4 m, water 1.35 m deep, side slopes of 1.5 horizontal to 1 vertical, a bed slope of 0.6 m per km and Manning n = 0.016. What does it carry?",
+"unit": "m³/s",
+"a": 10.341786335150259,
+"n": 27
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A pump needs 5.8 m of NPSH and the designer wants 1 m more than that available. The site is at 920 m altitude, the water is at 30 °C and the suction friction loss is 0.6 m. How far above the water level can the pump centreline be? Use standard atmospheric pressure at the altitude. Take water density 1000 kg/m³ and g = 9.81 m/s².",
+"unit": "m",
+"a": 1.421439822929519,
+"n": 28
+},
+{
+"kind": "one step",
+"about": "FROUDE",
+"q": "A rectangular channel 6.5 m wide carries 18.4 m³/s at a depth of 1.9 m. What is the Froude number? Take g = 9.81 m/s².",
+"unit": "-",
+"a": 0.34509571062149524,
+"n": 29
+},
+{
+"kind": "one step",
+"about": "FAN_POWER",
+"q": "A fan moves 46800 m³/h against 1240 Pa with an efficiency of 71 %. What is the shaft power?",
+"unit": "kW",
+"a": 22.704225352112676,
+"n": 30
+},
+{
+"kind": "one step",
+"about": "MOTOR_SIZE",
+"q": "A pump needs 68.7 kW at the shaft. Choose the smallest standard IEC motor that is at least 10 % above it. Give the motor rating.",
+"unit": "kW",
+"a": 90,
+"n": 31
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A main carries 1120 m³/h in a pipe of 497 mm inside diameter. The static pressure at the pump is 8.4 bar and the wave speed 1090 m/s. What is the highest pressure at the pump if the flow stops at once? Take water density 1000 kg/m³.",
+"unit": "bar",
+"a": 25.879916793547856,
+"n": 32
+},
+{
+"kind": "one step",
+"about": "PUMP_POWER",
+"q": "A pump delivers 74 m³/h at 118 m total head. Pump efficiency 62 %, motor efficiency 91 %. What electrical power does the motor take? Take water density 1000 kg/m³ and g = 9.81 m/s².",
+"unit": "kW",
+"a": 42.174228996809646,
+"n": 33
+},
+{
+"kind": "one step",
+"about": "SURGE_CLOSURE",
+"q": "A valve at the end of a main 3860 m long closes in 26 s. The velocity is 1.42 m/s and the wave speed is 1150 m/s. Use Joukowsky for a rapid closure and Michaud, 2LV/(gT), for a slow one. What is the surge head? Take g = 9.81 m/s².",
+"unit": "m",
+"a": 42.979691053085546,
+"n": 34
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A pump takes 118 kW at 1480 rpm and gives 64 m. It is slowed until it gives 45 m at the matching point of the affinity laws. What power does it take then?",
+"unit": "kW",
+"a": 69.57141187806964,
+"n": 35
+},
+{
+"kind": "one step",
+"about": "AIR_VALVE_ORIFICE",
+"q": "A pipe of 300 mm drains at 1.4 m/s. An air valve must let in the same volume flow of air with a pressure difference of 0.3 bar. Treat the air as incompressible with density 1.2 kg/m³ and a discharge coefficient of 0.65. What orifice diameter is needed?",
+"unit": "mm",
+"a": 29.443273499286125,
+"n": 36
+},
+{
+"kind": "one step",
+"about": "WEIR_V90",
+"q": "The head over a 90° V-notch weir is 0.287 m. Use Q = 1.38 H^2.5 in m³/s. What is the flow?",
+"unit": "L/s",
+"a": 60.89530755437737,
+"n": 37
+},
+{
+"kind": "one step",
+"about": "REYNOLDS",
+"q": "Water at 28 °C (kinematic viscosity 8.465e-07 m²/s) flows at 415 m³/h in a pipe of 294 mm inside diameter. What is the Reynolds number?",
+"unit": "-",
+"a": 589743.7351659178,
+"n": 38
+},
+{
+"kind": "one step",
+"about": "MAX_DAY_DEMAND",
+"q": "A town of 12400 people uses 165 litres a person a day at the tap. Losses are 31 % of the water put into the network. The maximum day factor is 1.8. What is the maximum day demand to be supplied?",
+"unit": "m³/day",
+"a": 5337.391304347827,
+"n": 39
+},
+{
+"kind": "one step",
+"about": "MOTOR_CURRENT",
+"q": "What is the full load current of a three-phase motor of 132 kW output at 380 V, power factor 0.87, efficiency 94.7 %?",
+"unit": "A",
+"a": 243.42236391109506,
+"n": 40
+},
+{
+"kind": "one step",
+"about": "ENERGY_COST",
+"q": "A pump motor takes 212.4 kW for 17.5 hours a day, 340 days a year, at 0.32 per kWh. What is the yearly cost?",
+"unit": "currency",
+"a": 404409.60000000003,
+"n": 41
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A pump delivers 640 m³/h at 71 m for 19 hours a day, 355 days a year. Pump efficiency 80 %, motor efficiency 95 %, energy price 0.27 per kWh. What does the energy cost in a year? Take water density 1000 kg/m³ and g = 9.81 m/s².",
+"unit": "currency",
+"a": 296713.26000000007,
+"n": 42
+},
+{
+"kind": "one step",
+"about": "DUTY_FLOW",
+"q": "A pump curve is H = H0 - a Q², with 88 m at zero flow and 69 m at 150 m³/h. The system has 41 m static head and 34 m of friction at 180 m³/h, with friction proportional to Q². At what flow does the pump run?",
+"unit": "m³/h",
+"a": 157.53561713126427,
+"n": 43
+},
+{
+"kind": "one step",
+"about": "PIPE_PRESSURE",
+"q": "Find the allowable pressure of a steel pipe by Barlow, P = 2 S t F / (D SF). Yield strength S = 360 MPa, outside diameter D = 1016 mm, wall t = 12.7 mm, design factor F = 0.6, safety factor SF = 1.25.",
+"unit": "bar",
+"a": 43.199999999999996,
+"n": 44
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A chilled water system carries 920 tons of refrigeration with a temperature difference of 5.8 °C. Take 1 ton = 3.517 kW, specific heat 4.187 kJ/kgK and 1 kg/L. The pump head is 38 m, pump efficiency 80 % and motor efficiency 94 %. What electrical power does the pump motor take? Take g = 9.81 m/s².",
+"unit": "kW",
+"a": 66.0486590223276,
+"n": 45
+},
+{
+"kind": "one step",
+"about": "FLOTATION_SAFETY",
+"q": "An empty buried pipe has 2200 mm outside diameter and weighs 24 kN/m. Cover is 0.8 m of soil with a saturated weight of 19 kN/m³ and the water table is at the ground. The resistance is the pipe weight plus the submerged soil prism directly above the pipe, width × cover. What is the safety factor against flotation? Take water 9.81 kN/m³.",
+"unit": "-",
+"a": 1.0773210580788772,
+"n": 46
+},
+{
+"kind": "one step",
+"about": "PEAK_HOUR_DEMAND",
+"q": "A town of 83500 people uses 215 litres a person a day at the tap. Losses are 22 % of the water put into the network. The peak hour factor on the average day is 2.7. What is the peak hour flow to be supplied?",
+"unit": "m³/h",
+"a": 2589.3028846153848,
+"n": 47
+},
+{
+"kind": "one step",
+"about": "FRICTION_FACTOR",
+"q": "Solve the Colebrook-White equation for the Darcy friction factor. Reynolds number 182000, roughness 0.26 mm, inside diameter 247 mm.",
+"unit": "-",
+"a": 0.021355218673783212,
+"n": 48
+},
+{
+"kind": "one step",
+"about": "CHILLED_WATER_FLOW",
+"q": "What chilled water flow carries 265 tons of refrigeration with a temperature difference of 8.3 °C? Take 1 ton = 3.517 kW, specific heat 4.187 kJ/kgK and 1 kg/L.",
+"unit": "L/s",
+"a": 26.818667073356714,
+"n": 49
+},
+{
+"kind": "one step",
+"about": "BATTERY_AH",
+"q": "A fire alarm panel draws 0.83 A on standby for 24 hours and then 4.6 A in alarm for 30 minutes. Add 25 % margin. What battery capacity is needed?",
+"unit": "Ah",
+"a": 27.775,
+"n": 50
+},
+{
+"kind": "one step",
+"about": "AFFINITY_POWER",
+"q": "A pump takes 184 kW at 1485 rpm. What power does it take at 1230 rpm by the affinity laws?",
+"unit": "kW",
+"a": 104.55716433800302,
+"n": 51
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "The Joukowsky pressure rise in a main of 614 mm inside diameter must not exceed 9 bar if the flow stops at once. The wave speed is 1040 m/s. What is the largest flow allowed? Take water density 1000 kg/m³.",
+"unit": "m³/h",
+"a": 922.4403556408823,
+"n": 52
+},
+{
+"kind": "one step",
+"about": "SPECIFIC_SPEED",
+"q": "What is the metric specific speed Nq = n Q^0.5 / H^0.75 (Q in m³/s) of a pump at 2960 rpm with 88 m³/h and 51 m a stage?",
+"unit": "-",
+"a": 24.24957685109492,
+"n": 53
+},
+{
+"kind": "one step",
+"about": "PIPE_EXPANSION",
+"q": "An unrestrained pipe 164 m long warms by 38 °C. The expansion coefficient is 150 × 10⁻⁶ per °C. How much longer does it get?",
+"unit": "mm",
+"a": 934.8,
+"n": 54
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "Water flows at 545 m³/h through 1300 m of 347 mm pipe and then 2100 m of 297 mm pipe, both with Hazen-Williams C = 125. Use h = 10.67 L Q^1.852 / (C^1.852 D^4.87). What is the total friction loss?",
+"unit": "m",
+"a": 42.341032894645934,
+"n": 55
+},
+{
+"kind": "one step",
+"about": "MANNING_CHANNEL",
+"q": "A trapezoidal channel has a bottom width of 1.2 m, water 0.7 m deep, side slopes of 2 horizontal to 1 vertical, a bed slope of 2.4 m per km and Manning n = 0.025. What does it carry?",
+"unit": "m³/s",
+"a": 2.0010574310874,
+"n": 56
+},
+{
+"kind": "one step",
+"about": "ECONOMIC_DIAMETER",
+"q": "Find the pipe diameter with the lowest yearly cost. Flow 1450 m³/h, constant Darcy friction factor 0.016, energy 0.09 per kWh, pump and motor efficiency together 78 %, 7200 running hours a year, interest 7 %, life 25 years, and a pipe price of 2.4 per metre per mm of diameter. Yearly cost is the friction energy plus the pipe price times the capital recovery factor. Take water density 1000 kg/m³.",
+"unit": "mm",
+"a": 507.53682959350357,
+"n": 57
+},
+{
+"kind": "one step",
+"about": "PUMP_POWER",
+"q": "A pump delivers 1185 m³/h at 63.5 m total head. Pump efficiency 81.5 %, motor efficiency 94.6 %. What electrical power does the motor take? Take water density 1000 kg/m³ and g = 9.81 m/s².",
+"unit": "kW",
+"a": 265.9560273155294,
+"n": 58
+},
+{
+"kind": "one step",
+"about": "MOTOR_CURRENT",
+"q": "What is the full load current of a three-phase motor of 18.5 kW output at 415 V, power factor 0.83, efficiency 91.5 %?",
+"unit": "A",
+"a": 33.88939516313908,
+"n": 59
+},
+{
+"kind": "one step",
+"about": "FRICTION_FACTOR",
+"q": "Solve the Colebrook-White equation for the Darcy friction factor. Reynolds number 2350000, roughness 0.05 mm, inside diameter 780 mm.",
+"unit": "-",
+"a": 0.011984393327559262,
+"n": 60
+},
+{
+"kind": "one step",
+"about": "WAVE_SPEED",
+"q": "Find the pressure wave speed a = sqrt(K/ρ) / sqrt(1 + K D / (E e)) with K = 2.1 GPa and ρ = 1000 kg/m³. Pipe diameter 813 mm, wall 8.8 mm, E = 207 GPa.",
+"unit": "m/s",
+"a": 1041.1576159887095,
+"n": 61
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A steel main has 1219 mm diameter, 11.1 mm wall, E = 207 GPa, and is 8700 m long. Water has K = 2.1 GPa and density 1000 kg/m³. Find the wave speed a = sqrt(K/ρ) / sqrt(1 + K D / (E e)), then the time for a wave to go to the far end and back.",
+"unit": "s",
+"a": 17.458374838307602,
+"n": 62
+},
+{
+"kind": "one step",
+"about": "CRITICAL_TIME",
+"q": "A main is 2730 m long and the wave speed is 395 m/s. How long does a pressure wave take to go to the far end and back?",
+"unit": "s",
+"a": 13.822784810126583,
+"n": 63
+},
+{
+"kind": "one step",
+"about": "CRITICAL_DEPTH",
+"q": "What is the critical depth of 7.3 m³/s in a rectangular channel 2.6 m wide? Take g = 9.81 m/s².",
+"unit": "m",
+"a": 0.9297010875133437,
+"n": 64
+},
+{
+"kind": "one step",
+"about": "WEIR_V90",
+"q": "The head over a 90° V-notch weir is 0.164 m. Use Q = 1.38 H^2.5 in m³/s. What is the flow?",
+"unit": "L/s",
+"a": 15.031028785975552,
+"n": 65
+},
+{
+"kind": "one step",
+"about": "DUCT_DIAMETER",
+"q": "What round duct diameter carries 17300 m³/h of air at 7.8 m/s?",
+"unit": "mm",
+"a": 885.6855499001518,
+"n": 66
+},
+{
+"kind": "one step",
+"about": "NPSH_AVAILABLE",
+"q": "Find the NPSH available. Water at 35 °C, site altitude 610 m, water level 3.2 m relative to the pump centreline (negative means below the pump), flow 420 m³/h in a suction pipe of 300 mm, 24 m long, Hazen-Williams C = 130. Use standard atmospheric pressure at the altitude. Take water density 1000 kg/m³ and g = 9.81 m/s².",
+"unit": "m",
+"a": 12.0298604623856,
+"n": 67
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A pump lifts 760 m³/h by 34 m through 2650 m of 396 mm pipe with Hazen-Williams C = 135, plus fittings with a total K of 11. Use h = 10.67 L Q^1.852 / (C^1.852 D^4.87). Pump efficiency 79 %, motor efficiency 94 %. What electrical power does the motor take? Take water density 1000 kg/m³ and g = 9.81 m/s².",
+"unit": "kW",
+"a": 145.08955082150104,
+"n": 68
+},
+{
+"kind": "one step",
+"about": "MOTOR_SIZE",
+"q": "A pump needs 143 kW at the shaft. Choose the smallest standard IEC motor that is at least 10 % above it. Give the motor rating.",
+"unit": "kW",
+"a": 160,
+"n": 69
+},
+{
+"kind": "one step",
+"about": "AIR_VALVE_ORIFICE",
+"q": "A pipe of 900 mm drains at 0.62 m/s. An air valve must let in the same volume flow of air with a pressure difference of 0.21 bar. Treat the air as incompressible with density 1.2 kg/m³ and a discharge coefficient of 0.6. What orifice diameter is needed?",
+"unit": "mm",
+"a": 66.88761611549617,
+"n": 70
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A town of 46000 people uses 190 litres a person a day at the tap. Losses are 18 % of the water put into the network and the peak hour factor on the average day is 2.4. What inside diameter carries the peak hour flow at 1.6 m/s?",
+"unit": "mm",
+"a": 485.39199274726894,
+"n": 71
+},
+{
+"kind": "one step",
+"about": "THRUST_FORCE",
+"q": "What is the thrust at a 22.5° bend of 326 mm diameter under 24 bar? Ignore the velocity term.",
+"unit": "kN",
+"a": 78.16314841298268,
+"n": 72
+},
+{
+"kind": "one step",
+"about": "WEIR_RECT",
+"q": "The head over a rectangular weir 2.35 m wide is 0.163 m. Use Q = 1.84 b H^1.5 in m³/s. What is the flow?",
+"unit": "L/s",
+"a": 284.55557053249197,
+"n": 73
+},
+{
+"kind": "one step",
+"about": "HEADLOSS",
+"q": "Use Hazen-Williams, h = 10.67 L Q^1.852 / (C^1.852 D^4.87) in SI units. Flow 1340 m³/h, inside diameter 583 mm, length 7250 m, C = 130. What is the friction loss?",
+"unit": "m",
+"a": 20.883309789981674,
+"n": 74
+},
+{
+"kind": "one step",
+"about": "STORAGE_VOLUME",
+"q": "A reservoir must hold 30 % of the maximum day demand of 6100 m³/day for balancing, 10 hours of the average hour of that day for emergency, and a fire flow of 32 L/s for 2 hours. What is the total volume?",
+"unit": "m³",
+"a": 4602.066666666666,
+"n": 75
+},
+{
+"kind": "one step",
+"about": "GENERATOR_KVA",
+"q": "The connected load is 1475 kW, the demand factor 64 %, the power factor 0.85 and the spare capacity to add is 20 %. What generator rating is needed, before choosing a standard size?",
+"unit": "kVA",
+"a": 1332.705882352941,
+"n": 76
+},
+{
+"kind": "one step",
+"about": "AFFINITY_FLOW",
+"q": "A pump gives 870 m³/h at 1485 rpm. What flow does it give at 1230 rpm by the affinity laws?",
+"unit": "m³/h",
+"a": 720.6060606060606,
+"n": 77
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "Water flows at 1850 US gallons a minute in a pipe of 13.25 inches inside diameter, 4700 feet long, Hazen-Williams C = 120. What is the friction loss in feet? Use h = 4.52 Q^1.852 / (C^1.852 d^4.87) psi per foot with Q in gpm and d in inches, and 1 psi = 2.31 ft.",
+"unit": "ft",
+"a": 26.620640420555127,
+"n": 78
+},
+{
+"kind": "one step",
+"about": "ENERGY_COST",
+"q": "A pump motor takes 68.3 kW for 11 hours a day, 260 days a year, at 0.14 per kWh. What is the yearly cost?",
+"unit": "currency",
+"a": 27347.320000000003,
+"n": 79
+},
+{
+"kind": "one step",
+"about": "PIPE_DEFLECTION",
+"q": "Find the deflection of a buried flexible pipe by the modified Iowa equation, 100 DL K P / (0.149 PS + 0.061 E'). Cover 3.4 m, soil 19 kN/m³, traffic load 14 kPa, pipe stiffness PS = 124 kPa, soil modulus E' = 4.8 MPa, lag factor DL = 1.5, bedding constant K = 0.1.",
+"unit": "%",
+"a": 3.7876354103753584,
+"n": 80
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A fire pump delivers 63 L/s for 120 minutes from a round tank with 4.2 m of usable water depth. What inside diameter must the tank have?",
+"unit": "m",
+"a": 11.726460285670077,
+"n": 81
+},
+{
+"kind": "one step",
+"about": "PIPE_EXPANSION",
+"q": "An unrestrained pipe 410 m long warms by 55 °C. The expansion coefficient is 12 × 10⁻⁶ per °C. How much longer does it get?",
+"unit": "mm",
+"a": 270.6,
+"n": 82
+},
+{
+"kind": "one step",
+"about": "STORAGE_VOLUME",
+"q": "A reservoir must hold 22 % of the maximum day demand of 27400 m³/day for balancing, 6 hours of the average hour of that day for emergency, and a fire flow of 63 L/s for 3 hours. What is the total volume?",
+"unit": "m³",
+"a": 13558.4,
+"n": 83
+},
+{
+"kind": "one step",
+"about": "MINOR_LOSS",
+"q": "Fittings with a total K of 6.8 carry water at 2.35 m/s. What is the head loss? Take g = 9.81 m/s².",
+"unit": "m",
+"a": 1.9140163098878697,
+"n": 84
+},
+{
+"kind": "one step",
+"about": "FAN_POWER",
+"q": "A fan moves 7900 m³/h against 385 Pa with an efficiency of 58 %. What is the shaft power?",
+"unit": "kW",
+"a": 1.4566570881226057,
+"n": 85
+},
+{
+"kind": "one step",
+"about": "HEADLOSS",
+"q": "Use Hazen-Williams, h = 10.67 L Q^1.852 / (C^1.852 D^4.87) in SI units. Flow 212 m³/h, inside diameter 206 mm, length 1840 m, C = 150. What is the friction loss?",
+"unit": "m",
+"a": 21.20457881315968,
+"n": 86
+},
+{
+"kind": "one step",
+"about": "SPECIFIC_SPEED",
+"q": "What is the metric specific speed Nq = n Q^0.5 / H^0.75 (Q in m³/s) of a pump at 985 rpm with 1720 m³/h and 23.5 m a stage?",
+"unit": "-",
+"a": 63.789369103261514,
+"n": 87
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A main 5600 m long must carry 930 m³/h with no more than 14 m of friction loss. Hazen-Williams C = 130, h = 10.67 L Q^1.852 / (C^1.852 D^4.87). What is the smallest inside diameter?",
+"unit": "mm",
+"a": 522.3713695336652,
+"n": 88
+},
+{
+"kind": "one step",
+"about": "SURGE_RISE",
+"q": "Water flows at 68 m³/h in a pipe of 110 mm inside diameter and stops at once. The wave speed is 385 m/s. What is the Joukowsky pressure rise? Take water density 1000 kg/m³.",
+"unit": "bar",
+"a": 7.652298273913352,
+"n": 89
+},
+{
+"kind": "one step",
+"about": "MANNING_PIPE",
+"q": "A gravity pipe of 762 mm inside diameter runs just full at a slope of 3.4 m per km with Manning n = 0.013. What does it carry?",
+"unit": "L/s",
+"a": 677.213983258015,
+"n": 90
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "Two pipes of the same length join the same two points: 446 mm inside with C = 140, and 347 mm inside with C = 110. Together they carry 1250 m³/h. By Hazen-Williams (flow proportional to C D^2.63), how much flows in the larger pipe?",
+"unit": "m³/h",
+"a": 888.9883058561071,
+"n": 91
+},
+{
+"kind": "one step",
+"about": "CRITICAL_DEPTH",
+"q": "What is the critical depth of 0.85 m³/s in a rectangular channel 1.1 m wide? Take g = 9.81 m/s².",
+"unit": "m",
+"a": 0.3933638910647586,
+"n": 92
+},
+{
+"kind": "one step",
+"about": "CHILLED_WATER_FLOW",
+"q": "What chilled water flow carries 1380 tons of refrigeration with a temperature difference of 6.7 °C? Take 1 ton = 3.517 kW, specific heat 4.187 kJ/kgK and 1 kg/L.",
+"unit": "L/s",
+"a": 173.01098995112804,
+"n": 93
+},
+{
+"kind": "one step",
+"about": "SHAFT_POWER",
+"q": "A pump delivers 2260 m³/h at 27.4 m total head with a pump efficiency of 84 %. What is the power at the pump shaft? Take water density 1000 kg/m³ and g = 9.81 m/s².",
+"unit": "kW",
+"a": 200.88440476190476,
+"n": 94
+},
+{
+"kind": "one step",
+"about": "GENERATOR_KVA",
+"q": "The connected load is 390 kW, the demand factor 82 %, the power factor 0.8 and the spare capacity to add is 15 %. What generator rating is needed, before choosing a standard size?",
+"unit": "kVA",
+"a": 459.7125,
+"n": 95
+},
+{
+"kind": "one step",
+"about": "MINOR_LOSS",
+"q": "Fittings with a total K of 14.5 carry water at 1.18 m/s. What is the head loss? Take g = 9.81 m/s².",
+"unit": "m",
+"a": 1.0290417940876655,
+"n": 96
+},
+{
+"kind": "one step",
+"about": "CRITICAL_TIME",
+"q": "A main is 14350 m long and the wave speed is 1080 m/s. How long does a pressure wave take to go to the far end and back?",
+"unit": "s",
+"a": 26.574074074074073,
+"n": 97
+},
+{
+"kind": "several steps",
+"about": "chain",
+"q": "A ductile iron main has 800 mm diameter, 11.7 mm wall and E = 170 GPa. Water has K = 2.1 GPa and density 1000 kg/m³. Find the wave speed a = sqrt(K/ρ) / sqrt(1 + K D / (E e)), then the Joukowsky head rise in metres if a velocity of 1.63 m/s stops at once. Take g = 9.81 m/s².",
+"unit": "m",
+"a": 177.28491360997242,
+"n": 98
+},
+{
+"kind": "one step",
+"about": "SURGE_CLOSURE",
+"q": "A valve at the end of a main 9200 m long closes in 12 s. The velocity is 0.88 m/s and the wave speed is 1020 m/s. Use Joukowsky for a rapid closure and Michaud, 2LV/(gT), for a slow one. What is the surge head? Take g = 9.81 m/s².",
+"unit": "m",
+"a": 91.49847094801223,
+"n": 99
+},
+{
+"kind": "one step",
+"about": "FROUDE",
+"q": "A rectangular channel 2.6 m wide carries 7.3 m³/s at a depth of 0.72 m. What is the Froude number? Take g = 9.81 m/s².",
+"unit": "-",
+"a": 1.4672910341861807,
+"n": 100
+}
+],
+"takers": [
+{
+"name": "Claude",
+"how": "on its own",
+"answers": {
+"1": 1.736,
+"2": 2028.82,
+"3": 2.78,
+"4": 707.92,
+"5": 110.0,
+"6": 9.94,
+"7": 370.91,
+"8": 14802.65,
+"9": 1.83,
+"10": 36825.64,
+"11": 20.94,
+"12": 299.77,
+"13": 510.84,
+"14": 39.11,
+"15": 172.76,
+"16": 19.69,
+"17": 1.28,
+"18": 6.02,
+"19": 101.66,
+"20": 1616.16,
+"21": 139.7,
+"22": 5.05,
+"23": 13.35,
+"24": 15.29,
+"25": 711.2,
+"26": 228.2,
+"27": 10.34,
+"28": 1.42,
+"29": 0.345,
+"30": 22.7,
+"31": 90.0,
+"32": 25.88,
+"33": 42.17,
+"34": 42.98,
+"35": 69.57,
+"36": 29.44,
+"37": 60.9,
+"38": 589769.0,
+"39": 5337.39,
+"40": 243.42,
+"41": 404409.6,
+"42": 296713.26,
+"43": 157.54,
+"44": 43.2,
+"45": 66.05,
+"46": 1.077,
+"47": 2589.3,
+"48": 0.02136,
+"49": 26.82,
+"50": 27.78,
+"51": 104.56,
+"52": 922.44,
+"53": 24.25,
+"54": 934.8,
+"55": 42.34,
+"56": 2.001,
+"57": 507.5,
+"58": 265.96,
+"59": 33.89,
+"60": 0.011984,
+"61": 1041.2,
+"62": 17.46,
+"63": 13.82,
+"64": 0.93,
+"65": 15.03,
+"66": 885.7,
+"67": 12.02,
+"68": 145.1,
+"69": 160.0,
+"70": 66.9,
+"71": 485.39,
+"72": 78.16,
+"73": 284.56,
+"74": 20.88,
+"75": 4602.07,
+"76": 1332.71,
+"77": 720.61,
+"78": 26.66,
+"79": 27347.32,
+"80": 3.79,
+"81": 11.73,
+"82": 270.6,
+"83": 13558.4,
+"84": 1.914,
+"85": 1.457,
+"86": 21.2,
+"87": 63.79,
+"88": 522.4,
+"89": 7.65,
+"90": 677.2,
+"91": 889.01,
+"92": 0.393,
+"93": 173.01,
+"94": 200.88,
+"95": 459.71,
+"96": 1.029,
+"97": 26.57,
+"98": 177.29,
+"99": 91.5,
+"100": 1.467
+}
+},
+{
+"name": "Claude",
+"how": "with the calculators",
+"answers": {
+"1": 1.736,
+"2": 2028.82,
+"3": 2.78,
+"4": 707.92,
+"5": 110.0,
+"6": 9.94,
+"7": 370.91,
+"8": 14802.65,
+"9": 1.83,
+"10": 36825.64,
+"11": 20.93,
+"12": 299.77,
+"13": 510.84,
+"14": 39.11,
+"15": 172.76,
+"16": 19.69,
+"17": 1.28,
+"18": 6.02,
+"19": 101.66,
+"20": 1616.16,
+"21": 139.7,
+"22": 5.05,
+"23": 13.34,
+"24": 15.29,
+"25": 711.24,
+"26": 228.2,
+"27": 10.34,
+"28": 1.42,
+"29": 0.345,
+"30": 22.7,
+"31": 90.0,
+"32": 25.88,
+"33": 42.17,
+"34": 42.98,
+"35": 69.6,
+"36": 29.44,
+"37": 60.9,
+"38": 589768.0,
+"39": 5337.39,
+"40": 243.42,
+"41": 404409.6,
+"42": 296713.26,
+"43": 157.54,
+"44": 43.2,
+"45": 66.05,
+"46": 1.08,
+"47": 2589.0,
+"48": 0.02136,
+"49": 26.82,
+"50": 27.78,
+"51": 104.56,
+"52": 922.44,
+"53": 24.25,
+"54": 934.8,
+"55": 42.34,
+"56": 2.001,
+"57": 507.54,
+"58": 265.96,
+"59": 33.89,
+"60": 0.011985,
+"61": 1041.16,
+"62": 17.46,
+"63": 13.82,
+"64": 0.93,
+"65": 15.03,
+"66": 885.7,
+"67": 12.03,
+"68": 145.1,
+"69": 160.0,
+"70": 66.89,
+"71": 485.39,
+"72": 78.16,
+"73": 284.56,
+"74": 20.88,
+"75": 4602.07,
+"76": 1332.71,
+"77": 720.61,
+"78": 26.66,
+"79": 27347.32,
+"80": 3.79,
+"81": 11.73,
+"82": 270.6,
+"83": 13558.4,
+"84": 1.91,
+"85": 1.46,
+"86": 21.2,
+"87": 63.79,
+"88": 522.4,
+"89": 7.65,
+"90": 677.21,
+"91": 889.02,
+"92": 0.393,
+"93": 173.01,
+"94": 200.88,
+"95": 459.71,
+"96": 1.03,
+"97": 26.57,
+"98": 177.28,
+"99": 91.5,
+"100": 1.467
+}
+}
+]
+}

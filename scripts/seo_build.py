@@ -78,6 +78,7 @@ HUBS = [
     ('one-tower.html', 'One Tower: the 1,006 m water route, from sea intake to the top of a megatall tower'),
     ('mep-course/', 'MEP for megatall buildings: a self-paced course'),
     ('calculators.html', 'All engineering calculators on one page'),
+    ('ai-calculators.html', 'Calculators for ChatGPT and Claude: connect an assistant to the tested calculators over MCP at https://ai.abokhatwa.com/mcp, free and with no sign-in'),
     ('my-project.html', 'My Project: describe a pumped main once and print its full calculation report'),
     ('pipeline-anywhere.html', 'Pipeline Anywhere: choose two places on a map and get a first water pipeline design between them'),
     ('never-sleeps.html', 'The Pipeline That Never Sleeps: a simulated water main with a new fault to find every three hours, and its data'),

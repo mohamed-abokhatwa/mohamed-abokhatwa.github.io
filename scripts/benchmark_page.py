@@ -4,7 +4,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.ins
 from problems import P
 E = html.escape
 D = {k: json.load(open(os.path.join(ROOT, 'benchmark', 'data', 'osb-%02d.json' % k), encoding='utf-8')) for k in P}
-LEVEL = [('Waves in pipes', range(1, 7)), ('One device at a time', range(7, 12)), ('All together', (12,)), ('Critical events: what really breaks pipes, pumps and stations', range(13, 25))]
+LEVEL = [('Waves in pipes', range(1, 7)), ('Devices, vapour and air', range(7, 12)), ('Full system', (12,)), ('Critical events: what really breaks pipes, pumps and stations', range(13, 25))]
 DOI = 'https://doi.org/' + next(l.split('\t')[1] for l in open(os.path.join(ROOT, 'specs', 'dois.tsv'), encoding='utf-8') if l.startswith('surge-benchmark.html'))
 LD = json.dumps({'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'The Open Surge Benchmark', 'description': '24 water hammer problems with checked reference solutions, for testing any surge analysis program or spreadsheet.', 'url': 'https://abokhatwa.com/surge-benchmark.html', 'identifier': DOI, 'sameAs': DOI, 'version': '1.0', 'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True, 'creator': {'@type': 'Person', 'name': 'Mohamed Abokhatwa', 'url': 'https://abokhatwa.com/about.html'}, 'keywords': ['water hammer', 'surge analysis', 'hydraulic transients', 'benchmark']}, ensure_ascii=False)
 START = 14   # the problem shown first
@@ -124,7 +124,7 @@ def answers(k):
 
 CSS = """
     .ip.ob { max-width: 1320px; }
-    .ob-pick { margin-top: 40px; display: grid; grid-template-columns: 6fr 5fr 1.35fr; gap: 0 18px; } .ob-pick fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .ob-pick legend { padding: 0 0 8px; font-size: 14px; color: var(--text-secondary); } .ob-pick div { display: flex; gap: 6px; } .ob-pick .wide { grid-column: 1 / -1; margin-top: 18px; } .ob-pick .wide legend { font-weight: 600; color: var(--text-primary); }
+    .ob-pick { margin-top: 40px; display: grid; grid-template-columns: 6fr 5fr 1.35fr; gap: 0 18px; } .ob-pick fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } .ob-pick legend { padding: 0 0 8px; font-size: 14px; font-weight: 600; color: var(--text-primary); } .ob-pick div { display: flex; gap: 6px; } .ob-pick .wide { grid-column: 1 / -1; margin-top: 18px; }
     .ob-pick button { flex: 1 1 0; min-width: 0; min-height: 106px; padding: 9px 9px 8px; text-align: left; border: 1px solid var(--border); border-radius: var(--radius); background: var(--sheet); color: var(--text-secondary); font: 500 13px/1.25 var(--font-body); cursor: pointer; display: flex; flex-direction: column; gap: 4px; position: relative; }
     .ob-pick button b { font: 600 18px/1 var(--font-display); color: var(--text-primary); } .ob-pick button:hover { border-color: var(--accent); } .ob-pick button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .ob-pick button[aria-pressed=true] b { color: var(--on-accent); }
     .ob-pick button i { position: absolute; right: 8px; top: 9px; font: 600 12px var(--font-body); }

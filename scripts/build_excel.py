@@ -138,7 +138,7 @@ def book(first):
         tol = max(0.51 * 10 ** -dec, abs(w) * 1e-4)
         cs = [cell(r, 0, f[1], 'fn'), cell(r, 1, f[2], 'wrap'), cell(r, 2, '\n'.join('%d. %s' % (i + 1, a[1]) for i, a in enumerate(f[4])), 'wrap')] + [cell(r, 3 + i, a[2], 'in') for i, a in enumerate(f[4])]
         cs += [cell(r, R, val, 'out', '%s(%s)' % (f[1], ','.join(refs))), cell(r, R + 1, f[3], 'n'), cell(r, R + 2, w, 'n'), cell(r, R + 3, 'agrees', 'ok', 'IF(ABS(%s-%s)<=%g,"agrees","inputs changed")' % (res, web, tol)), cell(r, R + 4, 'Open the calculator', 'link')]
-        links.append(('%s%d' % (col(R + 4), r), BASE + gen.PAGES[f[7]][0] + '.html')); rows.append((r, max(20, 15 * k + 4), cs)); r += 1
+        links.append(('%s%d' % (col(R + 4), r), BASE + gen.PAGES[f[7]][0] + '.html')); rows.append((r, max(20, 15 * max(k, -(-len(f[2]) // 34)) + 4), cs)); r += 1
     fz = '<pane xSplit="1" ySplit="4" topLeftCell="B5" activePane="bottomRight" state="frozen"/>'
     w1 = value(next(f for f in F if f[1] == 'HEADLOSS'), [850, 450, 6500, 140]); w2 = 7 * 1 + 0; sr = value(next(f for f in F if f[1] == 'SURGE_RISE'), [850, 450, 1100]); hd = 60 + w1; sh = value(next(f for f in F if f[1] == 'SHAFT_POWER'), [850, hd, 80]); mt = value(next(f for f in F if f[1] == 'MOTOR_SIZE'), [sh])
     calc = [(1, 30, [cell(1, 0, 'My calculations', 'title')]), (2, None, [cell(2, 0, 'A worked example to start from. Change the shaded cells, or clear the sheet and write your own.', 'small')])]

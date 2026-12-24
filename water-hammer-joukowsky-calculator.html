@@ -893,6 +893,11 @@ function updateToggleUI(){
   if(si) si.classList.toggle('active', SYS==='si');
   if(us) us.classList.toggle('active', SYS==='us');
 }
+/* a list fills in the number beside it: the list is in SI, the box is in the units on screen */
+function fillSI(id, si){
+  var el=document.getElementById(id), d=UDEF(el.dataset.udim), v=parseFloat(si); if(isNaN(v)) return;
+  el.dataset.si=String(v); el.value=(d && SYS==='us') ? roundDisp(v*d.f) : v;
+}
 function setUnits(sys){ if(sys===SYS){ updateToggleUI(); return; } applyUnits(sys); runAllCalcs(); updateToggleUI(); }
 function toggleUnits(){ setUnits(SYS==='si'?'us':'si'); }
 function unitsInit(){ discoverUnits(); if(SYS==='us') applyUnits('us'); else LABELS.forEach(function(sp){ var d=UDEF(sp.dataset.usi); if(d) sp.textContent=d.si; }); updateToggleUI(); }
@@ -1899,7 +1904,7 @@ function calcFL() {
 function teSetE() {
   var sel = document.getElementById('te-mat');
   var e = sel.options[sel.selectedIndex].getAttribute('data-e');
-  if (e) document.getElementById('te-E').value = e;
+  if (e) fillSI('te-E', e);
 }
 function calcTE() {
   var L  = SIV('te-L') || 0;
@@ -2374,16 +2379,17 @@ window.addEventListener('DOMContentLoaded', function() {
     var h=(location.hash||'').replace(/^#/,'');
     if(!h || h.indexOf('=')<0) return;
     var lu=/(?:^|&)u=(si|us)(?:&|$)/.exec(h); setUnits(lu?lu[1]:'si');   /* the numbers in a link belong to the units it was made in */
-    var touched=[];
+    var touched=[], typed=[];
     h.split('&').forEach(function(kv){
       var i=kv.indexOf('='); if(i<0) return;
       var id=decodeURIComponent(kv.slice(0,i)), val=decodeURIComponent(kv.slice(i+1));
       var el=document.getElementById(id);
-      if(el && (el.tagName==='INPUT'||el.tagName==='SELECT')){ el.value=val; touched.push(el); }
+      if(el && (el.tagName==='INPUT'||el.tagName==='SELECT')){ el.value=val; touched.push(el); if(el.tagName==='INPUT') typed.push([el,val]); }
     });
     if(!touched.length) return;
     var cards=[]; touched.forEach(function(el){ var c=el.closest('.calc-card'); if(c&&cards.indexOf(c)<0) cards.push(c); });
     cards.forEach(recompute);
+    typed.forEach(function(t){ if(t[0].value!==t[1]){ t[0].value=t[1]; t[0].dispatchEvent(new Event('input',{bubbles:true})); } });   /* a number in the link wins over the one its list fills in */
     if(cards[0]) setTimeout(function(){ cards[0].scrollIntoView({block:'center'}); },150);
   }
 

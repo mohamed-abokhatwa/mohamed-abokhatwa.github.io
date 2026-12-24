@@ -16,7 +16,7 @@ TOOLS = [
     ('signed-check.html', 'Checked and Signed', 'Have Mohamed check your work', 'اطلب من محمد مراجعة عملك وتوقيعها'),
   ]),
   ('Explore', 'استكشف', [
-    ('water-atlas.html', 'The Saudi Water Atlas', 'Seven long pipelines on one scale', 'سبعة خطوط مياه طويلة على مقياس واحد'),
+    ('water-atlas.html', 'The Saudi Water Atlas', 'Long pipelines on one scale, with references', 'خطوط المياه الطويلة على مقياس واحد مع المراجع'),
     ('famous-towers.html', 'Famous Towers, Cut Open', 'The hidden floors of eleven towers', 'الطوابق المخفية في أحد عشر برجاً'),
     ('one-tower.html', 'One Tower', 'Every system of a 1,006 m tower, coupled', 'كل أنظمة برج بارتفاع 1,006 م في نموذج واحد'),
     ('never-sleeps.html', 'The Pipeline That Never Sleeps', 'A new fault every three hours: can you find it?', 'عطل جديد كل ثلاث ساعات: هل تستطيع اكتشافه؟'),

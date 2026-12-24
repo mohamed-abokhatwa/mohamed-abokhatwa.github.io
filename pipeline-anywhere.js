@@ -78,17 +78,20 @@ function shade() { if (!shaded) { shaded = true; relief.addTo(map); } }
 new MutationObserver(function () { if (shaded) relief.redraw(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 var casing = L.polyline([], { className: 'pa-case', weight: 9, interactive: false }).addTo(map), line = L.polyline([], { className: 'pa-line', weight: 4 }).addTo(map), flow = L.polyline([], { className: 'pa-flow', weight: 2, interactive: false }).addTo(map);
 var hit = L.polyline([], { weight: 26, opacity: 0, className: 'pa-hit' }).addTo(map), marks = L.layerGroup().addTo(map), sts = L.layerGroup().addTo(map), cur = L.circleMarker([0, 0], { radius: 6, className: 'pa-cur', interactive: false });
-var adding = null;
+var adding = null, MAXP = 200;
 function pin(t, cls) { return L.divIcon({ className: 'pa-pin ' + cls, html: t ? '<b>' + t + '</b>' : '', iconSize: t ? [30, 30] : [16, 16] }); }
 function redrawLine() { var p = st.pts; [casing, line, flow, hit].forEach(function (l) { l.setLatLngs(p.length > 1 ? p : []); }); }
 function markers() {
-  marks.clearLayers();
+  marks.clearLayers(); var shown = null, tail = map.latLngToLayerPoint(st.pts.length ? st.pts[st.pts.length - 1] : [0, 0]);
   st.pts.forEach(function (p, i) {
     var end = i === 0 ? 'A' : i === st.pts.length - 1 && !adding ? 'B' : '';
-    var m = L.marker(p, { draggable: true, icon: pin(end, end ? 'end' : 'via'), keyboard: !!end, title: end ? (end === 'A' ? 'Source' : 'Destination') + ': drag to move' : 'Drag to bend the route, press to remove', zIndexOffset: end ? 500 : 0 }).addTo(marks);
+    /* many points: only those with room at this zoom; the rest appear on zooming in */
+    var xy = map.latLngToLayerPoint(p); if (!end && i !== pulling && !(adding && i === st.pts.length - 1) && ((shown && xy.distanceTo(shown) < 20) || (!adding && xy.distanceTo(tail) < 20))) return; shown = xy;
+    var m = L.marker(p, { draggable: true, icon: pin(end, end ? 'end' : adding && i === st.pts.length - 1 ? 'via last' : 'via'), keyboard: !!end, title: end ? (end === 'A' ? 'Source' : 'Destination') + ': drag to move' : 'Drag to bend the route, press to remove', zIndexOffset: end ? 500 : 0 }).addTo(marks);
+    m.at = i;
     m.on('drag', function (e) { st.pts[i] = [e.latlng.lat, e.latlng.lng]; redrawLine(); live(); });
-    m.on('dragend', function () { var q = m.getLatLng().wrap(); st.pts[i] = [q.lat, q.lng]; if (end) { st.names[end === 'A' ? 0 : 1] = ''; reverse(end === 'A' ? 0 : 1); } update(); });
-    if (!end) m.on('click', function () { if (adding || Date.now() - pulled < 400) return; st.pts.splice(i, 1); markers(); update(); });
+    m.on('dragend', function () { var q = m.getLatLng().wrap(); st.pts[i] = [q.lat, q.lng]; if (adding) { drawn(); return; } if (end) { st.names[end === 'A' ? 0 : 1] = ''; reverse(end === 'A' ? 0 : 1); } update(); });
+    m.on('click', function () { if (adding) { if (i === st.pts.length - 1) finish(); return; } if (end || Date.now() - pulled < 400) return; st.pts.splice(i, 1); markers(); update(); });
   });
   redrawLine();
 }
@@ -97,13 +100,32 @@ function insert(e) { var best = 1, bd = Infinity, q = map.latLngToLayerPoint(e.l
   st.pts.splice(best, 0, [e.latlng.lat, e.latlng.lng]); return best; }
 /* mouse: press the line and pull it in one movement. Touch: a tap adds a point, which can then be dragged */
 var pulling = null, pulled = 0;
-hit.on('mousedown', function (e) { if (adding || st.pts.length > 24 || (e.originalEvent && e.originalEvent.button)) return; L.DomEvent.stop(e); map.dragging.disable(); pulling = insert(e); markers(); });
-map.on('mousemove', function (e) { if (pulling === null) return; st.pts[pulling] = [e.latlng.lat, e.latlng.lng]; var k = 0; marks.eachLayer(function (m) { if (k++ === pulling) m.setLatLng(e.latlng); }); redrawLine(); live(); });
+hit.on('mousedown', function (e) { if (adding || st.pts.length >= MAXP || (e.originalEvent && e.originalEvent.button)) return; L.DomEvent.stop(e); map.dragging.disable(); pulling = insert(e); markers(); });
+map.on('mousemove', function (e) { if (pulling === null) return; st.pts[pulling] = [e.latlng.lat, e.latlng.lng]; marks.eachLayer(function (m) { if (m.at === pulling) m.setLatLng(e.latlng); }); redrawLine(); live(); });
 document.addEventListener('mouseup', function () { if (pulling === null) return; pulling = null; pulled = Date.now(); map.dragging.enable(); markers(); update(); });
-hit.on('click', function (e) { L.DomEvent.stop(e); if (adding || st.pts.length > 24 || Date.now() - pulled < 400) return; insert(e); markers(); update(); });
-map.on('click', function (e) { if (!adding) return; var q = e.latlng.wrap(); st.pts.push([q.lat, q.lng]); if (st.pts.length === 1) { hint('Now press where the water should go.'); markers(); reverse(0); } else { adding = null; $('paMap').classList.remove('adding'); hint(''); markers(); reverse(1); update(); } });
-function hint(t) { $('paHint').textContent = t; $('paHint').hidden = !t; }
-function start(fit) { adding = null; $('paMap').classList.remove('adding'); hint(''); markers(); if (fit) fitRoute(); update(); }
+hit.on('click', function (e) { L.DomEvent.stop(e); if (adding) { add(e.latlng); return; } if ( st.pts.length >= MAXP || Date.now() - pulled < 400) return; insert(e); markers(); update(); });
+/* ---------------- drawing a route: any number of points up to MAXP, the design follows ---------------- */
+var before = null, rubber = L.polyline([], { className: 'pa-rubber', weight: 3, interactive: false }).addTo(map);
+function add(ll) { var q = ll.wrap(), n = st.pts.length;
+  if (n && map.latLngToLayerPoint(q).distanceTo(map.latLngToLayerPoint(L.latLng(st.pts[n - 1]))) < 6) return;   /* the second half of a double press */
+  if (n >= MAXP) { hint('That is the limit of ' + MAXP + ' points. Press Finish.'); return; }
+  st.pts.push([q.lat, q.lng]); if (!n) reverse(0); drawn(); }
+function drawn() { var n = st.pts.length; rubber.setLatLngs([]); markers(); $('paUndo').disabled = !n; $('paDone').disabled = n < 2;
+  hint(!n ? 'Press the map where the water comes from.' : n === 1 ? 'Now press along the route, point by point.' : n + ' points, ' + kmt(length(st.pts)) + ' km. Keep going, or finish at the destination.');
+  if (n > 1) live(); else { gen++; d = null; prof = null; sts.clearLayers(); $('paOut').hidden = true; msg(''); } }
+function draw_on() { if (adding) return; before = st.pts.length > 1 ? { pts: st.pts, names: st.names } : null; gen++; adding = true; st.pts = []; st.names = ['', '']; names(); busy(false); $('paMap').classList.add('adding'); $('paBar').classList.add('on'); map.doubleClickZoom.disable(); drawn(); }
+function draw_off() { if (adding) setTimeout(function () { if (!adding) map.doubleClickZoom.enable(); }, 400); adding = null; rubber.setLatLngs([]); $('paMap').classList.remove('adding'); $('paBar').classList.remove('on'); hint(''); }
+function finish() { if (!adding || st.pts.length < 2) return; draw_off(); markers(); reverse(1); update(); }
+function undo() { if (adding && st.pts.length) { st.pts.pop(); drawn(); } }
+function cancel() { if (!adding) return; draw_off(); if (before) { st.pts = before.pts; st.names = before.names; names(); start(false); } else { st.pts = []; markers(); } }
+$('paNew').onclick = draw_on; $('paDone').onclick = finish; $('paUndo').onclick = undo; $('paCancel').onclick = cancel;
+map.on('click', function (e) { if (adding) add(e.latlng); });
+map.on('mousemove', function (e) { if (adding && st.pts.length) rubber.setLatLngs([st.pts[st.pts.length - 1], e.latlng]); });
+map.on('zoomend', function () { if (pulling === null && !document.querySelector('.leaflet-drag-target')) markers(); });
+map.on('mouseout', function () { rubber.setLatLngs([]); });
+document.addEventListener('keydown', function (e) { if (!adding || /INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName)) return; if (e.key === 'Enter') finish(); else if (e.key === 'Escape') cancel(); else if (e.key === 'Backspace') { e.preventDefault(); undo(); } });
+function hint(t) { $('paHint').textContent = t; $('paBar').hidden = !t; }
+function start(fit) { draw_off(); if (fit) fitRoute(); markers(); update(); }
 function fitRoute() { var wide = $('paMap').clientWidth > 900; map.fitBounds(L.latLngBounds(st.pts).pad(0.12), { paddingTopLeft: [wide ? 370 : 30, 40], paddingBottomRight: [40, 40], maxZoom: 13 }); }
 
 /* ---------------- place names ---------------- */
@@ -144,7 +166,7 @@ function bundled() { var k = key(st.pts), pts = st.pts; if (!EX.some(function (e
 /* while the line is moving: ground, design and section follow; the power failure is worked out when it stops */
 var going = false, more = false;
 function live() { if (going) { more = true; return; } if (st.pts.length < 2) return; var L0 = length(st.pts); if (L0 < 500 || L0 > 1500000) return; going = true; var g = ++gen;
-  ground(st.pts.slice(), true).then(function (p) { if (g === gen) { prof = p; compute(true); } }).catch(function () {}).then(function () { setTimeout(function () { going = false; if (more) { more = false; if (pulling !== null || document.querySelector('.leaflet-drag-target')) live(); } }, 60); }); }
+  ground(st.pts.slice(), true).then(function (p) { if (g === gen) { prof = p; compute(true); } }).catch(function () {}).then(function () { setTimeout(function () { going = false; if (more) { more = false; if (adding || pulling !== null || document.querySelector('.leaflet-drag-target')) live(); } }, 60); }); }
 function fail(t) { busy(false); shade(); d = null; msg(t); $('paOut').hidden = true; sts.clearLayers(); }
 function busy(b) { $('paOut').classList.toggle('busy', b); $('paBusy').hidden = !b; }
 function compute(moving) {
@@ -256,7 +278,6 @@ function opt(id, key, lo, hi) { $(id).onchange = function () { var v = +this.val
 opt('paLpd', 'lpd', 10, 2000); opt('paPrice', 'price', 0.001, 2); opt('paPn', 'pn'); opt('paDn', 'dn');
 $('paDn').innerHTML = '<option value="0">Automatic</option>' + C.DNS.map(function (v) { return '<option value="' + v + '">DN' + v + '</option>'; }).join('');
 $('paPn').innerHTML = '<option value="0">Automatic</option>' + C.CLASSES.map(function (v) { return '<option value="' + v + '">PN' + v + '</option>'; }).join('');
-$('paNew').onclick = function () { gen++; st.pts = []; st.names = ['', '']; adding = true; names(); markers(); sts.clearLayers(); $('paOut').hidden = true; d = null; prof = null; msg(''); $('paMap').classList.add('adding'); hint('Press the map where the water comes from.'); };
 $('paEx').innerHTML = EX.map(function (e, i) { return '<button type="button" data-i="' + i + '">' + e[0] + ' to ' + e[3] + '</button>'; }).join('');
 $('paEx').onclick = function (e) { var x = EX[e.target.getAttribute('data-i')]; if (x) example(x); };
 function example(x) { st.pts = [[x[1], x[2]], [x[4], x[5]]]; st.names = [x[0], x[3]]; st.people = x[6]; flowText(); names(); start(true); }
@@ -265,7 +286,7 @@ function example(x) { st.pts = [[x[1], x[2]], [x[4], x[5]]]; st.names = [x[0], x
 function link() { var q = ['r=' + st.pts.map(function (p) { return p[0].toFixed(4) + ',' + p[1].toFixed(4); }).join(';'), 'p=' + st.people, 'n=' + st.names.map(encodeURIComponent).join('|')]; if (st.lpd !== 250) q.push('l=' + st.lpd); if (st.price !== 0.08) q.push('e=' + st.price); if (st.pn) q.push('pn=' + st.pn); if (st.dn) q.push('dn=' + st.dn); return '#' + q.join('&'); }
 function hash() { if (st.pts.length > 1) try { history.replaceState(null, '', link()); } catch (e) {} }
 function parse() { var o = {}; location.hash.slice(1).split('&').forEach(function (p) { var i = p.indexOf('='); if (i > 0) o[p.slice(0, i)] = p.slice(i + 1); }); if (!o.r) return false;
-  var pts = o.r.split(';').slice(0, 26).map(function (s) { return s.split(',').map(Number); }).filter(function (p) { return p.length === 2 && Math.abs(p[0]) <= 84 && Math.abs(p[1]) <= 180; }); if (pts.length < 2) return false;
+  var pts = o.r.split(';').slice(0, MAXP).map(function (s) { return s.split(',').map(Number); }).filter(function (p) { return p.length === 2 && Math.abs(p[0]) <= 84 && Math.abs(p[1]) <= 180; }); if (pts.length < 2) return false;
   var n = function (v, lo, hi, z) { v = +v; return v >= lo && v <= hi ? v : z; }, dec = function (s) { try { return decodeURIComponent(s || '').slice(0, 60); } catch (e) { return ''; } }, nn = (o.n || '').split('|');
   st.pts = pts; st.names = [dec(nn[0]), dec(nn[1])]; st.people = n(o.p, 1000, 1e7, 1e6); st.lpd = n(o.l, 10, 2000, 250); st.price = n(o.e, 0.001, 2, 0.08); st.pn = C.CLASSES.indexOf(+o.pn) >= 0 ? +o.pn : 0; st.dn = C.DNS.indexOf(+o.dn) >= 0 ? +o.dn : 0; return true; }
 function said(b, t) { var o = b.textContent; b.textContent = t; setTimeout(function () { b.textContent = o; }, 1800); }

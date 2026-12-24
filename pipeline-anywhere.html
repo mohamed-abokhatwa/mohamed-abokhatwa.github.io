@@ -30,7 +30,7 @@
   <meta property="og:image" content="https://abokhatwa.com/og-pipeline-anywhere.jpg">
   <link rel="stylesheet" href="yourpipe.css?v=9">
   <link rel="stylesheet" href="vendor/leaflet-1.9.4.min.css">
-  <link rel="stylesheet" href="pipeline-anywhere.css?v=1">
+  <link rel="stylesheet" href="pipeline-anywhere.css?v=2">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"WebApplication","name":"Pipeline Anywhere","url":"https://abokhatwa.com/pipeline-anywhere.html","description":"Press two places on a world map and get a first water pipeline design between them: ground profile, pipe size, pumping stations, energy and power failure.","applicationCategory":"DesignApplication","operatingSystem":"Any","isAccessibleForFree":true,"author":{"@type":"Person","name":"Mohamed Abokhatwa","url":"https://abokhatwa.com/about.html"}}
   </script>
@@ -70,16 +70,16 @@
 <main class="pa">
 <header class="pa-head">
   <h1>Pipeline Anywhere</h1>
-  <p>Choose where the water is and where it should go. The page reads the real ground between them and designs a first pipeline: pipe, pumping stations, energy, and what happens when the power fails.</p>
+  <p>Choose where the water is and where it should go, or draw the route point by point. The page reads the real ground along it and designs a first pipeline: pipe, pumping stations, energy, and what happens when the power fails.</p>
 </header>
 <section class="pa-stage" aria-label="Route">
   <div id="paMap" role="application" aria-label="Map of the route. The two ends can also be set with the place fields."></div>
-  <p class="pa-hint" id="paHint" role="status" hidden></p>
+  <div class="pa-hint" id="paBar" hidden><span id="paHint" role="status"></span><span class="pa-hb"><button type="button" id="paUndo">Undo point</button><button type="button" id="paCancel">Cancel</button><button type="button" id="paDone" class="go">Finish</button></span></div>
   <div class="pa-panel">
     <form id="paFind" autocomplete="off">
       <label for="paFrom"><i>A</i><span class="pa-sr">Water comes from</span><input id="paFrom" maxlength="80" placeholder="Water comes from"></label>
       <label for="paTo"><i>B</i><span class="pa-sr">Water goes to</span><input id="paTo" maxlength="80" placeholder="Water goes to"></label>
-      <div class="pa-row"><button type="submit" class="yp-btn">Find places</button><button type="button" class="yp-btn ghost" id="paNew">Draw on the map</button></div>
+      <div class="pa-row"><button type="submit" class="yp-btn">Find places</button><button type="button" class="yp-btn ghost" id="paNew">Draw the route</button></div>
     </form>
     <label class="pa-people" for="paSl"><span>Water for <b id="paPeople"></b> people</span><small id="paFlow"></small></label>
     <input type="range" id="paSl" min="4" max="6.7" step="0.01">
@@ -88,7 +88,7 @@
       <label>Electricity, $/kWh <input id="paPrice" type="number" value="0.08" min="0.001" max="2" step="0.01"></label>
       <label>Pressure class <select id="paPn"></select></label>
       <label>Pipe diameter <select id="paDn"></select></label></div></details>
-    <p class="pa-tip">Drag A or B. Pull the line to bend it around high ground. Press a white point to remove it.</p>
+    <p class="pa-tip">Draw the route with as many points as you need, up to 200. Then drag any point, pull the line to add one, or press a white point to remove it.</p>
   </div>
 </section>
 <div class="pa-ex" id="paEx" aria-label="Examples"></div>
@@ -130,7 +130,7 @@
 <script src="yourpipe-core.js?v=3"></script>
 <script src="vendor/leaflet-1.9.4.min.js"></script>
 <script src="pipeline-anywhere-core.js?v=1"></script>
-<script src="pipeline-anywhere.js?v=1"></script>
+<script src="pipeline-anywhere.js?v=2"></script>
 <script src="theme.js?v=14"></script>
 <!-- WhatsApp Button -->
 <a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">

@@ -66,8 +66,8 @@ HUNTER = {'ft': {10: 14.6, 100: 43.5, 200: 65, 500: 124, 1000: 208, 3000: 433, 5
 P = 101325.0
 # (calculator, inputs that differ from the defaults, {result id: (expected, relative tolerance)})
 C = [
- ('pp', {}, {'pp-r-motor': (9.81 * 500 / 3600 * 80 / .78 / .93, .002), 'pp-r-std': (200, 0)}),
- ('pp', {'pp-Q': 120, 'pp-H': 35}, {'pp-r-motor': (9.81 * 120 / 3600 * 35 / .78 / .93, .002)}),
+ ('pp', {}, {'pp-r-motor': (9.81 * 500 / 3600 * 80 / .78 / .93, .002), 'pp-r-std': ('160 kW', None)}),   # 1.1 x 139.7 kW at the shaft
+ ('pp', {'pp-Q': 120, 'pp-H': 35}, {'pp-r-motor': (9.81 * 120 / 3600 * 35 / .78 / .93, .002), 'pp-r-std': ('18.5 kW', None)}),
  ('np', {}, {'np-r-npsha': ((P - 2339) / 9810 + 2 - hazen(300, 300, 20, 140), .003)}),
  ('np', {'np-alt': 1500, 'np-T': 40, 'np-Zs': -3}, {'np-r-npsha': ((84556 - 7384) / 9810 - 3 - hazen(300, 300, 20, 140), .005)}),
  ('sys', {}, {'sys-r-Q': (500 * sqrt((95 - 30) / (20 + 25)), .001)}),
@@ -144,6 +144,8 @@ C = [
 
 UNIT_F = {'m': 3.28084, 'mm': .0393701, 'm³': 264.172, 'm³/h': 4.402868, 'L/s': 15.850323, 'm³/s': 22.824465, 'm³/d': .000264172, 'm/s': 3.28084,
           'bar': 14.503774, 'kN': .2248089, 'kW': 1.341022}
+# (calculator, inputs, result id): what the page must show in US units. Motors come in NEMA sizes, not converted kW
+US_TEXT = [('pp', {}, 'pp-r-std', '250 HP'), ('pp', {'pp-Q': 120, 'pp-H': 35}, 'pp-r-std', '25 HP')]
 US_LABEL = {'ft', 'in', 'gal', 'GPM', 'MGD', 'ft/s', 'psi', 'kip', 'HP', 'CFM'}
 
 
@@ -197,6 +199,9 @@ def tests():
             f = .588578 if ub.group() == 'CFM' else UNIT_F[ua.group()]
             if not close(num(b), num(a) * f, .015, b):
                 bad.append('%s %s in US units: "%s" does not match "%s"' % (cid, inp or 'defaults', b, a))
+    for cid, inp, rid, want in US_TEXT:
+        got = us[next(i for i, c in enumerate(C) if c[0] == cid and c[1] == inp)].get(rid, ''); n += 1
+        if not got.endswith(': ' + want): bad.append('%s %s in US units: "%s" should be "%s"' % (cid, inp or 'defaults', got, want))
     return n, bad
 
 

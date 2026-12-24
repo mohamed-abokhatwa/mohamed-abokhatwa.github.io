@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Pipeline That Never Sleeps: Find the Fault | Mohamed Abokhatwa</title>
+  <meta name="description" content="A 42 km water main simulated around the clock. Every three hours something goes wrong. Read the gauges, name the fault, place it on the line and send the crew.">
+  <link rel="canonical" href="https://abokhatwa.com/never-sleeps.html">
+  <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Pipeline That Never Sleeps: can you find the fault?">
+  <meta property="og:description" content="A 42 km water main simulated around the clock. Every three hours something goes wrong. Read the gauges, name the fault, place it on the line and send the crew.">
+  <meta property="og:url" content="https://abokhatwa.com/never-sleeps.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-never-sleeps.jpg">
+  <link rel="stylesheet" href="yourpipe.css?v=9">
+  <link rel="stylesheet" href="never-sleeps.css?v=1">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"The Pipeline That Never Sleeps","url":"https://abokhatwa.com/never-sleeps.html","description":"A 42 km water main simulated around the clock. Every three hours something goes wrong. Read the gauges, name the fault, place it on the line and send the crew.","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"author":{"@type":"Person","name":"Mohamed Abokhatwa","url":"https://abokhatwa.com/about.html"}},{"@type":"Dataset","name":"The Pipeline That Never Sleeps: labelled pipeline fault data, model 1","url":"https://abokhatwa.com/never-sleeps.html#data","description":"One-minute pressure, flow, power and tank level readings of a simulated 42 km pumped water main, with labelled faults: leaks, closed valves, trapped air, gauge and meter errors and worn pumps.","license":"https://creativecommons.org/licenses/by-nc/4.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mohamed Abokhatwa"}}]}
+  </script>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li class="nav-sub"><details><summary>Live tools</summary><div class="nav-pop"><a href="pipeline-anywhere.html"><b>Pipeline Anywhere</b><small>Draw a route on the map, get a first design</small></a><a href="never-sleeps.html" class="active"><b>The Pipeline That Never Sleeps</b><small>A new fault every three hours: can you find it?</small></a><a href="my-project.html"><b>My Project</b><small>Your pumped main in one calculation report</small></a><a href="one-tower.html"><b>One Tower</b><small>Every system of a 1,006 m tower, coupled</small></a></div></details></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="/#software" title="Engineering Workspace, SurgeSpace and Planet of Engineers">Software</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<main class="ns">
+<header class="ns-head">
+  <h1>The Pipeline That Never Sleeps</h1>
+  <p>This 42&nbsp;km water main is invented, and it runs day and night. Every three hours something goes wrong. Everyone in the world sees the same readings. Can you find the fault?</p>
+</header>
+
+<section class="ns-stage" aria-label="The pipeline now">
+  <div class="ns-bar"><span class="ns-live" id="nsLive"><i></i><b id="nsMode">Live</b></span><span id="nsClock"></span><b id="nsState" role="status"></b><button type="button" class="yp-link" id="nsBack" hidden>Back to live</button></div>
+  <svg id="nsSec" role="img" aria-label="Long section of the pipeline with pumps, gauges, valves and tank"></svg>
+  <div class="ns-read" id="nsRead"></div>
+</section>
+
+<div class="ns-work" id="nsWork">
+  <section class="ns-fig" aria-label="Evidence">
+    <div class="ns-tabs" role="group" aria-label="Evidence"><button type="button" data-t="chg" aria-pressed="true">Change along the line</button><button type="button" data-t="rec" aria-pressed="false">Fast record</button><button type="button" data-t="trd" aria-pressed="false">Last 3 hours</button></div>
+    <p class="ns-cap" id="nsCap"></p>
+    <svg id="nsPlot" role="img" aria-label="Evidence chart"></svg>
+    <p class="ns-tip" id="nsTip"></p>
+  </section>
+  <section class="ns-card" id="nsCard" aria-label="Your diagnosis"></section>
+</div>
+
+<section class="ns-sec"><h2>Recent cases</h2><p id="nsMine"></p><div class="ns-cases" id="nsCases"></div></section>
+
+<section class="ns-sec" id="data"><h2>Take the data</h2>
+  <p>One reading a minute from every instrument, with the true fault written beside it once a case has closed. Use it to test an alarm, a leak-finding method or a model.</p>
+  <div class="ns-acts"><label class="ns-sr" for="nsSpan">Period</label><select id="nsSpan"><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select><button type="button" class="yp-btn" id="nsCsv">Download CSV</button><button type="button" class="yp-btn ghost" id="nsCite">Copy the citation</button></div>
+  <p class="ns-cite" id="nsCiteText"></p>
+  <h3>For lecturers</h3>
+  <p>Open a past case above and copy its link. Every student gets the same readings, whenever they open it. The answers can be found in the page code, so it suits a class exercise better than an exam.</p>
+</section>
+
+<section class="ns-sec ns-notes"><h2>How it works</h2>
+  <p>No real pipeline is connected to this page. The readings are calculated from the clock, so the same minute gives the same numbers to everybody and nothing has to be kept running.</p>
+  <details><summary>The model</summary><ul>
+    <li>Steel main, 42&nbsp;km, 880&nbsp;mm inside, roughness 0.1&nbsp;mm, lifting water from 12&nbsp;m to a tank inlet at 121&nbsp;m. Two pumps run, and a third joins at busy hours: 668 or 815&nbsp;l/s.</li>
+    <li>Friction is Darcy-Weisbach (Swamee-Jain). Each pump follows H = 205 &minus; 500&nbsp;q&sup2; (m, m&sup3;/s).</li>
+    <li>A sudden leak or valve movement sends a pressure wave at 1,050&nbsp;m/s, calculated by the method of characteristics. The line stays above vapour pressure in these cases, so no cavities form.</li>
+    <li>Instruments carry noise of about 0.16&nbsp;m on pressure and 0.5&nbsp;% on flow for each scan.</li>
+    <li>The town&rsquo;s demand is set each day so that the tank returns to 3.0&nbsp;m at midnight UTC.</li>
+    <li>The hydraulics were worked a second time in separate code, and a program that sees only the readings solved 2,399 of 2,400 cases.</li>
+    <li>Real pipelines are harder: several things change at once, instruments fail, and the drawings are wrong.</li>
+  </ul></details>
+  <p>Learn the methods: <a href="surge-model-field-validation.html">loggers and wave speed in the field</a>, <a href="transient-analysis-scada.html">what SCADA records of a surge</a>, <a href="non-revenue-water-leakage.html">leakage and the water balance</a>. For your own pipeline, <a href="services.html">ask for a review</a>.</p>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<script src="never-sleeps-core.js?v=1"></script>
+<script src="never-sleeps.js?v=1"></script>
+<script src="theme.js?v=15"></script>
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<style>
+.fab-glass, .fab-consult {
+  position:fixed; bottom:2rem; z-index:9999;
+  display:flex; align-items:center; gap:.6rem;
+  background:var(--sheet-2);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--text-primary); padding:.85rem 1.6rem;
+  border-radius:3px; font-weight:600;
+  font-size:.9rem; cursor:pointer;
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 8px 32px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.4);
+  text-decoration:none;
+  
+  transition:transform .2s, box-shadow .2s;
+}
+.fab-glass:hover, .fab-consult:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 40px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.fab-wa { left:2rem; }
+.fab-consult { right:2rem; }
+@media(max-width:600px){
+  .fab-glass-text, .fab-text { display:none; }
+  .fab-glass, .fab-consult {
+    width:52px; height:52px;
+    padding:0; border-radius:50%;
+    justify-content:center;
+  }
+}
+</style>
+
+<div class="yp-print yp-sheet" id="ypSheet"></div>
+</body>
+</html>

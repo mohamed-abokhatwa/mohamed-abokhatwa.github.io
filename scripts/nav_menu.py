@@ -7,6 +7,7 @@ import glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = [
     ('pipeline-anywhere.html', 'Pipeline Anywhere', 'Draw a route on the map, get a first design', 'ارسم المسار على الخريطة واحصل على تصميم أولي'),
+    ('never-sleeps.html', 'The Pipeline That Never Sleeps', 'A new fault every three hours: can you find it?', 'عطل جديد كل ثلاث ساعات: هل تستطيع اكتشافه؟'),
     ('my-project.html', 'My Project', 'Your pumped main in one calculation report', 'خط الضخ الخاص بك في تقرير حسابي واحد'),
     ('one-tower.html', 'One Tower', 'Every system of a 1,006 m tower, coupled', 'كل أنظمة برج بارتفاع 1,006 م في نموذج واحد'),
 ]

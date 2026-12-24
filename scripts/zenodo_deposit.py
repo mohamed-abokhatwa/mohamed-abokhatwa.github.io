@@ -97,7 +97,7 @@ def new_version(token, pages, base, tmp):
     """Publish a new version of each page's record with a fresh PDF; the concept DOI keeps resolving, dois.tsv gets the new one."""
     rows = [l.rstrip('\n').split('\t') for l in open(DOIS, encoding='utf-8') if '\t' in l]
     for row in rows:
-        if row[0] not in pages:
+        if row[0] not in pages or row[0] == 'surge-benchmark.html':   # the benchmark has its own script
             continue
         rid = row[1].rsplit('.', 1)[1]
         f = os.path.join(tmp, row[0][:-5] + '.pdf'); pdf(SITE + row[0], f)

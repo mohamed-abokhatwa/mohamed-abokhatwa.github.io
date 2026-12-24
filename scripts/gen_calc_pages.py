@@ -15,6 +15,7 @@ the live calculators in a browser (see the README note in that file's
 import html, json, re, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import page_dates  # noqa: E402
+import models3d  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'calculators.html')
@@ -251,6 +252,7 @@ def main(check=False):
         body.append('<div class="calc-page">')
         body.append('<div class="calc-grid calc-grid-single">\n  ' + card + '\n</div>')
         body.append('<section class="calc-explain">')
+        if models3d.calc(slug): body.append(models3d.calc(slug).rstrip())
         body.append('  <h2>What it calculates</h2>')
         body.append('  <p>%s.%s Change any input and the results update at once; the buttons on the card copy, print, share or reset the calculation, and a shared link keeps your inputs.</p>' % (
             E(desc[0].upper() + desc[1:]), (' Method: ' + E(ref) + '.') if ref else ''))

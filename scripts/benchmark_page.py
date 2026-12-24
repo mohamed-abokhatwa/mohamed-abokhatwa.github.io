@@ -130,7 +130,7 @@ CSS = """
     .ob-pick button i { position: absolute; right: 8px; top: 9px; font: 600 12px var(--font-body); }
     .ob-stage { scroll-margin-top: 72px; margin-top: 16px; border: 1px solid var(--border-light); border-radius: var(--radius); background: var(--sheet); overflow: hidden; }
     .ob-view { position: relative; height: clamp(380px, 58vh, 640px); overflow: hidden; background: var(--sheet); } .ob-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } .ob-view canvas:active { cursor: grabbing; } .ob-view canvas:focus-visible { outline: 2px solid var(--fire); outline-offset: -3px; }
-    .ob-labs { position: absolute; inset: 0; pointer-events: none; } .o3-l { position: absolute; left: 0; top: 0; white-space: nowrap; font: 600 13px/1 var(--font-body); color: var(--text-primary); background: var(--sheet); border: 1px solid var(--border); border-radius: var(--radius); padding: 5px 8px; } .o3-g { font: 500 13px/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+    .ob-labs { position: absolute; inset: 0; pointer-events: none; } .o3-l { position: absolute; left: 0; top: 0; white-space: nowrap; font: 600 13px/1 var(--font-body); color: var(--text-primary); background: var(--sheet); border: 1px solid var(--border); border-radius: var(--radius); padding: 5px 8px; } .o3-g { font: 500 13px/1 var(--font-mono); font-variant-numeric: tabular-nums; } .o3-g i { font: 600 12px/1 var(--font-body); color: var(--accent); margin-left: 7px; }
     .ob-tools { position: absolute; right: 12px; top: 12px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; } .ob-tools span { display: flex; gap: 6px; } .ob-tools button, .ob-bar button, .ob-bar select { min-height: 44px; min-width: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--sheet); color: var(--text-primary); font: 600 14px var(--font-body); cursor: pointer; } .ob-tools button[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .ob-tools button:hover, .ob-bar button:hover { border-color: var(--accent); }
     .ob-ramp { position: absolute; left: 10px; bottom: 10px; padding: 6px 9px; white-space: nowrap; background: var(--sheet); border-radius: var(--radius); display: flex; align-items: center; gap: 8px; font: 500 12px var(--font-mono); color: var(--text-secondary); } .ob-ramp i { width: 120px; height: 8px; border-radius: 2px; background: linear-gradient(90deg, #27408b, #2b83ba 28%, #3fb6a8 50%, #f2b84b 72%, #d1431f); }
     .ob-ramp u { width: 16px; height: 8px; margin-left: 10px; border-radius: 2px; background: #8a4fbf; }
@@ -161,23 +161,23 @@ LOOK = """{
  5: { path: [[[-7.5, -1], [-2, -1]], [[-2, -1], [6.8, -1]], [[-2, -1], [-2, 4]]], res: [{ n: 'R', h: 150, t: 'Reservoir' }], valve: 'V', dead: ['E'], tau: shut, yaw: -.42 },
  6: { path: [[[-8, 0], [-4, 0]], [[-4, 0], [-3, -2.8], [2, -2.8], [3, 0]], [[-4, 0], [-3.4, 2.9], [-.5, 2.9]], [[-.5, 2.9], [2.4, 2.9], [3, 0]], [[3, 0], [7, 0]]], res: [{ n: 'R', h: 170, t: 'Reservoir' }], valve: 'V', tau: shut, pitch: .5 },
  7: { path: [[[-7, 0], [6.5, 0]]], z: { R: 0, V: 3 }, res: [{ n: 'R', h: 20, t: 'Reservoir' }], valve: 'V', tau: shut },
- 8: { path: [[[-7, 0], [6.5, 0]]], z: { R: 85, S: 80 }, res: [{ n: 'R', h: 100, t: 'Reservoir' }], tank: 'S', gx: { S: 14 }, flow: 4 },
- 9: { path: [[[-5, 0], [7, 0]]], res: [{ n: 'R', h: 50, t: 'Reservoir' }], vessel: 'A', check: 'A', pump: 'A', gx: { A: 16 }, open: function () { return 0; }, flow: .9 },
- 10: { path: [[[-5, 0], [7, 0]]], res: [{ n: 'R', h: 60, t: 'Reservoir' }], check: 'P', pump: 'P', gx: { P: 12 }, open: gate, flow: .2 },
+ 8: { path: [[[-7, 0], [6.5, 0]]], z: { R: 85, S: 80 }, res: [{ n: 'R', h: 100, t: 'Reservoir' }], tank: 'S', gx: { S: 8 }, flow: 4 },
+ 9: { path: [[[-5, 0], [7, 0]]], res: [{ n: 'R', h: 50, t: 'Reservoir' }], vessel: 'A', check: 'A', pump: 'A', gx: { A: 5 }, open: function () { return 0; }, flow: .9 },
+ 10: { path: [[[-5, 0], [7, 0]]], res: [{ n: 'R', h: 60, t: 'Reservoir' }], check: 'P', pump: 'P', gx: { P: 4 }, open: gate, flow: .2 },
  11: { path: [[[-7, 0], [7, 0]]], res: [{ n: 'R', h: 30, t: 'Reservoir' }], dead: ['E'], pocket: true, flow: 1.5 },
- 12: { path: [[[-5, 0], [7, 0]]], prof: %s, res: [{ n: 'R', h: 48, t: 'Reservoir' }], vessel: 'P', check: 'P', pump: 'P', gx: { P: 16 }, open: gate, flow: .9 },
- 13: { path: [[[-3.6, 0], [7.2, 0]]], res: [{ n: 'R', h: 85, t: 'Reservoir' }], check: 'P', pump: 'P', gx: { P: 12 }, open: function (t, D) { return t < D.shut ? Math.max(.5, 1 - t / D.shut * .6) : 0; }, al: function (t) { return Math.max(0, 1 - t); }, flow: .3 },
- 14: { path: [[[-3.2, 0], [1.1, 0]], [[1.1, 0], [8, 0]]], z: { P: 0, J: 46, R: 35 }, res: [{ n: 'R', h: 55, t: 'Reservoir' }], check: 'P', pump: 'P', cav: 'J', gx: { P: 9, J: 10 }, open: run, flow: .5 },
- 15: { path: [[[-3.2, 0], [1.1, 0]], [[1.1, 0], [8, 0]]], z: { P: 0, J: 46, R: 35 }, res: [{ n: 'R', h: 55, t: 'Reservoir' }], check: 'P', pump: 'P', oneway: 'J', gx: { P: 9, J: 8 }, open: run, flow: .5 },
- 16: { path: [[[-8.4, 0], [-3.2, 0]], [[2.3, 0], [8, 0]]], res: [{ n: 'R', h: 40, t: 'Reservoir' }, { n: 'E', h: 90, t: 'Reservoir' }], check: 'D', pump: 'D', pumpt: 'Booster pump', suction: 'S', gx: { D: 9, S: 7 }, open: run, flow: .4 },
- 17: { path: [[[-2.2, 0], [7.4, 0]]], res: [{ n: 'R', h: 50, t: 'Reservoir' }], check: 'P', pump: 'P', twin: ['Pump 1, trips', 'Pump 2, keeps running'], gx: { P: 12 }, open: run, flow: .4, pitch: .5, far: 22 },
- 18: { path: [[[-7, 0], [6.5, 0]]], res: [{ n: 'R', h: 80, t: 'Reservoir' }], valve: 'V', relief: 'V', gx: { V: 24 }, tau: function (t) { return Math.max(0, 1 - t / 3); }, flow: .3 },
- 19: { path: [[[-7.6, 0], [0, 0]], [[0, 0], [7.6, 0]]], z: { R: 20, J: 20, E: 20 }, res: [{ n: 'R', h: 100, t: 'Reservoir' }, { n: 'E', h: 80, t: 'Reservoir' }], burst: 'J', gx: { J: 9 }, flow: .4 },
+ 12: { path: [[[-5, 0], [7, 0]]], prof: %s, res: [{ n: 'R', h: 48, t: 'Reservoir' }], vessel: 'P', check: 'P', pump: 'P', gx: { P: 5 }, open: gate, flow: .9 },
+ 13: { path: [[[-3.6, 0], [7.2, 0]]], res: [{ n: 'R', h: 85, t: 'Reservoir' }], check: 'P', pump: 'P', gx: { P: 4 }, open: function (t, D) { return t < D.shut ? Math.max(.5, 1 - t / D.shut * .6) : 0; }, al: function (t) { return Math.max(0, 1 - t); }, why: function (t, g) { return g === 'P' && t >= 1 && t < 4.75 ? 'suction level' : ''; }, flow: .3 },
+ 14: { path: [[[-3.2, 0], [1.1, 0]], [[1.1, 0], [8, 0]]], z: { P: 0, J: 46, R: 35 }, res: [{ n: 'R', h: 55, t: 'Reservoir' }], check: 'P', pump: 'P', cav: 'J', gx: { P: 4 }, open: run, flow: .5 },
+ 15: { path: [[[-3.2, 0], [1.1, 0]], [[1.1, 0], [8, 0]]], z: { P: 0, J: 46, R: 35 }, res: [{ n: 'R', h: 55, t: 'Reservoir' }], check: 'P', pump: 'P', oneway: 'J', gx: { P: 4 }, open: run, flow: .5 },
+ 16: { path: [[[-8.4, 0], [-3.2, 0]], [[2.3, 0], [8, 0]]], res: [{ n: 'R', h: 40, t: 'Reservoir' }, { n: 'E', h: 90, t: 'Reservoir' }], check: 'D', pump: 'D', pumpt: 'Booster pump', suction: 'S', gx: { D: 4, S: 2 }, open: run, flow: .4 },
+ 17: { path: [[[-2.2, 0], [7.4, 0]]], res: [{ n: 'R', h: 50, t: 'Reservoir' }], check: 'P', pump: 'P', twin: ['Pump 1, trips', 'Pump 2, keeps running'], gx: { P: 4 }, open: run, flow: .4, pitch: .5, far: 22 },
+ 18: { path: [[[-7, 0], [6.5, 0]]], res: [{ n: 'R', h: 80, t: 'Reservoir' }], valve: 'V', relief: 'V', gx: { V: 15 }, tau: function (t) { return Math.max(0, 1 - t / 3); }, flow: .3 },
+ 19: { path: [[[-7.6, 0], [0, 0]], [[0, 0], [7.6, 0]]], z: { R: 20, J: 20, E: 20 }, res: [{ n: 'R', h: 100, t: 'Reservoir' }, { n: 'E', h: 80, t: 'Reservoir' }], burst: 'J', gx: { J: 4 }, flow: .4 },
  20: { path: [[[-7, 0], [6.5, 0]]], res: [{ n: 'R', h: 100, t: 'Reservoir' }], valve: 'V', tau: function (t) { return .55 + .35 * Math.sin(Math.PI * t / 2); }, flow: .3 },
- 21: { path: [[[-7.6, 0], [-.35, 0]], [[.35, 0], [7.6, 0]]], z: { R: 0, S: 30, D: 30, E: 0 }, res: [{ n: 'R', h: 130, t: 'Reservoir' }, { n: 'E', h: 40, t: 'Reservoir' }], mid: ['S', 'D'], midt: 'Emergency valve', cav: 'D', gx: { S: 5, D: 10 }, tau: shut, flow: .3 },
- 22: { path: [[[-8, 0], [-.6, 0]], [[-.6, 0], [4.6, 0]]], z: { R: 170, S: 160, V: 0 }, res: [{ n: 'R', h: 200, t: 'Reservoir' }], tank: 'S', turbine: 'V', gx: { S: 13, V: 4 }, tau: function (t) { return t < 10 ? Math.pow(Math.cos(Math.PI * t / 20), 4) : 0; }, al: function (t) { return Math.max(0, 1 - t / 40); }, flow: 3 },
- 23: { path: [[[-3.6, 0], [7.2, 0]]], res: [{ n: 'R', h: 50, t: 'Reservoir' }], check: 'P', pump: 'P', gx: { P: 12 }, open: run, flow: .3 },
- 24: { path: [[[-7, 0], [-.35, 0]], [[.35, 0], [6.8, 0]]], res: [{ n: 'R', h: 160, t: 'Reservoir' }], mid: ['S', 'D'], prv: true, midt: 'Pressure-reducing valve', dead: ['E'], gx: { D: 12 }, tau: function (t) { return t > 0 ? 1 : .12; }, flow: 12 }
+ 21: { path: [[[-7.6, 0], [-.35, 0]], [[.35, 0], [7.6, 0]]], z: { R: 0, S: 30, D: 30, E: 0 }, res: [{ n: 'R', h: 130, t: 'Reservoir' }, { n: 'E', h: 40, t: 'Reservoir' }], mid: ['S', 'D'], midt: 'Emergency valve', cav: 'D', gx: { S: 2, D: 4 }, tau: shut, flow: .3 },
+ 22: { path: [[[-8, 0], [-.6, 0]], [[-.6, 0], [4.6, 0]]], z: { R: 170, S: 160, V: 0 }, res: [{ n: 'R', h: 200, t: 'Reservoir' }], tank: 'S', turbine: 'V', gx: { S: 8, V: 3 }, tau: function (t) { return t < 10 ? Math.pow(Math.cos(Math.PI * t / 20), 4) : 0; }, al: function (t) { return Math.max(0, 1 - t / 40); }, flow: 3 },
+ 23: { path: [[[-3.6, 0], [7.2, 0]]], res: [{ n: 'R', h: 50, t: 'Reservoir' }], check: 'P', pump: 'P', gx: { P: 4 }, open: run, flow: .3 },
+ 24: { path: [[[-7, 0], [-.35, 0]], [[.35, 0], [6.8, 0]]], res: [{ n: 'R', h: 160, t: 'Reservoir' }], mid: ['S', 'D'], prv: true, midt: 'Pressure-reducing valve', dead: ['E'], gx: { D: 6 }, tau: function (t) { return t > 0 ? 1 : .12; }, flow: 12 }
 }""" % json.dumps(P[12]['profile'])
 def page(shell):
     pick = ''; k = 0
@@ -196,7 +196,7 @@ def page(shell):
     <div class="ob-bar"><button type="button" id="obPlay">Play</button><input type="range" id="obT" min="0" max="1000" value="0" aria-label="Time"><output id="obNow" for="obT"></output></div>
     <div class="ob-chart"><svg id="obSvg" height="260" role="img" aria-label="Head against time"></svg><div class="ob-key" id="obKey"></div></div>
   </div>
-  <p class="ob-note">Drag to turn, pinch or use the buttons to zoom. The coloured line above the pipe is the head at this moment. The thin lines are the highest and lowest of the whole run. Heads and water levels are to scale. Pipe lengths, diameters and equipment sizes are not.</p>
+  <p class="ob-note">Drag to turn, pinch or use the buttons to zoom. The coloured line above the pipe is the head at this moment. The thin lines are the highest and lowest of the whole run. When a gauge stands still, it says why: <b>vapour</b> means a pocket of vapour holds the pressure there, <b>steady</b> means the waves have died out. Heads and water levels are to scale. Pipe lengths, diameters and equipment sizes are not.</p>
   <div class="ob-tabs" role="tablist" id="obTabs"><button type="button" role="tab" aria-selected="true" aria-controls="obP0" id="obT0">The problem</button><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="obP1" id="obT1">The answer</button><button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="obP2" id="obT2">Check yours</button></div>
   <div class="ob-pane" id="obP0" role="tabpanel" aria-labelledby="obT0">{prob}</div>
   <div class="ob-pane" id="obP1" role="tabpanel" aria-labelledby="obT1" hidden>{ans}</div>
@@ -245,12 +245,12 @@ def page(shell):
   <div class="ob-get"><button type="button" class="ob-ghost" id="obCiteB">Copy the citation</button><a class="ob-ghost" href="{DOI}" rel="noopener">Everything in one file (Zenodo)</a></div>
   <script type="application/ld+json">{LD}</script>
   <script src="surge-benchmark-core.js?v=1"></script>
-  <script src="surge-benchmark-3d.js?v=1"></script>
+  <script src="surge-benchmark-3d.js?v=2"></script>
   <script>
   function shut(t) {{ return t > 0 ? 0 : 1; }} function gate(t, D) {{ return t < D.shut ? Math.max(.12, 1 - t / D.shut) : 0; }}
   var OSB_LOOK = {LOOK}, OSB_GN = {json.dumps(GN)}, OSB_NAME = {json.dumps({i: P[i]['name'] for i in P})}, OSB_START = {START};
   function run(t, D) {{ var A = D.q1, x = Math.min(A.length - 1, Math.round(t / D.T * (A.length - 1))), q = A[x] / D.Q0; return q > .001 ? Math.max(.15, Math.min(1, q)) : q < -.001 ? .5 : 0; }}
   </script>
-  <script src="surge-benchmark.js?v=1"></script>
+  <script src="surge-benchmark.js?v=2"></script>
 """
     return shell('surge-benchmark.html', 'The Open Surge Benchmark', '24 water hammer problems with checked reference answers, live 3D models and a checker that tells you why your surge program differs.', CSS, main).replace('<main class="ip">', '<main class="ip ob">')

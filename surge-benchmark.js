@@ -19,7 +19,9 @@ function pick(n, jump) {
 /* ---------- time ---------- */
 function speed() { return D.T / 24; }
 function time(v) { t = Math.max(0, Math.min(D.T, v)); $('obT').value = Math.round(t / D.T * 1000); $('obNow').textContent = t.toFixed(D.T > 100 ? 0 : 1) + ' s of ' + D.T; if (eng) { eng.set(t); labels(); } var n = $('obLine'); if (n) { var x = X(t); n.setAttribute('x1', x); n.setAttribute('x2', x); } }
-function labels() { var s = eng.state(), L = $('obLabs').querySelectorAll('.o3-g'); D.gauges.forEach(function (g, i) { if (L[i]) L[i].textContent = f(s.h[i], 1) + ' m'; }); }
+function labels() { var s = eng.state(), L = $('obLabs').querySelectorAll('.o3-g'); D.gauges.forEach(function (g, i) { if (!L[i]) return; var w = why(g, s), k = f(s.h[i], 1) + ' m' + w; if (L[i].dataset.k === k) return; L[i].dataset.k = k; L[i].textContent = f(s.h[i], 1) + ' m'; if (w) { var e = document.createElement('i'); e.textContent = w; L[i].appendChild(e); } }); }
+/* a gauge that stands still says why */
+function why(g, s) { var k = OSB_LOOK[id]; if (D.cav && g.n === (k.cav || 'V') && s.cav > .01) return 'vapour'; if (g.calm === undefined) { var e = g.h[g.h.length - 1], lim = .004 * (g.hi[0] - g.lo[0]), j = g.h.length - 1; while (j > 0 && Math.abs(g.h[j - 1] - e) <= lim) j--; g.calm = D.T - g.t[j] > .1 * D.T ? g.t[j] : 1e9; } return t >= g.calm ? 'steady' : k.why ? k.why(t, g.n) : ''; }
 function play(p) { playing = p; if (p && t >= D.T) time(0); $('obPlay').textContent = p ? 'Pause' : 'Play'; if (eng) eng.play(p); }
 $('obPlay').onclick = function () { if (D) play(!playing); }; $('obT').oninput = function () { play(false); time(this.value / 1000 * D.T); };
 var last = 0; function loop(now) { requestAnimationFrame(loop); var dt = Math.min(.05, (now - last) / 1000); last = now; if (!D || !seen || document.hidden) return; if (playing) { time(t + dt * speed()); if (t >= D.T) play(false); } if (eng) eng.render(dt); } requestAnimationFrame(loop);

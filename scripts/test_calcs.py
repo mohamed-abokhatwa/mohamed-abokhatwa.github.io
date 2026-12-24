@@ -125,7 +125,7 @@ C = [
  ('epd', {}, {'epd-r-D': (econ(200, .018, .12, .75, 6000, .08, 30, 5), .003)}),
  ('cwf', {}, {'cwf-r-flow': (200 * 3.517 / 4.187 / 5.5, .002)}),
  ('clr', {}, {'clr-r-tr': (60 / 3.517, .002)}),
- ('fan', {}, {'fan-r-kw': (10000 / 3600 * 500 / .65 / 1000, .003), 'fan-r-motor': (3, 0)}),
+ ('fan', {}, {'fan-r-kw': (10000 / 3600 * 500 / .65 / 1000, .003), 'fan-r-motor': ('3 kW', None)}),
  ('duct', {}, {'duct-r-d': (1000 * sqrt(4 / pi * 5000 / 3600 / 6), .002)}),
  ('vd', {}, {'vd-r-pct': (100 * sqrt(3) * 100 * 80 * .0225 / 95 / 400, .006)}),
  ('flc', {}, {'flc-r-i': (55000 / (sqrt(3) * 400 * .85 * .93), .002)}),
@@ -145,7 +145,7 @@ C = [
 UNIT_F = {'m': 3.28084, 'mm': .0393701, 'm³': 264.172, 'm³/h': 4.402868, 'L/s': 15.850323, 'm³/s': 22.824465, 'm³/d': .000264172, 'm/s': 3.28084,
           'bar': 14.503774, 'kN': .2248089, 'kW': 1.341022}
 # (calculator, inputs, result id): what the page must show in US units. Motors come in NEMA sizes, not converted kW
-US_TEXT = [('pp', {}, 'pp-r-std', '250 HP'), ('pp', {'pp-Q': 120, 'pp-H': 35}, 'pp-r-std', '25 HP')]
+US_TEXT = [('pp', {}, 'pp-r-std', '250 HP'), ('pp', {'pp-Q': 120, 'pp-H': 35}, 'pp-r-std', '25 HP'), ('fan', {}, 'fan-r-motor', '5 HP')]
 US_LABEL = {'ft', 'in', 'gal', 'GPM', 'MGD', 'ft/s', 'psi', 'kip', 'HP', 'CFM'}
 
 

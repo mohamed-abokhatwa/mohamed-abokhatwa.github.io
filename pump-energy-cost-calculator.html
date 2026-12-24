@@ -860,12 +860,11 @@ function calcCLR(){
 }
 function calcFAN(){
   var Q=SIV('fan-Q'), dp=SIV('fan-dp'), eff=SIV('fan-eff')/100;
-  var kw= eff>0? (Q/3600)*dp/eff/1000:0; var ms=[0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315];
-  var motor=ms.find(function(x){return x>=kw*1.1;});
+  var kw= eff>0? (Q/3600)*dp/eff/1000:0;
   setPrimary('fan-r-kw', kw, 'kW');
   setText('fan-r-air','Airflow: '+VU(Q,'air_m3h',0));
   setText('fan-r-dp','Static pressure: '+VU(dp,'Pa',0));
-  setText('fan-r-motor','Standard motor: '+(motor?VU(motor,'kW',motor<10?2:1):'above 315 kW'));
+  setText('fan-r-motor','Standard motor: '+stdMotor(kw));
   if(eff*100<55) setPill('fan-pill','pill-warn','Low fan efficiency: review selection');
   else setPill('fan-pill','pill-ok','✓ Efficiency '+fmt(eff*100,0)+'%');
 }

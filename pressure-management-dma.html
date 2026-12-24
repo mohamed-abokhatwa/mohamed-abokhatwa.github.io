@@ -19,7 +19,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pressure Management and DMA Design: PRVs and Leakage | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -31,7 +31,7 @@
     .article-hero{padding:140px 24px 80px;max-width:var(--max-w);margin:0 auto;}
     .article-hero .back{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--text-tertiary);text-decoration:none;margin-bottom:48px;transition:var(--transition);}
     .article-hero .back:hover{color:var(--text-primary);}
-    .article-hero .tag{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
+    .article-hero .tag{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:block;}
     .article-hero h1{font-family:var(--font-display);font-size:clamp(36px,5vw,60px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:24px;max-width:880px;}
     .article-hero .byline{font-size:14px;color:var(--text-tertiary);display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
     .hero-img-wrap{width:100%;background:var(--bg-4);border-bottom:1px solid var(--border);}
@@ -45,7 +45,7 @@
     .article-body strong{color:var(--text-primary);font-weight:500;}
     .article-divider{border:none;border-top:1px solid var(--border);margin:3.5rem 0;}
     .lead{font-size:21px !important;line-height:1.6 !important;color:var(--text-primary) !important;font-weight:400;margin-bottom:1.6rem !important;}
-    sup.cite{font-size:11px;color:var(--accent);font-weight:600;vertical-align:super;}
+    sup.cite{font-size:12px;color:var(--accent);font-weight:600;vertical-align:super;}
 
     /* equations (MathJax) */
     .article-body .eq{background:var(--bg-3);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:3px;padding:6px 20px;margin:22px 0;overflow-x:auto;color:var(--text-primary);}
@@ -84,11 +84,11 @@
     .ctrl label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;}
     .ctrl label span{color:var(--air);font-variant-numeric:tabular-nums;}
     .ctrl input[type=range]{width:100%;accent-color:var(--air);}
-    .ctrl .hint{font-size:11.5px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
+    .ctrl .hint{font-size:12px;color:var(--text-secondary);margin-top:4px;line-height:1.45;}
     .readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;border-top:1px solid var(--border);}
     .readout .cell{padding:14px 16px;border-right:1px solid var(--border);}
     .readout .cell:last-child{border-right:none;}
-    .readout .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
+    .readout .k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-secondary);}
     .readout .v{font-size:22px;font-weight:700;color:var(--air);font-variant-numeric:tabular-nums;margin-top:2px;}
     .readout .v small{font-size:13px;font-weight:500;color:var(--text-secondary);}
     .badge{display:inline-block;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:600;}
@@ -160,6 +160,8 @@
     <meta name="DC.rights" content="CC BY-NC 4.0">
     <link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
     <!-- /scholar -->
+  <link rel="stylesheet" href="drawing.css?v=1">
+  <link rel="stylesheet" href="article-scenes.css?v=1">
   <script type="application/ld+json" data-gen="breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://abokhatwa.com/"}, {"@type": "ListItem", "position": 2, "name": "Pipeline Design", "item": "https://abokhatwa.com/pipeline-design.html"}, {"@type": "ListItem", "position": 3, "name": "Pressure Management and DMA Design: PRVs and Leakage", "item": "https://abokhatwa.com/pressure-management-dma.html"}]}</script>
 </head>
 <body>
@@ -300,7 +302,7 @@
   <path class="pm-pipe" d="M56 130 H150"/>
   <!-- meter + PRV symbol -->
   <circle cx="120" cy="130" r="9" fill="none" stroke="var(--accent)" stroke-width="2"/>
-  <text x="120" y="134" text-anchor="middle" class="pm-lbl" style="font-size:10px;fill:var(--accent);">M</text>
+  <text x="120" y="134" text-anchor="middle" class="pm-lbl" style="font-size:12px;fill:var(--accent);">M</text>
   <path d="M150 122 l16 8 l-16 8 z" fill="var(--accent)"/><path d="M166 122 l-16 8 l16 8 z" fill="var(--accent)"/>
   <text x="158" y="112" text-anchor="middle" class="pm-lbl" style="fill:var(--accent);">PRV</text>
   <!-- the DMA grid (inside) -->
@@ -732,7 +734,9 @@ updatePm();
 window.addEventListener('load',function(){ try{leakChart.resize();mnfChart.resize();pmChart.resize();}catch(e){} });
 </script>
 
-<script src="article-features.js?v=24"></script>
+<script src="article-scenes.js?v=1"></script>
+<script src="scenes/dma.js?v=1"></script>
+<script src="article-features.js?v=25"></script>
 <script src="theme.js?v=15"></script>
 </body>
 </html>

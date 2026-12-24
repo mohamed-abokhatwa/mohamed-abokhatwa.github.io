@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hydraulic Analysis Services | Mohamed Abokhatwa</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=27">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -97,7 +97,7 @@
     }
     .service-icon svg { width: 24px; height: 24px; }
     .service-tag {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -126,7 +126,7 @@
       margin: 0 0 28px;
     }
     .deliverables-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -372,6 +372,7 @@
   <link rel="alternate" hreflang="en" href="https://abokhatwa.com/services.html">
   <link rel="alternate" hreflang="ar" href="https://abokhatwa.com/services-ar.html">
   <link rel="alternate" hreflang="x-default" href="https://abokhatwa.com/services.html">
+  <link rel="stylesheet" href="drawing.css?v=1">
 </head>
 <body>
 
@@ -414,6 +415,18 @@
 </div>
 
 <div class="services-body">
+
+  <!-- PROOF -->
+  <section class="proof" id="proof" hidden aria-labelledby="pfh">
+    <h2 id="pfh">See the work before you ask for it</h2>
+    <p class="pf-lead">Four pages from a surge study. The pipeline is the published example from <a href="surge-vessel.html">my article on sizing a surge vessel</a>: 12 km of DN800, 700 L/s, and a power failure at the pumps.</p>
+    <div class="pf-tabs" role="tablist" aria-label="Pages of the report">
+      <button type="button" role="tab" aria-controls="pfFig">Pressure along the main</button><button type="button" role="tab" aria-controls="pfFig">Pressure over time</button><button type="button" role="tab" aria-controls="pfFig">Choosing the size</button><button type="button" role="tab" aria-controls="pfFig">What to order</button>
+    </div>
+    <div class="pf-sheet"><div class="pf-fig dw" id="pfFig" role="tabpanel"></div>
+      <label class="pf-cut"><span>With the vessel</span><input type="range" min="0" max="12" step="0.05" value="6" aria-label="Move the line between with the vessel and no protection"><span>No protection</span></label>
+      <p class="pf-cap"></p></div>
+  </section>
 
   <!-- SERVICES GRID -->
   <div class="services-grid">
@@ -696,5 +709,7 @@ function mcSubmit(e) {
 #mc-email:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent); }
 </style>
 <script src="theme.js?v=15"></script>
+<script src="scenes/main12-data.js?v=1"></script>
+<script src="services-proof.js?v=1"></script>
 </body>
 </html>

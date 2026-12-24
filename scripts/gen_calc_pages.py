@@ -210,6 +210,7 @@ def main(check=False):
         h = re.sub(r'<script type="application/ld\+json">.*?</script>',
                    '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=1) + '\n  </script>',
                    h, count=1, flags=re.S)
+        h = re.sub(r'  <script id="ci-head">.*?</script>\n', '', h)   # the index is for calculators.html only
         h += SINGLE_CSS
 
         # worked example from the live calculator's defaults
@@ -267,7 +268,7 @@ def main(check=False):
         body.append('</section>')
         body.append('</div>\n')
 
-        t = tail[:main_end] + (SINGLE_JS % json.dumps(sorted(set(re.findall(r'on(?:input|change)="(calc[A-Z]+)\(', card))))) + tail[main_end:]
+        t = tail[:main_end].replace('<script src="calc-index.js?v=1"></script>\n', '') + (SINGLE_JS % json.dumps(sorted(set(re.findall(r'on(?:input|change)="(calc[A-Z]+)\(', card))))) + tail[main_end:].replace('<script src="calc-index.js?v=1"></script>\n', '')
         page = h + body_open.replace('<body>', '<body class="calc-single">', 1) + '\n'.join(body) + '\n' + t
         pages[slug + '.html'] = page
 
@@ -313,18 +314,18 @@ UNIT_TOGGLE = '''  <div class="unit-toggle calc-units" role="group" aria-label="
   </div>'''
 
 SINGLE_CSS = '''  <style>
-    .calc-hero.calc-hero-single { padding: 118px 24px 34px; }
-    .calc-hero-single h1 { font-size: clamp(28px, 4.4vw, 44px); text-wrap: balance; max-width: 900px; margin-left: auto; margin-right: auto; }
-    .calc-hero-single p { max-width: 640px; margin-left: auto; margin-right: auto; }
-    .calc-crumbs { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--text-tertiary); margin-bottom: 14px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .calc-hero.calc-hero-single { display: block; padding: 100px 24px 10px; }
+    .calc-hero-single h1 { font-size: clamp(28px, 4.4vw, 44px); text-wrap: balance; max-width: 900px; }
+    .calc-hero-single p { max-width: 640px; }
+    .calc-crumbs { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; color: var(--text-tertiary); margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
     .calc-crumbs a { color: var(--accent); text-decoration: none; }
     .calc-units { display: inline-flex; margin-top: 18px; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; background: var(--bg-3, var(--bg-2)); }
     .calc-units button { border: 0; background: transparent; padding: 5px 16px; font-size: 14px; font-weight: 800; cursor: pointer; color: var(--text-tertiary); font-family: inherit; }
     .calc-units button.active { background: var(--accent); color: var(--on-accent); }
-    .calc-grid.calc-grid-single { grid-template-columns: minmax(0, 1fr); max-width: 860px; margin-top: 34px; }
-    .calc-explain { max-width: 860px; margin: 44px auto 0; padding: 0 24px; color: var(--text-secondary); line-height: 1.7; font-size: 16px; }
+    .calc-grid.calc-grid-single { grid-template-columns: minmax(0, 1fr); max-width: 1180px; margin-top: 24px; }
+    .calc-explain { max-width: 1180px; margin: 44px auto 0; padding: 0 24px; color: var(--text-secondary); line-height: 1.7; font-size: 16px; }
     .calc-explain h2 { font-size: 22px; color: var(--text-primary); margin: 34px 0 10px; letter-spacing: -.01em; }
-    .calc-explain h3 { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-tertiary); margin: 0 0 8px; font-weight: 500; }
+    .calc-explain h3 { font-family: var(--font-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-tertiary); margin: 0 0 8px; font-weight: 500; }
     .calc-explain a { color: var(--accent); }
     .ce-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 14px; }
     .ce-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 3px; background: var(--sheet, var(--bg-2)); }

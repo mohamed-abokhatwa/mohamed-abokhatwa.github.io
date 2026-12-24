@@ -219,6 +219,7 @@ def pages():
         import exam_page; P['ai-exam.html'] = exam_page.build(shell)
     import doctor_page; P['hammer-doctor.html'] = doctor_page.doctor(shell); P['signed-check.html'] = doctor_page.signed(shell)
     import plate_page; P['pump-nameplate.html'] = plate_page.page(shell)
+    import benchmark_page; P['surge-benchmark.html'] = benchmark_page.page(shell)
     import atlas_page, towers_page; P['water-atlas.html'] = atlas_page.page(shell); P['famous-towers.html'] = towers_page.page(shell)
     return P
 if __name__ == '__main__':

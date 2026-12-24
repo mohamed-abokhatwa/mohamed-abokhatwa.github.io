@@ -83,6 +83,7 @@ HUBS = [
     ('ai-exam.html', 'The Engineering Exam for AI: 100 checked questions, with every answer Claude gave'),
     ('break-the-tower.html', 'Break My Tower: an open challenge to find a mistake in the 1,006 m tower model'),
     ('hammer-doctor.html', 'HAMMER Model Doctor: checks a Bentley HAMMER surge model and its results in the browser, the files are not uploaded'),
+    ('surge-benchmark.html', 'The Open Surge Benchmark: 24 water hammer problems with checked reference solutions, 3D models, open data, and a checker for the results of any surge program'),
     ('pump-nameplate.html', 'The Living Nameplate: a QR sticker for a pump that shows if it is losing head'),
     ('water-atlas.html', 'The Saudi Water Atlas: more than thirty water transmission systems, eleven drawn on one scale, with a public reference for every figure'),
     ('famous-towers.html', 'Famous Towers, Cut Open: the mechanical floors of eleven tall buildings and why they are there'),

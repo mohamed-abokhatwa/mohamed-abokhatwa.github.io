@@ -8,6 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOOLS = [
   ('Tools for your work', 'أدوات لعملك', [
     ('hammer-doctor.html', 'HAMMER Model Doctor', 'Drop in a surge model, see what to fix', 'افحص نموذج HAMMER واعرف ما يحتاج إلى تصحيح'),
+    ('surge-benchmark.html', 'The Open Surge Benchmark', 'Test any surge program on 24 problems', 'اختبر أي برنامج للطرق المائي على 24 مسألة محلولة'),
     ('pipeline-anywhere.html', 'Pipeline Anywhere', 'Draw a route on the map, get a first design', 'ارسم المسار على الخريطة واحصل على تصميم أولي'),
     ('my-project.html', 'My Project', 'Your pumped main in one calculation report', 'خط الضخ الخاص بك في تقرير حسابي واحد'),
     ('pump-nameplate.html', 'The Living Nameplate', 'A QR sticker that tells you if a pump is wearing', 'ملصق يخبرك إن كانت المضخة تفقد أداءها'),

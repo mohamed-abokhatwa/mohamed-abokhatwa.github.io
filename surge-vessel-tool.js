@@ -24,11 +24,12 @@ function params(i) {
     v: v, f: f, hf: hd - (i.hs - suc), hd: hd, A: A };
 }
 /* one full swing of the column on the gas spring, with a margin */
-function duration(i, m, Vgas) { var Habs = m.hd + (i.suc || 0) - m.P.prof[0][1] + HB, T = 2 * Math.PI * Math.sqrt(i.L * Vgas / (G * m.A * 1.2 * Habs)); return Math.min(600, Math.max(20, 6 * i.L / i.a, 1.3 * T) + 1); }
+/* tmax: a longer run for mains above 60 km */
+function duration(i, m, Vgas) { var Habs = m.hd + (i.suc || 0) - m.P.prof[0][1] + HB, T = 2 * Math.PI * Math.sqrt(i.L * Vgas / (G * m.A * 1.2 * Habs)); return Math.min(i.tmax || 600, Math.max(20, 6 * i.L / i.a, 1.3 * T) + 1); }
 
 function size(i, opt) {
   opt = opt || {};
-  if (i.P) i = { P: i.P, Q: i.P.q_duty, D: i.P.D, L: i.P.L, a: i.P.a, eps: i.P.eps, suc: i.P.h_sump, hs: i.P.h_res, pmin: i.pmin, pmax: i.pmax };
+  if (i.P) i = { P: i.P, Q: i.P.q_duty, D: i.P.D, L: i.P.L, a: i.P.a, eps: i.P.eps, suc: i.P.h_sump, hs: i.P.h_res, pmin: i.pmin, pmax: i.pmax, tmax: i.tmax };
   if (!i.P && !(i.Q > 0 && i.D > 0 && i.L > 0 && i.a > 0 && i.eps > 0 && i.hs > 0)) return { error: 'Enter a positive flow, diameter, length, wave speed and delivery level.' };
   if ((i.suc || 0) >= i.hs) return { error: 'The delivery level must be above the suction level.' };
   if (i.zp > 0 && !(i.xp > 0 && i.xp < i.L)) return { error: 'Put the high point between the pump and the end of the main.' };

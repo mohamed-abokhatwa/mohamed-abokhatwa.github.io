@@ -92,6 +92,7 @@ def run(P, case):
     z = np.interp(x, [p[0] for p in PROF], [p[1] for p in PROF])
     hv = z + HV
     Q0 = steady()
+    QLIM = max(5.0, 2 * Q0)   # search range for the flow at the pump and the vessel, m3/s
     f0 = float(fric(np.array([Q0]))[0])
     Rr = lambda q: fric(q) * dx / (2 * G * D * AREA * AREA)
     v0 = Q0 / AREA
@@ -223,12 +224,12 @@ def run(P, case):
                 qp_fn = lambda h: pump_flow(h, w)
             if ves is None:
                 g = lambda h: qp_fn(h) - (h - cm0) / B
-                h = bisect(g, min(cm0, HV) - 50, cm0 + B * 5 + 200)
+                h = bisect(g, min(cm0, HV) - 50, cm0 + B * QLIM + 200)
                 return h, qp_fn(h), None
             g = lambda qv: ves_head(qv)[0] - cm0 - B * (qp_fn(ves_head(qv)[0]) + qv)
             if ves['Vg'] >= ves['Vt'] - 1e-9 and g(0.0) > 0:
                 return None
-            qv = bisect(g, -5.0, 5.0 if ves['Vg'] < ves['Vt'] - 1e-9 else 0.0)
+            qv = bisect(g, -QLIM, QLIM if ves['Vg'] < ves['Vt'] - 1e-9 else 0.0)
             h, Vg = ves_head(qv)
             return h, qp_fn(h) + qv, (qv, Vg)
 

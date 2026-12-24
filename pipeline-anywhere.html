@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://assets.calendly.com">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pipeline Anywhere: Design a Water Pipeline on a Map | Mohamed Abokhatwa</title>
+  <meta name="description" content="Press two places on a world map and get a first water pipeline design between them: ground profile, pipe size, pumping stations, energy and power failure.">
+  <link rel="canonical" href="https://abokhatwa.com/pipeline-anywhere.html">
+  <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pipeline Anywhere: two places on a map, one pipeline design">
+  <meta property="og:description" content="Press two places on a world map and get a first water pipeline design between them: ground profile, pipe size, pumping stations, energy and power failure.">
+  <meta property="og:url" content="https://abokhatwa.com/pipeline-anywhere.html">
+  <meta property="og:image" content="https://abokhatwa.com/og-pipeline-anywhere.jpg">
+  <link rel="stylesheet" href="yourpipe.css?v=9">
+  <link rel="stylesheet" href="vendor/leaflet-1.9.4.min.css">
+  <link rel="stylesheet" href="pipeline-anywhere.css?v=1">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"Pipeline Anywhere","url":"https://abokhatwa.com/pipeline-anywhere.html","description":"Press two places on a world map and get a first water pipeline design between them: ground profile, pipe size, pumping stations, energy and power failure.","applicationCategory":"DesignApplication","operatingSystem":"Any","isAccessibleForFree":true,"author":{"@type":"Person","name":"Mohamed Abokhatwa","url":"https://abokhatwa.com/about.html"}}
+  </script>
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="/#software" title="Engineering Workspace, SurgeSpace and Planet of Engineers">Software</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function() {
+    var open = document.getElementById('navLinks').classList.toggle('open');
+    this.classList.toggle('open', open);
+    this.setAttribute('aria-expanded', open);
+  });
+</script>
+
+<main class="pa">
+<header class="pa-head">
+  <h1>Pipeline Anywhere</h1>
+  <p>Choose where the water is and where it should go. The page reads the real ground between them and designs a first pipeline: pipe, pumping stations, energy, and what happens when the power fails.</p>
+</header>
+<section class="pa-stage" aria-label="Route">
+  <div id="paMap" role="application" aria-label="Map of the route. The two ends can also be set with the place fields."></div>
+  <p class="pa-hint" id="paHint" role="status" hidden></p>
+  <div class="pa-panel">
+    <form id="paFind" autocomplete="off">
+      <label for="paFrom"><i>A</i><span class="pa-sr">Water comes from</span><input id="paFrom" maxlength="80" placeholder="Water comes from"></label>
+      <label for="paTo"><i>B</i><span class="pa-sr">Water goes to</span><input id="paTo" maxlength="80" placeholder="Water goes to"></label>
+      <div class="pa-row"><button type="submit" class="yp-btn">Find places</button><button type="button" class="yp-btn ghost" id="paNew">Draw on the map</button></div>
+    </form>
+    <label class="pa-people" for="paSl"><span>Water for <b id="paPeople"></b> people</span><small id="paFlow"></small></label>
+    <input type="range" id="paSl" min="4" max="6.7" step="0.01">
+    <details><summary>Assumptions</summary><div class="pa-ass">
+      <label>Water per person, L/day <input id="paLpd" type="number" value="250" min="10" max="2000"></label>
+      <label>Electricity, $/kWh <input id="paPrice" type="number" value="0.08" min="0.001" max="2" step="0.01"></label>
+      <label>Pressure class <select id="paPn"></select></label>
+      <label>Pipe diameter <select id="paDn"></select></label></div></details>
+    <p class="pa-tip">Drag A or B. Pull the line to bend it around high ground. Press a white point to remove it.</p>
+  </div>
+</section>
+<div class="pa-ex" id="paEx" aria-label="Examples"></div>
+<p class="pa-msg" id="paMsg" role="alert" hidden></p>
+<p class="pa-busy" id="paBusy" role="status">Reading the ground&hellip;</p>
+<div id="paOut" hidden>
+  <section class="pa-res"><h2 id="paTitle"></h2><p class="pa-say" id="paSay"></p><p class="pa-why" id="paWhy"></p><div class="pa-chips" id="paChips"></div></section>
+  <figure class="pa-fig"><div class="pa-fh"><div class="pa-tog" role="group" aria-label="What the section shows"><button type="button" id="paRun" aria-pressed="true">Pumps running</button><button type="button" id="paFail" aria-pressed="false">Power fails</button></div><span id="paRead">Move along the section to read any point and see it on the map.</span></div>
+    <svg id="paSec" width="100%" role="img" aria-label="Long section: the ground, the water head and the pumping stations"></svg><div class="yp-leg" id="paLeg"></div><p class="pa-src"><span id="paStep"></span> <button type="button" class="yp-link" id="paCsv">Download the levels</button></p></figure>
+  <section class="pa-st-sec"><h2>Section by section</h2><p id="paTrip"></p><div class="pa-tw"><table id="paTable" class="no-mobile-table"></table></div></section>
+  <section class="pa-next"><h2>Take it further</h2>
+    <div class="pa-acts"><button type="button" class="yp-btn" id="paShare">Copy the link</button><button type="button" class="yp-btn ghost" id="paPic">Save as a picture</button><button type="button" class="yp-btn ghost" id="paProj">Open the largest station in My Project</button><button type="button" class="yp-btn ghost" id="paSurge">Copy the largest station for SurgeSpace</button></div>
+    <p id="paSurgeNote" hidden></p>
+    <p>Planning a real pipeline? <a href="services.html">Ask for a feasibility review</a>.</p></section>
+</div>
+<section class="pa-notes"><h2>What this is, and what it is not</h2>
+  <p>This is a first estimate, made in seconds, to compare routes and see what drives the cost of moving water. The ground levels come from open satellite and survey data and can be wrong by several metres, more in steep or built-up places. The page does not know about land ownership, roads, buildings, rock, rivers or protected areas, and it must not be used to buy pipe or build anything.</p>
+  <details><summary>How the design is made</summary>
+  <ul>
+    <li>The pipe follows the ground, 1.5&nbsp;m deep, with levels read at up to 1,000 points. In steep country the peaks between them can be missed. The flow is constant, day and night.</li>
+    <li>Friction is Darcy-Weisbach (Swamee-Jain) with a roughness of 0.5&nbsp;mm. Pumps are 80&nbsp;% efficient and motors 95&nbsp;%.</li>
+    <li>The page tries every standard diameter from DN100 to DN2400, four pressure classes and every place for a station or tank, and keeps the lowest yearly cost. The weights are $1.70 per metre for each mm of diameter, 1&nbsp;% more for each bar of pressure class, $1,500 per kW of pumps, 8&nbsp;% interest and 30 years. They only choose the sizes; they are not a cost estimate.</li>
+    <li>A pumping station counts as 30&nbsp;km of pipe. This weight is set on two real schemes. On simplified ground profiles, Ras Al Khair to Riyadh (reported as two 72-inch lines with 3 stations) comes out as two DN2000 lines with 4 stations, and Disi to Amman (reported with 2 stations) as one DN1600 line with 3.</li>
+    <li>Pressure while running stays below 80&nbsp;% of the pipe class. Pumped sections keep at least 10&nbsp;m along the route (5&nbsp;m in the first kilometre) and gravity sections 3&nbsp;m. Speed stays below 2.5&nbsp;m/s, and a second pipe is added when one is not enough. No section is longer than 160&nbsp;km.</li>
+    <li>The power failure is simulated for each pumped section by the method of characteristics with vapour cavities, all pumps stopping together, with no protection. The vessel keeps the lowest pressure above 3&nbsp;m and the highest within the pipe class, with 20&nbsp;% to spare. Learn the method in <a href="your-pipeline-pump-trip.html">Your Pipeline, When the Pumps Trip</a> and <a href="surge-vessel.html">surge vessel sizing</a>. Up to 200&nbsp;m&sup3; is shown as one vessel, up to 600&nbsp;m&sup3; as two or three equal ones. Above that, protection along the route is usually needed and accurate levels have to be considered.</li>
+  </ul></details>
+  <p class="pa-src">Map and place names: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Ground levels: <a href="https://mapterhorn.com/attribution">Mapterhorn</a> and its open data sources, with Terrain Tiles on AWS (Mapzen) as the reserve. These services receive the area you look at and the places you search. The design itself runs on your device.</p>
+  <details class="pa-src"><summary>Sources of the reserve ground data</summary><p class="pa-src">ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736; Australia terrain data &copy; Commonwealth of Australia (Geoscience Australia) 2017; Austria terrain data &copy; offene Daten &Ouml;sterreichs, Digitales Gel&auml;ndemodell (DGM) &Ouml;sterreich; Canada terrain data contains information licensed under the Open Government Licence, Canada; Europe terrain data produced using Copernicus data and information funded by the European Union, EU-DEM layers; Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration; Mexico terrain data source: INEGI, Continental relief, 2016; New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved); Norway terrain data &copy; Kartverket; United Kingdom terrain data &copy; Environment Agency copyright and/or database right 2015. All rights reserved; United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.</p></details>
+</section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<script src="yourpipe-solver.js?v=3"></script>
+<script src="yourpipe-core.js?v=3"></script>
+<script src="vendor/leaflet-1.9.4.min.js"></script>
+<script src="pipeline-anywhere-core.js?v=1"></script>
+<script src="pipeline-anywhere.js?v=1"></script>
+<script src="theme.js?v=14"></script>
+<!-- WhatsApp Button -->
+<a href="https://wa.me/966541706700" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fab-glass fab-wa">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span class="fab-glass-text">WhatsApp</span>
+</a>
+<!-- Floating Consultation Button -->
+<div class="fab-consult" onclick="Calendly.initPopupWidget({url:'https://calendly.com/mohamed-abokhatwa/30min'});return false;">
+  <span class="fab-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+  <span class="fab-text">Book a Consultation</span>
+</div>
+<style>
+.fab-glass, .fab-consult {
+  position:fixed; bottom:2rem; z-index:9999;
+  display:flex; align-items:center; gap:.6rem;
+  background:var(--sheet-2);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  color:var(--text-primary); padding:.85rem 1.6rem;
+  border-radius:3px; font-weight:600;
+  font-size:.9rem; cursor:pointer;
+  border:1px solid rgba(255,255,255,0.3);
+  box-shadow:0 8px 32px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.4);
+  text-decoration:none;
+  
+  transition:transform .2s, box-shadow .2s;
+}
+.fab-glass:hover, .fab-consult:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 40px rgba(0,0,0,.18),0 4px 12px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.fab-wa { left:2rem; }
+.fab-consult { right:2rem; }
+@media(max-width:600px){
+  .fab-glass-text, .fab-text { display:none; }
+  .fab-glass, .fab-consult {
+    width:52px; height:52px;
+    padding:0; border-radius:50%;
+    justify-content:center;
+  }
+}
+</style>
+
+<div class="yp-print yp-sheet" id="ypSheet"></div>
+</body>
+</html>

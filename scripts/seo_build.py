@@ -79,6 +79,7 @@ HUBS = [
     ('mep-course/', 'MEP for megatall buildings: a self-paced course'),
     ('calculators.html', 'All engineering calculators on one page'),
     ('my-project.html', 'My Project: describe a pumped main once and print its full calculation report'),
+    ('pipeline-anywhere.html', 'Pipeline Anywhere: choose two places on a map and get a first water pipeline design between them'),
 ]
 
 

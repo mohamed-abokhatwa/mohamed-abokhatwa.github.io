@@ -53,6 +53,7 @@ function run(P, c) {
   var x = new Float64Array(N + 1), z = new Float64Array(N + 1), hv = new Float64Array(N + 1), i, k;
   for (i = 0; i <= N; i++) { x[i] = i * dx; z[i] = interp(x[i], xs, zs); hv[i] = z[i] + HV; }
   var Q0 = steady(), f0 = fric(Q0), v0 = Q0 / AREA;
+  var QLIM = Math.max(5, 2 * Q0);   /* search range for the flow at the pump and the vessel, m3/s */
   var HM0 = HS + C0 - KP * Q0 * Q0 - KE * v0 * v0 / (2 * G);
   var H = new Float64Array(N + 1), QU = new Float64Array(N + 1), QD = new Float64Array(N + 1), cav = new Float64Array(N + 1);
   for (i = 0; i <= N; i++) { H[i] = HM0 - i * (f0 * dx / D * v0 * v0 / (2 * G)); QU[i] = Q0; QD[i] = Q0; }
@@ -143,10 +144,10 @@ function run(P, c) {
     var solve0 = function (w) {
       var qpf = (pump.closed && latch) ? function () { return 0; } : function (h) { return pumpFlow(h, w); };
       if (!ves) { var g = function (h) { return qpf(h) - (h - cm0) / B; };
-        var h = bisect(g, Math.min(cm0, HV) - 50, cm0 + B * 5 + 200); return [h, qpf(h), null]; }
+        var h = bisect(g, Math.min(cm0, HV) - 50, cm0 + B * QLIM + 200); return [h, qpf(h), null]; }
       var g2 = function (qv) { var vh = vesHead(qv)[0]; return vh - cm0 - B * (qpf(vh) + qv); };
       if (ves.Vg >= ves.Vt - 1e-9 && g2(0) > 0) return null;
-      var qv = bisect(g2, -5, ves.Vg < ves.Vt - 1e-9 ? 5 : 0), r = vesHead(qv);
+      var qv = bisect(g2, -QLIM, ves.Vg < ves.Vt - 1e-9 ? QLIM : 0), r = vesHead(qv);
       return [r[0], qpf(r[0]) + qv, [qv, r[1]]];
     };
     var dead = ves !== null && solve0(wg) === null, h0, q0, vs, qp, sol;

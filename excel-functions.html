@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JRFPTBLVT4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JRFPTBLVT4');
+  </script>
+  <meta charset="UTF-8">
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+  <meta name="theme-color" content="#edf0ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070c0b" media="(prefers-color-scheme: dark)">
+  <script>(function(){var t=localStorage.getItem("site-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Functions for Excel | Mohamed Abokhatwa</title>
+  <meta name="description" content="47 engineering functions in one Excel workbook: head loss, pump power, surge, channels and storage. No macros, and the same answers as the calculators.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Engineering Functions for Excel | Mohamed Abokhatwa">
+  <meta property="og:description" content="47 engineering functions in one Excel workbook: head loss, pump power, surge, channels and storage. No macros, and the same answers as the calculators.">
+  <meta property="og:url" content="https://abokhatwa.com/excel-functions.html">
+  <meta property="og:image" content="https://abokhatwa.com/profile.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Engineering Functions for Excel | Mohamed Abokhatwa">
+  <meta name="twitter:description" content="47 engineering functions in one Excel workbook: head loss, pump power, surge, channels and storage. No macros, and the same answers as the calculators.">
+  <link rel="canonical" href="https://abokhatwa.com/excel-functions.html">
+  <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
+  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
+  <style>
+    .ip { max-width: var(--max-w); margin: 0 auto; padding: 150px 24px 80px; }
+    .ip h1 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.03em; font-size: clamp(36px, 6vw, 68px); line-height: 1.03; margin: 0 0 22px; text-wrap: balance; }
+    .ip .lead { font-size: 19px; line-height: 1.6; color: var(--text-secondary); max-width: 60ch; margin: 0; }
+    .ip h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.02em; font-size: 28px; line-height: 1.2; margin: 64px 0 18px; }
+    .ip p, .ip li { line-height: 1.65; color: var(--text-secondary); } .ip b { color: var(--text-primary); font-weight: 600; } .ip a:not(.ip-btn) { color: var(--accent-light); }
+    .ip ul, .ip ol { padding-left: 20px; margin: 0; max-width: 68ch; } .ip li { margin: 0 0 8px; }
+    .ip-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font: 600 15px var(--font-body); cursor: pointer; text-decoration: none; }
+    .ip-btn:focus-visible, .ip button:focus-visible, .ip input:focus-visible, .ip textarea:focus-visible { outline: 2px solid var(--fire); outline-offset: 2px; }
+    .ip-act { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin-top: 30px; } .ip-note { font-size: 14px; margin: 0; }
+    .ip-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+    .ip-scroll { overflow-x: auto; } .ip table { width: 100%; border-collapse: collapse; } .ip th, .ip td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--border); font-size: 15px; vertical-align: top; } .ip th { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+
+    .xl { margin-top: 36px; border: 1px solid var(--border-light); border-radius: var(--radius); background: var(--sheet); overflow: hidden; }
+    .xl-bar { display: grid; grid-template-columns: 52px 1fr; border-bottom: 1px solid var(--border); } .xl-bar label { display: grid; place-items: center; border-right: 1px solid var(--border); font: italic 600 17px var(--font-body); color: var(--text-secondary); }
+    .xl-bar input { width: 100%; min-width: 0; border: 0; background: transparent; color: var(--text-primary); font: 500 clamp(16px, 2.2vw, 22px) var(--font-mono); padding: 18px 16px; }
+    .xl-bar input:focus-visible { outline-offset: -3px; }
+    .xl-out { padding: 22px 20px 24px; min-height: 172px; } .xl-out output { display: block; font-family: var(--font-display); font-size: clamp(38px, 6vw, 60px); line-height: 1.1; letter-spacing: -.02em; color: var(--accent); overflow-wrap: anywhere; } .xl-out output small { font-size: .42em; letter-spacing: 0; color: var(--text-secondary); margin-left: .3em; }
+    .xl-out.bad output { font-size: 20px; font-family: var(--font-body); letter-spacing: 0; color: var(--danger); }
+    .xl-out p { margin: 8px 0 0; font-size: 15px; } .xl-args { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 14px; color: var(--text-secondary); }
+    .ip td button { min-height: 32px; padding: 4px 0; border: 0; background: none; color: var(--accent-light); font: 500 14px var(--font-mono); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 3px; } .ip tr.g th { padding-top: 26px; font-size: 16px; color: var(--text-primary); }
+    @media (max-width: 720px) { .ip { padding-top: 110px; } .ip td:nth-child(3), .ip thead th:nth-child(3) { display: none; } }
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Mohamed Abokhatwa</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Articles</a></li>
+      <li><a href="calculators.html">Calculators</a></li>
+      <li class="nav-sub"><details><summary>Live tools</summary><div class="nav-pop"><a href="pipeline-anywhere.html"><b>Pipeline Anywhere</b><small>Draw a route on the map, get a first design</small></a><a href="never-sleeps.html"><b>The Pipeline That Never Sleeps</b><small>A new fault every three hours: can you find it?</small></a><a href="my-project.html"><b>My Project</b><small>Your pumped main in one calculation report</small></a><a href="one-tower.html"><b>One Tower</b><small>Every system of a 1,006 m tower, coupled</small></a></div></details></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="/#software" title="Engineering Workspace, SurgeSpace and Planet of Engineers">Software</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+    </button>
+    <button class="nav-hamburger" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<script>
+document.getElementById('navToggle').addEventListener('click', function() {
+  var open = document.getElementById('navLinks').classList.toggle('open');
+  this.setAttribute('aria-expanded', open);
+});
+</script>
+
+<main class="ip">
+<h1>Engineering functions inside your own Excel</h1>
+  <p class="lead">One workbook with 47 functions for pipes, pumps, surge, channels, storage and buildings. No macros. Every one gives the same answer as the calculator on this site.</p>
+  <div class="xl">
+    <div class="xl-bar"><label for="xlIn">fx</label><input id="xlIn" type="text" value="=HEADLOSS(500, 400, 1000, 140)" spellcheck="false" autocomplete="off" autocapitalize="characters" aria-describedby="xlSay"></div>
+    <div class="xl-out" id="xlBox"><output id="xlOut" for="xlIn"></output><p id="xlSay"></p><div class="xl-args" id="xlArgs"></div></div>
+  </div>
+  <div class="ip-act"><a class="ip-btn" href="engineering-functions.xlsx" download id="xlGet">Download the workbook</a><p class="ip-note">20 KB. Needs Excel 2024 or Microsoft 365.</p></div>
+
+  <h2>Use them in your own file</h2>
+  <ol>
+    <li>Open the workbook and allow editing.</li>
+    <li>Right-click the <b>My calculations</b> tab, choose <b>Move or Copy</b>, pick your own workbook and tick <b>Create a copy</b>. The functions go with it.</li>
+    <li>Type <b>=</b> and the name of a function in any cell. Excel shows what each value is.</li>
+  </ol>
+
+  <h2>All 47 functions</h2>
+  <p class="ip-note">Press a name to try it above. All units are metric.</p>
+  <div class="ip-scroll"><table><thead><tr><th scope="col">Function</th><th scope="col">Gives</th><th scope="col">Values, in order</th></tr></thead><tbody>
+<tr class="g"><th colspan="3" scope="colgroup">Pipe flow</th></tr>
+<tr><td><button type="button" data-f="FLOW_VELOCITY">FLOW_VELOCITY</button></td><td>Velocity in a full pipe, m/s</td><td>flow, m³/h; inside diameter, mm</td></tr>
+<tr><td><button type="button" data-f="REYNOLDS">REYNOLDS</button></td><td>Reynolds number of water</td><td>flow, m³/h; inside diameter, mm; water temperature, °C</td></tr>
+<tr><td><button type="button" data-f="HEADLOSS">HEADLOSS</button></td><td>Friction loss, Hazen-Williams, m</td><td>flow, m³/h; inside diameter, mm; pipe length, m; C factor, 150 to 80</td></tr>
+<tr><td><button type="button" data-f="HEADLOSS_DW">HEADLOSS_DW</button></td><td>Friction loss, Darcy-Weisbach, m</td><td>flow, m³/h; inside diameter, mm; pipe length, m; pipe roughness, mm; water temperature, °C</td></tr>
+<tr><td><button type="button" data-f="FRICTION_FACTOR">FRICTION_FACTOR</button></td><td>Darcy friction factor, Colebrook-White</td><td>Reynolds number; pipe roughness, mm; inside diameter, mm</td></tr>
+<tr><td><button type="button" data-f="MINOR_LOSS">MINOR_LOSS</button></td><td>Loss in fittings and valves, m</td><td>velocity, m/s; sum of the K values</td></tr>
+<tr><td><button type="button" data-f="M_TO_BAR">M_TO_BAR</button></td><td>Metres of water to bar, bar</td><td>head, m</td></tr>
+<tr><td><button type="button" data-f="BAR_TO_M">BAR_TO_M</button></td><td>Bar to metres of water, m</td><td>pressure, bar</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">Pumps</th></tr>
+<tr><td><button type="button" data-f="PUMP_POWER">PUMP_POWER</button></td><td>Electrical power taken by the motor, kW</td><td>flow, m³/h; total head, m; pump efficiency, %; motor efficiency, %</td></tr>
+<tr><td><button type="button" data-f="SHAFT_POWER">SHAFT_POWER</button></td><td>Power at the pump shaft, kW</td><td>flow, m³/h; total head, m; pump efficiency, %</td></tr>
+<tr><td><button type="button" data-f="MOTOR_SIZE">MOTOR_SIZE</button></td><td>Standard motor: first size at or above shaft power plus 10 %, kW</td><td>power at the shaft, kW</td></tr>
+<tr><td><button type="button" data-f="NPSH_AVAILABLE">NPSH_AVAILABLE</button></td><td>Net positive suction head available, m</td><td>water temperature, °C; site altitude, m; level above the pump, m (negative for a lift); flow, m³/h; suction pipe, mm; suction length, m; C factor</td></tr>
+<tr><td><button type="button" data-f="DUTY_FLOW">DUTY_FLOW</button></td><td>Flow where the pump curve meets the system curve, m³/h</td><td>static head, m; pump head at zero flow, m; rated flow, m³/h; rated head, m; friction at the design flow, m; design flow, m³/h</td></tr>
+<tr><td><button type="button" data-f="ENERGY_COST">ENERGY_COST</button></td><td>Pumping energy cost in a year, currency/yr</td><td>motor input power, kW; hours a day; days a year; price of one kWh</td></tr>
+<tr><td><button type="button" data-f="AFFINITY_FLOW">AFFINITY_FLOW</button></td><td>Flow at a new speed, m³/h</td><td>flow at the first speed, m³/h; first speed, rpm; new speed, rpm</td></tr>
+<tr><td><button type="button" data-f="AFFINITY_HEAD">AFFINITY_HEAD</button></td><td>Head at a new speed, m</td><td>head at the first speed, m; first speed, rpm; new speed, rpm</td></tr>
+<tr><td><button type="button" data-f="AFFINITY_POWER">AFFINITY_POWER</button></td><td>Power at a new speed, kW</td><td>power at the first speed, kW; first speed, rpm; new speed, rpm</td></tr>
+<tr><td><button type="button" data-f="SPECIFIC_SPEED">SPECIFIC_SPEED</button></td><td>Metric specific speed Nq</td><td>speed, rpm; best-efficiency flow, m³/h; head per stage, m</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">Surge</th></tr>
+<tr><td><button type="button" data-f="SURGE_RISE">SURGE_RISE</button></td><td>Joukowsky pressure rise when the flow stops at once, bar</td><td>flow, m³/h; inside diameter, mm; wave speed, m/s</td></tr>
+<tr><td><button type="button" data-f="WAVE_SPEED">WAVE_SPEED</button></td><td>Pressure wave speed in a pipe, m/s</td><td>diameter, mm; wall thickness, mm; stiffness of the pipe material, GPa</td></tr>
+<tr><td><button type="button" data-f="CRITICAL_TIME">CRITICAL_TIME</button></td><td>Time for the wave to go and return, 2L/a, s</td><td>pipe length, m; wave speed, m/s</td></tr>
+<tr><td><button type="button" data-f="SURGE_CLOSURE">SURGE_CLOSURE</button></td><td>Surge head for a given valve closing time, Joukowsky or Michaud, m</td><td>pipe length, m; velocity, m/s; wave speed, m/s; closing time, s</td></tr>
+<tr><td><button type="button" data-f="AIR_VALVE_ORIFICE">AIR_VALVE_ORIFICE</button></td><td>Smallest air valve orifice, mm</td><td>pipe diameter, mm; filling or draining velocity, m/s; pressure difference, bar; discharge coefficient</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">Pipe design</th></tr>
+<tr><td><button type="button" data-f="THRUST_FORCE">THRUST_FORCE</button></td><td>Thrust at a bend, kN</td><td>design pressure, bar; diameter, mm; bend angle, degrees</td></tr>
+<tr><td><button type="button" data-f="PIPE_PRESSURE">PIPE_PRESSURE</button></td><td>Allowable pressure of a steel pipe, Barlow, bar</td><td>yield strength, MPa; outside diameter, mm; wall thickness, mm; design factor, 0.4 to 0.72; safety factor</td></tr>
+<tr><td><button type="button" data-f="PIPE_DEFLECTION">PIPE_DEFLECTION</button></td><td>Deflection of a buried flexible pipe, %</td><td>cover, m; soil weight, kN/m³; traffic load, kPa; pipe stiffness, kPa; soil modulus, MPa; deflection lag factor; bedding constant</td></tr>
+<tr><td><button type="button" data-f="FLOTATION_SAFETY">FLOTATION_SAFETY</button></td><td>Safety factor against flotation of a buried empty pipe</td><td>outside diameter, mm; pipe weight, kN/m; cover, m; saturated soil weight, kN/m³</td></tr>
+<tr><td><button type="button" data-f="PIPE_EXPANSION">PIPE_EXPANSION</button></td><td>Free expansion with temperature, mm</td><td>length, m; temperature change, °C; expansion coefficient, millionths per °C (steel 12, HDPE 150)</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">Gravity flow</th></tr>
+<tr><td><button type="button" data-f="MANNING_PIPE">MANNING_PIPE</button></td><td>Capacity of a gravity pipe running full, L/s</td><td>Manning n; inside diameter, mm; slope, m per km</td></tr>
+<tr><td><button type="button" data-f="MANNING_CHANNEL">MANNING_CHANNEL</button></td><td>Flow in a rectangular or trapezoidal channel, m³/s</td><td>Manning n; bottom width, m; water depth, m; side slope, m/m (0 for vertical); slope, m per km</td></tr>
+<tr><td><button type="button" data-f="CRITICAL_DEPTH">CRITICAL_DEPTH</button></td><td>Critical depth in a rectangular channel, m</td><td>flow, m³/s; width, m</td></tr>
+<tr><td><button type="button" data-f="FROUDE">FROUDE</button></td><td>Froude number in a rectangular channel</td><td>flow, m³/s; width, m; depth, m</td></tr>
+<tr><td><button type="button" data-f="WEIR_V90">WEIR_V90</button></td><td>Flow over a 90 degree V-notch, L/s</td><td>head over the notch, m</td></tr>
+<tr><td><button type="button" data-f="WEIR_RECT">WEIR_RECT</button></td><td>Flow over a rectangular weir, L/s</td><td>head over the weir, m; width, m</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">Demand and storage</th></tr>
+<tr><td><button type="button" data-f="MAX_DAY_DEMAND">MAX_DAY_DEMAND</button></td><td>Maximum day demand, losses included, m³/day</td><td>population; litres a person a day; maximum day factor; losses, %</td></tr>
+<tr><td><button type="button" data-f="PEAK_HOUR_DEMAND">PEAK_HOUR_DEMAND</button></td><td>Peak hour demand, losses included, m³/h</td><td>population; litres a person a day; peak hour factor; losses, %</td></tr>
+<tr><td><button type="button" data-f="STORAGE_VOLUME">STORAGE_VOLUME</button></td><td>Reservoir volume: balancing, emergency and fire, m³</td><td>maximum day demand, m³/day; balancing, % of the day; emergency reserve, h; fire flow, L/s; fire duration, h</td></tr>
+<tr><td><button type="button" data-f="CHEMICAL_DOSE">CHEMICAL_DOSE</button></td><td>Pure chemical needed, kg/day</td><td>flow, m³/h; dose, mg/L</td></tr>
+<tr><td><button type="button" data-f="ECONOMIC_DIAMETER">ECONOMIC_DIAMETER</button></td><td>Pipe diameter with the lowest yearly cost, mm</td><td>flow, m³/h; Darcy friction factor; price of one kWh; pump and motor efficiency, %; hours a year; interest, %; life, years; pipe cost per metre per mm of diameter</td></tr>
+<tr class="g"><th colspan="3" scope="colgroup">Buildings</th></tr>
+<tr><td><button type="button" data-f="CHILLED_WATER_FLOW">CHILLED_WATER_FLOW</button></td><td>Chilled water flow for a cooling load, L/s</td><td>load, tons of refrigeration; temperature difference, °C</td></tr>
+<tr><td><button type="button" data-f="FAN_POWER">FAN_POWER</button></td><td>Fan power at the shaft, kW</td><td>air flow, m³/h; static pressure, Pa; fan efficiency, %</td></tr>
+<tr><td><button type="button" data-f="DUCT_DIAMETER">DUCT_DIAMETER</button></td><td>Round duct for an air flow, mm</td><td>air flow, m³/h; air velocity, m/s</td></tr>
+<tr><td><button type="button" data-f="VOLTAGE_DROP">VOLTAGE_DROP</button></td><td>Voltage drop of a three-phase copper cable, resistance only, %</td><td>current, A; cable length, m; conductor size, mm²; system voltage, V</td></tr>
+<tr><td><button type="button" data-f="MOTOR_CURRENT">MOTOR_CURRENT</button></td><td>Full load current of a three-phase motor, A</td><td>motor rating, kW; system voltage, V; power factor; motor efficiency, %</td></tr>
+<tr><td><button type="button" data-f="GENERATOR_KVA">GENERATOR_KVA</button></td><td>Generator or transformer rating with spare, kVA</td><td>connected load, kW; demand factor, %; power factor; spare, %</td></tr>
+<tr><td><button type="button" data-f="FIRE_STORAGE">FIRE_STORAGE</button></td><td>Fire water storage, m³</td><td>fire pump flow, L/s; duration, minutes</td></tr>
+<tr><td><button type="button" data-f="BATTERY_AH">BATTERY_AH</button></td><td>Fire alarm battery with 25 % margin, Ah</td><td>standby current, A; standby time, h; alarm current, A; alarm time, minutes</td></tr>
+  </tbody></table></div>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>The surge vessel calculator simulates a pump trip, so it stays <a href="surge-vessel-sizing-calculator.html">on the site</a>.</li>
+    <li>Older Excel versions show #NAME? because they do not have the feature these functions use.</li>
+    <li>Results are indicative. A qualified engineer must check them against the specification, the codes and the manufacturers&rsquo; data.</li>
+  </ul>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p class="f-line"><span class="nm">&copy; 2026 Mohamed Abokhatwa</span> <i class="sep">&middot;</i> <span>Riyadh, Saudi Arabia</span> <i class="sep">&middot;</i> <a href="mailto:mohamed@abokhatwa.com" dir="ltr">mohamed@abokhatwa.com</a> <i class="sep">&middot;</i> <a href="tel:+966541706700" dir="ltr">+966 54 170 6700</a> <i class="sep">&middot;</i> <a href="https://www.linkedin.com/in/abokhatwa" target="_blank" rel="noopener">LinkedIn</a> <i class="sep">&middot;</i> <a href="/">All articles</a> <i class="sep">&middot;</i> <a href="readership.html">Readership</a></p>
+  </div>
+</footer>
+
+<script src="theme.js?v=15"></script>
+<script>
+(function () {
+var M = { PI: function () { return Math.PI; }, SQRT: Math.sqrt, EXP: Math.exp, LOG10: Math.log10, SIN: Math.sin, MIN: Math.min, MAX: Math.max };
+var F = {
+FLOW_VELOCITY:{u:"m/s",w:"Velocity in a full pipe",a:[["flow, m³/h", 500], ["inside diameter, mm", 400]],f:function(flow_m3h,diameter_mm){return (flow_m3h/3600)/(M.PI()*(diameter_mm/1000)**2/4)}},
+REYNOLDS:{u:"",w:"Reynolds number of water",a:[["flow, m³/h", 500], ["inside diameter, mm", 400], ["water temperature, °C", 20]],f:function(flow_m3h,diameter_mm,temp_C){return (flow_m3h/3600)/(M.PI()*(diameter_mm/1000)**2/4)*(diameter_mm/1000)/(1.792E-6/(1+0.0337*temp_C+0.000221*temp_C**2))}},
+HEADLOSS:{u:"m",w:"Friction loss, Hazen-Williams",a:[["flow, m³/h", 500], ["inside diameter, mm", 400], ["pipe length, m", 1000], ["C factor, 150 to 80", 140]],f:function(flow_m3h,diameter_mm,length_m,C_factor){return 10.67*length_m*(flow_m3h/3600)**1.852/(C_factor**1.852*(diameter_mm/1000)**4.87)}},
+HEADLOSS_DW:{u:"m",w:"Friction loss, Darcy-Weisbach",a:[["flow, m³/h", 500], ["inside diameter, mm", 400], ["pipe length, m", 1000], ["pipe roughness, mm", 0.046], ["water temperature, °C", 20]],f:function(flow_m3h,diameter_mm,length_m,roughness_mm,temp_C){var vel=(flow_m3h/3600)/(M.PI()*(diameter_mm/1000)**2/4);var rey=vel*(diameter_mm/1000)/(1.792E-6/(1+0.0337*temp_C+0.000221*temp_C**2));var fric=((rey<2300)?(64/rey):(0.25/M.LOG10(roughness_mm/diameter_mm/3.7+5.74/rey**0.9)**2));return fric*(length_m/(diameter_mm/1000))*vel**2/(2*9.81)}},
+FRICTION_FACTOR:{u:"",w:"Darcy friction factor, Colebrook-White",a:[["Reynolds number", 500000], ["pipe roughness, mm", 0.045], ["inside diameter, mm", 400]],f:function(Reynolds_no,roughness_mm,diameter_mm){var rough=roughness_mm/diameter_mm/3.7;var it_a=1/(-2*M.LOG10(rough+2.51/(Reynolds_no*M.SQRT(0.02))))**2;var it_b=1/(-2*M.LOG10(rough+2.51/(Reynolds_no*M.SQRT(it_a))))**2;var it_c=1/(-2*M.LOG10(rough+2.51/(Reynolds_no*M.SQRT(it_b))))**2;var it_d=1/(-2*M.LOG10(rough+2.51/(Reynolds_no*M.SQRT(it_c))))**2;var it_e=1/(-2*M.LOG10(rough+2.51/(Reynolds_no*M.SQRT(it_d))))**2;var it_f=1/(-2*M.LOG10(rough+2.51/(Reynolds_no*M.SQRT(it_e))))**2;var it_g=1/(-2*M.LOG10(rough+2.51/(Reynolds_no*M.SQRT(it_f))))**2;var it_h=1/(-2*M.LOG10(rough+2.51/(Reynolds_no*M.SQRT(it_g))))**2;return ((Reynolds_no<2300)?(64/Reynolds_no):(it_h))}},
+MINOR_LOSS:{u:"m",w:"Loss in fittings and valves",a:[["velocity, m/s", 2], ["sum of the K values", 3.9]],f:function(velocity_ms,K_total){return K_total*velocity_ms**2/(2*9.81)}},
+M_TO_BAR:{u:"bar",w:"Metres of water to bar",a:[["head, m", 80]],f:function(head_m){return head_m*0.0980665}},
+BAR_TO_M:{u:"m",w:"Bar to metres of water",a:[["pressure, bar", 10]],f:function(pressure_bar){return pressure_bar/0.0980665}},
+PUMP_POWER:{u:"kW",w:"Electrical power taken by the motor",a:[["flow, m³/h", 500], ["total head, m", 80], ["pump efficiency, %", 78], ["motor efficiency, %", 93]],f:function(flow_m3h,head_m,pump_eff_pct,motor_eff_pct){return 9.81*(flow_m3h/3600)*head_m/(pump_eff_pct/100)/(motor_eff_pct/100)}},
+SHAFT_POWER:{u:"kW",w:"Power at the pump shaft",a:[["flow, m³/h", 500], ["total head, m", 80], ["pump efficiency, %", 78]],f:function(flow_m3h,head_m,pump_eff_pct){return 9.81*(flow_m3h/3600)*head_m/(pump_eff_pct/100)}},
+MOTOR_SIZE:{u:"kW",w:"Standard motor: first size at or above shaft power plus 10 %",a:[["power at the shaft, kW", 139.74]],f:function(shaft_kW){var need=shaft_kW*1.1,k=[0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315,355,400,450,500,560,630,710,800,900,1000];for(var i=0;i<k.length;i++)if(k[i]>=need)return k[i];return NaN}},
+NPSH_AVAILABLE:{u:"m",w:"Net positive suction head available",a:[["water temperature, °C", 20], ["site altitude, m", 0], ["level above the pump, m (negative for a lift)", 2], ["flow, m³/h", 300], ["suction pipe, mm", 300], ["suction length, m", 20], ["C factor", 140]],f:function(temp_C,altitude_m,static_m,flow_m3h,diameter_mm,length_m,C_factor){var p_air=101325*(1-2.2557E-5*altitude_m)**5.25588;var p_vap=610.78*M.EXP(17.2694*temp_C/(temp_C+238.3));return (p_air-p_vap)/9810+static_m-10.67*length_m*(flow_m3h/3600)**1.852/(C_factor**1.852*(diameter_mm/1000)**4.87)}},
+DUTY_FLOW:{u:"m³/h",w:"Flow where the pump curve meets the system curve",a:[["static head, m", 30], ["pump head at zero flow, m", 95], ["rated flow, m³/h", 500], ["rated head, m", 75], ["friction at the design flow, m", 25], ["design flow, m³/h", 500]],f:function(static_m,shutoff_m,rated_m3h,rated_m,friction_m,design_m3h){return M.SQRT((shutoff_m-static_m)/((shutoff_m-rated_m)/rated_m3h**2+friction_m/design_m3h**2))}},
+ENERGY_COST:{u:"currency/yr",w:"Pumping energy cost in a year",a:[["motor input power, kW", 150.26], ["hours a day", 20], ["days a year", 350], ["price of one kWh", 0.18]],f:function(input_kW,hours_day,days_year,tariff){return input_kW*hours_day*days_year*tariff}},
+AFFINITY_FLOW:{u:"m³/h",w:"Flow at a new speed",a:[["flow at the first speed, m³/h", 500], ["first speed, rpm", 1480], ["new speed, rpm", 1100]],f:function(flow_m3h,rpm_1,rpm_2){return flow_m3h*rpm_2/rpm_1}},
+AFFINITY_HEAD:{u:"m",w:"Head at a new speed",a:[["head at the first speed, m", 80], ["first speed, rpm", 1480], ["new speed, rpm", 1100]],f:function(head_m,rpm_1,rpm_2){return head_m*(rpm_2/rpm_1)**2}},
+AFFINITY_POWER:{u:"kW",w:"Power at a new speed",a:[["power at the first speed, kW", 150], ["first speed, rpm", 1480], ["new speed, rpm", 1100]],f:function(power_kW,rpm_1,rpm_2){return power_kW*(rpm_2/rpm_1)**3}},
+SPECIFIC_SPEED:{u:"",w:"Metric specific speed Nq",a:[["speed, rpm", 1480], ["best-efficiency flow, m³/h", 500], ["head per stage, m", 80]],f:function(speed_rpm,flow_m3h,head_m){return speed_rpm*M.SQRT(flow_m3h/3600)/head_m**0.75}},
+SURGE_RISE:{u:"bar",w:"Joukowsky pressure rise when the flow stops at once",a:[["flow, m³/h", 500], ["inside diameter, mm", 400], ["wave speed, m/s", 1050]],f:function(flow_m3h,diameter_mm,wave_ms){return 1000*wave_ms*(flow_m3h/3600)/(M.PI()*(diameter_mm/1000)**2/4)/100000}},
+WAVE_SPEED:{u:"m/s",w:"Pressure wave speed in a pipe",a:[["diameter, mm", 600], ["wall thickness, mm", 36], ["stiffness of the pipe material, GPa", 0.8]],f:function(diameter_mm,wall_mm,E_GPa){return M.SQRT(2.1E9/1000)/M.SQRT(1+2.1*diameter_mm/(E_GPa*wall_mm))}},
+CRITICAL_TIME:{u:"s",w:"Time for the wave to go and return, 2L/a",a:[["pipe length, m", 5000], ["wave speed, m/s", 1000]],f:function(length_m,wave_ms){return 2*length_m/wave_ms}},
+SURGE_CLOSURE:{u:"m",w:"Surge head for a given valve closing time, Joukowsky or Michaud",a:[["pipe length, m", 5000], ["velocity, m/s", 1.5], ["wave speed, m/s", 1000], ["closing time, s", 20]],f:function(length_m,velocity_ms,wave_ms,close_s){return ((close_s<=2*length_m/wave_ms)?(wave_ms*velocity_ms/9.81):(M.MIN(2*length_m*velocity_ms/(9.81*close_s),wave_ms*velocity_ms/9.81)))}},
+AIR_VALVE_ORIFICE:{u:"mm",w:"Smallest air valve orifice",a:[["pipe diameter, mm", 600], ["filling or draining velocity, m/s", 0.3], ["pressure difference, bar", 0.35], ["discharge coefficient", 0.6]],f:function(diameter_mm,velocity_ms,drop_bar,discharge_cd){return M.SQRT(4*(M.PI()/4*(diameter_mm/1000)**2*velocity_ms/(discharge_cd*M.SQRT(2*drop_bar*100000/1.2)))/M.PI())*1000}},
+THRUST_FORCE:{u:"kN",w:"Thrust at a bend",a:[["design pressure, bar", 10], ["diameter, mm", 400], ["bend angle, degrees", 30]],f:function(pressure_bar,diameter_mm,angle_deg){return pressure_bar*100*M.PI()/4*(diameter_mm/1000)**2*2*M.SIN(angle_deg/2*M.PI()/180)}},
+PIPE_PRESSURE:{u:"bar",w:"Allowable pressure of a steel pipe, Barlow",a:[["yield strength, MPa", 250], ["outside diameter, mm", 609.6], ["wall thickness, mm", 9.5], ["design factor, 0.4 to 0.72", 0.6], ["safety factor", 1.5]],f:function(yield_MPa,outside_mm,wall_mm,design_factor,safety_factor){return 2*yield_MPa*wall_mm/outside_mm*design_factor/safety_factor*10}},
+PIPE_DEFLECTION:{u:"%",w:"Deflection of a buried flexible pipe",a:[["cover, m", 2], ["soil weight, kN/m³", 18], ["traffic load, kPa", 0], ["pipe stiffness, kPa", 200], ["soil modulus, MPa", 7], ["deflection lag factor", 1.5], ["bedding constant", 0.1]],f:function(cover_m,soil_kNm3,traffic_kPa,stiffness_kPa,soil_E_MPa,lag_factor,bedding_k){return lag_factor*bedding_k*(soil_kNm3*cover_m+traffic_kPa)/(0.149*stiffness_kPa+0.061*soil_E_MPa*1000)*100}},
+FLOTATION_SAFETY:{u:"",w:"Safety factor against flotation of a buried empty pipe",a:[["outside diameter, mm", 1000], ["pipe weight, kN/m", 3], ["cover, m", 1.5], ["saturated soil weight, kN/m³", 20]],f:function(outside_mm,weight_kNm,cover_m,soil_kNm3){return (weight_kNm+M.MAX(0,soil_kNm3-9.81)*outside_mm/1000*cover_m)/(9.81*M.PI()/4*(outside_mm/1000)**2)}},
+PIPE_EXPANSION:{u:"mm",w:"Free expansion with temperature",a:[["length, m", 100], ["temperature change, °C", 25], ["expansion coefficient, millionths per °C (steel 12, HDPE 150)", 12]],f:function(length_m,rise_C,alpha_micro){return alpha_micro/1000*length_m*rise_C}},
+MANNING_PIPE:{u:"L/s",w:"Capacity of a gravity pipe running full",a:[["Manning n", 0.011], ["inside diameter, mm", 600], ["slope, m per km", 2]],f:function(n_value,diameter_mm,slope_permil){return 1/n_value*M.PI()*(diameter_mm/1000)**2/4*(diameter_mm/4000)**(2/3)*M.SQRT(slope_permil/1000)*1000}},
+MANNING_CHANNEL:{u:"m³/s",w:"Flow in a rectangular or trapezoidal channel",a:[["Manning n", 0.016], ["bottom width, m", 2], ["water depth, m", 1], ["side slope, m/m (0 for vertical)", 1.5], ["slope, m per km", 1]],f:function(n_value,width_m,depth_m,side_slope,slope_permil){var area=(width_m+side_slope*depth_m)*depth_m;var wet=width_m+2*depth_m*M.SQRT(1+side_slope**2);return 1/n_value*area*(area/wet)**(2/3)*M.SQRT(slope_permil/1000)}},
+CRITICAL_DEPTH:{u:"m",w:"Critical depth in a rectangular channel",a:[["flow, m³/s", 2], ["width, m", 2]],f:function(flow_m3s,width_m){return ((flow_m3s/width_m)**2/9.81)**(1/3)}},
+FROUDE:{u:"",w:"Froude number in a rectangular channel",a:[["flow, m³/s", 2], ["width, m", 2], ["depth, m", 0.8]],f:function(flow_m3s,width_m,depth_m){return flow_m3s/(width_m*depth_m)/M.SQRT(9.81*depth_m)}},
+WEIR_V90:{u:"L/s",w:"Flow over a 90 degree V-notch",a:[["head over the notch, m", 0.2]],f:function(head_m){return 1380*head_m**2.5}},
+WEIR_RECT:{u:"L/s",w:"Flow over a rectangular weir",a:[["head over the weir, m", 0.2], ["width, m", 1]],f:function(head_m,width_m){return 1840*width_m*head_m**1.5}},
+MAX_DAY_DEMAND:{u:"m³/day",w:"Maximum day demand, losses included",a:[["population", 50000], ["litres a person a day", 250], ["maximum day factor", 1.5], ["losses, %", 15]],f:function(people,litres_day,day_factor,losses_pct){return people*litres_day/1000/(1-losses_pct/100)*day_factor}},
+PEAK_HOUR_DEMAND:{u:"m³/h",w:"Peak hour demand, losses included",a:[["population", 50000], ["litres a person a day", 250], ["peak hour factor", 2.5], ["losses, %", 15]],f:function(people,litres_day,hour_factor,losses_pct){return people*litres_day/1000/(1-losses_pct/100)*hour_factor/24}},
+STORAGE_VOLUME:{u:"m³",w:"Reservoir volume: balancing, emergency and fire",a:[["maximum day demand, m³/day", 18750], ["balancing, % of the day", 25], ["emergency reserve, h", 8], ["fire flow, L/s", 50], ["fire duration, h", 2]],f:function(max_day_m3,balancing_pct,emergency_h,fire_Ls,fire_h){return max_day_m3*balancing_pct/100+max_day_m3/24*emergency_h+fire_Ls*fire_h*3.6}},
+CHEMICAL_DOSE:{u:"kg/day",w:"Pure chemical needed",a:[["flow, m³/h", 1000], ["dose, mg/L", 30]],f:function(flow_m3h,dose_mgL){return flow_m3h*24*dose_mgL/1000}},
+ECONOMIC_DIAMETER:{u:"mm",w:"Pipe diameter with the lowest yearly cost",a:[["flow, m³/h", 200], ["Darcy friction factor", 0.018], ["price of one kWh", 0.12], ["pump and motor efficiency, %", 75], ["hours a year", 6000], ["interest, %", 8], ["life, years", 30], ["pipe cost per metre per mm of diameter", 5]],f:function(flow_m3h,friction_f,energy_cost,efficiency_pct,hours_year,interest_pct,years,pipe_cost){var rate=interest_pct/100;var recovery=rate*(1+rate)**years/((1+rate)**years-1);return (40000*friction_f*(flow_m3h/3600)**3*energy_cost*hours_year/(M.PI()**2*efficiency_pct/100*recovery*pipe_cost*1000000))**(1/6)*1000}},
+CHILLED_WATER_FLOW:{u:"L/s",w:"Chilled water flow for a cooling load",a:[["load, tons of refrigeration", 200], ["temperature difference, °C", 5.5]],f:function(load_TR,delta_C){return load_TR*3.517/(4.187*delta_C)}},
+FAN_POWER:{u:"kW",w:"Fan power at the shaft",a:[["air flow, m³/h", 10000], ["static pressure, Pa", 500], ["fan efficiency, %", 65]],f:function(air_m3h,static_Pa,fan_eff_pct){return air_m3h/3600*static_Pa/(fan_eff_pct/100)/1000}},
+DUCT_DIAMETER:{u:"mm",w:"Round duct for an air flow",a:[["air flow, m³/h", 5000], ["air velocity, m/s", 6]],f:function(air_m3h,velocity_ms){return M.SQRT(4*air_m3h/3600/velocity_ms/M.PI())*1000}},
+VOLTAGE_DROP:{u:"%",w:"Voltage drop of a three-phase copper cable, resistance only",a:[["current, A", 100], ["cable length, m", 80], ["conductor size, mm²", 95], ["system voltage, V", 400]],f:function(current_A,run_m,size_mm2,volts){return M.SQRT(3)*current_A*0.0225/size_mm2*run_m/volts*100}},
+MOTOR_CURRENT:{u:"A",w:"Full load current of a three-phase motor",a:[["motor rating, kW", 55], ["system voltage, V", 400], ["power factor", 0.85], ["motor efficiency, %", 93]],f:function(motor_kW,volts,power_factor,motor_eff_pct){return motor_kW*1000/(M.SQRT(3)*volts*power_factor*motor_eff_pct/100)}},
+GENERATOR_KVA:{u:"kVA",w:"Generator or transformer rating with spare",a:[["connected load, kW", 800], ["demand factor, %", 70], ["power factor", 0.8], ["spare, %", 25]],f:function(load_kW,demand_pct,power_factor,spare_pct){return load_kW*demand_pct/100/power_factor*(1+spare_pct/100)}},
+FIRE_STORAGE:{u:"m³",w:"Fire water storage",a:[["fire pump flow, L/s", 50], ["duration, minutes", 60]],f:function(flow_Ls,minutes){return flow_Ls*minutes*0.06}},
+BATTERY_AH:{u:"Ah",w:"Fire alarm battery with 25 % margin",a:[["standby current, A", 0.5], ["standby time, h", 24], ["alarm current, A", 3], ["alarm time, minutes", 5]],f:function(standby_A,standby_h,alarm_A,alarm_min){return (standby_A*standby_h+alarm_A*alarm_min/60)*1.25}}
+};
+var $ = function (i) { return document.getElementById(i); }, last;
+/* a small reader for formulas: numbers, + - * / ^, brackets and the functions above */
+function read(t) {
+  var p = 0; last = null;
+  var ws = function () { while (/\s/.test(t[p] || '')) p++; }, eat = function (c) { ws(); if (t[p] === c) { p++; return true; } return false; };
+  var fail = function (m) { throw new Error(m); };
+  function sum() { var v = mul(); for (;;) { if (eat('+')) v += mul(); else if (eat('-')) v -= mul(); else return v; } }
+  function mul() { var v = pow(); for (;;) { if (eat('*')) v *= pow(); else if (eat('/')) v /= pow(); else return v; } }
+  function pow() { var v = one(); while (eat('^')) v = Math.pow(v, one()); return v; }
+  function one() {
+    ws(); if (eat('-')) return -one(); if (eat('(')) { var v = sum(); if (!eat(')')) fail('A bracket is not closed.'); return v; }
+    var n = /^\d*\.?\d+(?:e[+-]?\d+)?/i.exec(t.slice(p)); if (n) { p += n[0].length; return +n[0]; }
+    var w = /^[A-Za-z_][A-Za-z0-9_]*/.exec(t.slice(p)); if (!w) fail(p >= t.length ? 'The formula is not finished.' : 'I cannot read "' + t.slice(p, p + 12) + '".');
+    var k = w[0].toUpperCase(); p += w[0].length; if (!Object.prototype.hasOwnProperty.call(F, k)) fail('There is no function called ' + w[0] + '. Pick one from the list below.');
+    if (!eat('(')) fail(k + ' needs its values in brackets.');
+    var a = []; if (!eat(')')) { do a.push(sum()); while (eat(',') || eat(';')); if (!eat(')')) fail('A bracket is not closed.'); }
+    last = { k: k, a: a }; if (a.length !== F[k].a.length) fail(k + ' needs ' + F[k].a.length + ' value' + (F[k].a.length > 1 ? 's' : '') + ': ' + F[k].a.map(function (x) { return x[0]; }).join('; ') + '.');
+    return F[k].f.apply(null, a);
+  }
+  var v = sum(); ws(); if (p < t.length) fail('I cannot read "' + t.slice(p, p + 12) + '".'); return v;
+}
+var show = function (v) { var a = Math.abs(v); return v.toLocaleString('en-US', a >= 1000 ? { maximumFractionDigits: 1 } : { maximumSignificantDigits: a >= 100 ? 5 : 4 }); };
+function go() {
+  var t = $('xlIn').value.trim().replace(/^=/, ''), o = $('xlOut'), v, bad = ''; try { v = read(t); if (!isFinite(v)) bad = 'No result for these values.'; } catch (e) { bad = e.message; }
+  $('xlBox').classList.toggle('bad', !!bad); o.textContent = bad || show(v); $('xlSay').textContent = ''; $('xlArgs').textContent = '';
+  if (!bad && last && t.toUpperCase().indexOf(last.k) === 0) { var f = F[last.k]; var u = document.createElement('small'); u.textContent = f.u; o.appendChild(u); $('xlSay').textContent = f.w;
+    f.a.forEach(function (x, i) { var s = document.createElement('span'); s.textContent = x[0] + ' = ' + last.a[i]; $('xlArgs').appendChild(s); }); }
+}
+$('xlIn').addEventListener('input', go);
+document.querySelector('.ip table').addEventListener('click', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-f'); if (!k) return; $('xlIn').value = '=' + k + '(' + F[k].a.map(function (x) { return x[1]; }).join(', ') + ')'; go(); $('xlIn').focus({ preventScroll: true }); window.scrollTo({ top: $('xlIn').getBoundingClientRect().top + window.pageYOffset - 110 }); });
+$('xlGet').addEventListener('click', function () { if (window.gtag) gtag('event', 'excel_download'); });
+window.XLF = F; window.XLR = read; go();
+})();
+</script>
+</body>
+</html>

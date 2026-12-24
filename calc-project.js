@@ -50,17 +50,18 @@ function fill(card) {
 function say(card, html) { var s = card.querySelector('.cp-msg'); s.textContent = html; s.hidden = false; }
 function add(card, btn) {
   h0 = 'u=' + (typeof SYS === 'string' ? SYS : 'si');
-  var txt = function (e) { return e.textContent.replace(/\s+/g, ' ').trim(); }, ins = [], res = [], h = [h0];
+  var txt = function (e) { return e.textContent.replace(/\s+/g, ' ').trim(); }, ins = [], res = [], h = [h0], main = '';
   card.querySelectorAll('.field').forEach(function (f) { var l = f.querySelector('label'), i = f.querySelector('input,select'), u = f.querySelector('.unit'); if (!l || !i || !f.offsetParent) return;
     ins.push(txt(l) + ': ' + (i.tagName === 'SELECT' ? i.options[i.selectedIndex].text : i.value) + (u ? ' ' + txt(u) : '')); });
   card.querySelectorAll('.ml-qty').forEach(function (q) { if (+q.value > 0) ins.push(txt(q.closest('tr').cells[0]) + ': ' + q.value); });
   card.querySelectorAll('.result-box').forEach(function (b) { var p = b.querySelector('.result-primary'), u = p && p.querySelector('.result-unit'), lab = p && p.nextElementSibling;
-    if (p) { var n = u ? p.textContent.slice(0, p.textContent.length - u.textContent.length).trim() + ' ' + txt(u) : txt(p); res.push((lab && txt(lab) ? txt(lab) + ': ' : '') + n.trim()); }
+    if (p) { var n = u ? p.textContent.slice(0, p.textContent.length - u.textContent.length).trim() + ' ' + txt(u) : txt(p); main = main || n.replace(/\s+/g, ' ').trim(); res.push((lab && txt(lab) ? txt(lab) + ': ' : '') + n.trim()); }
     b.querySelectorAll('.result-secondaries span').forEach(function (s) { var t = txt(s); if (t && !/–\s*$/.test(t)) res.push(t); }); });
   card.querySelectorAll('input[id],select[id]').forEach(function (e) { h.push(encodeURIComponent(e.id) + '=' + encodeURIComponent(e.value)); });
+  var fit = card.querySelectorAll('.ml-qty'); if (fit.length) h.push('ml=' + [].map.call(fit, function (q) { return parseInt(q.value) || 0; }).join('.'));
   var own = card.querySelector('.calc-own'), url = own ? own.getAttribute('href') : location.pathname.split('/').pop();
   var all = get('yp-calcs-v1', []); if (all.length >= 60) { say(card, 'The project already holds 60 calculations. Remove some on the My Project page.'); return; }
-  all.push({ id: card.id, title: txt(card.querySelector('h2')), url: url + '#' + h.join('&'), inputs: ins, results: res, at: new Date().toISOString().slice(0, 10) });
+  all.push({ id: card.id, title: txt(card.querySelector('h2')), url: url + '#' + h.join('&'), inputs: ins, results: res, main: main, at: new Date().toISOString().slice(0, 10) });
   try { localStorage.setItem('yp-calcs-v1', JSON.stringify(all)); } catch (e) { say(card, 'This browser is not saving data, so the calculation was not added.'); return; }
   var s = card.querySelector('.cp-msg'); s.innerHTML = 'Added. <a href="my-project.html#calculations">Open My Project</a> (' + all.length + (all.length === 1 ? ' calculation' : ' calculations') + ')'; s.hidden = false;
   if (window.gtag) gtag('event', 'project_add', { calculator_id: card.id });

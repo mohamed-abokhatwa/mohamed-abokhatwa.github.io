@@ -120,6 +120,7 @@ function calcList() {
 }
 
 /* ---------------- the report ---------------- */
+function stamp(c) { return window.YPStamp ? YPStamp.svg('https://abokhatwa.com/' + c.url + (c.main ? '&p=' + c.at + '&r=' + encodeURIComponent(c.main) : '')) : ''; }
 function report() {
   var m = R.m, P = R.P, i = info, row = function (a, b) { return '<tr><th>' + a + '</th><td>' + b + '</td></tr>'; };
   var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'yc'); envelope(svg);
@@ -132,7 +133,7 @@ function report() {
     row('Profile', m.prof.map(function (q) { return sta(q[0]) + ' at ' + n1(q[1]) + ' m'; }).join('; ')) + '</table>' +
     '<h3>2. Results</h3><table class="sh-res">' + table(groups()) + '</table><h3>3. Pressure envelope after a pump trip</h3><div class="sh-fig"></div>' +
     '<p class="sh-note">Upper line: highest. Lower line: lowest. Dashed: running grade line. Heavy line: the pipe' + (R.ves && R.ves.pmin ? '. Dotted: lowest with the vessel' : '') + '.</p>' +
-    (calcs.length ? '<h3>4. Supporting calculations</h3>' + calcs.map(function (c) { return '<div class="sh-calc"><b>' + esc(c.title) + '</b><div><span>' + c.inputs.map(esc).join('<br>') + '</span><span>' + c.results.map(esc).join('<br>') + '</span></div></div>'; }).join('') : '') +
+    (calcs.length ? '<h3>4. Supporting calculations</h3>' + calcs.map(function (c) { return '<div class="sh-calc"><b>' + esc(c.title) + '</b><div><span>' + c.inputs.map(esc).join('<br>') + '</span><span>' + c.results.map(esc).join('<br>') + '</span>' + stamp(c) + '</div></div>'; }).join('') + (window.YPStamp ? '<p class="sh-note">Scan a code to open that calculation with the same inputs and work the result out again.</p>' : '') : '') +
     (i.notes ? '<h3>Notes</h3><p>' + esc(i.notes).replace(/\n/g, '<br>') + '</p>' : '') +
     '<p class="sh-note">Method: Darcy-Weisbach friction (Swamee-Jain); pump trip by the method of characteristics with vapour cavities, all pumps failing together; vessel gas pV<sup>1.2</sup> constant. The lowest pressure accepted is 3 m. Feasibility-stage results, to be confirmed with the surveyed profile, the manufacturers&rsquo; data and a full surge study before ordering or construction. Prepared with abokhatwa.com/my-project.html</p>';
   $('ypSheet').querySelector('.sh-fig').appendChild(svg);

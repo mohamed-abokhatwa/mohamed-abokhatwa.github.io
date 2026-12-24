@@ -249,6 +249,11 @@
 
     /* ── Print / Save-PDF ── */
     .calc-print-head { display: none; }
+    .stamp-check { scroll-margin-top: 80px; margin: 0 0 18px; padding: 13px 16px; border: 1px solid var(--border-light); border-radius: var(--radius); background: var(--bg-2); font-size: 14px; line-height: 1.55; color: var(--text-secondary); }
+    .stamp-check b { display: block; font-size: 16px; color: var(--text-primary); }
+    .calc-card:has(.stamp-check) .cl-fig { position: static; }
+    .stamp-check.ok { border-color: var(--success); background: var(--success-w); } .stamp-check.ok b { color: var(--success); }
+    .stamp-check.no { border-color: var(--danger); background: var(--danger-w); } .stamp-check.no b { color: var(--danger); }
     @media print {
       nav, .calc-hero, footer, .fab-glass, .fab-consult, #theme-toggle,
       .nav-hamburger, .calc-actions, .formula-toggle, .diagram-toggle { display: none !important; }
@@ -257,7 +262,10 @@
       body.print-single .calc-grid { display: block !important; }
       .calc-card { box-shadow: none !important; border: 1px solid #ccc !important; break-inside: avoid; margin: 0 0 16px; }
       .print-target .formula-box, .print-target .diagram-box { display: block !important; }
-      .calc-print-head { display: block !important; margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #ddd; font-size: 12px; color: #555; }
+      .calc-print-head { display: flex !important; justify-content: space-between; align-items: flex-start; gap: 18px; margin: 0 0 14px; padding: 0 0 10px; border-bottom: 1px solid #ddd; font-size: 12px; color: #555; }
+      .calc-print-head .stamp-qr { width: 30mm; height: 30mm; flex: none; }
+      .calc-print-head .stamp-say { display: block; margin-top: 10px; max-width: 95mm; color: #111; }
+      .stamp-check, .print-target .card-header { display: none !important; }
       .calc-print-head strong { font-size: 15px; color: #111; display: block; margin-bottom: 2px; }
     }
 
@@ -2175,6 +2183,7 @@ window.addEventListener('DOMContentLoaded', function() {
 </style>
 
 <!-- ═══ CALCULATOR ENHANCEMENTS — copy / print / share / reset / references ═══ -->
+<script src="stamp.js?v=1"></script>
 <script>
 (function(){
   var COPY_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
@@ -2270,7 +2279,11 @@ window.addEventListener('DOMContentLoaded', function() {
     var head=card.querySelector('.calc-print-head');
     if(!head){ head=document.createElement('div'); head.className='calc-print-head'; card.insertBefore(head, card.firstChild); }
     var d=new Date().toISOString().slice(0,10);
-    head.innerHTML='<strong>'+card.querySelector('h2').textContent.trim()+'</strong>Mohamed Abokhatwa · abokhatwa.com/calculators · '+d;
+    var own=card.querySelector('.calc-own'), page=own?own.getAttribute('href'):location.pathname.split('/').pop();
+    var code=window.YPStamp?YPStamp.svg('https://abokhatwa.com/'+page+'#'+cardHash(card)+'&p='+d+'&r='+encodeURIComponent(mainResult(card))):'';
+    head.innerHTML='<div><strong>'+card.querySelector('h2').textContent.trim()+'</strong>Mohamed Abokhatwa · abokhatwa.com/calculators · '+d+
+      (code?'<span class="stamp-say">Scan to check this sheet. The code opens the calculator with these inputs and works the result out again.</span>':'')+'</div>'+code;
+    if(window.gtag) gtag('event','calc_print',{calc:card.id});
     document.body.classList.add('print-single');
     card.classList.add('print-target');
     window.onafterprint=function(){
@@ -2341,16 +2354,45 @@ window.addEventListener('DOMContentLoaded', function() {
     });
     recompute(card);
   }
-  function shareCard(card){
-    var parts=['u='+SYS];
+  function cardHash(card){
+    var parts=['u='+SYS], fit=card.querySelectorAll('.ml-qty');
     card.querySelectorAll('input,select').forEach(function(el){
       if(el.id) parts.push(encodeURIComponent(el.id)+'='+encodeURIComponent(el.value));
     });
-    var url=location.origin+location.pathname+'#'+parts.join('&');
+    if(fit.length) parts.push('ml='+[].map.call(fit,function(q){ return parseInt(q.value)||0; }).join('.'));
+    return parts.join('&');
+  }
+  function mainResult(card){
+    var p=card.querySelector('.result-primary'); if(!p) return '';
+    var u=p.querySelector('.result-unit'), t=u?p.textContent.slice(0,p.textContent.length-u.textContent.length).trim()+' '+u.textContent.trim():p.textContent;
+    return t.replace(/\s+/g,' ').trim();
+  }
+  function shareCard(card){
+    var url=location.origin+location.pathname+'#'+cardHash(card);
     if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboard.writeText(url);
     var ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta); ta.select();
     try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta);
     return Promise.resolve();
+  }
+  /* the link inside a printed stamp also carries the printed result (r) and the date (p) */
+  function stampCheck(card,h){
+    var get=function(k){ var m=new RegExp('(?:^|&)'+k+'=([^&]*)').exec(h); try{ return m?decodeURIComponent(m[1]).slice(0,60):''; }catch(e){ return ''; } };
+    var was=get('r'), day=get('p'); if(!was) return;
+    var box=document.createElement('div'), t0=Date.now(), b=document.createElement('b'), t=document.createElement('span');
+    box.className='stamp-check'; box.setAttribute('role','status'); box.appendChild(b); box.appendChild(t);
+    card.insertBefore(box, card.firstChild);
+    b.textContent='Checking the printed sheet'; t.textContent='Calculating the result again from the printed inputs.';
+    var same=function(){ return mainResult(card).replace(/\s/g,'')===was.replace(/\s/g,''); };
+    (function look(){
+      if(!same() && Date.now()-t0<(card.id==='calc-sv'?15000:1500)){ setTimeout(look,150); return; }
+      var ok=same(); box.classList.add(ok?'ok':'no');
+      b.textContent=ok?'The result agrees: '+was:'The result does not agree';
+      t.textContent=(ok?'This page worked it out again from the inputs in the stamp'+(day?', printed on '+day:'')+'. Now compare the inputs below with the ones on your paper.'
+        :'The stamp says '+was+(day?', printed on '+day:'')+'. With the same inputs this page gives '+mainResult(card)+'. The sheet may have been changed, or the calculator corrected since then.');
+      setTimeout(function(){ box.scrollIntoView({block:'start',behavior:'instant'}); },250);
+      if(window.gtag) gtag('event','stamp_scan',{calc:card.id,agrees:ok?1:0});
+    })();
+    card.addEventListener('input',function(e){ if(e.isTrusted && box.parentNode) box.parentNode.removeChild(box); });
   }
   function applyURL(){
     var h=(location.hash||'').replace(/^#/,'');
@@ -2363,11 +2405,14 @@ window.addEventListener('DOMContentLoaded', function() {
       var el=document.getElementById(id);
       if(el && (el.tagName==='INPUT'||el.tagName==='SELECT')){ el.value=val; touched.push(el); if(el.tagName==='INPUT') typed.push([el,val]); }
     });
+    var fit=/(?:^|&)ml=([\d.]+)/.exec(h), box=document.querySelectorAll('.ml-qty');
+    if(fit && box.length) fit[1].split('.').forEach(function(n,i){ if(box[i]) box[i].value=parseInt(n)||0; });
     if(!touched.length) return;
     var cards=[]; touched.forEach(function(el){ var c=el.closest('.calc-card'); if(c&&cards.indexOf(c)<0) cards.push(c); });
     cards.forEach(recompute);
     typed.forEach(function(t){ if(t[0].value!==t[1]){ t[0].value=t[1]; t[0].dispatchEvent(new Event('input',{bubbles:true})); } });   /* a number in the link wins over the one its list fills in */
-    if(cards[0]) setTimeout(function(){ cards[0].scrollIntoView({block:'center'}); },150);
+    if(cards[0]) setTimeout(function(){ if(!cards[0].querySelector('.stamp-check')) cards[0].scrollIntoView({block:'center'}); },150);
+    if(cards[0]) stampCheck(cards[0],h);
   }
 
   /* ── Search + category quick-nav toolbar ── */
@@ -2443,7 +2488,7 @@ window.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 
-<script src="calc-project.js?v=1"></script>
+<script src="calc-project.js?v=2"></script>
 <script src="calc-live.js?v=1"></script>
 <script src="theme.js?v=15"></script>
 </body>

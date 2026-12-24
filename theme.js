@@ -86,3 +86,10 @@
       ev('sign_up', { method: 'newsletter', source: f.getAttribute('data-track-src') || f.id || 'form', page_path: location.pathname });
   }, true);
 })();
+/* The Live tools list closes on a press outside it or on Escape. */
+(function () {
+  function shut(e) { var d = document.querySelector('.nav-sub details[open]'); if (!d) return;
+    if (e.type === 'keydown') { if (e.key === 'Escape') { d.open = false; d.querySelector('summary').focus(); } }
+    else if (!d.contains(e.target)) d.open = false; }
+  document.addEventListener('click', shut); document.addEventListener('keydown', shut);
+})();

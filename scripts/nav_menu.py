@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""The "Live tools" list in the top menu, from one place. Add a tool to TOOLS and run it.
+
+  python3 scripts/nav_menu.py          write the list into every page, both languages, and the templates
+  python3 scripts/nav_menu.py --check  report only (pre-commit)"""
+import glob, os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOOLS = [
+    ('pipeline-anywhere.html', 'Pipeline Anywhere', 'Draw a route on the map, get a first design', 'ارسم المسار على الخريطة واحصل على تصميم أولي'),
+    ('my-project.html', 'My Project', 'Your pumped main in one calculation report', 'خط الضخ الخاص بك في تقرير حسابي واحد'),
+    ('one-tower.html', 'One Tower', 'Every system of a 1,006 m tower, coupled', 'كل أنظمة برج بارتفاع 1,006 م في نموذج واحد'),
+]
+OLD = re.compile(r'\n[ \t]*<li class="nav-sub">.*?</details></li>', re.S)
+UL = re.compile(r'<ul class="nav-links" id="navLinks">.*?</ul>', re.S)
+CALC = re.compile(r'\n([ \t]*)<li><a href="(?:\.\./)?calculators\.html"[^>]*>[^<]*</a></li>')
+
+
+def item(ind, up, ar, here):
+    rows = ''.join('<a href="%s%s"%s%s><b>%s</b><small%s>%s</small></a>' % (
+        up, u, ' class="active"' if u == here else '', ' hreflang="en"' if ar else '', n, '' if not ar else ' lang="ar"', a if ar else e) for u, n, e, a in TOOLS)
+    return '\n%s<li class="nav-sub"><details><summary>%s</summary><div class="nav-pop">%s</div></details></li>' % (ind, 'أدوات حية' if ar else 'Live tools', rows)
+
+
+def build(s, name):
+    def ul(m):
+        t = OLD.sub('', m.group(0)); c = CALC.search(t)
+        if not c:
+            raise SystemExit('nav_menu: no Calculators link in the menu of ' + name)
+        return t[:c.end()] + item(c.group(1), '../' if '"../calculators.html"' in t else '', 'الحاسبات' in t, os.path.basename(name)) + t[c.end():]
+    return UL.sub(ul, s)
+
+
+def main():
+    files = glob.glob(ROOT + '/*.html') + glob.glob(ROOT + '/mep-course/*.html') + [ROOT + '/scripts/_tmpl_NAV.html', ROOT + '/scripts/build_ar.py']
+    n = 0
+    for f in files:
+        s = open(f, encoding='utf-8').read(); t = build(s, f)
+        if t != s:
+            n += 1
+            if '--check' not in sys.argv:
+                open(f, 'w', encoding='utf-8').write(t)
+    if '--check' in sys.argv and n:
+        raise SystemExit('nav_menu: %d files differ, run python3 scripts/nav_menu.py' % n)
+    print('nav_menu: %s' % ('up to date' if '--check' in sys.argv else 'wrote %d files' % n))
+
+
+main()

@@ -20,6 +20,7 @@ CSS = """
 """
 def shell(name, title, desc, css, main, js=''):
     s = open(os.path.join(ROOT, 'readership.html'), encoding='utf-8').read()
+    s = s.replace('<a href="%s"><b>' % name, '<a href="%s" class="active"><b>' % name)   # its own line in the Live tools menu, as nav_menu.py writes it
     s = s.replace('Readership | Mohamed Abokhatwa', title + ' | Mohamed Abokhatwa', 3)
     s = re.sub(r'(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")[^"]*', lambda m: m.group(1) + E(desc), s)
     s = s.replace('https://abokhatwa.com/readership.html', 'https://abokhatwa.com/' + name).replace('  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>\n', '')

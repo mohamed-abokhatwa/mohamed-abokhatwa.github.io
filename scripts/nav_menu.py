@@ -10,6 +10,10 @@ TOOLS = [
     ('never-sleeps.html', 'The Pipeline That Never Sleeps', 'A new fault every three hours: can you find it?', 'عطل جديد كل ثلاث ساعات: هل تستطيع اكتشافه؟'),
     ('my-project.html', 'My Project', 'Your pumped main in one calculation report', 'خط الضخ الخاص بك في تقرير حسابي واحد'),
     ('one-tower.html', 'One Tower', 'Every system of a 1,006 m tower, coupled', 'كل أنظمة برج بارتفاع 1,006 م في نموذج واحد'),
+    ('ai-calculators.html', 'Calculators for ChatGPT and Claude', 'And a second engineer that checks your report', 'حاسبات داخل المساعد الذكي، ومراجعة لتقرير التصميم'),
+    ('excel-functions.html', 'Calculators in Excel', '47 functions in one workbook, no macros', '47 دالة هندسية في ملف واحد بدون وحدات ماكرو'),
+    ('ai-exam.html', 'The Engineering Exam for AI', '100 questions, and every answer it gave', '100 سؤال هندسي وكل إجابات الذكاء الاصطناعي'),
+    ('break-the-tower.html', 'Break My Tower', 'Find a mistake, get your name on the wall', 'اكتشف خطأ في نموذج البرج وضع اسمك على الجدار'),
 ]
 OLD = re.compile(r'\n[ \t]*<li class="nav-sub">.*?</details></li>', re.S)
 UL = re.compile(r'<ul class="nav-links" id="navLinks">.*?</ul>', re.S)

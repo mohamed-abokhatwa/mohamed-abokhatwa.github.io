@@ -161,7 +161,7 @@ LOOK = """{
  5: { path: [[[-7.5, -1], [-2, -1]], [[-2, -1], [6.8, -1]], [[-2, -1], [-2, 4]]], res: [{ n: 'R', h: 150, t: 'Reservoir' }], valve: 'V', dead: ['E'], tau: shut, yaw: -.42 },
  6: { path: [[[-8, 0], [-4, 0]], [[-4, 0], [-3, -2.8], [2, -2.8], [3, 0]], [[-4, 0], [-3.4, 2.9], [-.5, 2.9]], [[-.5, 2.9], [2.4, 2.9], [3, 0]], [[3, 0], [7, 0]]], res: [{ n: 'R', h: 170, t: 'Reservoir' }], valve: 'V', tau: shut, pitch: .5 },
  7: { path: [[[-7, 0], [6.5, 0]]], z: { R: 0, V: 3 }, res: [{ n: 'R', h: 20, t: 'Reservoir' }], valve: 'V', tau: shut },
- 8: { path: [[[-7, 0], [6.5, 0]]], z: { R: 85, S: 80 }, res: [{ n: 'R', h: 100, t: 'Reservoir' }], tank: 'S', gx: { S: 8 }, flow: 4 },
+ 8: { path: [[[-7, 0], [6.5, 0]]], z: { R: 85, S: 80 }, res: [{ n: 'R', h: 100, t: 'Reservoir' }], tank: 'S', gx: { S: 2 }, flow: 4 },
  9: { path: [[[-5, 0], [7, 0]]], res: [{ n: 'R', h: 50, t: 'Reservoir' }], vessel: 'A', check: 'A', pump: 'A', gx: { A: 5 }, open: function () { return 0; }, flow: .9 },
  10: { path: [[[-5, 0], [7, 0]]], res: [{ n: 'R', h: 60, t: 'Reservoir' }], check: 'P', pump: 'P', gx: { P: 4 }, open: gate, flow: .2 },
  11: { path: [[[-7, 0], [7, 0]]], res: [{ n: 'R', h: 30, t: 'Reservoir' }], dead: ['E'], pocket: true, flow: 1.5 },
@@ -175,7 +175,7 @@ LOOK = """{
  19: { path: [[[-7.6, 0], [0, 0]], [[0, 0], [7.6, 0]]], z: { R: 20, J: 20, E: 20 }, res: [{ n: 'R', h: 100, t: 'Reservoir' }, { n: 'E', h: 80, t: 'Reservoir' }], burst: 'J', gx: { J: 4 }, flow: .4 },
  20: { path: [[[-7, 0], [6.5, 0]]], res: [{ n: 'R', h: 100, t: 'Reservoir' }], valve: 'V', tau: function (t) { return .55 + .35 * Math.sin(Math.PI * t / 2); }, flow: .3 },
  21: { path: [[[-7.6, 0], [-.35, 0]], [[.35, 0], [7.6, 0]]], z: { R: 0, S: 30, D: 30, E: 0 }, res: [{ n: 'R', h: 130, t: 'Reservoir' }, { n: 'E', h: 40, t: 'Reservoir' }], mid: ['S', 'D'], midt: 'Emergency valve', cav: 'D', gx: { S: 2, D: 4 }, tau: shut, flow: .3 },
- 22: { path: [[[-8, 0], [-.6, 0]], [[-.6, 0], [4.6, 0]]], z: { R: 170, S: 160, V: 0 }, res: [{ n: 'R', h: 200, t: 'Reservoir' }], tank: 'S', turbine: 'V', gx: { S: 8, V: 3 }, tau: function (t) { return t < 10 ? Math.pow(Math.cos(Math.PI * t / 20), 4) : 0; }, al: function (t) { return Math.max(0, 1 - t / 40); }, flow: 3 },
+ 22: { path: [[[-8, 0], [-.6, 0]], [[-.6, 0], [4.6, 0]]], z: { R: 170, S: 160, V: 0 }, res: [{ n: 'R', h: 200, t: 'Reservoir' }], tank: 'S', turbine: 'V', gx: { S: 2, V: 1 }, tau: function (t) { return t < 10 ? Math.pow(Math.cos(Math.PI * t / 20), 4) : 0; }, al: function (t) { return Math.max(0, 1 - t / 40); }, flow: 3 },
  23: { path: [[[-3.6, 0], [7.2, 0]]], res: [{ n: 'R', h: 50, t: 'Reservoir' }], check: 'P', pump: 'P', gx: { P: 4 }, open: run, flow: .3 },
  24: { path: [[[-7, 0], [-.35, 0]], [[.35, 0], [6.8, 0]]], res: [{ n: 'R', h: 160, t: 'Reservoir' }], mid: ['S', 'D'], prv: true, midt: 'Pressure-reducing valve', dead: ['E'], gx: { D: 6 }, tau: function (t) { return t > 0 ? 1 : .12; }, flow: 12 }
 }""" % json.dumps(P[12]['profile'])
@@ -245,9 +245,9 @@ def page(shell):
   <div class="ob-get"><button type="button" class="ob-ghost" id="obCiteB">Copy the citation</button><a class="ob-ghost" href="{DOI}" rel="noopener">Everything in one file (Zenodo)</a></div>
   <script type="application/ld+json">{LD}</script>
   <script src="surge-benchmark-core.js?v=1"></script>
-  <script src="model3d.js?v=1"></script>
-  <script src="model3d-parts.js?v=1"></script>
-  <script src="surge-benchmark-3d.js?v=3"></script>
+  <script src="model3d.js?v=2"></script>
+  <script src="model3d-parts.js?v=2"></script>
+  <script src="surge-benchmark-3d.js?v=4"></script>
   <script>
   function shut(t) {{ return t > 0 ? 0 : 1; }} function gate(t, D) {{ return t < D.shut ? Math.max(.12, 1 - t / D.shut) : 0; }}
   var OSB_LOOK = {LOOK}, OSB_GN = {json.dumps(GN)}, OSB_NAME = {json.dumps({i: P[i]['name'] for i in P})}, OSB_START = {START};

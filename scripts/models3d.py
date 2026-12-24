@@ -9,7 +9,7 @@ Pictures: images/m3/<picture>-l.webp and -d.webp, shown until the model starts a
 """
 import html, io, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '1'
+V = '2'
 GEN = 'A general model, not one maker&rsquo;s product.'
 
 # page: [(key, text that the figure goes in front of, scene, data attributes, picture, alt, caption)]

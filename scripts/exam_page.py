@@ -43,7 +43,7 @@ def build(shell):
   <ul>
 {chr(10).join('    <li>' + E(x) + '</li>' for x in d['findings'])}
   </ul>
-  <div class="ip-act"><a class="ip-btn" href="ai-calculators.html">Give your assistant the calculators</a><a href="specs/ai_exam.json" download>Download all the questions and answers</a></div>
+  <div class="ip-act"><a class="ip-btn" href="specs/ai_exam.json" download>Download all the questions and answers</a></div>
 """
     js = """
 (function () {

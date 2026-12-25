@@ -78,7 +78,6 @@ HUBS = [
     ('one-tower.html', 'One Tower: the 1,006 m water route, from sea intake to the top of a megatall tower'),
     ('mep-course/', 'MEP for megatall buildings: a self-paced course'),
     ('calculators.html', 'All engineering calculators on one page'),
-    ('ai-calculators.html', 'Calculators for ChatGPT and Claude: connect an assistant to the tested calculators over MCP at https://ai.abokhatwa.com/mcp, free and with no sign-in'),
     ('excel-functions.html', 'Engineering functions for Excel: 47 functions in one workbook, no macros, same answers as the calculators'),
     ('ai-exam.html', 'The Engineering Exam for AI: 100 checked questions, with every answer Claude gave'),
     ('break-the-tower.html', 'Break My Tower: an open challenge to find a mistake in the 1,006 m tower model'),

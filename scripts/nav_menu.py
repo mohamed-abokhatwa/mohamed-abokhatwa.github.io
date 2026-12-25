@@ -12,7 +12,6 @@ TOOLS = [
     ('pipeline-anywhere.html', 'Pipeline Anywhere', 'Draw a route on the map, get a first design', 'ارسم المسار على الخريطة واحصل على تصميم أولي'),
     ('my-project.html', 'My Project', 'Your pumped main in one calculation report', 'خط الضخ الخاص بك في تقرير حسابي واحد'),
     ('pump-nameplate.html', 'The Living Nameplate', 'A QR sticker that tells you if a pump is wearing', 'ملصق يخبرك إن كانت المضخة تفقد أداءها'),
-    ('ai-calculators.html', 'Calculators for ChatGPT and Claude', 'And a second engineer that checks your report', 'حاسبات داخل المساعد الذكي، ومراجعة لتقرير التصميم'),
     ('excel-functions.html', 'Calculators in Excel', '47 functions in one workbook, no macros', '47 دالة هندسية في ملف واحد بدون وحدات ماكرو'),
     ('signed-check.html', 'Checked and Signed', 'Have Mohamed check your work', 'اطلب من محمد مراجعة عملك وتوقيعها'),
   ]),

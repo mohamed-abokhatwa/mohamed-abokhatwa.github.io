@@ -93,3 +93,13 @@
     else if (!d.contains(e.target)) d.open = false; }
   document.addEventListener('click', shut); document.addEventListener('keydown', shut);
 })();
+/* The question box: loaded on the first press of an Ask button, or with the "/" key. */
+(function () {
+  var me = document.currentScript, base = me ? me.getAttribute('src').replace(/theme\.js.*$/, '') : '', job = null;
+  function add(src) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = base + src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function load() { return job || (job = add('ask-core.js?v=1').then(function () { return add('ask.js?v=1'); }).then(function () { window.AskBox.warm(); }, function (e) { job = null; throw e; })); }
+  function warm(e) { if (e.target.closest && e.target.closest('[data-ask]')) load().catch(function () {}); }
+  document.addEventListener('pointerover', warm, { passive: true }); document.addEventListener('focusin', warm);
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-ask]'); if (!b || e.metaKey || e.ctrlKey) return; e.preventDefault(); load().then(function () { window.AskBox.open(b.getAttribute('data-ask')); }, function () { if (b.href) location.href = b.href; }); });
+  document.addEventListener('keydown', function (e) { if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return; e.preventDefault(); load().then(function () { window.AskBox.open(''); }, function () {}); });
+})();

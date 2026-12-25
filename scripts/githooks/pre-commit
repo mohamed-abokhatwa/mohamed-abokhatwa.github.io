@@ -19,6 +19,9 @@ if command -v python3 >/dev/null 2>&1; then
     python3 "$root/scripts/test_never_sleeps.py" 240 || { echo "pre-commit: The Pipeline That Never Sleeps changed or cannot be solved, commit aborted." >&2; exit 1; }
     python3 "$root/scripts/test_new_tools.py" || { echo "pre-commit: the Model Doctor or the nameplate gives a wrong answer, commit aborted." >&2; exit 1; }
     python3 "$root/benchmark/build.py" --check && node "$root/benchmark/test_checker.js" || { echo "pre-commit: the Open Surge Benchmark data or checker is wrong, commit aborted." >&2; exit 1; }
+    node "$root/scripts/test_vessel_path.js" || { echo "pre-commit: the vessel checks give a wrong answer, commit aborted." >&2; exit 1; }
+    python3 "$root/scripts/test_two_minute.py" || { echo "pre-commit: a short version does not agree with its article, commit aborted." >&2; exit 1; }
+    node "$root/scripts/test_ask.js" || { echo "pre-commit: the question box finds the wrong page, commit aborted." >&2; exit 1; }
     python3 "$root/scripts/build_excel.py" --check || { echo "pre-commit: the Excel workbook no longer matches the calculators, commit aborted." >&2; exit 1; }
   else
     echo "pre-commit: node not found, skipping the calculator checks." >&2
@@ -26,6 +29,8 @@ if command -v python3 >/dev/null 2>&1; then
   # Generated pages must match their sources (calculator pages, breadcrumbs, llms.txt).
   python3 "$root/scripts/gen_calc_pages.py" --check || { echo "pre-commit: run python3 scripts/gen_calc_pages.py" >&2; exit 1; }
   python3 "$root/scripts/idea_pages.py" --check || exit 1
+  python3 "$root/scripts/walk_page.py" --check || exit 1
+  python3 "$root/scripts/two_minute.py" --check || exit 1
   python3 "$root/scripts/models3d.py" --check || exit 1
   python3 "$root/scripts/seo_build.py" --check || exit 1
   python3 "$root/scripts/search_pages.py" --check || exit 1
@@ -35,6 +40,7 @@ if command -v python3 >/dev/null 2>&1; then
   python3 "$root/scripts/scholar_tags.py" --check || exit 1
   python3 "$root/scripts/nav_menu.py" --check || exit 1
   python3 "$root/scripts/page_dates.py" --check || exit 1
+  python3 "$root/scripts/ask_index.py" --check || exit 1
 else
   echo "pre-commit: python3 not found — skipping article-count check." >&2
 fi

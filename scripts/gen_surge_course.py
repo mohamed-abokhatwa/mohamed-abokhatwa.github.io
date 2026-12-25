@@ -84,6 +84,9 @@ def build():
         if ei and ei['box']:
             exr = f'''    <div class="sc-ex"><span class="sc-ex-k">SurgeSpace exercise</span>
       <p>{esc(ex[1])} <a href="{ex[0]}.html#run-in-surgespace">Open the script &rarr;</a></p></div>'''
+        if name == 'Protection devices':     # the course teaches; the calculator page sizes one vessel
+            exr += '''\n    <div class="sc-ex"><span class="sc-ex-k">For your own main</span>
+      <p>This module explains the devices. When you need a vessel for a real main, the <a href="surge-vessel-sizing-calculator.html#vessel-path">surge vessel calculator</a> takes you through type, size, gas and checks in five decisions.</p></div>'''
         mods_html.append(f'''  <section class="sc-mod" id="module-{len(mods_html) + 1}">
     <div class="sc-mod-head"><span class="sc-num">Module {len(mods_html) + 1}</span><h2>{esc(name)}</h2><p>{esc(intro)}</p></div>
     <ol class="sc-list">

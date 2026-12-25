@@ -253,6 +253,7 @@ def main(check=False):
         body.append('<div class="calc-grid calc-grid-single">\n  ' + card + '\n</div>')
         body.append('<section class="calc-explain">')
         if models3d.calc(slug): body.append(models3d.calc(slug).rstrip())
+        if cid == 'calc-sv': body.append(VESSEL_PATH)
         body.append('  <h2>What it calculates</h2>')
         body.append('  <p>%s.%s Change any input and the results update at once; the buttons on the card copy, print, share or reset the calculation, and a shared link keeps your inputs.</p>' % (
             E(desc[0].upper() + desc[1:]), (' Method: ' + E(ref) + '.') if ref else ''))
@@ -271,6 +272,7 @@ def main(check=False):
         body.append('</div>\n')
 
         t = tail[:main_end].replace('<script src="calc-index.js?v=1"></script>\n', '') + (SINGLE_JS % json.dumps(sorted(set(re.findall(r'on(?:input|change)="(calc[A-Z]+)\(', card))))) + tail[main_end:].replace('<script src="calc-index.js?v=1"></script>\n', '')
+        if cid == 'calc-sv': t = t.replace('</body>', '<script src="vessel-check.js?v=1"></script>\n<script src="vessel-path.js?v=1"></script>\n</body>', 1)
         page = h + body_open.replace('<body>', '<body class="calc-single">', 1) + '\n'.join(body) + '\n' + t
         pages[slug + '.html'] = page
 
@@ -309,6 +311,20 @@ def main(check=False):
         open(os.path.join(ROOT, f), 'w', encoding='utf-8').write(outputs[f])
     print('wrote %d files (%d calculator pages)' % (len(stale), len(pages)))
 
+
+# the surge vessel page goes on from the size to a decision; vessel-path.js fills it
+VESSEL_PATH = '''  <link rel="stylesheet" href="vessel-path.css?v=1">
+  <div class="vp wait" id="vessel-path" hidden>
+    <h2>Your vessel, in five decisions</h2>
+    <p class="vp-lead">Enter your main in the calculator above. The answers below change with it.</p>
+    <nav class="vp-rail" aria-label="The five decisions"><a href="#vp-need" data-k="need">Do you need one?<b>&hellip;</b></a><a href="#vp-type" data-k="type">Which type?<b>&hellip;</b></a><a href="#vp-size" data-k="size">How big, how many?<b>&hellip;</b></a><a href="#vp-gas" data-k="gas">How much gas?<b>&hellip;</b></a><a href="#vp-check" data-k="check">Will it hold on a bad day?<b>&hellip;</b></a></nav>
+    <section class="vp-s" id="vp-need"><h3><span>1 of 5</span>Do you need one?</h3><div class="vp-b"><p class="vp-a" data-v="need-a"></p><div data-v="need"></div></div></section>
+    <section class="vp-s" id="vp-type"><h3><span>2 of 5</span>Which type?</h3><div class="vp-b"><p class="vp-a" data-v="type-a"></p><div class="vp-q" hidden><div>Is there power and someone to look after a compressor?<i><button type="button" data-site="yes" aria-pressed="true">Yes</button><button type="button" data-site="no" aria-pressed="false">No</button></i></div><div>Or choose it yourself<i><button type="button" data-type="air" aria-pressed="true">Air over water</button><button type="button" data-type="bag" aria-pressed="false">Bladder</button></i></div></div><div data-v="type"></div></div></section>
+    <section class="vp-s" id="vp-size"><h3><span>3 of 5</span>How big, how many?</h3><div class="vp-b"><p class="vp-a" data-v="size-a"></p><div data-v="size"></div></div></section>
+    <section class="vp-s" id="vp-gas"><h3><span>4 of 5</span>How much gas?</h3><div class="vp-b"><p class="vp-a" data-v="gas-a"></p><div data-v="gas"></div></div></section>
+    <section class="vp-s" id="vp-check"><h3><span>5 of 5</span>Will it hold on a bad day?</h3><div class="vp-b"><p class="vp-a" data-v="check-a"></p><div data-v="check"></div></div></section>
+    <div class="vp-end"><button type="button" class="go" hidden>Print the sheet for a supplier</button><p class="vp-learn">This page sizes a vessel for one main. To learn the subject from the beginning, with exercises and a certificate, take the free <a href="surge-course.html">Surge Analysis Course</a>.</p></div>
+  </div>'''
 
 UNIT_TOGGLE = '''  <div class="unit-toggle calc-units" role="group" aria-label="Unit system">
     <button type="button" id="ut-si" onclick="setUnits('si')">SI</button>

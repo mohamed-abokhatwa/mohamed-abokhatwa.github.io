@@ -245,8 +245,8 @@ def page(shell):
   <div class="ob-get"><button type="button" class="ob-ghost" id="obCiteB">Copy the citation</button><a class="ob-ghost" href="{DOI}" rel="noopener">Everything in one file (Zenodo)</a></div>
   <script type="application/ld+json">{LD}</script>
   <script src="surge-benchmark-core.js?v=1"></script>
-  <script src="model3d.js?v=2"></script>
-  <script src="model3d-parts.js?v=2"></script>
+  <script src="model3d.js?v=3"></script>
+  <script src="model3d-parts.js?v=3"></script>
   <script src="surge-benchmark-3d.js?v=4"></script>
   <script>
   function shut(t) {{ return t > 0 ? 0 : 1; }} function gate(t, D) {{ return t < D.shut ? Math.max(.12, 1 - t / D.shut) : 0; }}

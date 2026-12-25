@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D model | Mohamed Abokhatwa</title>
+<meta name="robots" content="noindex, follow">
+<meta name="description" content="One 3D model from abokhatwa.com, made to stand inside another page.">
+<script>(function(){var t=/[?&]theme=(dark|light)/.exec(location.search);document.documentElement.setAttribute('data-theme',t?t[1]:matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')})();</script>
+<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="m3d.css?v=3">
+<style>
+html, body { height: 100%; } body { margin: 0; padding: 0; background: var(--sheet); } body::before, body::after { display: none; }
+#m { display: flex; flex-direction: column; min-height: 100vh; } #m .m3 { flex: 1; display: flex; flex-direction: column; margin: 0; border: 0; border-radius: 0; } #m .m3-stage { flex: 1 1 auto; min-height: 340px; height: auto; } #m .m3 > :not(.m3-stage) { flex: none; }
+.by { display: flex; flex-wrap: wrap; gap: 2px 14px; justify-content: space-between; padding: 10px 14px 11px; border-top: 1px solid var(--border); font: 500 13.5px/1.4 var(--font-body); color: var(--text-secondary); } .by a { color: var(--accent); }
+.none { padding: 40px 20px; font: 400 16px/1.6 var(--font-body); color: var(--text-secondary); } .none a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div id="m"></div>
+<noscript><p class="none">This 3D model needs JavaScript. See it on <a href="https://abokhatwa.com/">abokhatwa.com</a>.</p></noscript>
+<script>
+/* made by scripts/models3d.py. No analytics and no cookies here: this page lives inside other people's pages. */
+(function () {
+  var L = {"vessel":{"m3":"vessel","data":{"link":"diff"},"alt":"A surge vessel cut open beside a person, with its gas, water, connection and the main below","page":"surge-vessel.html","name":"Surge vessel, cut open"},"bladder-vessel":{"m3":"vessel","data":{"type":"bag"},"alt":"A bladder surge vessel cut open, with the rubber bag that holds the gas","page":"pre-charge-pressure.html","name":"Bladder surge vessel, cut open"},"mechanical-floor":{"m3":"floor","data":{},"alt":"A mechanical floor of a tall building with the ceiling off: chillers, heat exchangers, tanks, pumps, air handling units and electrical rooms","page":"mechanical-floors-tall-buildings.html","name":"Mechanical floor of a tall building"},"check-valve":{"m3":"valve","data":{"valve":"check"},"alt":"A check valve cut open while the flow slows down and turns back","page":"check-valve-hammer.html","name":"Check valve, cut open"},"air-valve":{"m3":"valve","data":{"valve":"air"},"alt":"A combination air valve cut open, with its large float, small float and two outlets","page":"combination-air-valves.html","name":"Combination air valve, cut open"},"pressure-reducing-valve":{"m3":"valve","data":{"valve":"prv"},"alt":"A pilot-operated pressure reducing valve cut open, with its diaphragm and plug","page":"prv-altitude-valve-fcv.html","name":"Pressure reducing valve, cut open"},"relief-valve":{"m3":"valve","data":{"valve":"relief","dn":"250"},"alt":"A spring-loaded surge relief valve cut open while it discharges","page":"surge-relief-valve-sizing.html","name":"Surge relief valve, cut open"},"butterfly-valve":{"m3":"valve","data":{"valve":"butterfly","len":"2"},"alt":"A butterfly valve cut open while it closes on a flowing main","page":"water-hammer-control-valve.html","name":"Butterfly valve closing on a main"},"pump-station":{"m3":"station","data":{},"alt":"A pumping station with the roof off: tank, suction header, four pumps, discharge header, flow meter, surge vessel and switchgear","page":"potable-pump-station-anatomy.html","name":"Pump station with four pumps"},"wastewater-station":{"m3":"station","data":{"mode":"sewage"},"alt":"A round sewage wet well cut open, with two submersible pumps, sloping floor, start and stop levels","page":"wastewater-pump-station-design.html","name":"Wastewater pump station"},"wet-well":{"m3":"station","data":{"mode":"wet"},"alt":"A wet well cut open, with the suction bell of a vertical pump and a vortex on the water surface","page":"wet-well-vortex-design.html","name":"Wet well and the vortex"}}, k = (/[?&]m=([a-z-]+)/.exec(location.search) || [])[1], q = L[k], m = document.getElementById('m');
+  if (!q) { m.innerHTML = '<p class="none">Choose a model: ' + Object.keys(L).map(function (x) { return '<a href="embed.html?m=' + x + '">' + L[x].name + '</a>'; }).join(', ') + '.</p>'; return; }
+  document.title = q.name + ' | Mohamed Abokhatwa';
+  var f = document.createElement('figure'); f.className = 'm3'; f.dataset.m3 = q.m3; Object.keys(q.data).forEach(function (x) { f.dataset[x] = q.data[x]; }); f.dataset.alt = q.alt; f.innerHTML = '<div class="m3-stage"></div>'; m.appendChild(f);
+  var b = document.createElement('div'); b.className = 'by'; b.innerHTML = '<span>' + q.name + ', by <a href="https://abokhatwa.com/' + q.page + '" target="_blank" rel="noopener">Mohamed Abokhatwa, abokhatwa.com</a></span><a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener license">CC BY-NC 4.0</a>'; m.appendChild(b);
+})();
+</script>
+<script src="m3-load.js?v=3"></script>
+</body>
+</html>

@@ -7,16 +7,16 @@ replaces it. Calculator pages are generated, so gen_calc_pages.py asks figure() 
 Run: python3 scripts/models3d.py [--check]
 Pictures: images/m3/<picture>-l.webp and -d.webp, shown until the model starts and wherever WebGL 2 is missing.
 """
-import html, io, os, re, sys
+import html, io, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '2'
+V = '3'
 GEN = 'A general model, not one maker&rsquo;s product.'
 
 # page: [(key, text that the figure goes in front of, scene, data attributes, picture, alt, caption)]
 VES = 'A surge vessel cut open beside a person, with its gas, water, connection and the main below'
 PAGES = {
- 'surge-vessel': [('vessel', '<h2>2. The Governing Equations', 'vessel', {'link': 'free'}, 'vessel', VES,
-   'The vessel of this article after a pump trip. Press Play: the gas pushes water into the main, then the returning flow squeezes it again. Start with 3.5 m&sup3; of gas and a free connection, the final design below, then change them. The pressures come from the same method of characteristics. ' + GEN)],
+ 'surge-vessel': [('vessel', '<!--tm-fig-->', 'vessel', {'link': 'diff'}, 'vessel', VES,
+   'The vessel of this article after a pump trip. Press Play: the gas pushes water into the main, then the returning flow squeezes it again. It starts with 3.5 m&sup3; of gas and the differential connection, the final design of the article. Then change them. The pressures come from the same method of characteristics. ' + GEN)],
  'pre-charge-pressure': [('vessel', '<h2 id="physics">', 'vessel', {'type': 'bag'}, 'vessel-bag', 'A bladder surge vessel cut open, with the rubber bag that holds the gas',
    'Where the gas sits. A bladder keeps it apart from the water; in an air-over-water vessel they touch. Press Play to see the gas grow and shrink after a pump trip. ' + GEN)],
  'surge-vessel-differential-orifice': [('vessel', '<h2 id="equations">', 'vessel', {'link': 'diff'}, 'vessel-link', 'The connection between a surge vessel and the main, cut open to show the differential orifice',
@@ -37,7 +37,7 @@ PAGES = {
    'The valve stays shut until the pressure reaches its set point, then lifts and lets water out. Change the set point and the size. It is a simpler picture of one wave at the pump; the results of the worked example are in the charts. ' + GEN)],
  'surge-anticipating-valve-vs-relief': [('valve', '<h2 id="results">', 'valve', {'valve': 'relief'}, 'valve-relief', 'A spring-loaded surge relief valve cut open while it discharges',
    'The relief valve waits for the high pressure. Play it and note when it starts to open; an anticipating valve would already be open by then. ' + GEN)],
- 'water-hammer-control-valve': [('valve', '<h2>6. Interactive Surge', 'valve', {'valve': 'butterfly', 'len': '2'}, 'valve-butterfly', 'A butterfly valve cut open while it closes on a flowing main',
+ 'water-hammer-control-valve': [('valve', '<!--tm-fig-->', 'valve', {'valve': 'butterfly', 'len': '2'}, 'valve-butterfly', 'A butterfly valve cut open while it closes on a flowing main',
    'A butterfly valve closing on a 2 km main. Look at the flow in the readings: most of it stops in the last part of the movement, so the time that matters is shorter than the closing time. ' + GEN)],
  'valve-closure-gravity-main': [('valve', '<h2 id="time">', 'valve', {'valve': 'butterfly'}, 'valve-butterfly', 'A butterfly valve cut open while it closes on a flowing main',
    'Move the closing time and the length of the main, then press Play: the disc turns at a steady speed but the flow does not stop at a steady speed. A smaller, separate example from the main in this article. ' + GEN)],
@@ -46,12 +46,12 @@ PAGES = {
  'control-valve-transients-hammer': [('valve', '<h2 id="practice">', 'valve', {'valve': 'prv'}, 'valve-prv', 'A pilot-operated pressure reducing valve cut open, with its diaphragm and plug',
    'What the word &ldquo;opening&rdquo; means in the table above: the pilot changes the pressure over the diaphragm, and the disc needs time to follow. This model shows steady positions only. ' + GEN)],
  'potable-pump-station-anatomy': [('station', '<h2 id="duty">', 'station', {}, 'station', 'A pumping station with the roof off: tank, suction header, four pumps, discharge header, flow meter, surge vessel and switchgear',
-   'The station of this article with the roof off: three duty pumps and one standby, 260 m&sup3;/h each. Ask for more flow, take pumps out of service, or lower the water level and read the suction head. The layout is general, not a real station.')],
+   'The station of this article with the roof off: three duty pumps and one standby, 260 m&sup3;/h each. Ask for more flow, take pumps out of service, or lower the water level and read the suction head. The layout is general, not a real station. To go inside one, <a href="pump-station-walk.html">walk through a full station</a>.')],
  'wastewater-pump-station-design': [('well', '<h2 id="int-ww">', 'station', {'mode': 'sewage'}, 'well-sewage', 'A round sewage wet well cut open, with two submersible pumps, sloping floor, start and stop levels',
    'The worked example above, running: 60 L/s pumps and 5.4 m&sup3; between start and stop. The two pumps take turns. Make the volume smaller and the starts go over the limit. General layout, 24 times faster than real time.')],
  'wet-well-vortex-design': [('well', '<h2>3. Advanced Solutions', 'station', {'mode': 'wet'}, 'well', 'A wet well cut open, with the suction bell of a vertical pump and a vortex on the water surface',
    'The table above as a wet well. Lower the water or raise the flow until the submergence is less than S = D(1 + 2.3 Fr), and a vortex carries air into the pump. The shape of the vortex is drawn to explain, not calculated.')],
- 'parallel-series-pump-operation': [('station', '<h2 id="int-parallel">', 'station', {}, 'station', 'Four pumps in parallel between a suction header and a discharge header',
+ 'parallel-series-pump-operation': [('station', '<!--tm-fig-->', 'station', {}, 'station', 'Four pumps in parallel between a suction header and a discharge header',
    'Pumps in parallel: one suction header, one discharge header, a check valve on every pump. Raise the flow and the next pump joins. Each pump is counted at its duty flow here; the fall in flow per pump is in the model below.')],
  'one-tower': [
   ('tower', '  <!-- ================= SYSTEM CARDS', 'tower', {}, 'tower', 'The tower with one corner open, showing its floors, core, risers and mechanical floors',
@@ -73,8 +73,12 @@ CALC = {
  'pipe-deflection-iowa-calculator': ('deflect', 'A flexible pipe that gets flatter under the soil' + SZ, 'The calculated change of shape on a pipe of 1 m, drawn 5 times larger so it can be seen. Choose True shape for the real one.'),
 }
 
+# models that others may put in their own pages: picture name -> (address in embed.html, height of the frame)
+EMBED = {'vessel': 'vessel', 'vessel-bag': 'bladder-vessel', 'vessel-link': 'vessel', 'floor': 'mechanical-floor', 'valve-check': 'check-valve', 'valve-air': 'air-valve', 'valve-prv': 'pressure-reducing-valve', 'valve-cav': 'pressure-reducing-valve', 'valve-relief': 'relief-valve', 'valve-butterfly': 'butterfly-valve', 'station': 'pump-station', 'well-sewage': 'wastewater-station', 'well': 'wet-well'}
+NAMES = {'vessel': 'Surge vessel, cut open', 'bladder-vessel': 'Bladder surge vessel, cut open', 'mechanical-floor': 'Mechanical floor of a tall building', 'check-valve': 'Check valve, cut open', 'air-valve': 'Combination air valve, cut open', 'pressure-reducing-valve': 'Pressure reducing valve, cut open', 'relief-valve': 'Surge relief valve, cut open', 'butterfly-valve': 'Butterfly valve closing on a main', 'pump-station': 'Pump station with four pumps', 'wastewater-station': 'Wastewater pump station', 'wet-well': 'Wet well and the vortex'}
+
 def figure(key, scene, data, pic, alt, cap, ind=''):
-    at = ''.join(' data-%s="%s"' % (k, html.escape(v)) for k, v in data.items())
+    at = ''.join(' data-%s="%s"' % (k, html.escape(v)) for k, v in data.items()) + (' data-embed="%s"' % EMBED[pic] if pic in EMBED else '')
     im = ''.join('<img class="m3-ph %s" src="images/m3/%s-%s.webp" width="900" height="480" loading="lazy" decoding="async" alt="%s">' % (t, pic, t, html.escape(alt) if t == 'l' else '') for t in 'ld')
     return ('%s<!--m3:%s--><link rel="stylesheet" href="m3d.css?v=%s"><figure class="m3" id="m3-%s" data-m3="%s"%s data-alt="%s"><div class="m3-stage">%s</div><figcaption>%s</figcaption></figure><script src="m3-load.js?v=%s" defer></script><!--/m3-->\n'
             % (ind, key, V, key, scene, at, html.escape(alt), im, cap, V))
@@ -91,8 +95,19 @@ def build(page, src):
         src = src.replace(before, figure(key, scene, data, pic, alt, cap) + before)
     return src
 
+def embed():
+    first = {}
+    for p, fs in PAGES.items():
+        for key, _b, scene, data, pic, alt, _c in fs:
+            if pic in EMBED and EMBED[pic] not in first and p != 'one-tower': first[EMBED[pic]] = dict(m3=scene, data=data, alt=alt, page=p + '.html', name=NAMES[EMBED[pic]])
+    assert set(first) == set(NAMES), set(NAMES) ^ set(first)
+    return io.open(os.path.join(ROOT, 'scripts/_tmpl_embed.html'), encoding='utf-8').read().replace('{MODELS}', json.dumps(first, ensure_ascii=False, separators=(',', ':'))).replace('{V}', V)
+
 def main(check):
-    stale = []
+    stale = []; f = os.path.join(ROOT, 'embed.html'); n = embed()
+    if not os.path.exists(f) or io.open(f, encoding='utf-8').read() != n:
+        stale.append('embed')
+        if not check: io.open(f, 'w', encoding='utf-8').write(n)
     for p in PAGES:
         f = os.path.join(ROOT, p + '.html'); s = io.open(f, encoding='utf-8').read(); n = build(p, s)
         if n != s:

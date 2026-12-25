@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mohamed Abokhatwa | Water Engineering</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=30">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -52,6 +52,8 @@
    where the drawing band and its instrument are. While the drawing is showing
    they shrink to icons and pair up on the right, clear of both the band and the
    instrument; they return to labelled buttons in the corners once it retires. */
+.ask-home{display:flex; align-items:center; gap:12px; margin:24px 0 -14px; max-width:720px; min-height:54px; padding:8px 18px; border:1px solid var(--text-tertiary); border-radius:3px; background:var(--sheet); color:var(--text-secondary); font-size:16.5px; line-height:1.35; text-decoration:none;}
+.ask-home:hover{border-color:var(--accent);} .ask-home svg{color:var(--accent); flex:none;}
 .rt-go{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:26px 0 24px; max-width:720px;}
 .rt-go a{display:block; padding:13px 16px 14px; border:1px solid var(--border); border-radius:3px; background:var(--sheet); text-decoration:none; transition:border-color .18s, background .18s;}
 .rt-go a b{display:block; font-family:var(--font-display); font-size:18px; font-weight:700; letter-spacing:-.015em; color:var(--text-primary);}
@@ -119,8 +121,15 @@ p strong{color:var(--text-primary); font-weight:600;}
 .rt-hero-meta b{display:block; font-family:var(--font-display); font-weight:700; font-size:24px; letter-spacing:-.03em; line-height:1.1;}
 .rt-hero-meta span{font-family:var(--font-mono); font-size:12px; letter-spacing:.13em; text-transform:uppercase; color:var(--text-tertiary);}
 .rt-reveal{opacity:0; transform:translateY(14px); animation:rtRise .9s cubic-bezier(.2,.7,.2,1) forwards;}
-@keyframes rtRise{to{opacity:1;transform:none;}}}
+@keyframes rtRise{to{opacity:1;transform:none;}}
 
+/* Laptop screens: the drawing and the content share a shorter window, so both give a little and the buttons stay clear of the drawing. */
+@media (min-width:961px) and (max-height:960px){
+  :root{--rt-rail-h:clamp(190px,29.8vh,268px);}
+  body.rt-home .rt-hero{padding-top:78px;} .rt-hero h1{font-size:min(5.8vw,7.2vh); margin-bottom:20px;} .rt-hero .rt-tag{margin-bottom:16px;} .ask-home{margin-top:18px;}
+}
+@media (min-width:961px) and (max-height:860px){ .rt-hero .rt-tag{display:none;} .rt-hero .home-live{margin-bottom:20px;} body.rt-home .rt-hero{padding-top:66px;} }
+@media (min-width:961px) and (max-height:770px){ .rt-hero h1{font-size:43px; line-height:1; margin-bottom:18px;} .ask-home{min-height:50px;} .rt-go a{padding:11px 16px 12px;} }
 .rt-band{padding:6px 0;}
 .rt-band-tag{display:flex; align-items:center; gap:10px; margin:22px 0 12px;}
 .rt-band-tag .rt-nm{font-family:var(--font-mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--text-tertiary);}
@@ -450,13 +459,14 @@ p strong{color:var(--text-primary); font-weight:600;}
     <ul class="nav-links" id="navLinks">
       <li><a href="/" class="active">Articles</a></li>
       <li><a href="calculators.html">Calculators</a></li>
-      <li class="nav-sub"><details><summary>Live tools</summary><div class="nav-pop"><div><em>Tools for your work</em><a href="hammer-doctor.html"><b>HAMMER Model Doctor</b><small>Drop in a surge model, see what to fix</small></a><a href="surge-benchmark.html"><b>The Open Surge Benchmark</b><small>Test any surge program on 24 problems</small></a><a href="pipeline-anywhere.html"><b>Pipeline Anywhere</b><small>Draw a route on the map, get a first design</small></a><a href="my-project.html"><b>My Project</b><small>Your pumped main in one calculation report</small></a><a href="pump-nameplate.html"><b>The Living Nameplate</b><small>A QR sticker that tells you if a pump is wearing</small></a><a href="ai-calculators.html"><b>Calculators for ChatGPT and Claude</b><small>And a second engineer that checks your report</small></a><a href="excel-functions.html"><b>Calculators in Excel</b><small>47 functions in one workbook, no macros</small></a><a href="signed-check.html"><b>Checked and Signed</b><small>Have Mohamed check your work</small></a></div><div><em>Explore</em><a href="water-atlas.html"><b>The Saudi Water Atlas</b><small>Long pipelines on one scale, with references</small></a><a href="famous-towers.html"><b>Famous Towers, Cut Open</b><small>The hidden floors of eleven towers</small></a><a href="one-tower.html"><b>One Tower</b><small>Every system of a 1,006 m tower, coupled</small></a><a href="never-sleeps.html"><b>The Pipeline That Never Sleeps</b><small>A new fault every three hours: can you find it?</small></a><a href="ai-exam.html"><b>The Engineering Exam for AI</b><small>100 questions, and every answer it gave</small></a><a href="break-the-tower.html"><b>Break My Tower</b><small>Find a mistake, get your name on the wall</small></a></div></div></details></li>
+      <li class="nav-sub"><details><summary>Live tools</summary><div class="nav-pop"><div><em>Tools for your work</em><a href="hammer-doctor.html"><b>HAMMER Model Doctor</b><small>Drop in a surge model, see what to fix</small></a><a href="surge-benchmark.html"><b>The Open Surge Benchmark</b><small>Test any surge program on 24 problems</small></a><a href="pipeline-anywhere.html"><b>Pipeline Anywhere</b><small>Draw a route on the map, get a first design</small></a><a href="my-project.html"><b>My Project</b><small>Your pumped main in one calculation report</small></a><a href="pump-nameplate.html"><b>The Living Nameplate</b><small>A QR sticker that tells you if a pump is wearing</small></a><a href="ai-calculators.html"><b>Calculators for ChatGPT and Claude</b><small>And a second engineer that checks your report</small></a><a href="excel-functions.html"><b>Calculators in Excel</b><small>47 functions in one workbook, no macros</small></a><a href="signed-check.html"><b>Checked and Signed</b><small>Have Mohamed check your work</small></a></div><div><em>Explore</em><a href="pump-station-walk.html"><b>Walk Through a Pump Station</b><small>In 3D, then cut the power and see what happens</small></a><a href="water-atlas.html"><b>The Saudi Water Atlas</b><small>Long pipelines on one scale, with references</small></a><a href="famous-towers.html"><b>Famous Towers, Cut Open</b><small>The hidden floors of eleven towers</small></a><a href="one-tower.html"><b>One Tower</b><small>Every system of a 1,006 m tower, coupled</small></a><a href="never-sleeps.html"><b>The Pipeline That Never Sleeps</b><small>A new fault every three hours: can you find it?</small></a><a href="ai-exam.html"><b>The Engineering Exam for AI</b><small>100 questions, and every answer it gave</small></a><a href="break-the-tower.html"><b>Break My Tower</b><small>Find a mistake, get your name on the wall</small></a></div></div></details></li>
       <li><a href="courses.html">Courses</a></li>
       <li><a href="/#software" title="Engineering Workspace, SurgeSpace and Planet of Engineers">Software</a></li>
       <li><a href="services.html">Services</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="index-ar.html" class="lang-switch">العربية</a></li>
     </ul>
+    <button class="ask-open" type="button" data-ask aria-label="Ask the whole site" title="Ask the whole site ( / )"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Ask</span></button>
     <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
       <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
       <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
@@ -498,6 +508,7 @@ p strong{color:var(--text-primary); font-weight:600;}
     <span class="rt-p">STA 0+000</span><span class="rt-ln"></span><span class="rt-nm">Shoreline &middot; the intake</span>
   </div>
   <h1 class="rt-reveal" style="animation-delay:.12s">Seven hundred kilometres out.<br>Then <em>a kilometre</em> up.</h1>
+  <a class="ask-home rt-reveal" style="animation-delay:.15s" href="calculators.html" data-ask><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>Ask a question. For example: pump power for 500 m³/h at 60 m</span></a>
   <div class="rt-go rt-reveal" style="animation-delay:.18s">
     <a href="calculators.html" data-go="calculators"><b>Calculate</b><span>49 calculators, and your own pipeline</span></a>
     <a href="courses.html" data-go="courses"><b>Learn</b><span>two free courses, 120 articles</span></a>
@@ -850,6 +861,14 @@ p strong{color:var(--text-primary); font-weight:600;}
 </div>
 <div class="feature-strip">
   <div style="grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px">
+  <a class="feature-card" href="pump-station-walk.html">
+    <span class="feature-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><circle cx="12" cy="10" r="1.6"/><path d="M12 12v4l-2.5 5M12 16l2.5 5M9.5 13.5h5"/></svg></span>
+    <span>
+      <span class="fk">New</span>
+      <h3>Walk Through a Pump Station</h3>
+      <p>Look round in 3D at eye height, open a running pump, then cut the power and watch what saves the pipeline.</p>
+    </span>
+  </a>
   <a class="feature-card" href="surge-benchmark.html">
     <span class="feature-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18"/><path d="M6 13h4V7h4v9h3v-4h4"/></svg></span>
     <span>
@@ -3243,7 +3262,7 @@ function mcSubmit(e) {
 })();
 </script>
 <script src="route.js?v=29"></script>
-<script src="theme.js?v=15"></script>
+<script src="theme.js?v=16"></script>
 <script src="never-sleeps-core.js?v=1"></script>
 <script src="home-live.js?v=1"></script>
 </body>

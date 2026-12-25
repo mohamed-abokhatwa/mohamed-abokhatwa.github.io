@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>محمد أبوخطوة | هندسة المياه</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=30">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -71,6 +71,8 @@
    where the drawing band and its instrument are. While the drawing is showing
    they shrink to icons and pair up on the right, clear of both the band and the
    instrument; they return to labelled buttons in the corners once it retires. */
+.ask-home{display:flex; align-items:center; gap:12px; margin:24px 0 -14px; max-width:720px; min-height:54px; padding:8px 18px; border:1px solid var(--text-tertiary); border-radius:3px; background:var(--sheet); color:var(--text-secondary); font-size:16.5px; line-height:1.35; text-decoration:none;}
+.ask-home:hover{border-color:var(--accent);} .ask-home svg{color:var(--accent); flex:none;}
 .rt-go{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:26px 0 24px; max-width:720px;}
 .rt-go a{display:block; padding:13px 16px 14px; border:1px solid var(--border); border-radius:3px; background:var(--sheet); text-decoration:none; transition:border-color .18s, background .18s;}
 .rt-go a b{display:block; font-family:var(--font-display); font-size:18px; font-weight:700; letter-spacing:-.015em; color:var(--text-primary);}
@@ -138,8 +140,15 @@ p strong{color:var(--text-primary); font-weight:600;}
 .rt-hero-meta b{display:block; font-family:var(--font-display); font-weight:700; font-size:24px; letter-spacing:-.03em; line-height:1.1;}
 .rt-hero-meta span{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--text-tertiary);}
 .rt-reveal{opacity:0; transform:translateY(14px); animation:rtRise .9s cubic-bezier(.2,.7,.2,1) forwards;}
-@keyframes rtRise{to{opacity:1;transform:none;}}}
+@keyframes rtRise{to{opacity:1;transform:none;}}
 
+/* Laptop screens: the drawing and the content share a shorter window, so both give a little and the buttons stay clear of the drawing. */
+@media (min-width:961px) and (max-height:960px){
+  :root{--rt-rail-h:clamp(190px,29.8vh,268px);}
+  body.rt-home .rt-hero{padding-top:78px;} .rt-hero h1{font-size:min(5vw,6vh); margin-bottom:20px;} .rt-hero .rt-tag{margin-bottom:16px;} .ask-home{margin-top:18px;}
+}
+@media (min-width:961px) and (max-height:860px){ .rt-hero .rt-tag{display:none;} .rt-hero .home-live{margin-bottom:20px;} body.rt-home .rt-hero{padding-top:66px;} }
+@media (min-width:961px) and (max-height:770px){ .rt-hero h1{font-size:38px; line-height:1.15; margin-bottom:18px;} .ask-home{min-height:50px;} .rt-go a{padding:11px 16px 12px;} }
 .rt-band{padding:6px 0;}
 .rt-band-tag{display:flex; align-items:center; gap:10px; margin:22px 0 12px;}
 .rt-band-tag .rt-nm{font-family:var(--font-mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--text-tertiary);}
@@ -472,13 +481,14 @@ p strong{color:var(--text-primary); font-weight:600;}
     <ul class="nav-links" id="navLinks">
       <li><a href="index-ar.html" class="active">المقالات</a></li>
       <li><a href="calculators.html">الحاسبات</a></li>
-      <li class="nav-sub"><details><summary>أدوات حية</summary><div class="nav-pop"><div><em>أدوات لعملك</em><a href="hammer-doctor.html" hreflang="en"><b>HAMMER Model Doctor</b><small lang="ar">افحص نموذج HAMMER واعرف ما يحتاج إلى تصحيح</small></a><a href="surge-benchmark.html" hreflang="en"><b>The Open Surge Benchmark</b><small lang="ar">اختبر أي برنامج للطرق المائي على 24 مسألة محلولة</small></a><a href="pipeline-anywhere.html" hreflang="en"><b>Pipeline Anywhere</b><small lang="ar">ارسم المسار على الخريطة واحصل على تصميم أولي</small></a><a href="my-project.html" hreflang="en"><b>My Project</b><small lang="ar">خط الضخ الخاص بك في تقرير حسابي واحد</small></a><a href="pump-nameplate.html" hreflang="en"><b>The Living Nameplate</b><small lang="ar">ملصق يخبرك إن كانت المضخة تفقد أداءها</small></a><a href="ai-calculators.html" hreflang="en"><b>Calculators for ChatGPT and Claude</b><small lang="ar">حاسبات داخل المساعد الذكي، ومراجعة لتقرير التصميم</small></a><a href="excel-functions.html" hreflang="en"><b>Calculators in Excel</b><small lang="ar">47 دالة هندسية في ملف واحد بدون وحدات ماكرو</small></a><a href="signed-check.html" hreflang="en"><b>Checked and Signed</b><small lang="ar">اطلب من محمد مراجعة عملك وتوقيعها</small></a></div><div><em>استكشف</em><a href="water-atlas.html" hreflang="en"><b>The Saudi Water Atlas</b><small lang="ar">خطوط المياه الطويلة على مقياس واحد مع المراجع</small></a><a href="famous-towers.html" hreflang="en"><b>Famous Towers, Cut Open</b><small lang="ar">الطوابق المخفية في أحد عشر برجاً</small></a><a href="one-tower.html" hreflang="en"><b>One Tower</b><small lang="ar">كل أنظمة برج بارتفاع 1,006 م في نموذج واحد</small></a><a href="never-sleeps.html" hreflang="en"><b>The Pipeline That Never Sleeps</b><small lang="ar">عطل جديد كل ثلاث ساعات: هل تستطيع اكتشافه؟</small></a><a href="ai-exam.html" hreflang="en"><b>The Engineering Exam for AI</b><small lang="ar">100 سؤال هندسي وكل إجابات الذكاء الاصطناعي</small></a><a href="break-the-tower.html" hreflang="en"><b>Break My Tower</b><small lang="ar">اكتشف خطأ في نموذج البرج وضع اسمك على الجدار</small></a></div></div></details></li>
+      <li class="nav-sub"><details><summary>أدوات حية</summary><div class="nav-pop"><div><em>أدوات لعملك</em><a href="hammer-doctor.html" hreflang="en"><b>HAMMER Model Doctor</b><small lang="ar">افحص نموذج HAMMER واعرف ما يحتاج إلى تصحيح</small></a><a href="surge-benchmark.html" hreflang="en"><b>The Open Surge Benchmark</b><small lang="ar">اختبر أي برنامج للطرق المائي على 24 مسألة محلولة</small></a><a href="pipeline-anywhere.html" hreflang="en"><b>Pipeline Anywhere</b><small lang="ar">ارسم المسار على الخريطة واحصل على تصميم أولي</small></a><a href="my-project.html" hreflang="en"><b>My Project</b><small lang="ar">خط الضخ الخاص بك في تقرير حسابي واحد</small></a><a href="pump-nameplate.html" hreflang="en"><b>The Living Nameplate</b><small lang="ar">ملصق يخبرك إن كانت المضخة تفقد أداءها</small></a><a href="ai-calculators.html" hreflang="en"><b>Calculators for ChatGPT and Claude</b><small lang="ar">حاسبات داخل المساعد الذكي، ومراجعة لتقرير التصميم</small></a><a href="excel-functions.html" hreflang="en"><b>Calculators in Excel</b><small lang="ar">47 دالة هندسية في ملف واحد بدون وحدات ماكرو</small></a><a href="signed-check.html" hreflang="en"><b>Checked and Signed</b><small lang="ar">اطلب من محمد مراجعة عملك وتوقيعها</small></a></div><div><em>استكشف</em><a href="pump-station-walk.html" hreflang="en"><b>Walk Through a Pump Station</b><small lang="ar">جولة ثلاثية الأبعاد، ثم اقطع الكهرباء وشاهد ما يحدث</small></a><a href="water-atlas.html" hreflang="en"><b>The Saudi Water Atlas</b><small lang="ar">خطوط المياه الطويلة على مقياس واحد مع المراجع</small></a><a href="famous-towers.html" hreflang="en"><b>Famous Towers, Cut Open</b><small lang="ar">الطوابق المخفية في أحد عشر برجاً</small></a><a href="one-tower.html" hreflang="en"><b>One Tower</b><small lang="ar">كل أنظمة برج بارتفاع 1,006 م في نموذج واحد</small></a><a href="never-sleeps.html" hreflang="en"><b>The Pipeline That Never Sleeps</b><small lang="ar">عطل جديد كل ثلاث ساعات: هل تستطيع اكتشافه؟</small></a><a href="ai-exam.html" hreflang="en"><b>The Engineering Exam for AI</b><small lang="ar">100 سؤال هندسي وكل إجابات الذكاء الاصطناعي</small></a><a href="break-the-tower.html" hreflang="en"><b>Break My Tower</b><small lang="ar">اكتشف خطأ في نموذج البرج وضع اسمك على الجدار</small></a></div></div></details></li>
       <li><a href="courses.html">الدورات</a></li>
       <li><a href="/index-ar.html#software" title="Engineering Workspace وSurgeSpace وكوكب المهندسين">البرامج</a></li>
       <li><a href="services-ar.html">الخدمات</a></li>
       <li><a href="about-ar.html">نبذة</a></li>
       <li><a href="/" class="lang-switch">English</a></li>
     </ul>
+    <button class="ask-open" type="button" data-ask aria-label="ابحث في الموقع كله" title="ابحث في الموقع كله"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>ابحث</span></button>
     <button id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode">
       <svg class="icon-sun"  width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
       <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
@@ -516,6 +526,7 @@ p strong{color:var(--text-primary); font-weight:600;}
 <section class="rt-hero" data-at="ch:0"><div class="rt-wrap">
   <div class="rt-tag fade-up"><span class="rt-p">STA 0+000</span><span class="rt-ln"></span><span class="rt-nm">الشاطئ &middot; المأخذ</span></div>
   <h1 class="fade-up-2">سبعمئة كيلومتر أفقيًا.<br>ثم <em>كيلومتر</em> رأسيًا.</h1>
+  <a class="ask-home rt-reveal" style="animation-delay:.15s" href="calculators.html" data-ask><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>اكتب سؤالك: مقال أو حاسبة أو نموذج ثلاثي الأبعاد</span></a>
   <div class="rt-go rt-reveal" style="animation-delay:.18s">
     <a href="calculators.html" data-go="calculators"><b>احسب</b><span>49 حاسبة، وخط الأنابيب الخاص بك</span></a>
     <a href="courses.html" data-go="courses"><b>تعلّم</b><span>دورتان مجانيتان و120 مقالًا</span></a>
@@ -889,6 +900,14 @@ p strong{color:var(--text-primary); font-weight:600;}
       <span class="fk">الطبعة المجمّعة</span>
       <h3>دليل الأنظمة الميكانيكية للمباني الشاهقة</h3>
       <p>تسعة وعشرون فصلاً عن أنظمة المباني الشاهقة في مجلد واحد قابل للطباعة: ثماني ساعات قراءة و٨٦ نموذجاً محسوباً، بالترتيب الذي يجب أن تُقرأ به.</p>
+    </span>
+  </a>
+  <a class="feature-card" href="pump-station-walk.html" hreflang="en">
+    <span class="feature-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><circle cx="12" cy="10" r="1.6"/><path d="M12 12v4l-2.5 5M12 16l2.5 5M9.5 13.5h5"/></svg></span>
+    <span>
+      <span class="fk">جديد</span>
+      <h3>جولة داخل محطة ضخ</h3>
+      <p>تجوّل في المحطة بنموذج ثلاثي الأبعاد، وانظر داخل مضخة تعمل، ثم اقطع الكهرباء وشاهد ما يحمي الخط. الصفحة بالإنجليزية.</p>
     </span>
   </a>
   <a class="feature-card" href="surge-benchmark.html" hreflang="en">
@@ -2779,6 +2798,6 @@ function mcSubmitAr(e) {
 })();
 </script>
 <script src="route.js?v=29"></script>
-<script src="theme.js?v=15"></script>
+<script src="theme.js?v=16"></script>
 </body>
 </html>

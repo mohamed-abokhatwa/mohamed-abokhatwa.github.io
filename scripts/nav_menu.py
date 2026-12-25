@@ -17,6 +17,7 @@ TOOLS = [
     ('signed-check.html', 'Checked and Signed', 'Have Mohamed check your work', 'اطلب من محمد مراجعة عملك وتوقيعها'),
   ]),
   ('Explore', 'استكشف', [
+    ('pump-station-walk.html', 'Walk Through a Pump Station', 'In 3D, then cut the power and see what happens', 'جولة ثلاثية الأبعاد، ثم اقطع الكهرباء وشاهد ما يحدث'),
     ('water-atlas.html', 'The Saudi Water Atlas', 'Long pipelines on one scale, with references', 'خطوط المياه الطويلة على مقياس واحد مع المراجع'),
     ('famous-towers.html', 'Famous Towers, Cut Open', 'The hidden floors of eleven towers', 'الطوابق المخفية في أحد عشر برجاً'),
     ('one-tower.html', 'One Tower', 'Every system of a 1,006 m tower, coupled', 'كل أنظمة برج بارتفاع 1,006 م في نموذج واحد'),
@@ -28,6 +29,11 @@ TOOLS = [
 OLD = re.compile(r'\n[ \t]*<li class="nav-sub">.*?</details></li>', re.S)
 UL = re.compile(r'<ul class="nav-links" id="navLinks">.*?</ul>', re.S)
 CALC = re.compile(r'\n([ \t]*)<li><a href="(?:\.\./)?calculators\.html"[^>]*>[^<]*</a></li>')
+
+
+ASK = re.compile(r'[ \t]*<button class="ask-open".*?</button>\n', re.S)
+BTN = re.compile(r'^([ \t]*)<button id="theme-toggle"', re.M)
+def ask(m, ar): return '%s<button class="ask-open" type="button" data-ask aria-label="%s" title="%s"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><span>%s</span></button>\n%s' % (m.group(1), *(('ابحث في الموقع كله', 'ابحث في الموقع كله', 'ابحث') if ar else ('Ask the whole site', 'Ask the whole site ( / )', 'Ask')), m.group(0))
 
 
 def item(ind, up, ar, here):
@@ -43,7 +49,8 @@ def build(s, name):
         if not c:
             raise SystemExit('nav_menu: no Calculators link in the menu of ' + name)
         return t[:c.end()] + item(c.group(1), '../' if '"../calculators.html"' in t else '', 'الحاسبات' in t, os.path.basename(name)) + t[c.end():]
-    return UL.sub(ul, s)
+    ar = '<html lang="ar"' in s or name.endswith('build_ar.py')
+    return BTN.sub(lambda m: ask(m, ar), ASK.sub('', UL.sub(ul, s)))
 
 
 def main():
@@ -60,4 +67,4 @@ def main():
     print('nav_menu: %s' % ('up to date' if '--check' in sys.argv else 'wrote %d files' % n))
 
 
-main()
+if __name__ == '__main__': main()

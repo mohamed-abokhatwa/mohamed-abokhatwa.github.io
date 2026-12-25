@@ -41,6 +41,7 @@ function mount(g) {
   /* the numbers */
   var out = S.out ? put(el('div', 'm3-out')) : null, cells = []; function show() { if (!out) return; S.out(v.t).forEach(function (q, i) { var c = cells[i]; if (!c) { c = cells[i] = { d: el('div', '', out) }; c.b = el('b', '', c.d); c.s = el('span', '', c.d); } if (c.x !== q[1]) c.b.textContent = c.x = q[1]; if (c.y !== q[0]) c.s.textContent = c.y = q[0]; var k = q[2] || ''; if (c.d.className !== k) c.d.className = k; }); }
   function keeps() { return [].map.call(vb.children, function (b) { return [vb.offsetLeft + b.offsetLeft + b.offsetWidth / 2, vb.offsetTop + b.offsetTop + b.offsetHeight / 2 - cv.offsetTop, b.offsetWidth, b.offsetHeight, 2]; }); }
+  if (g.dataset.embed && cap && !g.closest('.m3-noembed')) share(g, cap);
   function size() { st.resize(); plot(); need = true; }
   st.fit = S.fit || function (asp) { return Math.max(1, (S.wide || 1.25) / asp); }; st.lens = S.lens || 1; if (S.range) { st.min = S.range[0]; st.max = S.range[1]; } st.resize(); v.fresh(); look(names[0], true); if (S.T) time(S.t0 || 0); show(); plot();
   function frame(dt) {
@@ -49,8 +50,19 @@ function mount(g) {
   }
   if ('IntersectionObserver' in root) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (seen) need = true; if (seen && S.auto && !v.auto && !st.calm) { v.auto = true; run(true); } }, { threshold: .25 }).observe(stg);
   (function loop(n) { requestAnimationFrame(loop); var dt = Math.min(.05, Math.max(0, (n - last) / 1000 || 0)); last = n; if (seen && !doc.hidden) frame(dt); })(0);
-  root.addEventListener('resize', size); new MutationObserver(function () { need = true; plot(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  root.addEventListener('resize', size); if (root.ResizeObserver) new ResizeObserver(function () { size(); }).observe(stg); new MutationObserver(function () { need = true; plot(); }).observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   v.size = size; v.time = function (t) { run(false); time(t); show(); }; v.look = look; v.run = run; v.frame = function () { need = true; frame(.016); }; v.S = S; v.show2 = show; g.m3 = v; live.push(v); g.dispatchEvent(new CustomEvent('m3ready', { bubbles: true, detail: v })); return v;
+}
+/* "Use this model": the code that puts the model in somebody else's page, with the credit in it */
+function share(g, cap) {
+  var b = el('button', 'm3-use', cap, 'Use this model in your page'), p = null; b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+  b.onclick = function () {
+    if (p) { p.hidden = !p.hidden; b.setAttribute('aria-expanded', !p.hidden); return; }
+    var id = g.dataset.embed, code = '<iframe src="https://abokhatwa.com/embed.html?m=' + id + '" title="' + (g.dataset.alt || '3D model').replace(/"/g, '&quot;') + '" width="100%" height="' + (g.dataset.m3 === 'vessel' ? 840 : 760) + '" style="border:1px solid #ccc" loading="lazy" allowfullscreen></iframe>\n<p>3D model by <a href="https://abokhatwa.com/' + location.pathname.replace(/^.*\//, '') + '">Mohamed Abokhatwa, abokhatwa.com</a> (CC BY-NC 4.0)</p>';
+    p = el('div', 'm3-code'); cap.parentNode.insertBefore(p, cap.nextSibling); el('b', '', p, 'Paste this where the model should appear'); var t = el('textarea', '', p); t.readOnly = true; t.rows = 5; t.value = code; t.setAttribute('aria-label', 'Code for your page'); t.onfocus = function () { t.select(); };
+    var r = el('div', '', p), c = el('button', 'm3-play', r, 'Copy the code'); c.type = 'button'; c.onclick = function () { var ok = function () { c.textContent = 'Copied'; setTimeout(function () { c.textContent = 'Copy the code'; }, 2500); if (root.gtag) root.gtag('event', 'model_code', { item: id }); }; if (navigator.clipboard) navigator.clipboard.writeText(code).then(ok, function () { t.focus(); }); else { t.focus(); if (doc.execCommand('copy')) ok(); } };
+    var w = el('a', '', r, 'See it alone'); w.href = 'embed.html?m=' + id; w.target = '_blank'; w.rel = 'noopener'; el('span', '', p, 'Free for teaching and other non-commercial pages, as long as the credit line stays. For commercial use, please ask.'); b.setAttribute('aria-expanded', 'true');
+  };
 }
 root.M3D = { scene: function (n, f) { scenes[n] = f; }, mount: mount, live: live };
 })(window);

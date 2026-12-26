@@ -37,7 +37,7 @@ print(f"articles on disk : {len(disk)}")
 print(f"registry entries : {len(reg)}")
 
 # the pictures at the top of the articles are made with AI: each one carries the "AI Image" label
-bare = [f for f in sorted(glob.glob("*.html")) if re.search(r'<div class="hero-img-wrap">\s*<img [^>]*>(?!\s*<p class="img-note">)', read(f))]
+bare = [f for f in sorted(glob.glob("*.html")) if 'class="article-body"' in read(f) and '<img fetchpriority' in read(f).split('class="article-body"')[0] and 'class="img-note"' not in read(f)]
 if bare:
     fail.append("no AI Image label under the top picture: " + ", ".join(bare))
     print("  ✗ no AI Image label under the top picture: " + ", ".join(bare))

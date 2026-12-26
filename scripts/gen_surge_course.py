@@ -72,7 +72,7 @@ def build():
             if not i: continue
             n_art += 1; n_min += i['mins'] or 0
             ld_parts.append(i)
-            img = (f'<img src="{i["thumb"]}" alt="" width="160" height="100" loading="lazy">' if i['thumb']
+            img = (f'<img src="{i["thumb"]}" alt="" width="160" height="90" loading="lazy">' if i['thumb']
                    else '<span class="sc-noimg" aria-hidden="true"></span>')
             rows.append(f'''      <li class="sc-item">
         <a href="{s}.html" class="sc-link">{img}<span class="sc-text"><span class="sc-title">{esc(i["title"])}</span>
@@ -120,7 +120,7 @@ def build():
     .sc-link{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:center;padding:10px;border:1px solid var(--glass-border);border-radius:var(--radius);background:var(--glass);text-decoration:none;color:inherit;transition:border-color .2s;}
     .sc-link:hover{border-color:var(--accent);}
     .sc-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-    .sc-link img,.sc-noimg{width:96px;height:60px;object-fit:cover;border-radius:2px;display:block;filter:grayscale(60%);}
+    .sc-link img,.sc-noimg{width:96px;height:54px;object-fit:cover;border-radius:2px;display:block;filter:grayscale(60%);}
     .sc-noimg{background:var(--bg-4);}
     .sc-text{display:flex;flex-direction:column;gap:4px;min-width:0;}
     .sc-title{font-weight:600;font-size:15px;line-height:1.4;color:var(--text-primary);}
@@ -132,7 +132,7 @@ def build():
     .sc-ex a{color:var(--accent);}
     .sc-how{max-width:var(--max-w);margin:0 auto;padding:32px 24px 0;font-size:15px;color:var(--text-secondary);line-height:1.7;}
     .sc-how p{max-width:760px;}
-    @media(max-width:860px){.sc-mod{grid-template-columns:1fr;}.sc-ex{grid-column:1;}.sc-link{grid-template-columns:72px 1fr;}.sc-link img,.sc-noimg{width:72px;height:46px;}.sc-min{grid-column:2;}}
+    @media(max-width:860px){.sc-mod{grid-template-columns:1fr;}.sc-ex{grid-column:1;}.sc-link{grid-template-columns:72px 1fr;}.sc-link img,.sc-noimg{width:72px;height:41px;}.sc-min{grid-column:2;}}
     @media(max-width:768px){.sc-hero{padding:100px 20px 40px;}.sc-body,.sc-how{padding-left:20px;padding-right:20px;}}
   </style>'''
     import json
@@ -182,7 +182,7 @@ def build_hub(n_art, n_mod):
     .co-grid{max-width:var(--max-w);margin:0 auto;padding:48px 24px 100px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
     .co-card{display:flex;flex-direction:column;border:1px solid var(--glass-border);border-radius:var(--radius);background:var(--glass);overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s;}
     .co-card:hover{border-color:var(--accent);} .co-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
-    .co-card img{width:100%;height:220px;object-fit:cover;display:block;filter:grayscale(50%);}
+    .co-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;filter:grayscale(50%);}
     .co-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1;}
     .co-k{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
     .co-body h2{font-family:var(--font-display);font-size:24px;letter-spacing:-.02em;line-height:1.25;}

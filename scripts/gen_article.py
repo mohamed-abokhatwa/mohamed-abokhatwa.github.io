@@ -160,7 +160,7 @@ def wire_site(s):
                     '          <span class="article-card-arrow">&#8594;</span>\n'
                     '        </div>\n      </div>\n'
                     '      <div class="card-thumb">\n'
-                    '        <img src="thumbs/%s.webp" width="320" height="200" alt="%s" loading="lazy">\n'
+                    '        <img src="thumbs/%s.webp" width="640" height="360" alt="%s" loading="lazy">\n'
                     '      </div>\n    </a>\n\n'
                     % (slug, cat, s['en_search'], s['en_tag'], s['en_title'], s['en_excerpt'],
                        s['date_human'], s['mins'], slug, s['en_title']))
@@ -174,7 +174,7 @@ def wire_site(s):
                     '          <span>%s</span><span>%s دقيقة</span>\n'
                     '          <span class="article-card-arrow">&#8592;</span>\n'
                     '        </div>\n      </div>\n'
-                    '      <div class="card-thumb"><img src="thumbs/%s.webp" width="320" height="200" alt="%s" loading="lazy"></div>\n'
+                    '      <div class="card-thumb"><img src="thumbs/%s.webp" width="640" height="360" alt="%s" loading="lazy"></div>\n'
                     '    </a>\n\n'
                     % (slug, cat, s['ar_search'], s['en_tag'], s['ar_title'], s['ar_excerpt'],
                        s['date_ar'], str(s['mins']).translate(AR_DIGITS), slug, s['en_title']))

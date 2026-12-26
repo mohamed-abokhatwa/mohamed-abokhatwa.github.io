@@ -36,7 +36,7 @@ def draw(slug):
     top = (og.height - 768) // 2 if og.height > 768 else 0
     og = im.crop((0, (768 - 717) // 2, 1376, (768 - 717) // 2 + 717)).resize((1200, 630), Image.LANCZOS)
     og.save(f'og-{slug}.jpg', 'JPEG', quality=82)
-    th = im.crop((int((1376 - 768 * 1.6) / 2), 0, int((1376 - 768 * 1.6) / 2 + 768 * 1.6), 768)).resize((320, 200), Image.LANCZOS)
+    th = im.resize((640, 360), Image.LANCZOS)      # the photograph's own card: scripts/make_thumb.py <slug>
     th.save(f'thumbs/{slug}.webp', 'WEBP', quality=78)
     print(slug, os.path.getsize(f'{slug}.webp') // 1024, 'KB')
 

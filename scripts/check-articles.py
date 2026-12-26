@@ -36,11 +36,11 @@ fail = []
 print(f"articles on disk : {len(disk)}")
 print(f"registry entries : {len(reg)}")
 
-# the pictures at the top of the articles are made with AI: each one carries the "AI illustration" label
+# the pictures at the top of the articles are made with AI: each one carries the "AI Image" label
 bare = [f for f in sorted(glob.glob("*.html")) if re.search(r'<div class="hero-img-wrap">\s*<img [^>]*>(?!\s*<p class="img-note">)', read(f))]
 if bare:
-    fail.append("no AI illustration label under the top picture: " + ", ".join(bare))
-    print("  ✗ no AI illustration label under the top picture: " + ", ".join(bare))
+    fail.append("no AI Image label under the top picture: " + ", ".join(bare))
+    print("  ✗ no AI Image label under the top picture: " + ", ".join(bare))
 
 if set(reg) != set(disk):
     fail.append("registry out of sync with disk")

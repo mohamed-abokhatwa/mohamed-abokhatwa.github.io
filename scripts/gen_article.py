@@ -102,7 +102,7 @@ def build_html(s):
         + f'    <span data-mins-fixed>{s["mins"]} min read</span>\n  </div>\n</div>\n\n'
         + '<div class="hero-img-wrap">\n'
         + f'  <img fetchpriority="high" width="1376" height="768" src="{s["slug"]}.webp" alt="{s["img_alt"]}">\n'
-        + '  <p class="img-note">AI illustration</p>\n</div>\n\n'
+        + '  <p class="img-note">AI Image</p>\n</div>\n\n'
         + '<div class="article-body">\n' + s['body'] + '\n</div>\n\n'
         + T('FOOTER') + chart_libs + T('TAIL')
     )

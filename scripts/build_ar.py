@@ -172,7 +172,7 @@ def build_ar(en_name, en, sec):
     if sec.get('img_alt'):
         s = re.sub(r'(<div class="hero-img-wrap">\s*<img [^>]*?alt=")[^"]*"',
                    lambda m: m.group(1) + esc_attr(sec['img_alt']) + '"', s, count=1)
-    s = s.replace('<p class="img-note">AI illustration</p>', '<p class="img-note">رسم بالذكاء الاصطناعي</p>', 1)
+    s = s.replace('<p class="img-note">AI Image</p>', '<p class="img-note">صورة بالذكاء الاصطناعي</p>', 1)
     i, j, k = block(s, '<div class="article-body">')
     head, tail = s[:j] + '\n' + sec['body'] + '\n', s[k:]
     for en_s, ar_s in COMMON:

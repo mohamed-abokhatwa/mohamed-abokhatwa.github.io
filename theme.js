@@ -103,3 +103,12 @@
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-ask]'); if (!b || e.metaKey || e.ctrlKey) return; e.preventDefault(); load().then(function () { window.AskBox.open(b.getAttribute('data-ask')); }, function () { if (b.href) location.href = b.href; }); });
   document.addEventListener('keydown', function (e) { if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return; e.preventDefault(); load().then(function () { window.AskBox.open(''); }, function () {}); });
 })();
+/* WhatsApp and Book a consultation share one bar across the foot of the screen (style.css, .dock-bar). */
+document.addEventListener('DOMContentLoaded', function () {
+  var wa = document.querySelector('.fab-wa'), book = document.querySelector('.fab-consult');
+  if (!book || document.querySelector('.dock-bar')) return;
+  var bar = document.createElement('div'); bar.className = 'dock-bar';
+  book.parentNode.insertBefore(bar, book);
+  if (wa) bar.appendChild(wa);
+  bar.appendChild(book);
+});

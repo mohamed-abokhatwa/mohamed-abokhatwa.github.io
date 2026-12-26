@@ -18,7 +18,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>محمد أبوخطوة | هندسة المياه</title>
     <link rel="alternate" type="application/rss+xml" title="Mohamed Abokhatwa | Engineering Insights" href="https://abokhatwa.com/feed.xml">
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=3">
@@ -471,6 +471,24 @@ p strong{color:var(--text-primary); font-weight:600;}
   .articles-grid{gap:8px;} .article-card{flex-direction:row-reverse; justify-content:flex-end;} .card-thumb{flex:0 0 104px; aspect-ratio:auto; border-bottom:0;}
   .card-body{padding:11px 13px;} .article-card-excerpt{display:none;} .article-card-title{font-size:15px; margin-bottom:6px;}
 }
+/* phones: question box and the three buttons stay clear of the drawing on the first screen */
+@media (max-width:640px){
+  body.rt-home .rt-hero{padding-top:70px;} .rt-hero .home-live{margin-bottom:16px; padding:9px 14px;}
+  .rt-hero .rt-tag{margin-bottom:12px;} .rt-hero h1{font-size:min(40px,9.2vw); margin-bottom:14px;}
+  .ask-home{margin:0; min-height:48px; padding:6px 14px;} .ask-home .ask-eg{display:none;} .rt-go{margin:8px 0 18px;}
+  .rt-cl-head{align-items:center;}
+}
+@media (max-width:640px) and (max-height:780px){ .rt-hero .rt-tag{display:none;} }
+@media (max-width:640px) and (max-height:690px){
+  :root{--rt-rail-h:132px;}
+}
+@media (max-width:640px) and (max-height:645px){
+  :root{--rt-rail-h:120px;}
+  .rt-hero .rt-wrap{display:flex; flex-direction:column;} .rt-hero h1{order:-3;} .ask-home{order:-2;} .rt-go{order:-1;}
+}
+@media (max-width:350px){ .nav{padding:0;} }
+/* a phone on its side has no room for the drawing */
+@media (max-height:480px) and (max-width:960px){ .rt-sheet,.rt-cluster{display:none;} body.rt-home{padding-bottom:var(--dock-h);} }
   </style>
 </head>
 <body class="rt-home rt">
@@ -2789,7 +2807,7 @@ function mcSubmitAr(e) {
   else run();
 })();
 </script>
-<script src="route.js?v=29"></script>
+<script src="route.js?v=30"></script>
 <script src="theme.js?v=16"></script>
 </body>
 </html>

@@ -100,7 +100,7 @@ function draw(){
   ctx.setTransform(dpr,0,0,dpr,0,0);
   ctx.clearRect(0,0,w,h);
 
-  var padT=14, padB=24;
+  var padT=25, padB=24, small=w<560, lblY=9;   /* the view titles have a row of their own */
   /* Cap the drawing. Edge to edge on a wide laptop the section stretches past
      six to one and the curves flatten into horizontal lines; a drawing sheet
      has a margin, so give it one and centre it in the band. */
@@ -118,7 +118,7 @@ function draw(){
      sea to the plateau. Each booster lifts the grade, so the HGL is drawn as
      what it is on a multi-station main: a falling line per reach with a
      vertical lift at every station, the reach under the marker picked out. */
-  var ax0=cx0+42, ax1=split-16, pTop=padT+16;
+  var ax0=cx0+42, ax1=split-16, pTop=padT+8;
   var curKm=pToCh(Math.min(1,S.p));
   var rNow=reachAt(Math.min(L_KM-0.001,curKm));
   S.panning=false;
@@ -214,7 +214,8 @@ function draw(){
     ctx.fillStyle=si===rIdx?rgba(pal.fire,0.95):rgba(pal.ink,0.55);
     ctx.fillRect(sx-2.5,sy-2.5,5,5);
     ctx.textAlign=si===0?'left':'center';
-    ctx.fillText('S'+(si+1), si===0?sx+5:sx, sy-10);
+    ctx.lineWidth=3; ctx.strokeStyle=rgba(pal.sheet,0.9); ctx.strokeText('S'+(si+1), si===0?sx+7:sx, sy-10);
+    ctx.fillText('S'+(si+1), si===0?sx+7:sx, sy-10);
   }
   /* the delivery end, named only where there is room beside S7 */
   if(ax1-AX(REACH[REACH.length-1].x0)>90){
@@ -234,9 +235,9 @@ function draw(){
   /* ---------- right view: the tower in elevation ---------- */
   var bx0=split+16, bx1=cx1-14;
   var railX=bx0+22;                      /* elevation ticks live here */
-  var labX =bx1-56;                      /* zone callouts start here  */
+  var labX =bx1-(small?10:56);                      /* zone callouts start here  */
   var bcx  =(railX+14+labX)/2;
-  var bhalf=Math.max(16,Math.min((labX-(railX+14))/2-6, 46));
+  var bhalf=Math.max(small?12:16,Math.min((labX-(railX+14))/2-6, 46));
   var BY=function(m){ return gy-(m/H_TOWER)*(gy-padT-15); };
   var HF=function(e){ return halfFrac(Math.max(0,Math.min(H_TOWER,e)))*bhalf; };
   var roofY=BY(H_TOWER);
@@ -309,7 +310,9 @@ function draw(){
     ctx.strokeStyle=rgba(pal.ink,0.18); ctx.lineWidth=1;
     ctx.beginPath(); ctx.moveTo(bcx+hb+3,Math.round(byc)+0.5); ctx.lineTo(labX-4,Math.round(byc)+0.5); ctx.stroke();
     ctx.fillStyle=rgba(pal.ink3,0.92);
-    ctx.fillText('Z'+(z+1)+' · '+Math.round(be), labX, byc);
+    /* a phone has room for the zone numbers only, every other one when the band is low */
+    if(!small) ctx.fillText('Z'+(z+1)+' · '+Math.round(be), labX, byc);
+    else if(BY(0)-BY(ZG)>9||z%2) ctx.fillText('Z'+(z+1), labX, byc);
   }
 
   /* roof plant */
@@ -330,6 +333,7 @@ function draw(){
   ctx.beginPath(); ctx.moveTo(Math.round(railX)+0.5,roofY-24); ctx.lineTo(Math.round(railX)+0.5,gy); ctx.stroke();
   ctx.textAlign='right'; ctx.font='500 9px "IBM Plex Mono", monospace';
   [0,200,400,600,800,1006].forEach(function(el){
+    if(small&&!el) return;   /* the podium stands there */
     var ey=BY(el);
     ctx.strokeStyle=rgba(pal.ink,0.35); ctx.lineWidth=1;
     ctx.beginPath(); ctx.moveTo(railX-5,Math.round(ey)+0.5); ctx.lineTo(railX,Math.round(ey)+0.5); ctx.stroke();
@@ -375,8 +379,10 @@ function draw(){
                'THE MAIN  -  REACH '+(rIdx+1)+'/'+REACH.length, 'THE MAIN'];
   var room=split-4-ax0-10, li=0;
   while(li<mainLbl.length-1 && ctx.measureText(mainLbl[li]).width>room) li++;
-  ctx.fillText(mainLbl[li], ax0, padT-4);
-  ctx.fillText('THE TOWER  -  ELEVATION m', bx0, padT-4);
+  ctx.fillText(mainLbl[li], ax0, lblY);
+  var twLbl=['THE TOWER  -  ELEVATION m','THE TOWER, m','TOWER'], ti=0;
+  while(ti<twLbl.length-1 && ctx.measureText(twLbl[ti]).width>w-6-bx0) ti++;
+  ctx.fillText(twLbl[ti], bx0, lblY);
 }
 
 /* -- readouts ------------------------------------------------ */

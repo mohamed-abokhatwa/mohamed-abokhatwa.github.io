@@ -40,6 +40,7 @@ print(f"registry entries : {len(reg)}")
 bare = [f for f in sorted(glob.glob("*.html")) if re.search(r'<div class="hero-img-wrap">\s*<img [^>]*>(?!\s*<p class="img-note">)', read(f))]
 if bare:
     fail.append("no AI illustration label under the top picture: " + ", ".join(bare))
+    print("  ✗ no AI illustration label under the top picture: " + ", ".join(bare))
 
 if set(reg) != set(disk):
     fail.append("registry out of sync with disk")

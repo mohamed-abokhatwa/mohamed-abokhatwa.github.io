@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sitemap dates that follow the pages: <lastmod> moves only when a page's own text changes.
 
-specs/page_dates.json keeps a fingerprint and a date per page. Menu, footer, scripts and ?v= numbers do not count.
+specs/page_dates.json keeps a fingerprint and a date per page. Menu, footer, scripts, picture labels and ?v= numbers do not count.
   python3 scripts/page_dates.py            give changed pages today's date and stamp sitemap.xml (run it last)
   python3 scripts/page_dates.py --check    report only (pre-commit)
   python3 scripts/page_dates.py --history  rebuild the dates from git history"""
@@ -21,7 +21,7 @@ def path(url):
 
 def fingerprint(s):
     head = ' '.join(re.findall(r'<title>.*?</title>|<meta name="description"[^>]*>', s, re.S))
-    body = re.sub(r'<(nav|footer|script|style)\b.*?</\1>|<!--.*?-->', ' ', s[s.find('<body'):], flags=re.S)
+    body = re.sub(r'<(nav|footer|script|style)\b.*?</\1>|<!--.*?-->|<p class="img-note">.*?</p>', ' ', s[s.find('<body'):], flags=re.S)
     text = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', body)))
     return hashlib.sha1((head + text).encode()).hexdigest()[:12]
 

@@ -71,6 +71,13 @@ for idx in ("index.html", "index-ar.html"):
         fail.append(f"{idx}: chip '{cat}'={chips[cat]} has no matching grid cards")
         print(f"  ✗ {idx}: chip '{cat}' has no articles in the grid")
 
+# every picture named for Google and for shared links must exist
+gone = sorted({f"{f} -> {u}" for f in glob.glob("*.html")
+               for u in re.findall(r'(?:"image": "|(?:og|twitter):image" content=")https://abokhatwa\.com/([^"?]+)', read(f)) if not os.path.exists(u)})
+if gone:
+    fail.append("pictures that do not exist: " + ", ".join(gone))
+    print("  \u2717 pictures that do not exist: " + ", ".join(gone))
+
 if fail:
     print(f"\nFAIL — {len(fail)} issue(s); fix before committing.")
     sys.exit(1)

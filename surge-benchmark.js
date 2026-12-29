@@ -13,12 +13,21 @@ function pick(n, jump) {
   id = n; all('#obPick button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.p === n); }); all('[data-prob]').forEach(function (a) { a.hidden = +a.dataset.prob !== n; }); me = null; wrong = 0;
   var done = function (d) { if (id !== n) return; cache[n] = d; D = d; t = 0; var gn = {}; d.gauges.forEach(function (g) { gn[g.n] = ''; });
     if (eng) { var k = OSB_LOOK[n]; k.gn = gn; size(); eng.load(d, k); eng.play(playing); $('obNear').hidden = eng.views().indexOf('near') < 0; $('obPump').hidden = eng.views().indexOf('pump') < 0; view('all', true); size(); $('obLo').textContent = f(Math.min.apply(0, [].concat.apply([], d.low)), 0) + ' m'; $('obHi').textContent = f(Math.max.apply(0, [].concat.apply([], d.top)), 0) + ' m'; }
-    $('obG').innerHTML = d.gauges.map(function (g, i) { return '<option value="' + i + '">' + OSB_GN[n][g.n] + '</option>'; }).join(''); $('obRes').className = 'ob-res'; $('obRes').innerHTML = '<p style="margin:0">Your verdict will appear here, and your curve will be drawn over the reference above.</p>'; draw(); time(0); if (seen && !calm && !jump) play(true); };
+    $('obG').innerHTML = d.gauges.map(function (g, i) { return '<option value="' + i + '">' + OSB_GN[n][g.n] + '</option>'; }).join(''); $('obRes').className = 'ob-res'; $('obRes').innerHTML = '<p style="margin:0">Your verdict will appear here, and your curve will be drawn over the reference above.</p>'; draw(); time(0); slowGet(); if (seen && !calm && !jump) play(true); };
+  $('obSlow').hidden = n !== SLOW;
   if (cache[n]) done(cache[n]); else get('benchmark/data/osb-' + pad(n) + '.json').then(done, function () { $('obNow').textContent = 'Could not load'; });
 }
 /* ---------- time ---------- */
-function speed() { return D.T / 24; }
-function time(v) { t = Math.max(0, Math.min(D.T, v)); $('obT').value = Math.round(t / D.T * 1000); $('obNow').textContent = t.toFixed(D.T > 100 ? 0 : 1) + ' s of ' + D.T; if (eng) { eng.set(t); labels(); } var n = $('obLine'); if (n) { var x = X(t); n.setAttribute('x1', x); n.setAttribute('x2', x); } }
+/* problem 14 slows down while the two columns meet on the hill; finer frames for that moment come from scripts/osb_slow.py */
+var SLOW = 14, PACE = [[-.7, 1.667], [-.28, .12], [.5, .12], [1.05, .45], [2.7, .45], [3.2, 1.667]];
+function speed() { var s = D.slow, k, a, b; if (s) for (k = 1; k < PACE.length; k++) { a = PACE[k - 1]; b = PACE[k]; if (t - s.tc >= a[0] && t - s.tc < b[0]) return a[1] * Math.pow(b[1] / a[1], (t - s.tc - a[0]) / (b[0] - a[0])); } return D.T / 24; }
+function slowSay() {
+  var s = D.slow, d = s ? t - s.tc : 9, m = !s || d < -.45 || d > 2.75 ? 'The two columns meet at 35.2 s. The film slows down there.' : d < 0 ? 'The two columns close in on the hill.' : d < .3 ? 'They meet. The head jumps ' + s.jump.toFixed(0) + ' m and the wave leaves both ways.' : d < .95 ? 'The pump side is only 300 m long. Its wave is already back from the closed check valve, and the rise has doubled.' : 'The other wave runs on to the reservoir, 2,700 m away.';
+  if ($('obSay').textContent !== m) $('obSay').textContent = m; $('obSlowTag').hidden = !(playing && speed() < .9);
+}
+function slowGet() { if (id !== SLOW || !D || D.slow) return; var d = D; get('surge-benchmark-slow-14.json').then(function (s) { d.slow = s; if (D === d) time(t); }, function () {}); }
+$('obGoSlow').onclick = function () { if (!D || id !== SLOW) return; view('all'); time((D.slow ? D.slow.tc : 35.163) - .6); play(true); };
+function time(v) { t = Math.max(0, Math.min(D.T, v)); $('obT').value = Math.round(t / D.T * 1000); $('obNow').textContent = t.toFixed(D.slow && Math.abs(t - D.slow.tc - 1) < 1.7 ? 2 : D.T > 100 ? 0 : 1) + ' s of ' + D.T; if (eng) { eng.set(t); eng.rate(speed() / (D.T / 24)); labels(); } if (id === SLOW) slowSay(); var n = $('obLine'); if (n) { var x = X(t); n.setAttribute('x1', x); n.setAttribute('x2', x); } }
 function labels() { var s = eng.state(), L = $('obLabs').querySelectorAll('.o3-g'); D.gauges.forEach(function (g, i) { if (!L[i]) return; var w = why(g, s), k = f(s.h[i], 1) + ' m' + w; if (L[i].dataset.k === k) return; L[i].dataset.k = k; L[i].textContent = f(s.h[i], 1) + ' m'; if (w) { var e = document.createElement('i'); e.textContent = w; L[i].appendChild(e); } }); }
 /* a gauge that stands still says why */
 function why(g, s) { var k = OSB_LOOK[id]; if (D.cav && g.n === (k.cav || 'V') && s.cav > .01) return 'vapour'; if (g.calm === undefined) { var e = g.h[g.h.length - 1], lim = .004 * (g.hi[0] - g.lo[0]), j = g.h.length - 1; while (j > 0 && Math.abs(g.h[j - 1] - e) <= lim) j--; g.calm = D.T - g.t[j] > .1 * D.T ? g.t[j] : 1e9; } return t >= g.calm ? 'steady' : k.why ? k.why(t, g.n) : ''; }

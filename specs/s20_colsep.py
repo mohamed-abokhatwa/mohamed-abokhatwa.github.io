@@ -1,12 +1,14 @@
 # -*- coding: utf-8 -*-
 # Column separation and cavity collapse on the reference main. December 2026.
 # Data: SurgeSpace engine runs (specs/surgespace/data/colsep.ts -> colsep.json) and the clean-room DVCM/DGCM check
-# (specs/surge_data/colsep_check.py -> colsep_check.json).
+# (specs/surge_data/colsep_check.py -> colsep_check.json). Two-way and one-way collapse: specs/surge_data/collapse_wave.py -> collapse_wave.json.
 import json, os
 _H = os.path.dirname(os.path.abspath(__file__))
 _S = json.load(open(os.path.join(_H, 'surgespace', 'data', 'colsep.json')))
 _C = json.load(open(os.path.join(_H, 'surge_data', 'colsep_check.json')))
 R = {r['label']: r for r in _S['runs']}
+_W = json.load(open(os.path.join(_H, 'surge_data', 'collapse_wave.json')))
+WH, WP = _W['hill'], _W['pump']
 D0, NC, G5 = R['default'], R['no column separation'], R['gas 0.00001']
 
 BODY = r"""
@@ -42,7 +44,28 @@ BODY = r"""
   <li><strong>The large cavity is at the pump</strong> (__CAV__&nbsp;m&sup3;). Pockets of 10&nbsp;litres or more form in the first __X10__&nbsp;km, and smaller ones along almost the whole line. On the SurgeSpace drawing they are the bubbles that appear during <strong>Play</strong>.</li>
   <li><strong>The maximum line is above the 136&nbsp;m class for the first __XCL__&nbsp;km.</strong> The collapse peak is a line-wide event, not a local one at the pump.</li>
 </ul>
-<p>A cavity at a high point or a knee is the usual case in practice; on this level main it is the pump end, where the downsurge starts. The reading is the same in both: where the minimum line meets vapour, a cavity forms, and its collapse decides the maximum line.</p>
+<p>A cavity at a high point or a knee is the usual case in practice; on this level main it is the pump end, where the downsurge starts. The reading is the same in both: where the minimum line meets vapour, a cavity forms, and its collapse decides the maximum line. What changes is the way the wave leaves.</p>
+
+<h3 id="two-ways">Two ways from a hill, one way from the pump</h3>
+<ul class="clean">
+  <li><strong>On a hill</strong> there is water on both sides of the cavity. When the two columns meet, the head jumps by <strong>a&middot;&Delta;v/2g</strong>, where &Delta;v is the speed at which they meet. The jump leaves both ways at the wave speed. The head line takes the shape of an upside-down U with steep sides, and it gets 2.1&nbsp;km wider every second.</li>
+  <li><strong>At a closed pump or valve</strong> there is water on one side only. The jump is the full <strong>a&middot;&Delta;v/g</strong>, and the wave can only leave one way.</li>
+</ul>
+<div class="fig">
+  <div class="fig-head">
+    <div class="ftitle">The head line just after the cavity closes</div>
+    <div class="fsub">Vapour cavity model, quasi-steady friction, wave speed 1,050&nbsp;m/s. First chart: the same main with a 42&nbsp;m hill at half way, after a power failure, with the flooded sump still feeding the line. Second chart: the level main of this article after the station stop.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 20px;padding-top:14px;">
+    <div><div style="font-weight:600;font-size:15px;line-height:1.35;margin:0;padding:0 22px;">Cavity on a hill: both ways</div><div class="chart-box" style="height:300px;"><canvas id="whChart"></canvas></div></div>
+    <div><div style="font-weight:600;font-size:15px;line-height:1.35;margin:0;padding:0 22px;">Cavity at the pump: one way</div><div class="chart-box" style="height:300px;"><canvas id="wpChart"></canvas></div></div>
+  </div>
+</div>
+<p>In the hill case the columns meet at __WDV__&nbsp;m/s and the head jumps __WJ__&nbsp;m. At the pump the column returns at __WPDV__&nbsp;m/s and the head jumps __WPJ__&nbsp;m, more than twice as much for almost the same speed.</p>
+<div class="callout warn">
+  <span class="lbl">Check the ends of the line too</span>
+  <p>After the collapse the pressure head on the hill is only __WA__&nbsp;m, which looks harmless. The wave reaches the pump 5.7&nbsp;s later, meets the closed check valve and doubles: the pressure head there goes from __WB__ to __WC__&nbsp;m. As more waves add up it reaches <strong>__WPK__&nbsp;m</strong>, above the 136&nbsp;m class. To watch the same thing in slow motion, open problem 14 of the <a href="surge-benchmark.html#osb-14">Open Surge Benchmark</a>.</p>
+</div>
 
 <h2 id="range">3 &middot; Why the collapse peak is a range</h2>
 <p>Before the collapse, every model agrees closely: the time the head reaches vapour, the length of the vapour line, the size of the cavity within about 12&nbsp;%. The peak after the collapse depends on three choices that are modelling assumptions, not data [1][2][3]:</p>
@@ -149,6 +172,22 @@ new Chart(document.getElementById('pChart'),{plugins:[hl([[136,'#b91c1c','Class 
       y:{...AX,min:-20,max:180,title:{display:true,text:'Pressure head, m',font:TTL}},
       y2:{type:'logarithmic',position:'right',min:1,max:10000,grid:{display:false},ticks:{font:{family:FF,size:11},callback:v=>[1,10,100,1000,10000].includes(v)?v:null},title:{display:true,text:'Cavity, L',font:TTL}}},
     plugins:{legend:LEG,tooltip:{callbacks:{title:(it)=>`${it[0].label} km`,label:(i)=>i.raw==null?null:`${i.dataset.label}: ${i.raw}`+(i.dataset.yAxisID==='y'?' m':'')}}}}});
+/* the head line just before the cavity closes and 1, 2 and 4 s after: the widest is drawn first, so all three stay visible */
+const wave=(id,w,at,both)=>{const X=w.x.map(v=>v/1000),line=(k)=>X.map((x,i)=>({x,y:w.h[k][i]}));
+  const mk=(k,l,c)=>({label:l,data:line(k),borderColor:c,backgroundColor:'transparent',borderWidth:2,pointRadius:0,tension:0,fill:false});
+  /* the water lifted by this wave: between its fronts, from the line before to the line after */
+  const lift={id:'lift',beforeDatasetsDraw(ch){const {ctx,scales:{x,y}}=ch;ctx.save();ctx.globalAlpha=0.16;[[3,4],[2,2],[1,1]].forEach(([k,s])=>{const d=1.05*s,i=X.map((v,j)=>j).filter(j=>X[j]<=at+d+0.01&&X[j]>=(both?at-d-0.01:0));ctx.fillStyle=ch.data.datasets[k-1].borderColor;ctx.beginPath();i.forEach((j,n)=>ctx[n?'lineTo':'moveTo'](x.getPixelForValue(X[j]),y.getPixelForValue(w.h[k][j])));i.slice().reverse().forEach(j=>ctx.lineTo(x.getPixelForValue(X[j]),y.getPixelForValue(w.h[0][j])));ctx.fill();});ctx.restore();}};
+  const arrows={id:'arrows',afterDatasetsDraw(ch){const {ctx,scales:{x,y}}=ch,py=y.getPixelForValue(both?112:124),p=x.getPixelForValue(at),col=getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim()||'#1e293b';ctx.save();ctx.strokeStyle=ctx.fillStyle=col;ctx.lineWidth=1.6;
+    (both?[-1,1]:[1]).forEach(s=>{const a=p+s*10,b=p+s*Math.min(70,(x.right-x.left)*.2);ctx.beginPath();ctx.moveTo(a,py);ctx.lineTo(b,py);ctx.stroke();ctx.beginPath();ctx.moveTo(b+s*7,py);ctx.lineTo(b,py-4.5);ctx.lineTo(b,py+4.5);ctx.fill();});
+    ctx.font='600 12px '+FF;ctx.textAlign=both?'center':'left';ctx.fillText(both?'1,050 m/s each way':'1,050 m/s',both?p:p+10,py-10);ctx.restore();}};
+  new Chart(document.getElementById(id),{type:'line',plugins:[lift,arrows],
+    data:{datasets:[mk(1,'1 s after','#c2410c'),mk(2,'2 s after','#0f766e'),mk(3,'4 s after','#1b4f72'),
+      {label:'Just before',data:line(0),borderColor:'#64748b',borderDash:[5,4],borderWidth:1.5,pointRadius:0,fill:false},
+      {label:'Pipe level',data:X.map((x,i)=>({x,y:w.z[i]})),borderColor:'#94a3b8',borderWidth:3,pointRadius:0,fill:false}]},
+    options:{responsive:true,maintainAspectRatio:false,animation:false,parsing:false,interaction:{mode:'index',intersect:false},
+      scales:{x:{...AX,type:'linear',min:0,max:12,ticks:{...AX.ticks,stepSize:3},title:{display:true,text:'Station, km',font:TTL}},y:{...AX,min:-20,max:140,ticks:{...AX.ticks,stepSize:20},title:{display:true,text:'Head, m',font:TTL}}},
+      plugins:{legend:LEG,tooltip:{callbacks:{title:(it)=>`Station ${it[0].parsed.x.toFixed(1)} km`,label:(i)=>`${i.dataset.label}: ${i.parsed.y.toFixed(1)} m`}}}}});};
+wave('whChart',D.wh,6,true);wave('wpChart',D.wp,0,false);
 const dsDt=[['SurgeSpace, unsteady friction',D.dt.uf,'#0f766e',[]],['SurgeSpace, quasi-steady friction',D.dt.qs,'#5eead4',[]],['Clean-room, gas cavity',D.dt.dg,'#64748b',[4,3]],['Clean-room, vapour cavity',D.dt.dv,'#c2410c',[4,3]]];
 new Chart(document.getElementById('dtChart'),{type:'line',
   data:{datasets:dsDt.map(([l,d,c,b])=>({label:l,data:d.map(([x,y])=>({x,y})),borderColor:c,backgroundColor:c,borderDash:b,borderWidth:2,pointRadius:3.5}))},
@@ -196,6 +235,7 @@ REPL = {
     '__PUF__': rng([r['max_m'] for r in uf]), '__PQS__': rng([r['max_m'] for r in qs]), '__PGAS__': rng([r['max_m'] for r in gas]),
     '__PDG__': rng([g['dgcm_max'] for g in _C['grid']]), '__PDV__': rng([g['dvcm_max'] for g in _C['grid']]),
 }
+REPL.update({'__WDV__': '%.2f' % WH['dv'], '__WJ__': r1(WH['jump']), '__WPDV__': '%.2f' % WP['dv'], '__WPJ__': r1(WP['jump']), '__WA__': '%.0f' % WH['after'], '__WB__': '%.0f' % (WH['pump_before'] - .01), '__WC__': '%.0f' % WH['pump_after'], '__WPK__': '%.0f' % WH['peak']})
 for k, v in REPL.items(): BODY = BODY.replace(k, v)
 step = lambda a, k: a[::k]
 DATA = dict(
@@ -203,6 +243,7 @@ DATA = dict(
     p=dict(s=prof['s'], hmax=prof['hmax'], hmin=prof['hmin'], cav=prof['cav_L']),
     dt=dict(uf=[[r['dt'], r['max_m']] for r in uf], qs=[[r['dt'], r['max_m']] for r in qs],
             dg=[[g['dt'], g['dgcm_max']] for g in _C['grid']], dv=[[g['dt'], g['dvcm_max']] for g in _C['grid']]),
+    wh={k: WH[k] for k in 'xzh'}, wp={k: WP[k] for k in 'xzh'},
     gas=dict(ss=[[a, r['max_m']] for a, r in zip((1e-8, 1e-7, 1e-6, 1e-5, 1e-4), gas)], dg=[[g['alpha'], g['dgcm_max']] for g in _C['gas']]),
 )
 CHARTS = CHARTS.replace('__DATA__', json.dumps(DATA, separators=(',', ':')))

@@ -170,6 +170,7 @@ def run(P, case):
     pump_cav = 0.0
     watch = case.get('watch', [0])
     hist = dict(t=[], p=[[] for _ in watch], cav=[], w=[])
+    if case.get('flows'): hist.update(qu=[], qd=[])   # flow on each side of the node case['flows']
     nsteps = int(round(T_END / dt))
     every = max(1, int(round(case.get('hist_dt', 0.5) / dt)))
     for s in range(nsteps):
@@ -295,6 +296,7 @@ def run(P, case):
             hist['t'].append(t); hist['w'].append(pump['w']); hist['cav'].append(float(cav.sum()))
             for j, k in enumerate(watch):
                 hist['p'][j].append(float(p[k]))
+            if 'qu' in hist: k = case['flows']; hist['qu'].append(float(QU[k])); hist['qd'].append(float(QD[k]))
         np.maximum(pmax, p, out=pmax); np.minimum(pmin, p, out=pmin); np.maximum(cavmax, cav, out=cavmax)
     imax, imin, icav = int(np.argmax(pmax)), int(np.argmin(pmin)), int(np.argmax(cavmax))
     o = dict(N=N, dt=dt, q0=Q0, v0=v0, h_m0=H_M0, f0=f0, max=float(pmax[imax]), max_at=float(x[imax]),
